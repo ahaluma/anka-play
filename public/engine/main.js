@@ -16,6 +16,7 @@ const screens = {
   nester: () => import("../offen/nester.js"),
   pfuetze: () => import("../offen/pfuetze.js"),
   huegel: () => import("../offen/huegel.js"),
+  garten: () => import("../offen/garten.js"),
   bach: () => import("../offen/bach.js"),
   memory: () => import("../memory/memory.js"),
 };

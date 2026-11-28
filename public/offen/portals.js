@@ -46,6 +46,12 @@ const MINI = {
   // A stream with stones of different shapes on the bank.
   bach: `<path d="M0 6Q30 16 60 6V18Q30 28 0 18Z" class="m-water"/>
     <circle cx="12" cy="31" r="5" class="m-stone"/><path d="M24 36 30 25 36 36Z" class="m-stone"/><rect x="42" y="27" width="10" height="10" rx="1" class="m-stone"/>`,
+  // The garden: four beds, a carrot on one, the mole's hill on another, an arrow between them.
+  garten: `<rect x="3" y="3" width="25" height="16" rx="3" class="m-bed"/><rect x="32" y="3" width="25" height="16" rx="3" class="m-bed"/>
+    <rect x="3" y="21" width="25" height="16" rx="3" class="m-bed"/><rect x="32" y="21" width="25" height="16" rx="3" class="m-bed"/>
+    <path d="M15.5 37a8 7 0 0 1 0-14a8 7 0 0 1 0 14Z" class="m-hole"/><circle cx="15.5" cy="28" r="3.2" class="m-mole"/>
+    <path d="M42 7c0-2 7-2 7 0l-3 10q-.5 1-1 0Z" class="m-apple"/>
+    <path d="M24 28h14M33 24l5 4-5 4" class="m-flight"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

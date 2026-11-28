@@ -5,8 +5,8 @@
 
 export const PLACES = [
   // The ring follows the old paths of the Tal, so related places stand side by side (decided 28.11.):
-  // Teich, Bau, Wiese, Apfelbaum, Waldrand, Nester, Pfütze, Hügel, Bach, and back to the pond. The sky became part
-  // of the meadow (#/himmel leads there).
+  // Teich, Bau, Wiese, Apfelbaum, Waldrand, Nester, Pfütze, Hügel, Garten, Bach, and back to the pond. The sky became
+  // part of the meadow (#/himmel leads there). The garden (ways and directions) stands beside the hill (where is it).
   { id: "teich", links: ["bach", "bau"] },
   { id: "bau", links: ["teich", "wiese"] },
   { id: "wiese", links: ["bau", "apfelbaum"] },
@@ -14,8 +14,9 @@ export const PLACES = [
   { id: "waldrand", links: ["apfelbaum", "nester"] },
   { id: "nester", links: ["waldrand", "pfuetze"] },
   { id: "pfuetze", links: ["nester", "huegel"] },
-  { id: "huegel", links: ["pfuetze", "bach"] },
-  { id: "bach", links: ["huegel", "teich"] },
+  { id: "huegel", links: ["pfuetze", "garten"] },
+  { id: "garten", links: ["huegel", "bach"] },
+  { id: "bach", links: ["garten", "teich"] },
 ];
 
 /** The memory world (memory/): four tables in a ring, the same rule. */

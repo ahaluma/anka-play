@@ -4,13 +4,13 @@
 //   #/teich       the pond (offen/teich.js)
 //   #/apfelbaum   the apple tree (offen/apfelbaum.js)
 //   #/bau         the burrow (offen/bau.js)
-//   #/wiese, #/waldrand, #/nester, #/pfuetze, #/huegel, #/bach   the newer places (offen/<id>.js);
+//   #/wiese, #/waldrand, #/nester, #/pfuetze, #/huegel, #/garten, #/bach   the newer places (offen/<id>.js);
 //                 #/himmel, the sky that became part of the meadow, leads to #/wiese
 //   #/memory-zahlen  the memory world: tables zahlen, formen, rechnen (memory/memory.js)
 // Every place links to two others of its world (offen/places.js).
 
 /** The places of the open Tal, each its own screen (offen/places.js links them in a ring). */
-export const TAL = ["teich", "bau", "wiese", "apfelbaum", "waldrand", "nester", "pfuetze", "huegel", "bach"];
+export const TAL = ["teich", "bau", "wiese", "apfelbaum", "waldrand", "nester", "pfuetze", "huegel", "garten", "bach"];
 
 export function parse(hash = location.hash) {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");

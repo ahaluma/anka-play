@@ -9,6 +9,7 @@
 
 import { isOpen, often } from "./skills.js";
 import { SKILLS as WIESE_SKILLS } from "./wiese-welt.js";
+import { SKILLS as GARTEN_SKILLS } from "./garten-welt.js";
 
 export const MIN_Q = 3;
 export const MAX_Q = 5;
@@ -39,6 +40,7 @@ export function draw(rec, ids, rnd, now) {
 /** The skills of each place, in the order the parents' table shows them. */
 export const SKILLS_AT = {
   wiese: WIESE_SKILLS,
+  garten: GARTEN_SKILLS,
   waldrand: ["muster2", "muster3"],
   nester: ["sortieren", "regel"],
   pfuetze: ["vergleichen", "bildmerken"],
