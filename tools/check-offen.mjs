@@ -11,9 +11,9 @@
 //   - the meadow (wiese-welt.js): every question comes right after the event that makes its state, that event can
 //     happen, the answer is read from the world; a new child gets 3 to 5 questions for open skills; a good child
 //     becomes sicher in every skill there, and a question of a sicher skill comes rarer than while it is practised;
-//   - the garden (garten-welt.js): the same rule; every run builds on the state the one before left (the mole is
-//     never set up fresh), a plan with a wrong arrow has exactly one arrow that can be turned right, and the way a
-//     child lays brings the mole to the vegetable.
+//   - the garden (garten-welt.js), a loop: a carrot grows away from the mole, the child steers him there, then one
+//     or two guesses, each after the plan that makes its state, starting where the one before left the mole; a
+//     good child becomes sicher in both skills, and a sicher one comes rarer.
 //
 //   node tools/check-offen.mjs           prints a short report, exits 1 when a check fails
 
@@ -373,82 +373,90 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   }
 }
 
-// ---- The garden (garten-welt.js): ways and directions, a simulated world with its own catalogue and run.
+// ---- The garden (garten-welt.js): a loop of steering to a carrot and guessing where the mole comes out.
 {
   const rnd = seeded(13);
   const now = Date.now();
-  const inRun = new Set(Garten.RUN.positions.flatMap((p) => p.questions));
   const { default: T } = await import("../public/offen/lang/de.js");
-  for (const q of Garten.QUESTIONS) {
-    check(inRun.has(q.id), `garten: ${q.id} fits no position of the run`);
-    check(Garten.SKILLS.includes(q.skill), `garten: ${q.id} counts for a skill of another place`);
-  }
+  check(Garten.QUESTIONS.every((q) => Garten.SKILLS.includes(q.skill)), "garten: a question counts for a skill of another place");
   check(Garten.SKILLS.every((k) => Tal.SKILLS_AT.garten.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("garten")) && T.parents.skills[k]), "garten: its skills are not all listed in skills.js and the texts");
   // The world refuses what cannot happen.
   const w0 = Garten.create();
+  check(w0.state.n === 4, "garten: the garden is not 4 × 4");
   check(!w0.send({ type: "graben", dir: "hoch" }), "garten: the mole dug before he came");
   check(w0.send({ type: "auftauchen", x: 0, y: 0 }) && !w0.send({ type: "graben", dir: "links" }), "garten: the mole dug out of the garden");
-  check(!w0.send({ type: "wachsen", x: 0, y: 0, ding: "karotte" }), "garten: a vegetable grew under the mole");
-  check(w0.send({ type: "wachsen", x: 1, y: 0, ding: "karotte" }) && !w0.send({ type: "wachsen", x: 1, y: 0, ding: "salat" }), "garten: two vegetables on one bed");
-  check(!w0.send({ type: "ablaufen" }), "garten: the mole dug a plan that is not there");
-  check(w0.send({ type: "zettel", pfeile: ["links", "rechts", "rechts"] }) && w0.send({ type: "ablaufen" }) && Garten.key(w0.state.maul) === "2,0", "garten: a bump at the edge is not a step");
+  check(!w0.send({ type: "wachsen", x: 0, y: 0 }), "garten: a carrot grew under the mole");
+  check(w0.send({ type: "wachsen", x: 1, y: 0 }) && !w0.send({ type: "wachsen", x: 2, y: 0 }), "garten: two carrots at once");
+  check(!w0.send({ type: "fressen" }), "garten: the mole ate a carrot he is not at");
+  check(w0.send({ type: "graben", dir: "rechts" }) && w0.send({ type: "fressen" }) && !w0.state.karotte, "garten: the mole could not eat the carrot he reached");
+  check(w0.send({ type: "zettel", pfeile: ["links", "links", "runter"] }) && w0.send({ type: "ablaufen" }) && Garten.key(w0.state.maul) === "0,1", "garten: a bump at the edge is not a step");
 
-  /** One run the way the screen does it: steer freely, then each question after the events that make its state. */
-  const play = (rec, world, right = () => true) => {
-    for (const e of Garten.start(rec, world.state)) check(world.send(e), "garten: the start cannot happen");
-    for (let i = 0; i < Garten.FREE_STEPS; i++) world.send({ type: "graben", dir: Garten.DIR_IDS[Math.floor(rnd() * 4)] });
-    const p = Garten.plan(rec, world.state, rnd, now);
-    for (const st of p.steps) {
+  const firstSeen = {};
+  /** One loop the way the screen plays it: a carrot, steering there by the shortest way, then the guesses. */
+  const loop = (rec, world, right = () => true) => {
+    for (const e of Garten.start(world.state)) check(world.send(e), "garten: the mole cannot come up");
+    const c = Garten.carrot(rec, world.state, rnd);
+    const d = Garten.dist(c, world.state.maul);
+    check(d >= 2 && d <= 5, `garten: the carrot grows ${d} beds from the mole`);
+    check(world.send(c), "garten: the carrot cannot grow");
+    for (const st of Garten.first(rec, world.state, rnd, now)) {
+      const goal = Garten.key(world.state.karotte);
       check(S.isOpen(rec, st.skill, now), `garten: ${st.skill} asked before it was open`);
-      check(st.events.length > 0 || st.act.length > 0 || st.id === "weg-legen", `garten: ${st.id} comes without a change before it or by it`);
-      const before = structuredClone(world.state);
       for (const e of st.events) check(world.send(e), `garten: the event ${e.type} before ${st.id} cannot happen`);
-      const s = world.state;
-      const q = Garten.byId[st.id];
-      check(JSON.stringify(q.answer(s, st.p)) === JSON.stringify(st.answer), `garten: ${st.id} answer not read from the world`);
-      if (["beet", "gemuese"].includes(st.form)) check(Garten.key(s.maul) !== st.answer, `garten: ${st.id} asks for the mole's own bed`);
-      if (st.form === "gemuese") check(!!s.beete[st.answer] && Object.keys(s.beete).length >= 2, `garten: ${st.id} has nothing else to choose`);
-      if (st.id === "was-seite") check(s.beete[st.answer] !== s.beete[Garten.key({ x: 2 * s.maul.x - Garten.cell(st.answer).x, y: s.maul.y })], "garten: the same vegetable on both sides");
-      if (st.id === "falscher-pfeil") {
-        check(Garten.key(s.maul) !== Garten.key(st.p.ziel), "garten: the wrong plan reached the vegetable");
-        check(JSON.stringify(Garten.fixable(s, st.p.start, s.zettel, st.p.ziel)) === JSON.stringify([st.answer]), "garten: not exactly one arrow can be turned right");
-      }
-      const child = right(st);
-      for (const e of st.act) check(world.send(e), `garten: the child's action in ${st.id} cannot happen`);
-      if (st.form === "plan") check(Garten.key(world.state.maul) === st.answer, "garten: the laid way does not reach the vegetable");
+      check(JSON.stringify(Garten.byId[st.id].answer(world.state)) === JSON.stringify(st.answer), `garten: ${st.id} answer not read from the world`);
       for (const e of st.after) check(world.send(e), `garten: the event ${e.type} after ${st.id} cannot happen`);
-      if (st.id === "falscher-pfeil") check(Garten.key(world.state.maul) === Garten.key(st.p.ziel), "garten: the turned plan does not reach the vegetable");
-      check(!!world.state.maul && JSON.stringify(Object.keys(before.beete).filter((k) => !world.state.beete[k])) === "[]", `garten: ${st.id} set up a fresh scene`);
-      S.answer(rec, st.skill, child, now);
+      if (st.id === "trifft") {
+        (firstSeen[st.answer] = (firstSeen[st.answer] ?? 0) + 1);
+        check((st.answer === "ja") === !world.state.karotte && (st.answer === "nein" || Garten.key(world.state.maul) === goal), "garten: hit or miss is not what happened");
+      }
+      S.answer(rec, st.skill, right(st), now);
     }
-    for (const e of p.end) world.send(e);
-    return p;
+    if (!world.state.karotte) return [];
+    while (Garten.key(world.state.maul) !== Garten.key(world.state.karotte)) {
+      const m = world.state.maul;
+      const k = world.state.karotte;
+      check(world.send({ type: "graben", dir: k.x > m.x ? "rechts" : k.x < m.x ? "links" : k.y > m.y ? "runter" : "hoch" }), "garten: steering failed");
+    }
+    check(world.send({ type: "fressen" }), "garten: the mole could not eat the carrot");
+    const steps = Garten.guesses(rec, world.state, rnd, now);
+    check(steps.length >= 1 && steps.length <= 2, `garten: ${steps.length} guesses after steering`);
+    for (const st of steps) {
+      check(S.isOpen(rec, st.skill, now), `garten: ${st.skill} asked before it was open`);
+      const from = Garten.key(world.state.maul);
+      for (const e of st.events) check(world.send(e), `garten: the event ${e.type} before ${st.id} cannot happen`);
+      check(Garten.byId[st.id].answer(world.state) === st.answer, `garten: ${st.id} answer not read from the world`);
+      check(st.answer !== from, "garten: the plan ends where the mole is");
+      if (st.skill === "pfeil") check(world.state.zettel.length === 1, "garten: one arrow is not one arrow");
+      for (const e of st.after) check(world.send(e), `garten: the event ${e.type} after ${st.id} cannot happen`);
+      check(Garten.key(world.state.maul) === st.answer, "garten: the mole did not come out where the answer said");
+      S.answer(rec, st.skill, right(st), now);
+    }
+    return steps;
   };
   for (let e = 0; e < 200; e++) {
-    const p = play(S.valid(null), Garten.create());
-    check(p.steps.length >= Garten.MIN_Q && p.steps.length <= Garten.MAX_Q, `garten: ${p.steps.length} questions for a new child`);
+    const fresh = S.valid(null);
+    check(loop(fresh, Garten.create()).every((st) => st.skill === "pfeil"), "garten: a new child gets a way of arrows");
   }
   const rec = S.valid(null);
   const world = Garten.create();
   const sureAt = {};
   const asked = {};
-  for (let e = 0; e < 500; e++) {
+  for (let e = 0; e < 600; e++) {
     const stands = Object.fromEntries(Garten.SKILLS.map((k) => [k, S.stand(rec, k, now)]));
-    const p = play(rec, world, () => rnd() < 0.95);
-    check(p.steps.length >= Garten.MIN_Q && p.steps.length <= Garten.MAX_Q, `garten: ${p.steps.length} questions in one run`);
+    const steps = loop(rec, world, () => rnd() < 0.95);
     for (const k of Garten.SKILLS) {
       const a = (asked[k] ??= [0, 0, 0, 0]);
-      const n = p.steps.filter((st) => st.skill === k).length;
+      const n = steps.filter((st) => st.skill === k).length;
       if (["uebt", "neu", "wackelt"].includes(stands[k])) (a[0]++, (a[1] += n));
       else if (stands[k] === "sicher") (a[2]++, (a[3] += n));
       if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = e + 1;
     }
   }
-  console.log("The garden, a good child, sicher after run: " + Garten.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", ") + `; garden ${world.state.n} × ${world.state.n}`);
+  check((firstSeen.ja ?? 0) > 20 && (firstSeen.nein ?? 0) > 20, `garten: hit ${firstSeen.ja} and miss ${firstSeen.nein} not both common`);
+  console.log("The garden, a good child, sicher after loop: " + Garten.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Garten.SKILLS) check(rec.skills[k]?.wasSure, `garten: ${k} never became sicher`);
-  check(world.state.n === 4, "garten: the garden did not grow to 4 × 4");
   const rate = (a, i) => (a.at(i) ? a.at(i + 1) / a.at(i) : 0);
-  console.log("Questions per run while practised / once sicher: " + Garten.SKILLS.map((k) => `${k} ${rate(asked[k], 0).toFixed(2)}/${rate(asked[k], 2).toFixed(2)}`).join(", "));
+  console.log("Guesses per loop while practised / once sicher: " + Garten.SKILLS.map((k) => `${k} ${rate(asked[k], 0).toFixed(2)}/${rate(asked[k], 2).toFixed(2)}`).join(", "));
   for (const k of Garten.SKILLS) {
     const a = asked[k];
     if (a.at(0) >= 5 && a.at(2) >= 20) check(rate(a, 2) < rate(a, 0), `garten: ${k} does not come rarer once sicher`);
