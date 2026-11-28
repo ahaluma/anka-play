@@ -49,7 +49,6 @@
 .bau-meadow.offer .bau-hare { animation: nudge 1.6s ease-in-out infinite; }
 .bau-meadow.offer .bau-hare:nth-child(2n) { animation-delay: 0.4s; }
 @media (prefers-reduced-motion: reduce) { .offen-zone.offer .offen-frog, .apfel-apple.bud.next, .bau-meadow.offer .bau-hare { animation: none; } }
-.offen-zone.grumble { animation: shake 0.4s ease-in-out 2; }
 
 .offen-frogs { --frog: clamp(26px, 8.2vw, 48px); position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; max-width: calc(5 * var(--frog) + 4px); padding: 6px 2px; }
 .offen-frog { position: relative; display: block; flex: 0 0 var(--frog); width: var(--frog); height: var(--frog); padding: 1px; border: 0; background: none; cursor: grab; touch-action: none; }

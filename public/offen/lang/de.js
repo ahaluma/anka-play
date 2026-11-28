@@ -1,6 +1,8 @@
 // Sätze des offenen Tals (Teich), Deutsch. Ein Satz pro Schritt, so wie Eltern zu einem kleinen Kind sprechen.
-// Bild und Ton ergänzen sich: Was das Bild allein zeigt (Frösche kommen, einer springt ins Wasser, Masken auf,
-// alle platschen ins Wasser, die Zahl auf dem Schild), wird nicht auch noch gesagt. Gesagt wird, was das Kind
+// Bild und Ton ergänzen sich: Was das Bild allein zeigt (Frösche kommen, Masken auf, alle platschen ins Wasser,
+// die Zahl auf dem Schild), wird nicht auch noch gesagt. Ausnahme (28.11.): Kommt vor einer Frage einer dazu
+// oder geht einer, wird das vorher angekündigt ("Jetzt kommt einer auf die rote Seerose."), damit das Kind an
+// die richtige Stelle schaut. Gesagt wird, was das Kind
 // zum Handeln braucht (Frage, Anweisung), Richtig/Falsch, und Wörter, die das Bild nicht trägt (mehr, übrig).
 // Jede Frage nach einer Zahl nennt den Ort: auf der roten, auf beiden zusammen, auf jeder Seerose.
 // w = Zahlwort ("drei"), W = großgeschrieben ("Drei").
@@ -29,8 +31,10 @@ export default {
   each: "Wie viele auf jeder Seerose?",
   count: (pad) => `Wie viele auf der ${PAD[pad]}?`,
 
-  grumble: "Hier ist es zu voll!",
-  joke: "Nur Spaß!",
+  // Wenn einer dazukommt oder geht, wird es vorher angekündigt: Das Kind schaut dann an die richtige Stelle.
+  comes: (pad) => `Jetzt kommt einer auf die ${TO[pad]} Seerose.`,
+  goes: (pad) => `Jetzt springt einer von der ${PAD[pad]} Seerose.`,
+  dive: (pad) => `Jetzt tauchen die Frösche auf der ${PAD[pad]} Seerose ab.`,
   same: "Sitzen auf beiden gleich viele?",
   yes: "Ja",
   no: "Nein",
@@ -83,6 +87,11 @@ export default {
     call: "Tipp auf die Wiese! Dann kommen die Schmetterlinge.",
     stone: (n) => `Stein ${n}`,
     snail: "Schnecke",
+    // Wer dazukommt, wird vorher angekündigt (28.11.).
+    kommt: (f) => `Jetzt kommt der ${f} Schmetterling.`,
+    deckt: "Jetzt setzt sich ein Schmetterling auf eine Zahl.",
+    schnecke: "Jetzt kommt die Schnecke.",
+    anstellen: "Jetzt fliegen Schmetterlinge zur Blume.",
     farbe: { gelb: "gelbe", blau: "blaue", rot: "rote", lila: "lila", orange: "orange" },
     wo: (f) => `Auf welchem Stein sitzt der ${f} Schmetterling?`,
     tipp: (n) => `Der Schmetterling will auf die ${n}. Tipp auf den Stein mit der ${n}!`,
@@ -126,6 +135,7 @@ export default {
   pfuetze: {
     title: "Pfütze",
     drop: "Tipp ins Wasser!",
+    fall: "Jetzt fällt ein Blatt aufs Wasser.",
     blatt: "Wo lag das Blatt?",
     blaetter: "Wo lagen die Blätter?",
     spiegel: "Was ist im Spiegelbild anders?",
