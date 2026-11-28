@@ -362,7 +362,8 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Haus.SKILLS.every((k) => Tal.SKILLS_AT.hasenhaus.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("hasenhaus")) && T.parents.skills[k]), "hasenhaus: its skills are not all listed in skills.js and the texts");
-  for (const k of ["sonne", "weiter", "jetzt", "danach", "gestern", "morgen", "wetter"]) check(T.hasenhaus[k], `hasenhaus: no text ${k}`);
+  for (const k of ["sonne", "weiter", "jetzt", "danach", "gestern", "morgen", "wetter", "uhr", "stunde", "welcheUhr"]) check(T.hasenhaus[k], `hasenhaus: no text ${k}`);
+  for (const t of Object.values(Haus.TUN)) check(T.hasenhaus.um[t], `hasenhaus: no clock sentence for ${t}`);
   for (const d of Haus.TAGE) check(T.hasenhaus.tage[d], `hasenhaus: no name for ${d}`);
   for (const z of Haus.ZEITEN) check(T.hasenhaus.zeiten[z] && T.hasenhaus.tun[Haus.TUN[z]], `hasenhaus: no words for ${z}`);
   for (const w of Haus.WETTER) check(T.hasenhaus.wetterName[w], `hasenhaus: no word for ${w}`);
@@ -383,9 +384,13 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       if (st.id === "gestern") check(s.zeit === 3 && st.answer >= 0 && st.answer <= 6 && Math.abs(st.answer - s.tag) === 1, "hasenhaus: yesterday or tomorrow in this week");
       if (st.id === "wetter") check(s.wetter[s.tag - 1] === st.answer && st.answer !== s.wetter[s.tag], "hasenhaus: yesterday's weather");
       if (st.id === "wochentag") check(st.answer !== s.tag, "hasenhaus: a day but today");
+      if (st.id === "uhr") check(st.answer === s.stunde && Haus.STUNDEN[Haus.ZEITEN[s.zeit]].includes(s.stunde), "hasenhaus: the clock does not fit the time of day");
+      if (st.form === "zahl" || st.form === "uhren") check(st.p.wahl.length === 3 && new Set(st.p.wahl).size === 3 && st.p.wahl.includes(st.answer), "hasenhaus: three hours to pick, the right one among them");
       S.answer(rec, st.skill, right(st), now);
       for (const e of st.after) check(world.send(e), `hasenhaus: the world refused ${e.type} after ${st.id}`);
+      if (st.id === "uhrbild") check(world.state.stunde === st.answer, "hasenhaus: the clock does not show the hour asked for");
     }
+    check(Haus.STUNDEN[Haus.ZEITEN[world.state.zeit]].includes(world.state.stunde), "hasenhaus: the clock at night");
     check(world.state.zeit === 3, "hasenhaus: the day does not end at night");
     return p;
   };

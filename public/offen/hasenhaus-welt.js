@@ -10,6 +10,8 @@
 //   3. The sun wanders on three times: to noon (the hare plays), to the evening (the hare has a bath), into the
 //      night (the hare sleeps). Before a step: "Was macht der Hase als Nächstes?" After a step (announced: "Jetzt
 //      wandert die Sonne weiter."): "Ist es jetzt Morgen, Mittag, Abend oder Nacht?"
+//      Later the clock on the house: after a step "Schau auf die Uhr! Wie spät ist es?"; before a step "Um 6 Uhr
+//      badet der Hase. Welche Uhr zeigt 6 Uhr?" Full hours only.
 //   4. At night, the week: "Heute ist Mittwoch. Tipp auf gestern!" ("… auf morgen!"), "Wie war das Wetter
 //      gestern?" (the week row shows it), "Tipp auf den Freitag!"
 // Every question comes right after the event that makes its state; the answer is read from the world.
@@ -18,20 +20,24 @@
 //   tag      today, 0 (Montag) to 6 (Sonntag), or -1 before the first day
 //   zeit     0 Morgen, 1 Mittag, 2 Abend, 3 Nacht, or null before sunrise
 //   wetter   the weather of each day of this week so far: [sonne | wolke | regen | null] × 7
+//   stunde   the full hour on the clock, 1 to 12, fitting the time of day (STUNDEN), or null before sunrise
 // Events:
 //   { type: "tag", wetter }   a new day with its weather; after Sunday a new week begins (the row is empty again)
-//   { type: "auf" }           the sun rises: morning
-//   { type: "weiter" }        the sun wanders on: noon, evening, night
+//   { type: "auf", stunde }     the sun rises: morning
+//   { type: "weiter", stunde }  the sun wanders on: noon, evening, night
+// The stunde must fit the new time of day; without one the clock shows the middle hour of it.
 
 import { isOpen, often, stand } from "./skills.js";
 
 export const ZEITEN = ["morgen", "mittag", "abend", "nacht"];
 /** What the hare does at each time of day. */
 export const TUN = { morgen: "fruehstueck", mittag: "spielen", abend: "baden", nacht: "schlafen" };
+/** The full hours that fit each time of day, on a clock with 1 to 12. */
+export const STUNDEN = { morgen: [6, 7, 8], mittag: [11, 12, 1], abend: [5, 6, 7], nacht: [8, 9, 10] };
 export const WETTER = ["sonne", "wolke", "regen"];
 export const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"];
 /** The skills of the hare's house, in the order the parents' table shows them. */
-export const SKILLS = ["tageszeit", "ablauf", "gestern", "woche"];
+export const SKILLS = ["tageszeit", "ablauf", "uhr", "gestern", "woche"];
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
 const pick = (rnd, list) => list[Math.floor(rnd() * list.length)];
@@ -45,7 +51,15 @@ export function shuffled(rnd, list) {
 }
 const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
 
-export const empty = () => ({ tag: -1, zeit: null, wetter: Array(7).fill(null) });
+export const empty = () => ({ tag: -1, zeit: null, wetter: Array(7).fill(null), stunde: null });
+
+/** The hour the clock shows at time of day z: the event's, when it fits, else the middle one. */
+const uhrFuer = (z, e) => {
+  const list = STUNDEN[ZEITEN[z]];
+  return list.includes(e.stunde) ? e.stunde : list[1];
+};
+/** A full hour that fits time of day z. */
+export const stunde = (z, rnd = Math.random) => pick(rnd, STUNDEN[ZEITEN[z]]);
 
 const RULES = {
   tag: (s, e) => {
@@ -53,10 +67,10 @@ const RULES = {
     const tag = (s.tag + 1) % 7;
     const wetter = tag === 0 ? Array(7).fill(null) : [...s.wetter];
     wetter[tag] = e.wetter;
-    return { tag, zeit: null, wetter };
+    return { tag, zeit: null, wetter, stunde: s.stunde ?? null };
   },
-  auf: (s) => (s.tag >= 0 && s.zeit === null ? { ...s, zeit: 0 } : null),
-  weiter: (s) => (s.zeit !== null && s.zeit < 3 ? { ...s, zeit: s.zeit + 1 } : null),
+  auf: (s, e) => (s.tag >= 0 && s.zeit === null ? { ...s, zeit: 0, stunde: uhrFuer(0, e) } : null),
+  weiter: (s, e) => (s.zeit !== null && s.zeit < 3 ? { ...s, zeit: s.zeit + 1, stunde: uhrFuer(s.zeit + 1, e) } : null),
 };
 
 /** The state after an event, or null when it cannot happen. Pure. */
@@ -96,14 +110,14 @@ export const tut = (s) => (s.zeit === null ? null : TUN[ZEITEN[s.zeit]]);
 //   answer   (s, p) => the right answer, read from the world after the events
 //   after    (s, p, answer) => what happens after it
 //   form     zeit: cards of the four skies | tun: cards of what the hare does | tag: tap a day in the week row |
-//            wetter: cards of the weather
+//            wetter: cards of the weather | zahl: cards of three hours | uhren: cards of three clocks
 export const QUESTIONS = [
   // "Ist es jetzt Morgen, Mittag, Abend oder Nacht?" right after the sun wandered on.
   {
     id: "jetzt",
     skill: "tageszeit",
-    params: (s) => (s.zeit !== null && s.zeit < 3 ? {} : null),
-    events: () => [{ type: "weiter" }],
+    params: (s, rnd) => (s.zeit !== null && s.zeit < 3 ? { stunde: stunde(s.zeit + 1, rnd) } : null),
+    events: (s, p) => [{ type: "weiter", stunde: p.stunde }],
     answer: (s) => ZEITEN[s.zeit],
     after: () => [],
     form: "zeit",
@@ -112,11 +126,39 @@ export const QUESTIONS = [
   {
     id: "danach",
     skill: "ablauf",
-    params: (s) => (s.zeit !== null && s.zeit < 3 ? {} : null),
+    params: (s, rnd) => (s.zeit !== null && s.zeit < 3 ? { stunde: stunde(s.zeit + 1, rnd) } : null),
     events: () => [],
     answer: (s) => TUN[ZEITEN[s.zeit + 1]],
-    after: () => [{ type: "weiter" }],
+    after: (s, p) => [{ type: "weiter", stunde: p.stunde }],
     form: "tun",
+  },
+  // "Schau auf die Uhr! Wie spät ist es?" right after the sun wandered on and the clock moved. Three hours to pick.
+  {
+    id: "uhr",
+    skill: "uhr",
+    params: (s, rnd) => {
+      if (s.zeit === null || s.zeit >= 3) return null;
+      const h = stunde(s.zeit + 1, rnd);
+      return { stunde: h, wahl: wahl(rnd, h) };
+    },
+    events: (s, p) => [{ type: "weiter", stunde: p.stunde }],
+    answer: (s) => s.stunde,
+    after: () => [],
+    form: "zahl",
+  },
+  // "Um 6 Uhr badet der Hase. Welche Uhr zeigt 6 Uhr?" before the sun wanders on; then the clock shows it.
+  {
+    id: "uhrbild",
+    skill: "uhr",
+    params: (s, rnd, rec) => {
+      if (s.zeit === null || s.zeit >= 3 || answers(rec, "uhr") < 4) return null;
+      const h = stunde(s.zeit + 1, rnd);
+      return { stunde: h, wahl: wahl(rnd, h) };
+    },
+    events: () => [],
+    answer: (s, p) => p.stunde,
+    after: (s, p) => [{ type: "weiter", stunde: p.stunde }],
+    form: "uhren",
   },
   // "Heute ist Mittwoch. Tipp auf gestern!" / "… auf morgen!" on the week row, at night.
   {
@@ -153,6 +195,13 @@ export const QUESTIONS = [
     form: "tag",
   },
 ];
+/** Three hours to pick from, the right one among them, the others not next to it so the hand looks different. */
+function wahl(rnd, h) {
+  const far = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((x) => Math.min(Math.abs(x - h), 12 - Math.abs(x - h)) >= 2);
+  const others = shuffled(rnd, far).slice(0, 2);
+  return shuffled(rnd, [h, ...others]);
+}
+
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
 const want = (rec, id, rnd, now) => isOpen(rec, id, now) && rnd() < often(rec, id, now);
@@ -184,8 +233,9 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
     return true;
   };
   const plain = () => {
-    w.send({ type: "weiter" });
-    steps.push({ id: "weiter", plain: true, events: [{ type: "weiter" }] });
+    const e = { type: "weiter", stunde: stunde(w.state.zeit + 1, rnd) };
+    w.send(e);
+    steps.push({ id: "weiter", plain: true, events: [e] });
   };
   const early = answers(rec, "tageszeit") < 4;
   const asked = () => steps.filter((s) => !s.plain).length;
@@ -197,6 +247,7 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
       else plain();
       continue;
     }
+    if (asked() < 3 && want(rec, "uhr", rnd, now) && rnd() < 0.5 && add(answers(rec, "uhr") >= 4 && rnd() < 0.5 ? "uhrbild" : "uhr")) continue;
     if (asked() < 3 && want(rec, "ablauf", rnd, now) && rnd() < 0.5 && add("danach")) continue;
     const jetzt = steps.filter((s) => s.id === "jetzt").length; // twice a day at most, so it stays fresh
     if (asked() < 3 && jetzt < 2 && (want(rec, "tageszeit", rnd, now) || (k === first && !asked())) && add("jetzt")) continue;

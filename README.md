@@ -37,7 +37,8 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the stream: `bach.js` the screen, `bach-welt.js` its world: stones the child washes ashore, built into a
     dam, a bridge of the longer stick, a fence of sticks in order, a seesaw that tips;
   - the hare's house (time): `hasenhaus.js` the screen, `hasenhaus-welt.js` its world: one round is one day,
-    the sun wanders from morning to night, the week row keeps each day's weather;
+    the sun wanders from morning to night, the clock beside the house shows the full hour, the week row keeps
+    each day's weather;
   - the playground (amounts at a glance): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child rolls, the owl shows fingers, the balls of every roll stay in the pit for estimating;
   - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`

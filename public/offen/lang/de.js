@@ -232,6 +232,16 @@ export default {
     zeiten: { morgen: "Morgen", mittag: "Mittag", abend: "Abend", nacht: "Nacht" },
     tun: { fruehstueck: "frühstücken", spielen: "spielen", baden: "baden", schlafen: "schlafen" },
     wetterName: { sonne: "Sonne", wolke: "Wolken", regen: "Regen" },
+    uhrLabel: "Uhr",
+    uhr: "Schau auf die Uhr! Wie spät ist es?",
+    stunde: (h) => `${h} Uhr`,
+    um: {
+      fruehstueck: (h) => `Um ${h} Uhr frühstückt der Hase.`,
+      spielen: (h) => `Um ${h} Uhr spielt der Hase.`,
+      baden: (h) => `Um ${h} Uhr badet der Hase.`,
+      schlafen: (h) => `Um ${h} Uhr schläft der Hase.`,
+    },
+    welcheUhr: (h) => `Welche Uhr zeigt ${h} Uhr?`,
   },
 
   bach: {
@@ -313,6 +323,7 @@ export default {
       gruppen: "gleich viele in jedem Eimer",
       tageszeit: "Morgen, Mittag, Abend, Nacht",
       ablauf: "was im Tag als Nächstes kommt",
+      uhr: "die Uhr lesen: volle Stunden",
       gestern: "gestern, heute, morgen",
       woche: "die Wochentage",
       pfeil: "einem Pfeil folgen: oben, unten, links, rechts",

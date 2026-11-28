@@ -62,6 +62,7 @@ export const SKILLS = [
   // hare's day and yesterday and tomorrow on the week row once that is sicher; the names of the days after that.
   { id: "tageszeit", strand: "zeit", after: [], places: ["hasenhaus"] },
   { id: "ablauf", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
+  { id: "uhr", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
   { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
   { id: "woche", strand: "zeit", after: ["gestern"], places: ["hasenhaus"] },
   // The workshop (werkstatt-welt.js): solids; the same picture; copying a pattern; the other half of a butterfly.
