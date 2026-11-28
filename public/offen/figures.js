@@ -100,6 +100,33 @@ const SYMBOLS = {
       <ellipse cx="13" cy="24" rx="9" ry="12" class="f-pumpkin"/><ellipse cx="27" cy="24" rx="9" ry="12" class="f-pumpkin"/>
       <ellipse cx="20" cy="24" rx="8" ry="13" class="f-pumpkin2"/><path d="M20 11q0-5 4-7" class="f-stalk"/>
     </symbol>`,
+  // ---- The garden (garten.js): the mole, his hill, the vegetables, the arrow of a plan.
+  // The mole looking out of his hill: dark velvet head, pink nose and hands, small eyes.
+  maulwurf: `<symbol id="fig-maulwurf" viewBox="0 0 40 40">
+      <path d="M1 39C3 27 11 23 20 23S37 27 39 39Z" class="f-soilhill"/>
+      <ellipse cx="20" cy="20" rx="11" ry="12" class="f-mole"/>
+      <ellipse cx="20" cy="26" rx="4.2" ry="3" class="f-molenose"/>
+      <circle cx="15" cy="18" r="1.6" class="f-ink"/><circle cx="25" cy="18" r="1.6" class="f-ink"/>
+      <ellipse cx="10.5" cy="31" rx="4.2" ry="3" class="f-molenose"/><ellipse cx="29.5" cy="31" rx="4.2" ry="3" class="f-molenose"/>
+    </symbol>`,
+  karotte: `<symbol id="fig-karotte" viewBox="0 0 40 40">
+      <path d="M20 12q-6-8-3-11q3 4 3 8q0-6 4-8q2 5-4 11Z" class="f-leaf"/>
+      <path d="M13 13C13 9 27 9 27 13L21 37Q20 39 19 37Z" class="f-carrot"/>
+      <path d="M15 19h4M17 26h4M18 32h3" class="f-carrotline"/>
+    </symbol>`,
+  salat: `<symbol id="fig-salat" viewBox="0 0 40 40">
+      <ellipse cx="20" cy="27" rx="17" ry="10" class="f-lettuce"/>
+      <ellipse cx="13" cy="22" rx="8" ry="9" class="f-lettuce2"/><ellipse cx="27" cy="22" rx="8" ry="9" class="f-lettuce2"/>
+      <ellipse cx="20" cy="20" rx="8" ry="10" class="f-lettuce"/>
+      <path d="M20 13v16M14 18l6 6 6-6" class="f-vein"/>
+    </symbol>`,
+  radieschen: `<symbol id="fig-radieschen" viewBox="0 0 40 40">
+      <path d="M20 16q-8-6-6-13q5 3 6 10q1-7 6-10q2 7-6 13Z" class="f-leaf"/>
+      <circle cx="20" cy="26" r="10" class="f-radish"/>
+      <path d="M20 36v3" class="f-carrotline"/><ellipse cx="16" cy="23" rx="2.4" ry="3.4" class="f-shine"/>
+    </symbol>`,
+  // One arrow, pointing up; turned by its class (dir-rechts, …).
+  pfeil: `<symbol id="fig-pfeil" viewBox="0 0 40 40"><path d="M20 34V8M9 18L20 7l11 11" class="f-sign"/></symbol>`,
   kiesel: `<symbol id="fig-kiesel" viewBox="0 0 40 40"><ellipse cx="20" cy="28" rx="9" ry="6" class="f-stone"/></symbol>`,
   wolke: `<symbol id="fig-wolke" viewBox="0 0 40 40"><path d="M9 28a7 7 0 0 1 1-14a9 9 0 0 1 17-2a7 7 0 0 1 4 16Z" class="f-cloud"/></symbol>`,
   regen: `<symbol id="fig-regen" viewBox="0 0 40 40"><path d="M9 22a7 7 0 0 1 1-14a9 9 0 0 1 17-2a7 7 0 0 1 4 16Z" class="f-cloud dark"/>

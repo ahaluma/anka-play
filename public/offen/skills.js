@@ -54,6 +54,13 @@ export const SKILLS = [
   { id: "laenger", strand: "groessen", after: [], places: ["bach"] },
   { id: "schwerer", strand: "groessen", after: ["laenger"], places: ["bach"] },
   { id: "ordnen3", strand: "groessen", after: ["laenger"], places: ["bach"] },
+  // The garden (garten-welt.js): directions and ways. Reading one arrow and telling links from rechts come first;
+  // a way of several arrows and laying a way once one arrow is sicher; finding the wrong arrow once ways are.
+  { id: "pfeil", strand: "wege", after: [], places: ["garten"] },
+  { id: "linksrechts", strand: "wege", after: [], places: ["garten"] },
+  { id: "pfeilweg", strand: "wege", after: ["pfeil"], places: ["garten"] },
+  { id: "planen", strand: "wege", after: ["pfeil"], places: ["garten"] },
+  { id: "pfeilfehler", strand: "wege", after: ["pfeilweg"], places: ["garten"] },
 ];
 /** The skills a place practises: the pond's are the ones without `places`. Counting, comparing and laying an
  *  amount come back everywhere, so a skill is the same skill at every place. */

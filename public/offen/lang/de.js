@@ -52,7 +52,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", bau: "Bau", wiese: "Wiese", waldrand: "Waldrand",
-    nester: "Nester", pfuetze: "Pfütze", huegel: "Hügel", bach: "Bach",
+    nester: "Nester", pfuetze: "Pfütze", huegel: "Hügel", garten: "Garten", bach: "Bach",
   },
   portals: "Wege zu anderen Orten",
 
@@ -157,6 +157,34 @@ export default {
     spot: "Platz",
   },
 
+  // Der Garten: Pfeile, links und rechts, Wege. Die Pfeile auf den Knöpfen und dem Zettel sagen die Richtung;
+  // gesagt wird nur, was das Bild nicht trägt: die Frage, die Wörter links und rechts, und wer dazukommt.
+  garten: {
+    title: "Garten",
+    steer: "Lenk den Maulwurf mit den Pfeilen!",
+    mole: "Maulwurf",
+    bed: "Beet",
+    dir: { hoch: "nach oben", runter: "nach unten", links: "nach links", rechts: "nach rechts" },
+    undo: "Pfeil weg",
+    // Wer dazukommt oder geht, wird vorher angekündigt (28.11.).
+    waechst: (d) => `Jetzt wächst ${d.ein}.`,
+    wachsen: "Jetzt wächst Gemüse.",
+    ernte: "Jetzt wird geerntet.",
+    ding: {
+      karotte: { ein: "eine Karotte", zur: "zur Karotte", name: "Karotte" },
+      salat: { ein: "ein Salat", zur: "zum Salat", name: "Salat" },
+      radieschen: { ein: "ein Radieschen", zur: "zum Radieschen", name: "Radieschen" },
+      kuerbis: { ein: "ein Kürbis", zur: "zum Kürbis", name: "Kürbis" },
+    },
+    wo: "In welchem Beet kommt der Maulwurf raus?",
+    welches: "Zu welchem Gemüse gräbt der Maulwurf?",
+    nachWort: { links: "Grab einen Schritt nach links!", rechts: "Grab einen Schritt nach rechts!" },
+    seite: { links: "Welches Gemüse wächst links vom Maulwurf?", rechts: "Welches Gemüse wächst rechts vom Maulwurf?" },
+    legen: (d) => `Leg mit den Pfeilen den Weg ${d.zur}!`,
+    // Wohin er wollte, zeigt das Bild nicht sicher (es wächst mehr als ein Gemüse): das wird gesagt.
+    fehler: (d) => `Der Maulwurf wollte ${d.zur}. Ein Pfeil auf dem Zettel ist falsch. Welcher?`,
+  },
+
   bach: {
     title: "Bach",
     wash: "Tipp ins Wasser! Dann bringt der Bach Steine.",
@@ -219,6 +247,11 @@ export default {
       laenger: "länger und kürzer",
       schwerer: "höher und schwerer",
       ordnen3: "drei Dinge der Größe nach ordnen",
+      pfeil: "einem Pfeil folgen: oben, unten, links, rechts",
+      linksrechts: "links und rechts unterscheiden",
+      pfeilweg: "einen Weg aus Pfeilen lesen",
+      planen: "einen Weg mit Pfeilen planen",
+      pfeilfehler: "den falschen Pfeil in einem Weg finden",
     },
     stands: { zu: "noch nicht dran", neu: "neu", uebt: "übt", sicher: "sicher", lange: "lange sicher", wackelt: "wackelt" },
   },
