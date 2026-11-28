@@ -64,6 +64,12 @@ export const SKILLS = [
   { id: "ablauf", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
   { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
   { id: "woche", strand: "zeit", after: ["gestern"], places: ["hasenhaus"] },
+  // The playground (spielplatz-welt.js): amounts at a glance. Dice patterns first; fingers beside it; estimating
+  // and equal buckets once the dice are sicher.
+  { id: "wuerfelbild", strand: "zahlen", after: [], places: ["spielplatz"] },
+  { id: "fingerbild", strand: "zahlen", after: [], places: ["spielplatz"] },
+  { id: "schaetzen", strand: "zahlen", after: ["wuerfelbild"], places: ["spielplatz"] },
+  { id: "gruppen", strand: "zahlen", after: ["wuerfelbild"], places: ["spielplatz"] },
   // The garden (garten-welt.js): directions and ways. One arrow first; a way of several arrows once it is sicher.
   { id: "pfeil", strand: "wege", after: [], places: ["garten"] },
   { id: "pfeilweg", strand: "wege", after: ["pfeil"], places: ["garten"] },
