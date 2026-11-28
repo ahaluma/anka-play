@@ -3,8 +3,9 @@
 // butterflies): nothing to get wrong. Then the owl's questions, each right after the event that makes its state:
 // a butterfly lands beside a number ("Auf welchem Stein sitzt der gelbe Schmetterling?"), sits on a number and
 // hides it ("Welche Zahl kommt nach sechs?"), the snail comes onto a stone ("Die Schnecke will zwei Steine weiter
-// kriechen. Wo kommt sie an?"), butterflies line up at the flower ("Tipp auf den dritten Schmetterling!"), the
-// story beside the flower grows ("Was war vorher?"). The path stays while the child is here.
+// kriechen. Wo kommt sie an?"), hedgehogs walk to the flower one behind the other ("Tipp auf den dritten Igel!"; the
+// path is put away meanwhile, no numbers in sight), the story beside the flower grows ("Was war vorher?"). The path
+// stays while the child is here.
 
 import { textsIn, num } from "../engine/i18n.js";
 import { el, button, wait, shake } from "../engine/ui/parts.js";
@@ -21,13 +22,16 @@ export async function render(root) {
   const { rec, count, scene, below, askNumber, askTap, cards, onward } = S;
 
   const top = el("div", "wiese-top");
-  const reihe = el("div", "wiese-reihe");
   const flower = el("div", "wiese-flower");
   flower.append(figure("blume"));
   const story = el("div", "wiese-story");
-  top.append(reihe, flower, story);
+  top.append(el("span", "wiese-reihe"), flower, story);
   const path = el("div", "wiese-path");
-  scene.append(top, path);
+  // The hedgehogs' trail to the flower: shown instead of the path while they walk (first one in front, at the flower).
+  const trail = el("div", "wiese-trail");
+  const goal = el("span", "wiese-goal");
+  goal.append(figure("blume"));
+  scene.append(top, trail, path);
 
   const world = Welt.create();
   const stones = []; // stones[k - 1] is stone k
@@ -107,13 +111,20 @@ export async function render(root) {
         if (k === s.schnecke) break;
       }
     } else if (e.type === "anstellen") {
-      for (const farbe of e.farben) {
-        const f = falter(farbe, true);
-        f.classList.add("pop");
-        reihe.append(f);
-        await wait(350);
+      // The path goes away, the hedgehogs walk in one behind the other, the first one up to the flower.
+      trail.replaceChildren(goal);
+      scene.classList.add("walking");
+      for (const ding of e.dinge) {
+        const h = button("wiese-igel", `${Y.igel}, ${Y.dinge[ding]}`);
+        h.dataset.ding = ding;
+        const d = el("span", "wiese-ding");
+        d.append(figure(ding === "apfel" ? "apple" : ding));
+        h.append(figure("igel"), d);
+        trail.append(h);
+        sound.tap();
+        await wait(450);
       }
-      await wait(300);
+      await wait(500);
     } else if (e.type === "saeen") {
       showStory(true);
       await wait(700);
@@ -121,10 +132,11 @@ export async function render(root) {
       showStory(true);
       await wait(900);
     } else if (e.type === "wind") {
-      const gone = [...scene.querySelectorAll(".wiese-falter, .wiese-snail, .wiese-seeker")];
+      const gone = [...scene.querySelectorAll(".wiese-falter, .wiese-snail, .wiese-seeker, .wiese-igel")];
       gone.forEach((g) => g.classList.add("away"));
       await wait(500);
       gone.forEach((g) => g.remove());
+      scene.classList.remove("walking");
       snail = null;
       seeker = null;
     }
@@ -182,11 +194,11 @@ export async function render(root) {
       const open = stones.filter((b) => !b.classList.contains("bud"));
       return askTap(text, st.skill, open, (b) => Number(b.dataset.n) === st.answer);
     }
-    if (st.form === "falter") {
-      const row = [...reihe.children];
+    if (st.form === "igel") {
+      const row = [...trail.querySelectorAll(".wiese-igel")];
       const last = st.id === "reihe-erster" && p.rank > 0;
       const text = st.id === "reihe-tipp" ? Y.rang.at(p.rank) : last ? Y.letzter : Y.erster;
-      return askTap(text, st.skill, row, (f) => f.dataset.farbe === st.answer);
+      return askTap(text, st.skill, row, (h) => h.dataset.ding === st.answer);
     }
     if (st.form === "rank") {
       const n = world.state.reihe.length;
@@ -195,7 +207,7 @@ export async function render(root) {
         (k) => el("span", "wiese-word", Y.plaetze.at(k - 1)),
         (k) => Y.plaetze.at(k - 1),
       );
-      const right = await askTap(Y.wievielte(farbe(p.farbe)), st.skill, nodes, (b) => Number(b.dataset.item) === st.answer);
+      const right = await askTap(Y.wievielte(Y.dinge[p.ding]), st.skill, nodes, (b) => Number(b.dataset.item) === st.answer);
       below.replaceChildren();
       return right;
     }

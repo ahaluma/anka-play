@@ -15,7 +15,8 @@
 //   falter      butterflies on the path: [{ farbe, stein, deckt }] (deckt: it sits on the number and hides it)
 //   sucht       a butterfly looking for a stone: { farbe, stein } or null
 //   schnecke    the stone the snail sits on, 0 = not on the path
-//   reihe       butterflies queuing at the flower, the first one nearest to it: [farbe]
+//   reihe       hedgehogs walking one behind the other to the flower, the first one in front; each carries
+//               something on its back: [ding]. While they walk, the path is put away (no numbers to distract).
 //   geschichte  what grows beside the flower: { art: "blume" | "raupe", stufe: 1 to 3 }
 // Events:
 //   { type: "verlaengern", laenge }   the path gets longer (new pale places)
@@ -26,10 +27,10 @@
 //   { type: "wegfliegen", stein }     the butterfly on that stone flies off
 //   { type: "schnecke", stein }       the snail comes onto a stone
 //   { type: "kriechen", n }           the snail crawls n stones on (back when n < 0)
-//   { type: "anstellen", farben }     butterflies line up at the flower, one after the other
+//   { type: "anstellen", dinge }      hedgehogs come and walk to the flower in a line, one after the other
 //   { type: "saeen", art }            a new story starts: a seed in the earth, a caterpillar on a leaf
 //   { type: "wachsen" }               the story grows one step
-//   { type: "wind" }                  the run ends: all butterflies fly off, the snail goes home
+//   { type: "wind" }                  the run ends: butterflies fly off, the snail and the hedgehogs go home
 // An event that cannot happen is refused and changes nothing.
 
 import { isOpen, often, stand } from "./skills.js";
@@ -37,6 +38,8 @@ import { isOpen, often, stand } from "./skills.js";
 export const MIN_Q = 3;
 export const MAX_Q = 5;
 export const COLOURS = ["gelb", "blau", "rot", "lila", "orange"];
+/** What the hedgehogs carry on their backs, so the child can tell them apart. */
+export const DINGE = ["apfel", "pilz", "blatt", "beere", "zapfen"];
 export const STORIES = { blume: ["samen", "keim", "bluete"], raupe: ["raupe", "puppe", "falter"] };
 /** The skills of the meadow, in the order the parents' table shows them. */
 export const SKILLS = ["stein", "reihe10", "reihe20", "weiter", "erster", "vorher"];
@@ -60,7 +63,7 @@ export const laengeFor = (rec) => (wasSure(rec, "reihe10") ? 20 : wasSure(rec, "
 export const empty = () => ({ laenge: 5, gelegt: 0, falter: [], sucht: null, schnecke: 0, reihe: [], geschichte: { art: "blume", stufe: 1 } });
 
 const onPath = (s, k) => Number.isInteger(k) && k >= 1 && k <= s.gelegt;
-const taken = (s, farbe) => s.falter.some((f) => f.farbe === farbe) || s.reihe.includes(farbe) || s.sucht?.farbe === farbe;
+const taken = (s, farbe) => s.falter.some((f) => f.farbe === farbe) || s.sucht?.farbe === farbe;
 const sitting = (s, k) => s.falter.some((f) => f.stein === k);
 
 const RULES = {
@@ -75,7 +78,7 @@ const RULES = {
   wegfliegen: (s, e) => (sitting(s, e.stein) ? { ...s, falter: s.falter.filter((f) => f.stein !== e.stein) } : null),
   schnecke: (s, e) => (onPath(s, e.stein) ? { ...s, schnecke: e.stein } : null),
   kriechen: (s, e) => (s.schnecke > 0 && e.n !== 0 && onPath(s, s.schnecke + e.n) ? { ...s, schnecke: s.schnecke + e.n } : null),
-  anstellen: (s, e) => (!s.reihe.length && e.farben.length >= 2 && e.farben.every((f) => COLOURS.includes(f) && !taken(s, f)) && new Set(e.farben).size === e.farben.length ? { ...s, reihe: [...e.farben] } : null),
+  anstellen: (s, e) => (!s.reihe.length && e.dinge.length >= 2 && e.dinge.every((d) => DINGE.includes(d)) && new Set(e.dinge).size === e.dinge.length ? { ...s, reihe: [...e.dinge] } : null),
   saeen: (s, e) => (STORIES[e.art] ? { ...s, geschichte: { art: e.art, stufe: 1 } } : null),
   wachsen: (s) => (s.geschichte.stufe < 3 ? { ...s, geschichte: { ...s.geschichte, stufe: s.geschichte.stufe + 1 } } : null),
   wind: (s) => ({ ...s, falter: [], sucht: null, schnecke: 0, reihe: [] }),
@@ -116,8 +119,8 @@ export function create(state = empty()) {
 //   events    (s, p) => the events that make the state the question asks about (the child sees them happen)
 //   answer    (s, p) => the right answer, read from the world after `events`
 //   after     (s, p) => what the world does once the question is answered
-//   form      how the screen asks: number | stone (tap a stone) | falter (tap a butterfly in the row) |
-//             rank (tap a word: Erster …) | pic (tap one of three pictures) | order (tap three pictures in order)
+//   form      how the screen asks: number | stone (tap a stone) |
+//             igel (tap a hedgehog in the line) | rank (tap a word: Erster …) | pic (tap one of three pictures) | order (tap three pictures in order)
 
 const freeColour = (s, rnd) => pick(rnd, COLOURS.filter((f) => !taken(s, f)));
 /** A stone for a question about numbers of this skill: 1 to 10, or 11 to 20; small ones when the child is stuck. */
@@ -230,19 +233,20 @@ export const QUESTIONS = [
     after: (s, p) => [{ type: "kriechen", n: p.n }],
     form: "stone",
   },
-  // ---- Reihe: butterflies line up at the flower (once per run; a second question asks the same row).
+  // ---- Reihe: hedgehogs walk to the flower one behind the other (once per run; a second question asks the same
+// line). The path is put away meanwhile, so no number gives an answer away.
   {
     id: "reihe-tipp",
     position: "reihe",
     skills: ["erster"],
     fits: () => true,
     params: (s, rnd, skill, ctx) => {
-      const farben = queue(s, rnd, ctx);
-      return { farben, rank: ctx.easy ? 0 : between(rnd, 0, farben.length - 1) };
+      const dinge = queue(s, rnd, ctx);
+      return { dinge, rank: ctx.easy ? 0 : between(rnd, 0, dinge.length - 1) };
     },
     events: lineUp,
     answer: (s, p) => s.reihe.at(p.rank),
-    form: "falter",
+    form: "igel",
   },
   {
     id: "reihe-erster",
@@ -250,12 +254,12 @@ export const QUESTIONS = [
     skills: ["erster"],
     fits: () => true,
     params: (s, rnd, skill, ctx) => {
-      const farben = queue(s, rnd, ctx);
-      return { farben, rank: ctx.easy || rnd() < 0.5 ? 0 : farben.length - 1 };
+      const dinge = queue(s, rnd, ctx);
+      return { dinge, rank: ctx.easy || rnd() < 0.5 ? 0 : dinge.length - 1 };
     },
     events: lineUp,
     answer: (s, p) => s.reihe.at(p.rank),
-    form: "falter",
+    form: "igel",
   },
   {
     id: "reihe-wievielte",
@@ -263,11 +267,11 @@ export const QUESTIONS = [
     skills: ["erster"],
     fits: (ctx) => ctx.answers("erster") >= 10,
     params: (s, rnd, skill, ctx) => {
-      const farben = queue(s, rnd, ctx);
-      return { farben, farbe: pick(rnd, farben) };
+      const dinge = queue(s, rnd, ctx);
+      return { dinge, ding: pick(rnd, dinge) };
     },
     events: lineUp,
-    answer: (s, p) => s.reihe.indexOf(p.farbe) + 1,
+    answer: (s, p) => s.reihe.indexOf(p.ding) + 1,
     form: "rank",
   },
   // ---- Geschichte: the story beside the flower grows one step, then "Was war vorher?" / "Was kommt danach?"
@@ -312,14 +316,14 @@ export const QUESTIONS = [
 function other(art) {
   return art === "blume" ? "raupe" : "blume";
 }
-/** The butterflies for the row: the row already standing, or 3 new ones (4 after 10 answers, 5 once sicher). */
+/** The hedgehogs for the line: the line already walking, or 3 new ones (4 after 10 answers, 5 once sicher). */
 function queue(s, rnd, ctx) {
   if (s.reihe.length) return s.reihe;
   const n = ctx.easy ? 3 : ctx.sure("erster") ? 5 : ctx.answers("erster") >= 10 ? 4 : 3;
-  return shuffled(rnd, COLOURS.filter((f) => !taken(s, f))).slice(0, n);
+  return shuffled(rnd, DINGE).slice(0, n);
 }
 function lineUp(s, p) {
-  return s.reihe.length ? [] : [{ type: "anstellen", farben: p.farben }];
+  return s.reihe.length ? [] : [{ type: "anstellen", dinge: p.dinge }];
 }
 
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
