@@ -14,7 +14,7 @@
 //   - the garden (garten-welt.js), a loop: a carrot grows away from the mole, the child steers him there, then one
 //     or two guesses, each after the plan that makes its state, starting where the one before left the mole; a
 //     good child becomes sicher in both skills, and a sicher one comes rarer;
-//   - the hut (huette-welt.js), a loop: marbles roll into the empty glass, the child draws them one by one, a
+//   - the hut (huette-welt.js), a loop: marbles roll into the empty glass, the child draws them until one colour is left, a
 //     question now and then, each answer read from the glass or the board as they are then; "kann" and "sicher"
 //     come with yes and with no; a good child becomes sicher in all four skills, and a sicher one comes rarer.
 //
@@ -484,10 +484,10 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   check(!w0.send({ type: "einfuellen", kugeln: { rot: 6 } }) && !w0.send({ type: "einfuellen", kugeln: { rot: 5, blau: 3 } }), "huette: too many marbles in the glass");
   check(w0.send({ type: "einfuellen", kugeln: { rot: 2, blau: 1 } }) && !w0.send({ type: "einfuellen", kugeln: { gelb: 1 } }), "huette: marbles poured into a glass that is not empty");
   check(!w0.send({ type: "ziehen", farbe: "gelb" }), "huette: a yellow marble came out of a glass without one");
-  check(!w0.send({ type: "abraeumen" }), "huette: the board was cleared before the glass was empty");
+  check(!w0.send({ type: "leeren" }), "huette: the glass was emptied while two colours were in it");
   check(w0.send({ type: "ziehen", farbe: "blau" }) && w0.state.glas.blau === 0 && w0.state.brett.blau === 1, "huette: a drawn marble is not on the board");
   check(Huette.byId.kann.answer(w0.state, { farbe: "blau" }) === "nein" && Huette.byId.sicher.answer(w0.state, { farbe: "rot" }) === "ja", "huette: after the last blue, red is not sure");
-  check(w0.send({ type: "ziehen", farbe: "rot" }) && w0.send({ type: "ziehen", farbe: "rot" }) && w0.send({ type: "abraeumen" }) && !Huette.total(w0.state.brett), "huette: the board was not cleared");
+  check(!Huette.open(w0.state) && w0.send({ type: "leeren" }) && !Huette.total(w0.state.brett) && !Huette.total(w0.state.glas), "huette: glass and board were not emptied");
   // The draw is by chance, by how many of each colour are inside.
   const drawn = { rot: 0, blau: 0, gelb: 0 };
   for (let i = 0; i < 4000; i++) drawn[Huette.draw({ glas: { rot: 3, blau: 1, gelb: 0 }, brett: { rot: 0, blau: 0, gelb: 0 } }, rnd).farbe]++;
@@ -500,7 +500,8 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
     const pour = Huette.pour(rec, rnd);
     check(world.send(pour), `huette: the marbles ${JSON.stringify(pour.kugeln)} cannot roll in`);
     const early = !rec.skills.moeglich?.wasSure && (rec.skills.moeglich ? rec.skills.moeglich.right + rec.skills.moeglich.wrong : 0) < 8;
-    if (early && rec.wrongRow < 3) check(Huette.present(world.state.glas).length === 1 && Huette.total(world.state.glas) <= 3, "huette: a new child gets more than a few marbles of one colour");
+    if (early && rec.wrongRow < 3) check(Huette.present(world.state.glas).length === 2 && Huette.total(world.state.glas) <= 3, "huette: a new child gets more than three marbles");
+    check(Huette.open(world.state), "huette: a round starts with nothing to draw");
     const play = (when) => {
       for (const st of Huette.ask(rec, world.state, when, rnd, now)) {
         check(S.isOpen(rec, st.skill, now), `huette: ${st.skill} asked before it was open`);
@@ -515,12 +516,16 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
       }
     };
     play("anfang");
-    while (Huette.total(world.state.glas)) {
+    let draws = 0;
+    while (Huette.open(world.state)) {
       check(world.send(Huette.draw(world.state, rnd)), "huette: the child's draw cannot happen");
+      draws++;
       play("zug");
     }
-    play("leer");
-    check(world.send({ type: "abraeumen" }), "huette: the board cannot be cleared");
+    check(Huette.total(world.state.glas) >= 1, "huette: the child drew the last marble");
+    (seen.draws ??= []).push(draws);
+    play("ende");
+    check(world.send({ type: "leeren" }), "huette: glass and board cannot be emptied");
     return steps;
   };
   for (let e = 0; e < 200; e++) check(round(S.valid(null), Huette.create()).every((st) => st.skill === "moeglich" && st.id === "kann"), "huette: a new child gets another question than can-it-come");
@@ -539,6 +544,9 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
       if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = e + 1;
     }
   }
+  const ds = seen.draws;
+  delete seen.draws;
+  console.log(`The hut, draws per round: ${Math.min(...ds)} to ${Math.max(...ds)}, ${(ds.reduce((a, b) => a + b, 0) / ds.length).toFixed(1)} on average`);
   console.log("The hut, questions seen: " + Object.entries(seen).map(([k, n]) => `${k} ${n}`).join(", "));
   for (const k of ["kann:ja", "kann:nein", "sicher:ja", "sicher:nein", "eher:farbe", "meiste:farbe"]) check((seen[k] ?? 0) > 20, `huette: ${k} came only ${seen[k] ?? 0} times`);
   check(seen.gone > seen["kann:nein"] / 3, "huette: \"kann\" rarely asks about a colour that just ran out");

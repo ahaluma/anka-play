@@ -3,7 +3,7 @@
 // Glas!", the child taps the glass and one comes out by chance; it lies down on the board in the column of its
 // colour (free, cannot be wrong). After a draw, often one question: can this colour come, does it come for sure,
 // which colour comes more likely, of which colour lie the most on the board. The next draw shows what the glass
-// does. When the glass is empty the board is cleared and new marbles roll in.
+// does. Once one colour is left the round ends (maybe one last question), glass and board empty, new marbles.
 
 import { textsIn } from "../engine/i18n.js";
 import { el, button, wait, shake } from "../engine/ui/parts.js";
@@ -68,18 +68,19 @@ export async function render(root) {
       cols[e.farbe].append(ball(e.farbe, "lands"));
       sound.tap();
       await wait(450);
-    } else if (e.type === "abraeumen") {
-      brett.querySelectorAll(".hu-ball").forEach((b) => b.classList.add("away"));
+    } else if (e.type === "leeren") {
+      scene.querySelectorAll(".hu-glas .hu-ball, .hu-brett .hu-ball").forEach((b) => b.classList.add("away"));
       await wait(500);
-      brett.querySelectorAll(".hu-ball").forEach((b) => b.remove());
+      scene.querySelectorAll(".hu-glas .hu-ball, .hu-brett .hu-ball").forEach((b) => b.remove());
     }
     return true;
   }
 
-  /** The child's draw: "Zieh eine Kugel aus dem Glas!", tap the glass. Free, cannot be wrong. */
-  function pull() {
+  /** The child's draw: tap the glass. Free, cannot be wrong. "Zieh eine Kugel aus dem Glas!" only at the first
+   *  draw of a round; after that the nodding glass says it (28.11.: the same sentence every time is monotonous). */
+  function pull(say) {
     glas.classList.add("offer");
-    voice.ask(Y.draw, true, true);
+    if (say) voice.ask(Y.draw, true, true);
     return new Promise((resolve) => {
       const f = async () => {
         if (document.body.classList.contains("listening")) return;
@@ -130,15 +131,16 @@ export async function render(root) {
     voice.newTask();
     await act(Welt.pour(rec));
     for (const st of Welt.ask(rec, world.state, "anfang")) await question(st);
-    while (Welt.total(world.state.glas)) {
-      await pull();
+    // Draw while two colours or more are in the glass; with one colour left nothing is left to chance.
+    for (let first = true; Welt.open(world.state); first = false) {
+      await pull(first);
       await wait(250);
       for (const st of Welt.ask(rec, world.state, "zug")) await question(st);
     }
-    for (const st of Welt.ask(rec, world.state, "leer")) await question(st);
+    for (const st of Welt.ask(rec, world.state, "ende")) await question(st);
     voice.newTask();
     await wait(500);
-    await act({ type: "abraeumen" });
+    await act({ type: "leeren" });
     await wait(300);
     return round();
   }

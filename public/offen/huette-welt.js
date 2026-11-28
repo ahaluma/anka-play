@@ -10,14 +10,17 @@
 // The game is a loop, like the garden:
 //   1. Marbles roll into the empty glass (seen, not said: the picture shows it). Red, blue, yellow.
 //      Once the child has answered a few times, now and then a question comes right away.
-//   2. "Zieh eine Kugel!": the child taps the glass and one marble comes out, by chance, weighted by how many of
-//      each colour are inside. That is free and cannot be wrong. The marble lies down on the board beside the
+//   2. "Zieh eine Kugel aus dem Glas!" (said once a round; after that the glass only nods, 28.11.): the child taps
+//      the glass and one marble comes out, by chance, weighted by how many of each colour are inside. That is free
+//      and cannot be wrong. The marble lies down on the board beside the
 //      glass, in the column of its colour, so the child's own draws build a column picture (the trace).
 //   3. After a draw, often one question about the glass as it is now: "Kann jetzt eine gelbe Kugel aus dem Glas
 //      kommen?" (after the last yellow came out: no), "Kommt jetzt sicher eine rote Kugel aus dem Glas?", "Welche
 //      Farbe kommt eher aus dem Glas?", or about the board: "Von welcher Farbe liegen die meisten auf dem Brett?".
 //      The next draw then shows what the glass does.
-//   When the glass is empty, the board is cleared and new marbles roll in.
+//   Once only one colour is left in the glass, nothing is left to chance: the child does not draw on (asked
+//   28.11.: drawing the last marble is for nothing). Now and then a last question ("Kommt jetzt sicher eine rote
+//   Kugel aus dem Glas?" – yes; or the board's), then the glass and the board are emptied and new marbles roll in.
 // So every question's state comes from a change of the state before: the child's draw, or new marbles.
 //
 // State:
@@ -26,7 +29,7 @@
 // Events:
 //   { type: "einfuellen", kugeln }   marbles roll into the empty glass (the board is empty), 1 to 7, up to 5 of a colour
 //   { type: "ziehen", farbe }        one marble of this colour comes out of the glass onto the board
-//   { type: "abraeumen" }            the glass is empty: the board is cleared
+//   { type: "leeren" }               one colour or none is left in the glass: the glass and the board are emptied
 
 import { isOpen, often } from "./skills.js";
 
@@ -35,6 +38,8 @@ export const FARBEN = ["rot", "blau", "gelb"];
 export const SKILLS = ["moeglich", "gewiss", "eher", "saeulen"];
 export const MAX = 7; // marbles in the glass at most
 export const MAX_FARBE = 5; // of one colour at most (the column on the board stays short)
+/** Is anything left to chance? Two colours or more in the glass: the child draws on. */
+export const open = (s) => present(s.glas).length >= 2;
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
 const pick = (rnd, list) => list[Math.floor(rnd() * list.length)];
@@ -57,7 +62,7 @@ const valid = (k) => k && FARBEN.every((f) => Number.isInteger(k[f] ?? 0) && (k[
 const RULES = {
   einfuellen: (s, e) => (!total(s.glas) && !total(s.brett) && valid(e.kugeln) ? { ...s, glas: { ...none(), ...e.kugeln } } : null),
   ziehen: (s, e) => (FARBEN.includes(e.farbe) && s.glas[e.farbe] > 0 ? { glas: { ...s.glas, [e.farbe]: s.glas[e.farbe] - 1 }, brett: { ...s.brett, [e.farbe]: s.brett[e.farbe] + 1 } } : null),
-  abraeumen: (s) => (!total(s.glas) && total(s.brett) ? { ...s, brett: none() } : null),
+  leeren: (s) => (present(s.glas).length <= 1 && total(s.glas) + total(s.brett) ? empty() : null),
 };
 
 /** The state after an event, or null when it cannot happen. Pure. */
@@ -162,26 +167,25 @@ export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 export const context = (rec) => ({ sure: (id) => wasSure(rec, id), answers: (id) => answers(rec, id), easy: rec.wrongRow >= 3 });
 
 /**
- * The marbles for the next round. Very easy at first (asked for the garden 28.11.: it starts with one or two
- * steps): two or three marbles of one colour, so "Kann eine blaue kommen?" is plain. Then two colours, three to
- * five marbles. Once "möglich" is sicher, four to seven marbles of two or three colours, often one colour much
- * more than the others (for "eher"), now and then all of one colour (for "sicher: ja"). Three wrong in a row:
- * small and plain again.
+ * The marbles for the next round, always two colours or more (one colour leaves nothing to draw). Very easy at
+ * first (asked for the garden 28.11.: it starts with one or two steps): two or three marbles, one of them of
+ * another colour, so a round is one or two draws. Then three to five marbles. Once "möglich" is sicher, four to
+ * seven marbles of two or three colours, often one colour much more than the others (for "eher"). Three wrong
+ * in a row: small and plain again.
  */
 export function pour(rec, rnd = Math.random) {
   const ctx = context(rec);
   const kugeln = none();
   const colours = [...FARBEN].sort(() => rnd() - 0.5);
   if (ctx.easy || (!ctx.sure("moeglich") && ctx.answers("moeglich") < 8)) {
-    if (ctx.easy && ctx.answers("moeglich") >= 8 && rnd() < 0.5) (kugeln[colours[0]] = 2), (kugeln[colours[1]] = 1);
-    else kugeln[colours[0]] = between(rnd, 2, 3);
+    kugeln[colours[0]] = between(rnd, 1, 2);
+    kugeln[colours[1]] = 1;
   } else if (!ctx.sure("moeglich")) {
     kugeln[colours[0]] = between(rnd, 1, 3);
     kugeln[colours[1]] = between(rnd, 1, 2);
   } else {
     const r = rnd();
-    if (r < 0.15) kugeln[colours[0]] = between(rnd, 3, 4);
-    else if (r < 0.6) {
+    if (r < 0.5) {
       // one colour much more: 4 or 5 against 1 (and maybe 1 of a third)
       kugeln[colours[0]] = between(rnd, 4, 5);
       kugeln[colours[1]] = 1;
@@ -216,8 +220,8 @@ function choose(rec, state, ctx, rnd, now) {
 /**
  * What comes now, as [] or [step]:
  *   "anfang"  right after the marbles rolled in, before the first draw: from the eighth answer on, every second time
- *   "zug"     after a draw, while marbles are left: most times one question
- *   "leer"    the glass is empty: now and then the board's question, more often while it is practised
+ *   "zug"     after a draw, while two colours or more are left: most times one question
+ *   "ende"    one colour is left, the round ends: often one last question (sure: yes; the colour that ran out; the board)
  * A step: { id, skill, form, p, answer, options }.
  */
 export function ask(rec, state, when, rnd = Math.random, now = Date.now()) {
@@ -226,9 +230,9 @@ export function ask(rec, state, when, rnd = Math.random, now = Date.now()) {
     if (!ctx.sure("moeglich") && ctx.answers("moeglich") < 8) return [];
     if (rnd() >= 0.5) return [];
   } else if (when === "zug") {
-    if (!total(state.glas) || rnd() >= 0.65) return [];
-  } else if (when === "leer") {
-    if (total(state.glas) || ctx.easy || !isOpen(rec, "saeulen", now) || rnd() >= 0.2 + 0.6 * often(rec, "saeulen", now)) return [];
+    if (!open(state) || rnd() >= 0.6) return [];
+  } else if (when === "ende") {
+    if (open(state) || rnd() >= 0.6) return [];
   }
   const st = choose(rec, state, ctx, rnd, now);
   return st ? [st] : [];
