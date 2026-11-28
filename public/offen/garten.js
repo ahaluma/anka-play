@@ -1,5 +1,5 @@
 // The garden of the open Tal (#/garten): directions and ways, as a loop. The world is simulated in garten-welt.js;
-// this screen only draws it and plays its events. A carrot grows (announced), the child steers the mole to it with
+// this screen only draws it and plays its events. A carrot grows (seen, not said), "Hilf dem Maulwurf zur Karotte!", the child steers the mole to it with
 // the four arrow buttons (free, cannot be wrong: at the edge he bumps), he eats it. Then one or two guesses: a plan
 // of arrows lies by the garden, "In welchem Beet kommt der Maulwurf raus?", and he digs it. Then the next carrot.
 // About every second time a guess comes right after the carrot grew: "Kommt der Maulwurf genau bei der Karotte
@@ -118,14 +118,12 @@ export async function render(root) {
     return keys;
   }
 
-  /** Steering: the child digs the mole to the carrot, tap by tap. Nothing is wrong; at the edge he bumps. The
-   *  instruction is shown and said the first time only: after that the carrot and the arrows say it. */
-  let told = false;
+  /** Steering: the child digs the mole to the carrot, tap by tap. Nothing is wrong; at the edge he bumps. Every
+   *  time the owl says what to do: "Hilf dem Maulwurf zur Karotte!" (asked for 28.11.). */
   function steer() {
     const keys = arrowPad();
     keys.forEach((k) => k.classList.add("offer"));
-    if (!told) voice.ask(Y.steer, true, true);
-    told = true;
+    voice.ask(Y.steer, true, true);
     return new Promise((resolve) => {
       let busy = false;
       const offs = keys.map((k) => {
@@ -184,15 +182,13 @@ export async function render(root) {
     voice.newTask();
     await wait(400);
     for (const st of Welt.guesses(rec, world.state)) await guess(st);
-    // The next carrot is announced before it grows (28.11.: whoever comes is announced).
-    voice.newTask();
-    await voice.tell(Y.waechst);
+    // The next carrot just grows: the picture shows it, nothing is said (28.11.).
+    await wait(400);
     return loop();
   }
 
   async function begin() {
     for (const e of Welt.start(world.state)) await act(e);
-    await voice.tell(Y.waechst);
     return loop();
   }
 

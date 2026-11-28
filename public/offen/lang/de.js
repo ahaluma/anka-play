@@ -159,16 +159,14 @@ export default {
 
   // Der Garten: eine Schleife. Eine Karotte wächst, das Kind lenkt den Maulwurf hin, dann ein- oder zweimal raten,
   // wo er nach den Pfeilen auf dem Zettel rauskommt. Die Pfeile sagen die Richtung; gesagt wird nur, was das Bild
-  // nicht trägt: wer dazukommt, die Anweisung beim ersten Mal, die Frage.
+  // nicht trägt: die Anweisung beim Lenken und die Frage. Dass die Karotte wächst, zeigt das Bild.
   garten: {
     title: "Garten",
-    steer: "Lenk den Maulwurf mit den Pfeilen zur Karotte!",
+    steer: "Hilf dem Maulwurf zur Karotte!",
     mole: "Maulwurf",
     bed: "Beet",
     carrot: "Karotte",
     dir: { hoch: "nach oben", runter: "nach unten", links: "nach links", rechts: "nach rechts" },
-    // Wer dazukommt, wird vorher angekündigt (28.11.).
-    waechst: "Jetzt wächst eine Karotte.",
     wo: "In welchem Beet kommt der Maulwurf raus?",
     trifft: "Kommt der Maulwurf genau bei der Karotte raus?",
   },

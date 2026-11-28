@@ -7,11 +7,11 @@
 // meadow): here the child reads an arrow, then a way of several arrows, ahead.
 //
 // The game is a loop (asked for 28.11.): a garden of 4 × 4 beds, a mole under it.
-//   1. A carrot grows on a bed (announced: "Jetzt wächst eine Karotte.").
+//   1. A carrot grows on a bed (seen, not said: the picture shows it).
 //      About every second time a guess comes right away: a plan of arrows lies down, "Kommt der Maulwurf genau bei
 //      der Karotte raus?" or "In welchem Beet kommt der Maulwurf raus?", and he digs it. If he lands on the carrot,
 //      he eats it and the child does not need to steer.
-//   2. The child steers the mole to it with four arrow buttons. That is free and cannot be wrong: at the edge he
+//   2. "Hilf dem Maulwurf zur Karotte!": the child steers the mole to it with four arrow buttons. That is free and cannot be wrong: at the edge he
 //      bumps and stays, and the child steers on until he is there. He eats the carrot.
 //   3. One or two guesses: a plan of arrows lies by the garden, "In welchem Beet kommt der Maulwurf raus?", then
 //      he digs it. Each guess starts where the one before left him.
