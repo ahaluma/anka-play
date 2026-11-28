@@ -234,7 +234,6 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   ]).filter(([, k]) => want(rec, k, rnd, now) || (early && k === "laenger"));
   for (const [id] of more.slice(0, early ? 1 : 3)) if (steps.length < 5) add(id);
   // Never an empty round, never a round of one once the child is no longer new.
-  if (steps.length < (early ? 1 : 2)) add("form") || add("stock");
-  if (!steps.length) add("waage");
+  for (const id of ["form", "stock", "waage", "ordnen"]) if (steps.length < (early ? 1 : 2)) add(id);
   return { steps, end: [{ type: "abend" }] };
 }

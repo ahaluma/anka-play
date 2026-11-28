@@ -301,7 +301,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const round = (rec, world, right, asked = {}) => {
     for (const x of Bach.steine(rec, rnd)) check(world.send({ type: "bringen", sachen: [x] }), "bach: the stream cannot wash a stone ashore");
     const p = Bach.plan(rec, world.state, rnd, now);
-    check(p.steps.length >= 1 && p.steps.length <= 5, `bach: ${p.steps.length} questions in a round`);
+    check(p.steps.length >= ((rec.skills.formen?.right ?? 0) + (rec.skills.formen?.wrong ?? 0) < 4 ? 1 : 2) && p.steps.length <= 5, `bach: ${p.steps.length} questions in a round`);
     for (const st of p.steps) {
       check(S.isOpen(rec, st.skill, now), `bach: ${st.skill} asked before it was open`);
       const from = world.state.id;
