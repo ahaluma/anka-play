@@ -103,13 +103,14 @@ export const QUESTIONS = [
     id: "einer-dazu",
     position: "veraendern",
     skill: "dazu",
-    fits: (s, c) => !c.easy && pads.some((p) => s[p] < (c.open("zaehlen10") ? 10 : 5)),
+    // One frog hops over from the other pad: this pad has one more, both together stay the same (28.11.).
+    fits: (s, c) => !c.easy && pads.some((p) => s[OTHER[p]] > 0 && s[p] < (c.open("zaehlen10") ? 10 : 5)),
     params: (s, rnd, c) => {
-      const can = pads.filter((p) => s[p] < (c.open("zaehlen10") ? 10 : 5));
+      const can = pads.filter((p) => s[OTHER[p]] > 0 && s[p] < (c.open("zaehlen10") ? 10 : 5));
       return can[Math.floor(rnd() * can.length)];
     },
-    events: (s, p) => [{ type: "dazu", pad: p }],
-    answer: (s, p) => s[p], // read after the frog hopped on: the new number
+    events: (s, p) => [{ type: "huepf", from: OTHER[p], to: p }],
+    answer: (s, p) => s[p], // read after the frog hopped over: the new number
     choices: (s, p) => top(s[p]),
     form: "number",
     say: "now",
@@ -123,8 +124,9 @@ export const QUESTIONS = [
       const can = pads.filter((p) => s[p] > 0);
       return can[Math.floor(rnd() * can.length)];
     },
-    events: (s, p) => [{ type: "weg", pad: p }],
-    answer: (s, p) => s[p], // read after the frog jumped off
+    // One frog hops off to the other pad: this pad has one fewer, both together stay the same (28.11.).
+    events: (s, p) => [{ type: "huepf", from: p, to: OTHER[p] }],
+    answer: (s, p) => s[p], // read after the frog hopped away
     choices: (s, p) => top(s[p] + 1),
     form: "number",
     say: "now",

@@ -161,11 +161,30 @@ function play(events, skill, seed = 1) {
   check(w.history.length === 3, "the world remembers what happened");
 }
 
+// One more, one fewer: a frog hops from one pad to the other, so both together stay the same (28.11.).
+{
+  const ctx = { open: () => true, dran: () => false, easy: false };
+  for (const id of ["einer-dazu", "einer-weg"]) {
+    const q = byId[id];
+    check(!q.fits({ shore: 0, rot: 0, gruen: 0 }, ctx), `${id}: no frog to hop, so it does not fit`);
+    const w = World.create();
+    w.send({ type: "kommen", n: 5 });
+    for (const to of ["rot", "rot", "rot", "gruen", "gruen"]) w.send({ type: "huepf", from: "shore", to });
+    check(q.fits(w.state, ctx), `${id}: fits with frogs on both pads`);
+    const pad = q.params(w.state, Math.random, ctx);
+    const before = { ...w.state };
+    for (const e of q.events(w.state, pad)) check(w.send(e), `${id}: its event can happen`);
+    check(w.state.rot + w.state.gruen === before.rot + before.gruen, `${id}: both together stay the same`);
+    check(answerOf(q, w.state, pad) === before[pad] + (id === "einer-dazu" ? 1 : -1), `${id}: the answer is read from the world`);
+  }
+  check(!byId["einer-dazu"].fits({ shore: 0, rot: 3, gruen: 0 }, ctx) || byId["einer-dazu"].params({ shore: 0, rot: 3, gruen: 0 }, Math.random, ctx) === "gruen", "einer-dazu: only onto a pad whose partner has a frog");
+}
+
 const good = play(600, 0.95);
 console.log("A child with 95 % right, 600 events at the pond:");
 console.log("  sicher after event: " + S.skillsAt("teich").map(({ id }) => `${id} ${good.sureAt[id] ?? "–"}`).join(", "));
 console.log("  events with \"Wie viele?\" per block of 20: " + good.blocks.map((b) => b.withCount).join(" "));
-console.log("  first \"Verteil gerecht\" at event " + good.sharedAt);
+console.log("  first \"Verteil die Frösche\" at event " + good.sharedAt);
 const short = good.lengths.filter((n) => n < RUN.min).length;
 console.log(`  questions per event: ${Math.min(...good.lengths)} to ${Math.max(...good.lengths)}, fewer than ${RUN.min} in ${short} of ${good.lengths.length}`);
 check(short < good.lengths.length / 20, "too many short events");

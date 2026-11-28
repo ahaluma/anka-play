@@ -8,6 +8,7 @@
 // w = Zahlwort ("drei"), W = großgeschrieben ("Drei").
 const PAD = { rot: "roten", gruen: "grünen" }; // auf der roten Seerose
 const TO = { rot: "rote", gruen: "grüne" }; // auf die rote Seerose
+const OTHER = { rot: "gruen", gruen: "rot" };
 const KUGEL = { rot: "Rote", blau: "Blaue", gelb: "Gelbe" }; // eine rote Kugel
 const sitzen = (k, w) => (k === 1 ? "sitzt einer" : k === 0 ? "sitzt keiner" : `sitzen ${w}`);
 
@@ -24,8 +25,8 @@ export default {
   wrong: "Falsch.",
   make: (pad, k, w) => `${k === 1 ? "Einen Frosch" : `${w[0].toUpperCase()}${w.slice(1)} Frösche`} auf die ${TO[pad]} Seerose!`,
   rest: (pad) => `Die anderen auf die ${TO[pad]}!`,
-  shareOut: "Verteil gerecht! Auf jede Seerose gleich viele.",
-  shareOutRest: "Verteil gerecht! Was übrig ist, bleibt am Ufer.",
+  shareOut: "Verteil die Frösche gleich auf beide Seerosen!",
+  shareOutRest: "Verteil die Frösche gleich auf beide Seerosen! Was übrig ist, bleibt am Ufer.",
   leftIs: "Einer bleibt übrig.",
   total: "Wie viele auf beiden zusammen?",
   now: (pad) => `Wie viele jetzt auf der ${PAD[pad]}?`,
@@ -33,15 +34,15 @@ export default {
   count: (pad) => `Wie viele auf der ${PAD[pad]}?`,
 
   // Wenn einer dazukommt oder geht, wird es vorher angekündigt: Das Kind schaut dann an die richtige Stelle.
-  comes: (pad) => `Jetzt kommt einer auf die ${TO[pad]} Seerose.`,
-  goes: (pad) => `Jetzt springt einer von der ${PAD[pad]} Seerose.`,
+  comes: (pad) => `Jetzt hüpft einer von der ${PAD[OTHER[pad]]} auf die ${TO[pad]} Seerose.`,
+  goes: (pad) => `Jetzt hüpft einer von der ${PAD[pad]} auf die ${TO[OTHER[pad]]} Seerose.`,
   dive: (pad) => `Jetzt tauchen die Frösche auf der ${PAD[pad]} Seerose ab.`,
   same: "Sitzen auf beiden gleich viele?",
   yes: "Ja",
   no: "Nein",
   point: (word) => `Wo sind ${word}? Zeig!`,
 
-  share: "Mach es gerecht!",
+  share: "Mach es auf beiden Seerosen gleich!",
   done: "Fertig",
 
   look: (pad) => `Schau auf die ${TO[pad]}!`,
@@ -223,7 +224,7 @@ export default {
       zaehlen10: "zählen bis 10",
       dazu: "einer mehr",
       weg: "einer weniger",
-      verteilen: "gerecht verteilen",
+      verteilen: "gleich auf beide verteilen",
       umverteilen: "umverteilen, bis es gleich ist",
       fuenfer: "Fünferfreunde",
       zehner: "Zehnerfreunde",
