@@ -57,7 +57,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
-    pfuetze: "Pfütze", huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach",
+    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach",
   },
   portals: "Wege zu anderen Orten",
 
@@ -129,17 +129,6 @@ export default {
     nestName: (d) => `Nest für ${{ pilz: "Pilze", blatt: "Blätter", beere: "Beeren", zapfen: "Zapfen" }[d]}`,
   },
 
-  pfuetze: {
-    title: "Pfütze",
-    drop: "Tipp ins Wasser!",
-    fall: "Jetzt fällt ein Blatt aufs Wasser.",
-    blatt: "Wo lag das Blatt?",
-    blaetter: "Wo lagen die Blätter?",
-    spiegel: "Was ist im Spiegelbild anders?",
-    spot: "Stelle auf dem Wasser",
-    things: { blume: "Blume", stein: "Stein", schnecke: "Schnecke", pilz: "Pilz", gras: "Gras" },
-  },
-
   huegel: {
     title: "Hügel",
     sit: "Tipp auf einen Platz! Dann setzt sich ein Tier dorthin.",
@@ -147,9 +136,15 @@ export default {
     // wo es sitzt (Dativ) und wohin es soll (Akkusativ)
     at: { auf: "auf der Bank", unter: "unter der Bank", neben: "neben der Bank", vor: "vor der Bank", hinter: "hinter dem Stein", zwischen: "zwischen der Bank und dem Stein" },
     to: { auf: "auf die Bank", unter: "unter die Bank", neben: "neben die Bank", vor: "vor die Bank", hinter: "hinter den Stein", zwischen: "zwischen die Bank und den Stein" },
-    wer: (at) => `Wer sitzt ${at}?`,
+    wer: (at) => `Wer sitzt jetzt ${at}?`,
     setz: (animal, to) => `Setz ${animal} ${to}!`,
     spot: "Platz",
+    // Whatever comes is announced before, without giving the answer away (28.11.).
+    huepft: "Jetzt hüpft ein Tier auf einen anderen Platz.",
+    wind: "Jetzt weht der Wind über die Pfütze.",
+    schau: "Schau gut hin! Gleich kommt eine Wolke.",
+    spiegel: "Was ist im Spiegelbild anders?",
+    weg: "Wer ist weggelaufen?",
   },
 
   // Der Garten: eine Schleife. Eine Karotte wächst, das Kind lenkt den Maulwurf hin, dann ein- oder zweimal raten,

@@ -1,6 +1,6 @@
-// What the owl plans at the newer places of the open Tal (Pfütze, Hügel, Bach; the meadow, with the sky folded
-// into it, and the edge of the wood, with the nests, are their own simulated worlds in wiese-welt.js and
-// waldrand-welt.js). Pure, no screen: each place's screen (wiese.js, waldrand.js, …) draws the plan, tools/check-offen.mjs
+// What the owl plans at the newer places of the open Tal (Bach; the meadow with the sky, the edge of the wood with
+// the nests and the hill with the puddle are their own simulated worlds in wiese-welt.js, waldrand-welt.js and
+// huegel-welt.js). Pure, no screen: each place's screen (wiese.js, waldrand.js, …) draws the plan, tools/check-offen.mjs
 // plays it in Node.
 //
 // Every place follows the same beat as the pond: something happens, the child acts freely (nothing to get wrong:
@@ -13,6 +13,7 @@ import { SKILLS as WIESE_SKILLS } from "./wiese-welt.js";
 import { SKILLS as GARTEN_SKILLS } from "./garten-welt.js";
 import { SKILLS as HUETTE_SKILLS } from "./huette-welt.js";
 import { SKILLS as WALDRAND_SKILLS } from "./waldrand-welt.js";
+import { SKILLS as HUEGEL_SKILLS } from "./huegel-welt.js";
 
 export const MIN_Q = 3;
 export const MAX_Q = 5;
@@ -46,49 +47,9 @@ export const SKILLS_AT = {
   garten: GARTEN_SKILLS,
   huette: HUETTE_SKILLS,
   waldrand: WALDRAND_SKILLS,
-  pfuetze: ["vergleichen", "bildmerken"],
-  huegel: ["lage1", "lage2"],
+  huegel: HUEGEL_SKILLS,
   bach: ["formen", "formen2", "laenger", "schwerer", "ordnen3"],
 };
-
-// ---- Pfütze: look closely, remember a picture -----------------------------------------------------------
-// Things stand at the edge and their mirror image is in the puddle. The child taps the water and it ripples.
-// A leaf drifts onto the water and the wind blows it away: "Wo lag das Blatt?" (six places, later nine). The
-// water wobbles and one thing in the mirror changes: "Was ist im Spiegelbild anders?"
-//   returns { things, spots, leaf, steps: [{ ask: "blatt", skill } | { ask: "spiegel", at, change, skill }] }
-export const RAND = ["blume", "stein", "schnecke", "pilz", "gras"];
-export const SPOTS = 6;
-export function pfuetze(rec, rnd = Math.random, now = Date.now()) {
-  const things = shuffled(rnd, RAND).slice(0, wasSure(rec, "vergleichen") ? 5 : 4);
-  const merken = isOpen(rec, "bildmerken", now) && rnd() < Math.max(often(rec, "bildmerken", now), 0.3);
-  const spots = wasSure(rec, "bildmerken") ? 9 : SPOTS;
-  const leaf = between(rnd, 0, spots - 1);
-  const steps = merken ? [{ ask: "blatt", skill: "bildmerken" }] : [];
-  const want = length(rnd);
-  while (steps.length < want) steps.push({ ask: "spiegel", at: between(rnd, 0, things.length - 1), change: rnd() < 0.5 ? "farbe" : "ding", skill: "vergleichen" });
-  return { things, spots, leaf, steps };
-}
-
-// ---- Hügel: where is it? --------------------------------------------------------------------------------
-// A bench and a stone on the hill. The child taps places and the animals sit there, one per tap. "Wer sitzt auf
-// der Bank?" "Setz den Hasen unter die Bank!" Between the questions an animal may hop somewhere else (seen).
-//   returns { animals, steps: [{ ask: "wer" | "setz", where, skill }] }
-export const LAGE1 = ["auf", "unter", "neben"];
-export const LAGE2 = ["vor", "hinter", "zwischen"];
-export const TIERE = ["hase", "frosch", "maus", "vogel"];
-export function huegel(rec, rnd = Math.random, now = Date.now()) {
-  const animals = shuffled(rnd, TIERE).slice(0, 3);
-  const steps = [];
-  const want = length(rnd);
-  let last = null;
-  while (steps.length < want) {
-    const skill = draw(rec, ["lage1", "lage2"], rnd, now) ?? "lage1";
-    const where = pick(rnd, (skill === "lage1" ? LAGE1 : LAGE2).filter((w) => w !== last));
-    last = where;
-    steps.push({ ask: rnd() < 0.5 ? "wer" : "setz", where, skill });
-  }
-  return { animals, steps };
-}
 
 // ---- Bach: shapes and sizes -----------------------------------------------------------------------------
 // The child taps the water and the stream washes stones ashore. "Zeig mir das Dreieck!" Later shapes turned, big

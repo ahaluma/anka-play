@@ -13,7 +13,6 @@ const screens = {
   wiese: () => import("../offen/wiese.js"),
   waldrand: () => import("../offen/waldrand.js"),
   huette: () => import("../offen/huette.js"),
-  pfuetze: () => import("../offen/pfuetze.js"),
   huegel: () => import("../offen/huegel.js"),
   garten: () => import("../offen/garten.js"),
   bach: () => import("../offen/bach.js"),

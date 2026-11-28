@@ -262,27 +262,24 @@ button.apfel-apple { cursor: pointer; }
 .wald-bowl { width: 100%; height: 30px; border-radius: 0 0 60px 60px; background: #b08758; box-shadow: inset 0 6px 0 #8f6a40; }
 .wald-sign { position: absolute; bottom: -2px; display: grid; place-items: center; width: 34px; height: 34px; padding: 3px; border-radius: 8px; background: #fff8e6; box-shadow: 0 0 0 2px var(--o-trunk); }
 
-/* Pfütze: things at the edge above, the puddle with their mirror image and the places for the leaf. */
-.scene-pfuetze { background: var(--o-grass); }
-.pf-edge, .pf-mirror { display: flex; justify-content: space-around; align-items: flex-end; padding: 12px 14px 0; }
-.pf-thing { display: block; width: clamp(40px, 12vw, 54px); height: clamp(40px, 12vw, 54px); padding: 0; border: 0; background: none; border-radius: 10px; }
-.pf-mirror { align-items: flex-start; padding-top: 6px; }
-.pf-mirror .pf-thing .fig { transform: scaleY(-1); opacity: 0.6; }
-.pf-thing.other .fig { filter: hue-rotate(150deg) saturate(1.6); }
-.pf-water { position: relative; min-height: 230px; margin: 0 10px 14px; border-radius: 50% / 34%; background: #bcdcea; }
-.pf-water.ripple .pf-mirror { animation: wobble 0.7s ease-in-out; }
-@keyframes wobble { 25% { transform: skewX(6deg) scaleY(0.94); } 60% { transform: skewX(-5deg); } }
-.pf-spots { position: absolute; inset: 26% 12% 10%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; pointer-events: none; }
-.pf-spot { position: relative; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: none; }
-.pf-spots.open .pf-spot { background: rgba(255, 255, 255, 0.35); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8); }
-.pf-spot.choosable { pointer-events: auto; }
-.pf-leaf { display: block; width: 44px; height: 44px; }
-.pf-leaf.blown { animation: blown 0.7s ease-in forwards; }
-@keyframes blown { to { transform: translate(140px, -60px) rotate(220deg); opacity: 0; } }
-
-/* Hügel: a bench and a stone on the hill; the places around the bench. */
-.scene-huegel { background: linear-gradient(var(--o-sky) 0 22%, var(--o-grass) 22%); }
-.hg-hill { position: relative; height: 290px; margin: 0 6px; }
+/* Hügel (offen/huegel.js), with the puddle: the edge where the animals wait, the hill with a bench, a stone and six
+   places, the puddle below with the hill upside down in it, and a cloud that can cover it all. */
+.scene-huegel { position: relative; background: linear-gradient(var(--o-sky) 0 14%, var(--o-grass) 14%); }
+.hg-edge { display: flex; justify-content: center; gap: 6px; min-height: 52px; padding: 6px 8px 0; }
+.hg-edge .hg-animal { position: relative; margin: 0; }
+.hg-animal.gone { visibility: hidden; }
+.hg-puddle { position: relative; height: 136px; margin: 14px 14px 12px; overflow: hidden; border-radius: 50% / 40%; background: #bcdcea; }
+.hg-hill.mirror { position: absolute; left: 0; right: 0; top: 0; margin: 0 -8px; transform: translateY(136px) scaleY(-0.6); transform-origin: top; opacity: 0.6; }
+.hg-hill.mirror .hg-animal { transition: none; }
+.hg-puddle.ripple .hg-hill.mirror { animation: wobble-m 0.7s ease-in-out; }
+@keyframes wobble-m { 25% { transform: translateY(136px) scaleY(-0.55) skewX(6deg); } 60% { transform: translateY(136px) scaleY(-0.6) skewX(-5deg); } }
+.hg-cloud { position: absolute; left: -120%; top: 16%; width: 116%; height: 74%; border-radius: 120px; background: #f3f5f7; box-shadow: 0 0 0 3px rgba(36, 48, 74, 0.08); pointer-events: none; z-index: 6; transition: left 0.9s ease-in-out; }
+.hg-cloud::before, .hg-cloud::after { content: ""; position: absolute; border-radius: 50%; background: #f3f5f7; }
+.hg-cloud::before { left: 14%; top: -16%; width: 38%; height: 50%; }
+.hg-cloud::after { left: 46%; top: -24%; width: 44%; height: 60%; }
+.scene-huegel.cloudy .hg-cloud { left: -8%; }
+@media (prefers-reduced-motion: reduce) { .hg-cloud { transition: none; } .hg-puddle.ripple .hg-hill.mirror { animation: none; } }
+.hg-hill { position: relative; height: 232px; margin: 0 6px; }
 .hg-stone { position: absolute; left: 1%; bottom: 60px; width: 21%; height: 80px; z-index: 2; pointer-events: none; }
 .hg-stone .fig { width: 100%; height: 100%; }
 .hg-bench { position: absolute; left: 42%; bottom: 70px; width: 32%; height: 70px; z-index: 2; pointer-events: none; }
@@ -295,7 +292,7 @@ button.apfel-apple { cursor: pointer; }
 .hg-animal { z-index: 3; transition: left 0.6s, top 0.6s; }
 .hg-animal .fig { width: 100%; height: 100%; }
 .at-auf { left: 58%; top: calc(100% - 166px); }
-.at-hinter { left: 11.5%; top: calc(100% - 124px); }
+.at-hinter { left: 11.5%; top: calc(100% - 112px); }
 .hg-animal.at-hinter { z-index: 1; width: 48px; height: 48px; margin: -24px 0 0 -24px; }
 .at-unter { left: 58%; top: calc(100% - 92px); }
 .hg-animal.at-unter { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
@@ -304,6 +301,7 @@ button.apfel-apple { cursor: pointer; }
 .at-zwischen { left: 32%; top: calc(100% - 96px); }
 .hg-animal.hop { animation: nudge 0.6s ease-out; }
 .hg-animal.a-vogel { --bird: var(--o-bird-blau); }
+.hg-animal.asked { box-shadow: 0 0 0 4px var(--o-star); }
 
 /* Bach: the stream on top, the bank below. */
 .scene-bach { background: var(--o-grass); }
