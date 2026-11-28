@@ -115,6 +115,14 @@ const SYMBOLS = {
   bluete: `<symbol id="fig-bluete" viewBox="0 0 40 40"><path d="M2 32h36v8H2Z" class="f-soil"/><path d="M20 32V16" class="f-stalk"/>
       <circle cx="20" cy="7" r="4.5" class="f-petal"/><circle cx="26" cy="12" r="4.5" class="f-petal"/><circle cx="14" cy="12" r="4.5" class="f-petal"/>
       <circle cx="23" cy="18" r="4.5" class="f-petal"/><circle cx="17" cy="18" r="4.5" class="f-petal"/><circle cx="20" cy="13" r="3.6" class="f-heart"/></symbol>`,
+  // The caterpillar's story on the meadow: caterpillar on a leaf, the pupa hanging from a twig, then the butterfly.
+  raupe: `<symbol id="fig-raupe" viewBox="0 0 40 40"><path d="M2 36C8 26 30 26 38 36Z" class="f-leafbig"/>
+      <circle cx="9" cy="26" r="4.2" class="f-worm"/><circle cx="15" cy="24.5" r="4.2" class="f-worm"/><circle cx="21" cy="24" r="4.2" class="f-worm"/>
+      <circle cx="27" cy="24.5" r="4.2" class="f-worm"/><circle cx="32.5" cy="22" r="4.8" class="f-worm"/>
+      <circle cx="34" cy="21" r="1.2" class="f-ink"/><path d="M32 17.5l-1-4M35 17.5l1.5-4" class="f-line"/></symbol>`,
+  puppe: `<symbol id="fig-puppe" viewBox="0 0 40 40"><path d="M4 5h32" class="f-twig"/><path d="M20 5v4" class="f-line"/>
+      <path d="M20 9C27 12 27 28 20 36C13 28 13 12 20 9Z" class="f-pupa"/>
+      <path d="M15.5 17q4.5 2 9 0M15 23q5 2.5 10 0M16 29q4 2 8 0" class="f-vein"/></symbol>`,
   kreis: `<symbol id="fig-kreis" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" class="f-shape"/></symbol>`,
   dreieck: `<symbol id="fig-dreieck" viewBox="0 0 40 40"><path d="M20 4L37 34H3Z" class="f-shape"/></symbol>`,
   quadrat: `<symbol id="fig-quadrat" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="2" class="f-shape"/></symbol>`,

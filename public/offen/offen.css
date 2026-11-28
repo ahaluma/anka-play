@@ -160,7 +160,7 @@ button.apfel-apple { cursor: pointer; }
 .m-sum { font: 900 11px system-ui, sans-serif; text-anchor: middle; fill: var(--o-ink); }
 .m-dot { fill: var(--o-ink); } .m-blue { fill: #2f6fd6; }
 
-/* ==== The seven newer places (offen/tal.js and offen/<place>.js). ==== */
+/* ==== The newer places (offen/tal.js and offen/<place>.js). ==== */
 :root { --o-stone: #b9b4aa; --o-sky: #d9ecf2; --o-grass: #dcebc4; --o-wood: #a07a52; --o-bird-blau: #4d86d6; --o-bird-gelb: #e8c23a; --o-bird-rot: #d9604f; --o-bird-gruen: #5aa260; }
 .offen-scene .choosable { cursor: pointer; }
 .offen-scene .answer, .tal-card.answer { box-shadow: 0 0 0 5px var(--ok); border-radius: 12px; }
@@ -172,7 +172,7 @@ button.apfel-apple { cursor: pointer; }
 .tal-card .fig.turned { transition: none; }
 
 /* Figure colours. */
-.f-wing { fill: #f1a54a; } .f-wing2 { fill: #f6c77c; }
+.f-wing { fill: var(--wing, #f1a54a); } .f-wing2 { fill: var(--wing2, #f6c77c); }
 .f-stem { fill: #efe4d0; } .f-cap { fill: #d65b4a; } .f-dot { fill: #fff; }
 .f-leafbig { fill: #79b35f; } .f-vein { fill: none; stroke: #4f8a3c; stroke-width: 1.6; stroke-linecap: round; }
 .f-berry { fill: #5b5fb8; }
@@ -195,18 +195,42 @@ button.apfel-apple { cursor: pointer; }
 .m-flight { fill: none; stroke: var(--o-ink); stroke-width: 1.8; stroke-linecap: round; } .m-branch { stroke: var(--o-trunk); stroke-width: 3; stroke-linecap: round; }
 .m-nest { fill: #b08758; } .m-yellow { fill: #e8c23a; } .m-stalk { stroke: #5f9a5a; stroke-width: 2; } .m-faint { opacity: 0.45; }
 
-/* Wiese: the path of number stones above, the grass with the butterflies below. */
-.scene-wiese { background: linear-gradient(var(--o-sky) 0 18%, var(--o-grass) 18%); }
-.wiese-path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 26px 14px 12px; }
-.wiese-stone { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 46% 54% 50% 50%; background: var(--o-stone); color: var(--o-ink); font-size: 24px; font-weight: 900; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12); }
-.wiese-stone.bud { background: rgba(255, 255, 255, 0.5); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12); }
-.wiese-stone.covered { color: transparent; }
-.wiese-falter { display: block; width: clamp(28px, 9vw, 40px); height: clamp(28px, 9vw, 40px); }
-.wiese-falter.on-stone { position: absolute; inset: 8%; width: auto; height: auto; }
-.wiese-falter.away { animation: go-away 0.5s ease-in forwards; }
-.wiese-grass { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 150px; padding: 10px 10px 16px; }
-.wiese-grass.away { animation: go-away 0.6s ease-in forwards; }
-.wiese-row { display: flex; gap: 4px; }
+/* Wiese: the flower with its story and the row of butterflies above, the path of number stones below. */
+.scene-wiese { position: relative; background: linear-gradient(var(--o-sky) 0 26%, var(--o-grass) 26%); }
+.wiese-top { display: flex; align-items: flex-end; gap: 6px; min-height: 112px; padding: 10px 10px 0; }
+.wiese-reihe { display: flex; flex: 1; flex-direction: row-reverse; justify-content: flex-start; align-items: flex-end; gap: 2px; min-height: 60px; }
+.wiese-flower { position: relative; flex: none; width: 64px; height: 96px; }
+.wiese-flower > .fig { width: 64px; height: 96px; }
+.wiese-story { display: grid; flex: none; place-items: center; width: 74px; height: 74px; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, 0.8); }
+.wiese-story .fig { width: 100%; height: 100%; }
+.wiese-story.grow { animation: pop 0.6s ease-out both; }
+.wiese-path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 18px 14px 16px; }
+.wiese-path.long { gap: 6px; }
+.wiese-stone { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; border-radius: 46% 54% 50% 50%; background: var(--o-stone); color: var(--o-ink); font: 900 24px system-ui, sans-serif; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12); }
+.wiese-path.long .wiese-stone { font-size: 19px; }
+.wiese-stone.bud { color: transparent; background: rgba(255, 255, 255, 0.5); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12); }
+.wiese-stone.choosable { box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12), 0 0 0 3px rgba(255, 255, 255, 0.9); }
+.wiese-falter { display: block; width: clamp(30px, 9.5vw, 42px); height: clamp(30px, 9.5vw, 42px); padding: 0; border: 0; background: none; border-radius: 10px; }
+.wiese-falter .fig { width: 100%; height: 100%; }
+.wiese-stone .wiese-falter { position: absolute; top: -40%; left: 21%; width: 58%; height: 58%; pointer-events: none; }
+.wiese-stone .wiese-falter.deckt { inset: 4%; width: auto; height: auto; }
+.wiese-reihe .wiese-falter:nth-child(2n) { transform: translateY(-10px); }
+.wiese-snail { position: absolute; bottom: -22%; left: 20%; width: 60%; height: 60%; pointer-events: none; }
+.wiese-stone:has(.wiese-snail), .wiese-stone:has(.wiese-falter:not(.deckt)) { box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12), 0 0 0 4px var(--o-star); }
+.wiese-snail .fig { width: 100%; height: 100%; }
+.wiese-seeker { position: absolute; z-index: 2; top: 30%; left: 0; width: 44px; height: 44px; pointer-events: none; animation: flutter 2.4s ease-in-out infinite alternate; }
+.wiese-seeker .fig { width: 100%; height: 100%; }
+.wiese-visit { position: absolute; z-index: 2; width: 40px; height: 40px; pointer-events: none; animation: visit 1.6s ease-in forwards; }
+.wiese-visit .fig { width: 100%; height: 100%; }
+.wiese-word { font: 800 17px system-ui, sans-serif; }
+.wiese-line { display: flex; justify-content: center; gap: 8px; min-height: 92px; }
+.wiese-line .tal-card { pointer-events: none; }
+@keyframes flutter { from { transform: translate(10vw, 0) rotate(-8deg); } to { transform: translate(70vw, -16px) rotate(8deg); } }
+@keyframes visit { 0% { transform: scale(0.4); opacity: 0; } 30% { transform: translateY(-10px) scale(1); opacity: 1; } 100% { transform: translate(40px, -120px) rotate(20deg); opacity: 0; } }
+.c-gelb { --wing: #f2cc3d; --wing2: #f7e08a; } .c-blau { --wing: #5b8fe0; --wing2: #9dbcf0; } .c-rot { --wing: #e0604f; --wing2: #f0a094; }
+.c-lila { --wing: #9a6fd0; --wing2: #c6aee8; } .c-orange { --wing: #ee8a2c; --wing2: #f6c27f; }
+.f-worm { fill: #8cc152; } .f-pupa { fill: #b7a36a; } .f-twig { fill: none; stroke: var(--o-wood); stroke-width: 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .wiese-seeker, .wiese-visit { animation: none; } }
 
 /* Waldrand: fir trees at the back, the row on the moss in front. */
 .scene-waldrand { background: linear-gradient(var(--o-sky) 0 30%, #cfe3b5 30%); }
@@ -218,20 +242,6 @@ button.apfel-apple { cursor: pointer; }
 .wald-thing .fig { width: 100%; height: 100%; }
 .wald-thing.bud { opacity: 0.25; }
 .wald-thing.gap { border: 3px dashed var(--o-ink); color: var(--o-ink); font-size: 22px; font-weight: 900; }
-
-/* Himmel: the sky with the birds flying (the first in front, on the right), the branch below. */
-.scene-himmel { background: linear-gradient(#cfe6f2 0 72%, var(--o-grass) 72%); }
-.himmel-sky { position: relative; min-height: 230px; padding: 14px 10px 0; }
-.himmel-sun { position: absolute; top: 12px; left: 14px; width: 42px; height: 42px; border-radius: 50%; background: var(--o-star); }
-.himmel-flock { display: flex; flex-direction: row-reverse; justify-content: center; align-items: flex-end; gap: 6px; min-height: 70px; margin-top: 110px; }
-.himmel-bird { display: block; width: clamp(48px, 15vw, 66px); height: clamp(48px, 15vw, 66px); padding: 0; border: 0; background: none; border-radius: 12px; }
-.himmel-flock .himmel-bird:nth-child(2n) { transform: translateY(-14px); }
-.himmel-story { position: absolute; top: 10px; left: 50%; display: flex; gap: 6px; transform: translateX(-50%); }
-.himmel-pic { display: block; width: 86px; height: 86px; padding: 6px; border-radius: 14px; background: rgba(255, 255, 255, 0.8); }
-.himmel-branch { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 6px; min-height: 90px; padding: 8px 10px 26px; }
-.himmel-wood { position: absolute; left: 8%; right: 8%; bottom: 18px; height: 12px; border-radius: 6px; background: var(--o-wood); }
-.himmel-bird.gone { visibility: hidden; }
-.himmel-branch.offer .himmel-bird:not(.gone) { animation: nudge 1.6s ease-in-out infinite; }
 
 /* Nester: birds on a branch in the sky, the nests below with their signs. */
 .scene-nester { background: linear-gradient(#cfe6f2 0 50%, var(--o-grass) 50%); }
@@ -316,4 +326,4 @@ button.apfel-apple { cursor: pointer; }
 .bach-towers { display: flex; justify-content: center; align-items: flex-end; gap: 40px; }
 .bach-tower { display: flex; flex-direction: column-reverse; align-items: center; padding: 4px; border: 0; background: none; border-radius: 12px; }
 .bach-pebble { display: block; width: 58px; height: 24px; margin-top: -3px; border-radius: 50%; background: var(--o-stone); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12); }
-@media (prefers-reduced-motion: reduce) { .himmel-branch.offer .himmel-bird, .bach-stone.wash, .pf-water.ripple .pf-mirror { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bach-stone.wash, .pf-water.ripple .pf-mirror { animation: none; } }

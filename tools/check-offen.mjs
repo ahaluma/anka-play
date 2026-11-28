@@ -7,7 +7,10 @@
 //   - while "mehr" or "weniger" is practised, the owl asks to point only at a clear difference (at least 2);
 //   - every place links to exactly two others, both ways (places.js);
 //   - the apple tree and the burrow: their worlds refuse impossible events, and a child who did the pond well
-//     becomes sicher in sharing, the rest, and splitting there.
+//     becomes sicher in sharing, the rest, and splitting there;
+//   - the meadow (wiese-welt.js): every question comes right after the event that makes its state, that event can
+//     happen, the answer is read from the world; a new child gets 3 to 5 questions for open skills; a good child
+//     becomes sicher in every skill there, and a question of a sicher skill comes rarer than while it is practised.
 //
 //   node tools/check-offen.mjs           prints a short report, exits 1 when a check fails
 
@@ -20,6 +23,7 @@ import { PLACES, placeById } from "../public/offen/places.js";
 import * as A from "../public/offen/apfel.js";
 import * as H from "../public/offen/hasen.js";
 import * as Tal from "../public/offen/tal.js";
+import * as Wiese from "../public/offen/wiese-welt.js";
 
 const RUN = RUNS.teich;
 
@@ -241,12 +245,12 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   for (const id of ["teilen", "rest", "zerlegen5", "zerlegen10"]) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
 }
 
-// ---- The seven newer places (tal.js): plans of the right length, only open skills, and a good child becomes
+// ---- The newer places (tal.js): plans of the right length, only open skills, and a good child becomes
 // sicher in every skill of every place. Counting is sure already (as after the pond).
 {
   const rnd = seeded(7);
   const now = Date.now();
-  const PLAN = { wiese: Tal.wiese, waldrand: Tal.waldrand, himmel: Tal.himmel, nester: Tal.nester, pfuetze: Tal.pfuetze, huegel: Tal.huegel, bach: Tal.bach };
+  const PLAN = { waldrand: Tal.waldrand, nester: Tal.nester, pfuetze: Tal.pfuetze, huegel: Tal.huegel, bach: Tal.bach };
   const fresh = S.valid(null);
   for (const [place, plan] of Object.entries(PLAN))
     for (let e = 0; e < 100; e++) {
@@ -264,12 +268,7 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
       check(p.steps.length >= Tal.MIN_Q && p.steps.length <= Tal.MAX_Q, `${place}: ${p.steps.length} questions in one event`);
       for (const st of p.steps) {
         check(S.isOpen(rec, st.skill, now), `${place}: ${st.skill} asked before it was open`);
-        if (st.ask === "nach") check(st.answer === st.at + 1 && st.answer <= p.top, "wiese: a wrong number after");
-        if (st.ask === "vor") check(st.answer === st.at - 1 && st.answer >= 1, "wiese: a wrong number before");
-        if (st.ask === "falter") check(st.n >= 1 && st.n <= 20 && (st.n <= 10 || st.skill === "zaehlen20"), `wiese: ${st.n} butterflies for ${st.skill}`);
         if (st.ask === "fehler") check(st.row.at(st.wrong) !== Tal.nth(p.unit, st.wrong) && st.row.every((k, i) => i === st.wrong || k === Tal.nth(p.unit, i)), "waldrand: the row has not exactly one mistake");
-        if (st.ask === "rang") check(st.rank >= 0 && st.rank < p.birds, "himmel: a place in the flight that does not exist");
-        if (st.ask === "geschichte") check(Tal.STORIES[st.story][st.dir === "vorher" ? st.at - 1 : st.at + 1] !== undefined, "himmel: no picture before or after");
         if (st.ask === "nest") check(st.nest < p.nests.length && (p.by === "farbe" ? p.birds[st.bird].farbe === p.nests[st.nest] : p.birds[st.bird].gross === (p.nests[st.nest] === "gross")), "nester: the bird's nest does not match");
         if (st.ask === "anders") {
           const key = (b) => `${b.farbe}${b.gross}`;
@@ -282,10 +281,91 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
       }
       for (const id of Tal.SKILLS_AT[place]) if (S.isSure(rec, id, now) && sureAt[id] === undefined) sureAt[id] = e + 1;
     }
-  const ids = [...new Set(Object.values(Tal.SKILLS_AT).flat())].filter((id) => !id.startsWith("zaehlen") || id === "zaehlen20");
-  console.log("The seven newer places, a good counter, sicher after event: " + ids.map((id) => `${id} ${sureAt[id] ?? "–"}`).join(", "));
+  const ids = Object.entries(Tal.SKILLS_AT).filter(([place]) => place !== "wiese").flatMap(([, ids]) => ids);
+  console.log("The newer places, a good counter, sicher after event: " + ids.map((id) => `${id} ${sureAt[id] ?? "–"}`).join(", "));
   for (const id of ids) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
   for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Tal.SKILLS_AT[k.places[0]].includes(k.id), `${k.id} missing from its place's list`);
+}
+
+// ---- The meadow (wiese-welt.js): a simulated world with its own question catalogue and run.
+{
+  const rnd = seeded(11);
+  const now = Date.now();
+  // The catalogue: every question has a run position, a text, and skills of the meadow.
+  const inRun = new Set(Wiese.RUN.positions.flatMap((p) => p.questions));
+  for (const q of Wiese.QUESTIONS) {
+    check(inRun.has(q.id), `wiese: ${q.id} fits no position of the run`);
+    check(q.skills.every((k) => Wiese.SKILLS.includes(k)), `wiese: ${q.id} counts for a skill of another place`);
+  }
+  check(Wiese.SKILLS.every((k) => Tal.SKILLS_AT.wiese.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("wiese"))), "wiese: its skills are not all listed in skills.js");
+  // The world refuses what cannot happen.
+  const w0 = Wiese.create();
+  check(!w0.send({ type: "landen", farbe: "gelb", stein: 1 }), "wiese: a butterfly landed on a stone that does not lie yet");
+  check(!w0.send({ type: "kriechen", n: 1 }), "wiese: the snail crawled without being on the path");
+  for (let i = 0; i < 5; i++) w0.send({ type: "legen" });
+  check(!w0.send({ type: "legen" }), "wiese: a sixth stone on a path of five");
+  check(w0.send({ type: "schnecke", stein: 4 }) && !w0.send({ type: "kriechen", n: 2 }), "wiese: the snail crawled past the end of the path");
+
+  /** Play one run on the world the way the screen does; checks the rule: event, then question, answer from the world. */
+  const play = (rec, world, right = () => true) => {
+    const p = Wiese.plan(rec, world.state, rnd, now);
+    for (const e of p.before) check(world.send(e), "wiese: the path could not grow");
+    for (let i = 0; i < p.lay; i++) check(world.send({ type: "legen" }), "wiese: a stone could not be laid");
+    check(world.state.gelegt === world.state.laenge, "wiese: the path is not whole after the free action");
+    for (const st of p.steps) {
+      check(S.isOpen(rec, st.skill, now), `wiese: ${st.skill} asked before it was open`);
+      check(st.events.length > 0 || st.position === "reihe", `wiese: ${st.id} comes without an event before it`);
+      for (const e of st.events) check(world.send(e), `wiese: the event ${e.type} before ${st.id} cannot happen`);
+      const s = world.state;
+      const q = Wiese.byId[st.id];
+      check(JSON.stringify(q.answer(s, st.p)) === JSON.stringify(st.answer), `wiese: ${st.id} answer not read from the world`);
+      if (st.id === "nach") check(st.answer === st.p.at + 1 && s.falter.some((f) => f.deckt && f.stein === st.answer), "wiese: the hidden number is not the one after");
+      if (st.id === "vor") check(st.answer === st.p.at - 1 && s.falter.some((f) => f.deckt && f.stein === st.answer), "wiese: the hidden number is not the one before");
+      if (st.id === "zwischen") check(st.answer === st.p.a + 1 && st.answer === st.p.b - 1, "wiese: the hidden number is not between");
+      if (st.form === "number") check(st.answer >= 1 && st.answer <= s.gelegt && (st.answer > 10) === (st.skill === "reihe20") || st.skill === "stein", `wiese: ${st.answer} for ${st.skill}`);
+      if (st.form === "falter") check(s.reihe.includes(st.answer), "wiese: the butterfly asked for is not in the row");
+      if (st.form === "pic") check(Wiese.STORIES[s.geschichte.art].includes(st.answer), "wiese: the picture is not part of the story");
+      for (const e of st.after) check(world.send(e), `wiese: the event ${e.type} after ${st.id} cannot happen`);
+      if (st.id.startsWith("schnecke")) check(world.state.schnecke === st.answer, "wiese: the snail did not arrive where the answer said");
+      S.answer(rec, st.skill, right(st), now);
+    }
+    for (const e of p.end) world.send(e);
+    return p;
+  };
+  // A new child: 3 to 5 questions, only open skills: finding a number and first-second-last.
+  for (let e = 0; e < 200; e++) {
+    const fresh = S.valid(null);
+    const p = play(fresh, Wiese.create(), () => true);
+    check(p.steps.length >= Wiese.MIN_Q && p.steps.length <= Wiese.MAX_Q, `wiese: ${p.steps.length} questions for a new child`);
+    check(p.start === "legen" && p.lay === 5, "wiese: a new child does not lay a path of five");
+  }
+  // A good child, the path kept between runs: every skill becomes sicher, the path grows to 20.
+  const rec = S.valid(null);
+  const world = Wiese.create();
+  const sureAt = {};
+  const asked = {}; // per skill: [runs while practised, questions then, runs while sicher, questions then]
+  for (let e = 0; e < 500; e++) {
+    const stands = Object.fromEntries(Wiese.SKILLS.map((k) => [k, S.stand(rec, k, now)]));
+    const p = play(rec, world, () => rnd() < 0.95);
+    check(p.steps.length >= Wiese.MIN_Q && p.steps.length <= Wiese.MAX_Q, `wiese: ${p.steps.length} questions in one run`);
+    for (const k of Wiese.SKILLS) {
+      const a = (asked[k] ??= [0, 0, 0, 0]);
+      const n = p.steps.filter((st) => st.skill === k).length;
+      if (["uebt", "neu", "wackelt"].includes(stands[k])) (a[0]++, (a[1] += n));
+      else if (stands[k] === "sicher") (a[2]++, (a[3] += n));
+      if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = e + 1;
+    }
+  }
+  console.log("The meadow, a good child, sicher after run: " + Wiese.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", ") + `; path ${world.state.laenge}`);
+  for (const k of Wiese.SKILLS) check(rec.skills[k]?.wasSure, `wiese: ${k} never became sicher`);
+  check(world.state.laenge === 20, "wiese: the path did not grow to 20");
+  const rate = (a, i) => (a.at(i) ? a.at(i + 1) / a.at(i) : 0);
+  console.log("Questions per run while practised / once sicher: " + Wiese.SKILLS.map((k) => `${k} ${rate(asked[k], 0).toFixed(2)}/${rate(asked[k], 2).toFixed(2)}`).join(", "));
+  for (const k of Wiese.SKILLS) {
+    const a = asked[k];
+    if (a.at(0) >= 5 && a.at(2) >= 20) check(rate(a, 2) < rate(a, 0), `wiese: ${k} does not come rarer once sicher`);
+    if (a.at(2) >= 20) check(a.at(3) > 0, `wiese: ${k} never comes back once sicher`);
+  }
 }
 
 if (failed) process.exit(1);

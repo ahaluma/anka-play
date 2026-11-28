@@ -100,15 +100,15 @@ export function setup(root, { place, X, title, skills }) {
     return b;
   };
 
-  /** Number buttons 0 to top, each with its digit and dots. */
-  const choose = (top, from = 0) =>
+  /** Number buttons from..top, each with its digit, and dots up to ten unless `plain` (read the number, not count). */
+  const choose = (top, from = 0, plain = false) =>
     new Promise((resolve) => {
       below.replaceChildren();
       const box = el("div", "answers strip");
       for (let o = from; o <= top; o++) {
         const b = button("btn num-btn", w(o));
         b.append(el("b", "", num(o)));
-        if (top <= 10) b.append(dots(o));
+        if (top <= 10 && !plain) b.append(dots(o));
         b.addEventListener("click", () => resolve({ value: o, node: b }));
         box.append(b);
       }
@@ -116,9 +116,9 @@ export function setup(root, { place, X, title, skills }) {
     });
 
   /** Ask a number; counts the answer for the skill. Returns whether it was right. */
-  async function askNumber(text, skill, truth, top = topFor(truth), from = 0) {
+  async function askNumber(text, skill, truth, top = topFor(truth), from = 0, plain = false) {
     await voice.ask(text, true, true);
-    const { value, node } = await choose(top, from);
+    const { value, node } = await choose(top, from, plain);
     below.replaceChildren();
     const right = value === truth;
     if (right) sound.right();

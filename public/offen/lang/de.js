@@ -47,7 +47,7 @@ export default {
 
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
-    home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", bau: "Bau", wiese: "Wiese", waldrand: "Waldrand", himmel: "Himmel",
+    home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", bau: "Bau", wiese: "Wiese", waldrand: "Waldrand",
     nester: "Nester", pfuetze: "Pfütze", huegel: "Hügel", bach: "Bach",
   },
   portals: "Wege zu anderen Orten",
@@ -80,11 +80,29 @@ export default {
   wiese: {
     title: "Wiese",
     lay: "Tipp auf die Wiese! Dann liegt der Weg.",
+    call: "Tipp auf die Wiese! Dann kommen die Schmetterlinge.",
     stone: (n) => `Stein ${n}`,
-    nach: (w) => `Welche Zahl kommt nach ${w}?`,
-    vor: (w) => `Welche Zahl kommt vor ${w}?`,
-    falter: "Wie viele Schmetterlinge?",
+    snail: "Schnecke",
+    farbe: { gelb: "gelbe", blau: "blaue", rot: "rote", lila: "lila", orange: "orange" },
+    wo: (f) => `Auf welchem Stein sitzt der ${f} Schmetterling?`,
+    tipp: (n) => `Der Schmetterling will auf die ${n}. Tipp auf den Stein mit der ${n}!`,
+    nach: (w) => `Der Schmetterling versteckt eine Zahl. Welche Zahl kommt nach ${w}?`,
+    vor: (w) => `Der Schmetterling versteckt eine Zahl. Welche Zahl kommt vor ${w}?`,
+    zwischen: (a, b) => `Welche Zahl versteckt der Schmetterling zwischen ${a} und ${b}?`,
+    weiter: (n, w) => (n === 1 ? "Die Schnecke will einen Stein weiter kriechen. Wo kommt sie an?" : `Die Schnecke will ${w} Steine weiter kriechen. Wo kommt sie an?`),
+    zurueck: (n, w) => (n === 1 ? "Die Schnecke will einen Stein zurück kriechen. Wo kommt sie an?" : `Die Schnecke will ${w} Steine zurück kriechen. Wo kommt sie an?`),
+    rang: ["Tipp auf den ersten Schmetterling!", "Tipp auf den zweiten Schmetterling!", "Tipp auf den dritten Schmetterling!", "Tipp auf den vierten Schmetterling!", "Tipp auf den fünften Schmetterling!"],
+    erster: "Wer ist der Erste an der Blume?",
+    letzter: "Wer ist der Letzte?",
+    wievielte: (f) => `Der wievielte ist der ${f} Schmetterling?`,
+    plaetze: ["Erster", "Zweiter", "Dritter", "Vierter", "Fünfter"],
+    vorher: { blume: "Schau, es ist gewachsen. Was war vorher?", raupe: "Schau, es hat sich verwandelt. Was war vorher?" },
+    danach: { blume: "Aus dem Samen ist ein Keim geworden. Was kommt danach?", raupe: "Die Raupe ist jetzt eine Puppe. Was kommt danach?" },
+    ordnen: "Leg die Bilder so hin, wie es passiert ist!",
+    butterfly: "Schmetterling",
+    pics: { samen: "Samen in der Erde", keim: "Keim", bluete: "Blume", raupe: "Raupe", puppe: "Puppe", falter: "Schmetterling" },
   },
+
 
   waldrand: {
     title: "Waldrand",
@@ -94,19 +112,7 @@ export default {
     things: { pilz: "Pilz", blatt: "Blatt", beere: "Beere", zapfen: "Zapfen" },
   },
 
-  himmel: {
-    title: "Himmel",
-    fly: "Tipp auf die Vögel! Dann fliegen sie los.",
-    rang: ["Wer fliegt als Erster?", "Wer fliegt als Zweiter?", "Wer fliegt als Dritter?", "Wer fliegt als Vierter?"],
-    last: "Wer fliegt als Letzter?",
-    vorher: "Was war vorher?",
-    danach: "Was kommt danach?",
-    bird: "Vogel",
-    pics: {
-      wolke: "Wolke", regen: "Regen", regenbogen: "Regenbogen", ei: "Ei", riss: "Das Ei bricht auf", kueken: "Küken",
-      samen: "Samen in der Erde", keim: "Keim", bluete: "Blume",
-    },
-  },
+
 
   nester: {
     title: "Nester",
@@ -182,8 +188,10 @@ export default {
       zerlegen10: "zerlegen bis 10",
       teilen: "gerecht teilen",
       rest: "teilen mit Rest",
-      reihe10: "Zahlenreihe bis 10, vor und zurück",
-      zaehlen20: "zählen bis 20",
+      stein: "eine Zahl auf dem Zahlenweg finden",
+      reihe10: "Zahlenreihe bis 10: was kommt davor und danach",
+      reihe20: "Zahlenreihe bis 20",
+      weiter: "auf dem Zahlenweg weiter und zurück",
       muster2: "Muster mit zwei Dingen fortsetzen",
       muster3: "Muster mit drei Dingen, Fehler finden",
       erster: "Erster, Zweiter, Letzter",
