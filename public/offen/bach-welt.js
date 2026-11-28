@@ -11,18 +11,22 @@
 //      a stone in the dam: "Wo ist noch ein Dreieck?" (the dam shows which one).
 //   3. Lengths: the stream brings two sticks: "Welcher Stock ist länger?" The longer one is laid across the water
 //      as a bridge. Later three sticks: "Leg die Stöcke vom kurzen zum langen!", and they stand as a fence.
-//   4. Weight: the stream brings two things: "Was ist schwerer?" Then both go onto the seesaw and it tips.
-//   5. Evening: the stream takes what still lies loose on the bank.
+//   4. Height and amount: two towers of pebbles: "Welcher Turm ist höher?" The higher one stands in the yard. Two
+//      glasses of water: "In welchem Glas ist mehr Wasser?" That one waters the flower in the yard, and it grows.
+//   5. Weight: the stream brings two things: "Was ist schwerer?" Then both go onto the seesaw and it tips.
+//   6. Evening: the stream takes what still lies loose on the bank.
 // Every question comes right after the event that makes its state (the stream bringing things, announced first);
 // the answer is read from the world.
 //
 // State:
 //   ufer     the things lying on the bank: [{ id, art: "stein", form, dreh, gross } | { id, art: "stock", len } |
-//            { id, art: "ding", ding }]
+//            { id, art: "ding", ding } | { id, art: "turm", h } (pebbles) | { id, art: "glas", fill } (1 to 5)]
 //   damm     the shapes in the dam, oldest first (six at most)
 //   bruecke  the length of the stick across the water, or null
 //   zaun     the lengths of the fence's sticks, left to right
 //   wippe    null, or { links, rechts }: the things on the seesaw
+//   turm     the height of the tower in the yard, or null
+//   blume    how tall the flower in the yard has grown from watering
 //   id       the next id
 // Events:
 //   { type: "bringen", sachen }     the stream washes things ashore (without ids; they get the next ones)
@@ -30,6 +34,8 @@
 //   { type: "bruecke", id }         a stick from the bank across the water (the old bridge floats away)
 //   { type: "zaun", ids }           sticks from the bank into the fence, in this order (the old fence goes)
 //   { type: "wippe", links, rechts }   two things from the bank onto the seesaw
+//   { type: "turm", id }            a tower of pebbles from the bank into the yard (the old one goes)
+//   { type: "giessen", id }         a glass of water from the bank onto the flower in the yard: it grows
 //   { type: "abend" }               the stream takes what lies loose; the seesaw is emptied
 
 import { isOpen, often, stand } from "./skills.js";
@@ -39,7 +45,7 @@ export const FORMEN = ["kreis", "dreieck", "quadrat", "rechteck"];
 export const GEWICHT = { kuerbis: 5, stein: 3, apfel: 2, kiesel: 1 };
 export const DINGE = Object.keys(GEWICHT);
 /** The skills of the stream, in the order the parents' table shows them. */
-export const SKILLS = ["formen", "formen2", "laenger", "ordnen3", "schwerer"];
+export const SKILLS = ["formen", "formen2", "laenger", "ordnen3", "hoeher", "wasser", "schwerer"];
 export const DAMM = 6;
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
@@ -55,11 +61,15 @@ export function shuffled(rnd, list) {
 const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
 const DRAN = ["neu", "uebt", "wackelt"];
 
-export const empty = () => ({ ufer: [], damm: [], bruecke: null, zaun: [], wippe: null, id: 1 });
+export const empty = () => ({ ufer: [], damm: [], bruecke: null, zaun: [], wippe: null, turm: null, blume: 0, id: 1 });
+/** How tall the flower in the yard can grow from watering (it starts again with a new visit). */
+export const BLUME = 12;
 const item = (s, id) => s.ufer.find((x) => x.id === id);
 const without = (s, ids) => s.ufer.filter((x) => !ids.includes(x.id));
 const validSache = (x) =>
-  (x.art === "stein" && FORMEN.includes(x.form)) || (x.art === "stock" && Number.isInteger(x.len) && x.len >= 2 && x.len <= 10) || (x.art === "ding" && DINGE.includes(x.ding));
+  (x.art === "stein" && FORMEN.includes(x.form)) || (x.art === "stock" && Number.isInteger(x.len) && x.len >= 2 && x.len <= 10) || (x.art === "ding" && DINGE.includes(x.ding)) ||
+  (x.art === "turm" && Number.isInteger(x.h) && x.h >= 1 && x.h <= 6) ||
+  (x.art === "glas" && Number.isInteger(x.fill) && x.fill >= 1 && x.fill <= 5);
 
 const RULES = {
   bringen: (s, e) => (e.sachen?.length && e.sachen.every(validSache) && s.ufer.length + e.sachen.length <= 8 ? { ...s, ufer: [...s.ufer, ...e.sachen.map((x, i) => ({ ...x, id: s.id + i }))], id: s.id + e.sachen.length } : null),
@@ -67,6 +77,8 @@ const RULES = {
   bruecke: (s, e) => (item(s, e.id)?.art === "stock" ? { ...s, ufer: without(s, [e.id]), bruecke: item(s, e.id).len } : null),
   zaun: (s, e) => (e.ids?.length >= 2 && new Set(e.ids).size === e.ids.length && e.ids.every((id) => item(s, id)?.art === "stock") ? { ...s, ufer: without(s, e.ids), zaun: e.ids.map((id) => item(s, id).len) } : null),
   wippe: (s, e) => (e.links !== e.rechts && item(s, e.links)?.art === "ding" && item(s, e.rechts)?.art === "ding" && !s.wippe ? { ...s, ufer: without(s, [e.links, e.rechts]), wippe: { links: item(s, e.links).ding, rechts: item(s, e.rechts).ding } } : null),
+  turm: (s, e) => (item(s, e.id)?.art === "turm" ? { ...s, ufer: without(s, [e.id]), turm: item(s, e.id).h } : null),
+  giessen: (s, e) => (item(s, e.id)?.art === "glas" ? { ...s, ufer: without(s, [e.id]), blume: Math.min(BLUME, s.blume + item(s, e.id).fill) } : null),
   abend: (s) => ({ ...s, ufer: [], wippe: null }),
 };
 
@@ -168,6 +180,37 @@ export const QUESTIONS = [
     after: (s, p, answer) => [{ type: "zaun", ids: answer }],
     form: "reihe",
   },
+  // "Welcher Turm ist höher?" Two towers of pebbles, at least one pebble apart (two at first); the higher one
+  // stands in the yard.
+  {
+    id: "turm",
+    skill: "hoeher",
+    params: (s, rnd, rec) => {
+      if (s.ufer.length > 6) return null;
+      const gap = rec && answers(rec, "hoeher") < 6 ? 2 : between(rnd, 1, 2);
+      const a = between(rnd, 1, 6 - gap);
+      return { sachen: shuffled(rnd, [a, a + gap]).map((h) => ({ art: "turm", h })) };
+    },
+    events: (s, p) => [{ type: "bringen", sachen: p.sachen }],
+    answer: (s) => newest(s, "turm", 2).reduce((a, b) => (b.h > a.h ? b : a)).id,
+    after: (s, p, answer) => [{ type: "turm", id: answer }],
+    form: "tap",
+  },
+  // "In welchem Glas ist mehr Wasser?" Two glasses of the same size; the fuller one waters the flower.
+  {
+    id: "glas",
+    skill: "wasser",
+    params: (s, rnd, rec) => {
+      if (s.ufer.length > 6) return null;
+      const gap = rec && answers(rec, "wasser") < 6 ? 3 : between(rnd, 1, 3);
+      const a = between(rnd, 1, 5 - gap);
+      return { sachen: shuffled(rnd, [a, a + gap]).map((fill) => ({ art: "glas", fill })) };
+    },
+    events: (s, p) => [{ type: "bringen", sachen: p.sachen }],
+    answer: (s) => newest(s, "glas", 2).reduce((a, b) => (b.fill > a.fill ? b : a)).id,
+    after: (s, p, answer) => [{ type: "giessen", id: answer }],
+    form: "tap",
+  },
   // "Was ist schwerer?" Two things; then both go onto the seesaw, and it tips.
   {
     id: "waage",
@@ -209,7 +252,7 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   const add = (id) => {
     const q = byId[id];
     if (!isOpen(rec, q.skill, now)) return false;
-    const p = q.params(w.state, rnd);
+    const p = q.params(w.state, rnd, rec);
     if (!p) return false;
     const events = q.events(w.state, p);
     const ahead = w.fork();
@@ -230,10 +273,12 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   const more = shuffled(rnd, [
     ["stock", "laenger"],
     ["ordnen", "ordnen3"],
+    ["turm", "hoeher"],
+    ["glas", "wasser"],
     ["waage", "schwerer"],
   ]).filter(([, k]) => want(rec, k, rnd, now) || (early && k === "laenger"));
   for (const [id] of more.slice(0, early ? 1 : 3)) if (steps.length < 5) add(id);
   // Never an empty round, never a round of one once the child is no longer new.
-  for (const id of ["form", "stock", "waage", "ordnen"]) if (steps.length < (early ? 1 : 2)) add(id);
+  for (const id of ["form", "stock", "turm", "glas", "waage", "ordnen"]) if (steps.length < (early ? 1 : 2)) add(id);
   return { steps, end: [{ type: "abend" }] };
 }

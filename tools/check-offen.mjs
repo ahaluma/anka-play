@@ -291,10 +291,10 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Bach.SKILLS.every((k) => Tal.SKILLS_AT.bach.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bach")) && T.parents.skills[k]), "bach: its skills are not all listed in skills.js and the texts");
-  for (const k of ["wash", "laenger", "schwerer", "ordnen"]) check(T.bach[k], `bach: no text ${k}`);
+  for (const k of ["wash", "laenger", "schwerer", "ordnen", "hoeher", "wasser", "tower", "glass"]) check(T.bach[k], `bach: no text ${k}`);
   for (const f of Bach.FORMEN) check(T.bach.form[f] && T.bach.noch[f] && T.bach.names[f], `bach: no words for ${f}`);
   for (const d of Bach.DINGE) check(T.bach.things[d], `bach: no word for ${d}`);
-  for (const k of ["steine", "stoecke2", "stoecke3", "dinge"]) check(T.bach.bringt[k], `bach: no text bringt.${k}`);
+  for (const k of ["steine", "stoecke2", "stoecke3", "dinge", "tuerme", "glaeser"]) check(T.bach.bringt[k], `bach: no text bringt.${k}`);
   for (const q of Bach.QUESTIONS) check(["tap", "reihe"].includes(q.form), `bach: ${q.id} has no form`);
   const w0 = Bach.create();
   check(w0.send({ type: "bringen", sachen: [{ art: "stein", form: "kreis", dreh: 0, gross: false }] }) && !w0.send({ type: "bruecke", id: 1 }) && w0.send({ type: "damm", id: 1 }) && !w0.send({ type: "damm", id: 1 }), "bach: a stone goes into the dam once, not across the water");
@@ -316,12 +316,17 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
         check(fresh.length === 2 && Math.abs(a - b) >= 2 && Math.max(a, b) <= 10, `bach: sticks ${a} and ${b}`);
       }
       if (st.id === "waage") check(fresh.length === 2 && fresh[0].ding !== fresh[1].ding, "bach: two different things");
+      if (st.id === "turm") check(fresh.length === 2 && fresh[0].h !== fresh[1].h, "bach: two towers of different heights");
+      if (st.id === "glas") check(fresh.length === 2 && fresh[0].fill !== fresh[1].fill, "bach: two glasses with different water");
+      const blume = s.blume;
       if (st.id === "ordnen") check(st.answer.length === 3 && st.answer.every((id, i) => !i || s.ufer.find((x) => x.id === id).len > s.ufer.find((x) => x.id === st.answer[i - 1]).len), "bach: the order of the sticks");
       S.answer(rec, st.skill, right(st), now);
       asked[st.skill] = (asked[st.skill] ?? 0) + 1;
       for (const e of st.after) check(world.send(e), `bach: the world refused ${e.type} after ${st.id}`);
       if (st.id === "stock") check(world.state.bruecke === Math.max(...fresh.map((x) => x.len)), "bach: the longer stick goes across the water");
       if (st.id === "waage") check(world.state.wippe && Bach.GEWICHT[world.state.wippe[Bach.tips(world.state.wippe)]] === Math.max(...fresh.map((x) => Bach.GEWICHT[x.ding])), "bach: the seesaw tips to the heavier");
+      if (st.id === "turm") check(world.state.turm === Math.max(...fresh.map((x) => x.h)), "bach: the higher tower stands in the yard");
+      if (st.id === "glas") check(world.state.blume === Math.min(Bach.BLUME, blume + Math.max(...fresh.map((x) => x.fill))), "bach: the fuller glass waters the flower");
       check(world.state.ufer.length <= 8, "bach: too much on the bank");
     }
     for (const e of p.end) check(world.send(e), "bach: the evening cannot come");

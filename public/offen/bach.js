@@ -4,7 +4,9 @@
 // Dreieck in die Mauer!": the stone goes into the wall (the dam) in the water. "Jetzt bringt der Bach neue Steine." "Wo ist
 // noch ein Dreieck?" "Jetzt bringt der Bach zwei Stöcke." "Welcher Stock ist länger?": it is laid across the
 // water. Three sticks, laid from short to long, stand as a fence; two things go onto the seesaw and it tips. In
-// the evening the stream takes what lies loose; the dam, the bridge and the fence stay.
+// the evening the stream takes what lies loose; the dam, the bridge and the fence stay. Two towers of pebbles:
+// "Welcher Turm ist höher?" (it stands in the yard). Two glasses: "In welchem Glas ist mehr Wasser?" (it waters
+// the flower, which grows).
 
 import { textsIn } from "../engine/i18n.js";
 import { el, button, wait, shake } from "../engine/ui/parts.js";
@@ -36,10 +38,13 @@ export async function render(root) {
   bank.append(pile, sticks);
   const yard = el("div", "bach-yard");
   const zaun = el("div", "bach-zaun");
+  const yturm = el("span", "bach-yturm"); // the higher tower stands here
+  const blume = el("span", "bach-blume"); // the flower the fuller glass waters
+  blume.append(el("span", "bach-stalk"), el("span", "bach-bloom"));
   const wippe = el("div", "bach-wippe");
   const beam = el("div", "bach-beam");
   wippe.append(beam, el("span", "bach-post"));
-  yard.append(zaun, wippe);
+  yard.append(zaun, yturm, blume, wippe);
   wippe.hidden = !isOpen(rec, "schwerer"); // the seesaw stands there once weighing is practised
   scene.append(water, bank, yard);
 
@@ -61,6 +66,18 @@ export async function render(root) {
       const n = button("bach-stick", Y.stick);
       n.style.setProperty("--len", x.len);
       n.append(el("span", "bach-wood"));
+      return n;
+    }
+    if (x.art === "turm") {
+      const n = button("bach-tower", Y.tower);
+      for (let i = 0; i < x.h; i++) n.append(el("span", "bach-pebble"));
+      return n;
+    }
+    if (x.art === "glas") {
+      const n = button("bach-glas", Y.glass);
+      const f = el("span", "bach-fill");
+      f.style.setProperty("--fill", x.fill);
+      n.append(f);
       return n;
     }
     const n = button(`bach-ding d-${x.ding}`, Y.things[x.ding]);
@@ -105,6 +122,11 @@ export async function render(root) {
       }),
     );
   };
+  const drawTurm = () => {
+    yturm.replaceChildren(...Array.from({ length: world.state.turm ?? 0 }, () => el("span", "bach-pebble")));
+  };
+  const drawBlume = () => blume.style.setProperty("--grow", world.state.blume);
+  drawBlume();
   const drawWippe = () => {
     const w = world.state.wippe;
     beam.replaceChildren();
@@ -154,6 +176,20 @@ export async function render(root) {
       wippe.classList.add(`down-${Welt.tips(s.wippe)}`); // it tips a moment later, so the child sees it move
       sound.tap();
       await wait(1100);
+    } else if (e.type === "turm") {
+      await leave([e.id]);
+      drawTurm();
+      yturm.classList.add("wash");
+      sound.tap();
+      await wait(550);
+      yturm.classList.remove("wash");
+    } else if (e.type === "giessen") {
+      nodes.get(e.id).classList.add("pour");
+      await wait(600);
+      await leave([e.id]);
+      drawBlume();
+      sound.tap();
+      await wait(900);
     } else if (e.type === "abend") {
       await leave([...nodes.keys()]);
       drawWippe();
@@ -165,7 +201,8 @@ export async function render(root) {
     const e = st.events.at(0);
     if (e?.type !== "bringen") return;
     const art = e.sachen[0].art;
-    await voice.tell(art === "stein" ? Y.bringt.steine : art === "ding" ? Y.bringt.dinge : e.sachen.length === 3 ? Y.bringt.stoecke3 : Y.bringt.stoecke2);
+    const text = { stein: Y.bringt.steine, ding: Y.bringt.dinge, turm: Y.bringt.tuerme, glas: Y.bringt.glaeser }[art];
+    await voice.tell(text ?? (e.sachen.length === 3 ? Y.bringt.stoecke3 : Y.bringt.stoecke2));
   }
 
   /** The free action: every tap on the water washes the next stone ashore. Said at each round's start (28.11.). */
@@ -206,6 +243,8 @@ export async function render(root) {
     }
     if (st.id === "stock") return askTap(Y.laenger, st.skill, fresh, isRight);
     if (st.id === "waage") return askTap(Y.schwerer, st.skill, fresh, isRight);
+    if (st.id === "turm") return askTap(Y.hoeher, st.skill, fresh, isRight);
+    if (st.id === "glas") return askTap(Y.wasser, st.skill, fresh, isRight);
     return ordnen(st, fresh);
   }
 
