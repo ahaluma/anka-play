@@ -28,7 +28,10 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the pond: `teich.js` the screen, `world.js` the simulated frogs, `questions.js` the question catalogue,
     `owl.js` which question comes next, `runs.js`;
   - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world and plan; the burrow: `bau.js`, `hasen.js`;
-    both use the shared frame `scene.js`.
+    both use the shared frame `scene.js`;
+  - the meadow (with the sky folded in): `wiese.js` the screen, `wiese-welt.js` its world, question catalogue
+    and run (every question right after the event that makes its state);
+  - the other newer places: `<place>.js` the screen, `tal.js` their plans.
 - `public/memory/`: the memory world, its own door on Home: three tables in a ring (numbers and dots, shapes,
   sums and their results from plus up to divided). `deck.js` the boards and levels, `memory.js` the screen.
 - `public/datenschutz/`: the privacy policy.

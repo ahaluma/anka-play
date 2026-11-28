@@ -29,9 +29,6 @@ const MINI = {
   waldrand: `<path d="M8 30 16 4 24 30Z" class="m-fir"/><path d="M36 30 44 6 52 30Z" class="m-fir"/>
     <path d="M4 37a5 5 0 0 1 10 0Z" class="m-apple"/><ellipse cx="22" cy="35" rx="4" ry="2.5" class="m-pad"/>
     <path d="M30 37a5 5 0 0 1 10 0Z" class="m-apple"/><ellipse cx="48" cy="35" rx="4" ry="2.5" class="m-pad"/>`,
-  // Sky with a sun and three birds flying in a row.
-  himmel: `<rect x="0" y="0" width="60" height="40" rx="6" class="m-sky"/><circle cx="48" cy="11" r="6" class="m-sun"/>
-    <path d="M8 26q4-4 8 0q4-4 8 0M22 18q4-4 8 0q4-4 8 0M36 28q4-4 8 0q4-4 8 0" class="m-flight"/>`,
   // Three nests on a branch, blue, yellow and red eggs.
   nester: `<path d="M2 18h56" class="m-branch"/>
     <path d="M4 26a8 6 0 0 0 16 0Z" class="m-nest"/><ellipse cx="12" cy="24" rx="3" ry="4" class="m-blue"/>

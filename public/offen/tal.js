@@ -1,13 +1,14 @@
-// What the owl plans at the seven newer places of the open Tal (Wiese, Waldrand, Himmel, Nester, Pfütze, Hügel,
-// Bach). Pure, no screen: each place's screen (wiese.js, waldrand.js, …) draws the plan, tools/check-offen.mjs
+// What the owl plans at the newer places of the open Tal (Waldrand, Nester, Pfütze, Hügel, Bach; the meadow,
+// with the sky folded into it, is its own simulated world in wiese-welt.js). Pure, no screen: each place's screen (wiese.js, waldrand.js, …) draws the plan, tools/check-offen.mjs
 // plays it in Node.
 //
 // Every place follows the same beat as the pond: something happens, the child acts freely (nothing to get wrong:
-// lay the stepping stones, let the row grow, call the birds …), then a sequence of MIN_Q to MAX_Q questions. Only
+// let the row grow, wash stones ashore …), then a sequence of MIN_Q to MAX_Q questions. Only
 // the questions count, each for one skill. Which skill a question practises is drawn by the skills' stands
 // (skills.js HOW_OFTEN): what is practised comes often, what is sicher rarely, never not at all.
 
 import { isOpen, often } from "./skills.js";
+import { SKILLS as WIESE_SKILLS } from "./wiese-welt.js";
 
 export const MIN_Q = 3;
 export const MAX_Q = 5;
@@ -37,36 +38,13 @@ export function draw(rec, ids, rnd, now) {
 
 /** The skills of each place, in the order the parents' table shows them. */
 export const SKILLS_AT = {
-  wiese: ["zaehlen5", "zaehlen10", "reihe10", "zaehlen20"],
+  wiese: WIESE_SKILLS,
   waldrand: ["muster2", "muster3"],
-  himmel: ["erster", "vorher"],
   nester: ["sortieren", "regel"],
   pfuetze: ["vergleichen", "bildmerken"],
   huegel: ["lage1", "lage2"],
   bach: ["formen", "formen2", "laenger", "schwerer", "ordnen3"],
 };
-
-// ---- Wiese: the number line and counting beyond ten -------------------------------------------------------
-// The child lays a path of number stones (any tap lays the next one). Then a butterfly sits on a stone and hides
-// its number: "Welche Zahl kommt nach sechs?" Or butterflies land on the meadow: "Wie viele Schmetterlinge?",
-// from 11 to 20 once counting to 10 was sicher.
-//   returns { top, steps: [{ ask: "nach" | "vor", at, answer, skill } | { ask: "falter", n, skill }] }
-export function wiese(rec, rnd = Math.random, now = Date.now()) {
-  const top = wasSure(rec, "zaehlen10") ? 10 : 5;
-  const steps = [];
-  const want = length(rnd);
-  while (steps.length < want) {
-    const count = isOpen(rec, "zaehlen10", now) && rnd() < 0.5 ? "zaehlen10" : "zaehlen5";
-    const skill = draw(rec, ["reihe10", "zaehlen20", count], rnd, now) ?? "zaehlen5";
-    if (skill === "reihe10") {
-      const back = wasSure(rec, "reihe10") ? rnd() < 0.5 : rnd() < 0.25;
-      const at = back ? between(rnd, 2, top) : between(rnd, 1, top - 1);
-      steps.push({ ask: back ? "vor" : "nach", at, answer: back ? at - 1 : at + 1, skill });
-    } else if (skill === "zaehlen20") steps.push({ ask: "falter", n: between(rnd, 11, 20), skill });
-    else steps.push({ ask: "falter", n: skill === "zaehlen10" ? between(rnd, 6, 10) : between(rnd, 1, 5), skill });
-  }
-  return { top, steps };
-}
 
 // ---- Waldrand: patterns ---------------------------------------------------------------------------------
 // A row of mushrooms, leaves, berries and cones grows by itself as the child taps (pale buds show how many still
@@ -95,37 +73,6 @@ export function waldrand(rec, rnd = Math.random, now = Date.now()) {
 }
 /** What grows at position i of a row made of `unit`. */
 export const nth = (unit, i) => unit.at(i % unit.length);
-
-// ---- Himmel: first and then -----------------------------------------------------------------------------
-// Birds sit on a branch; the child taps them and each flies up into the sky, in the order tapped. "Wer fliegt als
-// Erster?" Then, once that is sicher, a little story in the sky: "Was war vorher?" "Was kommt danach?"
-//   returns { birds, steps: [{ ask: "rang", rank, skill } | { ask: "geschichte", story, at, dir, skill }] }
-export const STORIES = { regen: ["wolke", "regen", "regenbogen"], ei: ["ei", "riss", "kueken"], blume: ["samen", "keim", "bluete"] };
-export function himmel(rec, rnd = Math.random, now = Date.now()) {
-  const birds = wasSure(rec, "erster") ? 4 : 3;
-  const steps = [];
-  const want = length(rnd);
-  const used = new Set();
-  while (steps.length < want) {
-    const skill = draw(rec, ["erster", "vorher"], rnd, now) ?? "erster";
-    if (skill === "vorher") {
-      const story = pick(rnd, Object.keys(STORIES));
-      const dir = rnd() < 0.5 ? "vorher" : "danach";
-      steps.push({ ask: "geschichte", story, dir, at: dir === "vorher" ? between(rnd, 1, 2) : between(rnd, 0, 1), skill });
-    } else {
-      // first, second, … last: each place once per event, while there are places left
-      const free = [...Array(birds).keys()].filter((r) => !used.has(r));
-      if (!free.length) {
-        steps.push({ ask: "rang", rank: between(rnd, 0, birds - 1), skill });
-        continue;
-      }
-      const rank = !used.has(0) && rnd() < 0.5 ? 0 : pick(rnd, free);
-      used.add(rank);
-      steps.push({ ask: "rang", rank, skill });
-    }
-  }
-  return { birds, steps };
-}
 
 // ---- Nester: sorting ------------------------------------------------------------------------------------
 // The child taps the sky and birds land on the branch. Each nest has a sign (a blue egg, a big or a small one):
