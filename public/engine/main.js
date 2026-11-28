@@ -15,6 +15,7 @@ const screens = {
   waldrand: () => import("../offen/waldrand.js"),
   huette: () => import("../offen/huette.js"),
   huegel: () => import("../offen/huegel.js"),
+  werkstatt: () => import("../offen/werkstatt.js"),
   garten: () => import("../offen/garten.js"),
   bach: () => import("../offen/bach.js"),
   spielplatz: () => import("../offen/spielplatz.js"),

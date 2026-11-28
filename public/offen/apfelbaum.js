@@ -19,7 +19,7 @@ export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.apfel;
   const S = setup(root, { place: "apfelbaum", X, title: Y.title, skills: ["legen", "zaehlen5", "zaehlen10", "teilen", "rest"] });
-  const { rec, count, scene, askNumber, done, onward, countAlong } = S;
+  const { rec, count, scene, askNumber, askStimmt, done, onward, countAlong } = S;
 
   const world = A.create();
   const send = (e) => world.send(e);
@@ -151,7 +151,8 @@ export async function render(root) {
     // then about every third round (apfel.js plan).
     if (p.askFirst) {
       crown.classList.add("asked");
-      if (!(await askNumber(Y.first, A.countSkill(p.n), p.n))) await countAlong([...crown.children]);
+      const ok = p.sagt === null ? await askNumber(Y.first, A.countSkill(p.n), p.n) : await askStimmt(Y.sagt(p.sagt, w(p.sagt)), A.countSkill(p.n), p.sagt === p.n);
+      if (!ok || (p.sagt !== null && p.sagt !== p.n)) await countAlong([...crown.children]);
       crown.classList.remove("asked");
       treeSign.textContent = num(p.n);
       treeSign.classList.add("known");

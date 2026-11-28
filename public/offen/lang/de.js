@@ -44,6 +44,8 @@ export default {
   same: "Sitzen auf beiden gleich viele?",
   yes: "Ja",
   no: "Nein",
+  // Eine Prüffrage: Die Eule sagt etwas, das Kind prüft es am Bild.
+  eule: (claim) => `Die Eule sagt: ${claim} Stimmt das?`,
   point: (word) => `Wo sind ${word}? Zeig!`,
 
   share: "Mach es auf beiden Seerosen gleich!",
@@ -57,7 +59,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
-    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz",
+    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz", werkstatt: "Werkstatt",
   },
   portals: "Wege zu anderen Orten",
 
@@ -69,6 +71,7 @@ export default {
     grow: "Tipp auf den Baum, bis alle Äpfel rot sind!",
     pick: (k, w) => (k === 1 ? "Pflück einen Apfel!" : `Pflück ${w} Äpfel!`),
     first: "Wie viele Äpfel hängen auf dem Baum?",
+    sagt: (n, w) => (n === 1 ? "Am Baum hängt ein Apfel." : `Am Baum hängen ${w} Äpfel.`),
     left: "Wie viele hängen noch am Baum?",
     inBasket: "Wie viele Äpfel sind im Korb?",
     basketNow: "Wie viele sind jetzt im Korb?",
@@ -130,6 +133,11 @@ export default {
     passt: "Was passt in diesem Nest nicht?",
     things: { pilz: "Pilz", blatt: "Blatt", beere: "Beere", zapfen: "Zapfen" },
     nestName: (d) => `Nest für ${{ pilz: "Pilze", blatt: "Blätter", beere: "Beeren", zapfen: "Zapfen" }[d]}`,
+    hoer: "Hör gut zu! Die Eule klatscht und stampft.",
+    jetzt: "Was kommt jetzt? Klatschen oder stampfen?",
+    nachHoer: "Hör gut zu! Dann mach es nach.",
+    nach: "Jetzt du! Klatsch und stampf wie die Eule.",
+    klaenge: { klatsch: "klatschen", stampf: "stampfen" },
   },
 
   huegel: {
@@ -180,6 +188,23 @@ export default {
     basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
   },
 
+  werkstatt: {
+    title: "Werkstatt",
+    kisteLabel: "Kiste",
+    feld: "Feld",
+    bildLabel: "Bild",
+    // Die Anweisung kommt bei jeder Runde einmal (28.11.).
+    kiste: "Tipp auf die Kiste!",
+    namen: { kugel: "Tipp auf die Kugel!", wuerfel: "Tipp auf den Würfel!", rolle: "Tipp auf die Rolle!" },
+    dinge: { kugel: "Kugel", wuerfel: "Würfel", rolle: "Rolle" },
+    kippen: "Gleich kippt die Maus das Brett. Was bleibt liegen?",
+    malt: "Die Maus malt ein Muster.",
+    nach: "Mal das gleiche Muster! Dann tipp auf den Haken.",
+    gleich: "Welches Bild ist genau gleich wie das Muster?",
+    falter: "Die Maus malt einen halben Schmetterling.",
+    haelfte: "Mal die andere Hälfte! Dann tipp auf den Haken.",
+  },
+
   spielplatz: {
     title: "Spielplatz",
     wuerfelLabel: "Würfel",
@@ -188,6 +213,7 @@ export default {
     schnell: "Tipp auf den Würfel und schau schnell hin!",
     punkte: "Wie viele Punkte hat der Würfel?",
     punkteZu: "Wie viele Punkte hatte der Würfel?",
+    sagt: (n) => (n === "1" ? "Der Würfel hat einen Punkt." : `Der Würfel hat ${n} Punkte.`),
     fingerAn: "Die Eule zeigt dir Finger. Schau schnell hin!",
     finger: "Wie viele Finger waren es?",
     schaetzen: (a, b) => `Sind im Bällebad eher ${a} oder eher ${b} Bälle?`,
@@ -205,6 +231,7 @@ export default {
     neu: (tag) => `Ein neuer Tag. Heute ist ${tag}.`,
     weiter: "Jetzt wandert die Sonne weiter.",
     jetzt: "Ist es jetzt Morgen, Mittag, Abend oder Nacht?",
+    sagt: { morgen: "Jetzt ist Morgen.", mittag: "Jetzt ist Mittag.", abend: "Jetzt ist Abend.", nacht: "Jetzt ist Nacht." },
     danach: "Was macht der Hase als Nächstes?",
     heute: (tag) => `Heute ist ${tag}.`,
     gestern: "Tipp auf gestern!",
@@ -215,6 +242,16 @@ export default {
     zeiten: { morgen: "Morgen", mittag: "Mittag", abend: "Abend", nacht: "Nacht" },
     tun: { fruehstueck: "frühstücken", spielen: "spielen", baden: "baden", schlafen: "schlafen" },
     wetterName: { sonne: "Sonne", wolke: "Wolken", regen: "Regen" },
+    uhrLabel: "Uhr",
+    uhr: "Schau auf die Uhr! Wie spät ist es?",
+    stunde: (h) => `${h} Uhr`,
+    um: {
+      fruehstueck: (h) => `Um ${h} Uhr frühstückt der Hase.`,
+      spielen: (h) => `Um ${h} Uhr spielt der Hase.`,
+      baden: (h) => `Um ${h} Uhr badet der Hase.`,
+      schlafen: (h) => `Um ${h} Uhr schläft der Hase.`,
+    },
+    welcheUhr: (h) => `Welche Uhr zeigt ${h} Uhr?`,
   },
 
   bach: {
@@ -270,6 +307,7 @@ export default {
       weiter: "auf dem Zahlenweg weiter und zurück",
       muster2: "Muster mit zwei Dingen fortsetzen",
       muster3: "Muster mit drei Dingen fortsetzen",
+      rhythmus: "Klatsch-Rhythmen hören und fortsetzen",
       erster: "Erster, Zweiter, Letzter",
       vorher: "vorher und nachher",
       sortieren: "ins Nest mit dem passenden Schild sortieren",
@@ -286,12 +324,17 @@ export default {
       wasser: "mehr Wasser im Glas",
       schwerer: "schwerer",
       ordnen3: "drei Dinge der Größe nach ordnen",
+      koerper: "Kugel, Würfel, Rolle: was rollt",
+      genau: "genau gleiche Bilder finden",
+      nachmalen: "ein Muster nachmalen",
+      symmetrie: "die andere Hälfte malen (Symmetrie)",
       wuerfelbild: "Würfelbilder auf einen Blick",
       fingerbild: "Fingerbilder auf einen Blick",
       schaetzen: "schätzen: eher wenige oder viele",
       gruppen: "gleich viele in jedem Eimer",
       tageszeit: "Morgen, Mittag, Abend, Nacht",
       ablauf: "was im Tag als Nächstes kommt",
+      uhr: "die Uhr lesen: volle Stunden",
       gestern: "gestern, heute, morgen",
       woche: "die Wochentage",
       pfeil: "einem Pfeil folgen: oben, unten, links, rechts",

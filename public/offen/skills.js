@@ -42,6 +42,7 @@ export const SKILLS = [
   { id: "weiter", strand: "zahlen", after: ["reihe10"], places: ["wiese"] },
   { id: "muster2", strand: "ordnen", after: [], places: ["waldrand"] },
   { id: "muster3", strand: "ordnen", after: ["muster2"], places: ["waldrand"] },
+  { id: "rhythmus", strand: "ordnen", after: ["muster2"], places: ["waldrand"] },
   { id: "erster", strand: "ordnen", after: [], places: ["wiese"] },
   { id: "vorher", strand: "ordnen", after: ["erster"], places: ["wiese"] },
   { id: "sortieren", strand: "ordnen", after: [], places: ["waldrand"] },
@@ -62,8 +63,14 @@ export const SKILLS = [
   // hare's day and yesterday and tomorrow on the week row once that is sicher; the names of the days after that.
   { id: "tageszeit", strand: "zeit", after: [], places: ["hasenhaus"] },
   { id: "ablauf", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
+  { id: "uhr", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
   { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
   { id: "woche", strand: "zeit", after: ["gestern"], places: ["hasenhaus"] },
+  // The workshop (werkstatt-welt.js): solids; the same picture; copying a pattern; the other half of a butterfly.
+  { id: "koerper", strand: "raum", after: [], places: ["werkstatt"] },
+  { id: "genau", strand: "raum", after: [], places: ["werkstatt"] },
+  { id: "nachmalen", strand: "raum", after: ["genau"], places: ["werkstatt"] },
+  { id: "symmetrie", strand: "raum", after: ["nachmalen"], places: ["werkstatt"] },
   // The playground (spielplatz-welt.js): amounts at a glance. Dice patterns first; fingers beside it; estimating
   // and equal buckets once the dice are sicher.
   { id: "wuerfelbild", strand: "zahlen", after: [], places: ["spielplatz"] },

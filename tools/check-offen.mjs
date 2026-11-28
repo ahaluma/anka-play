@@ -34,6 +34,7 @@ import * as Huegel from "../public/offen/huegel-welt.js";
 import * as Bach from "../public/offen/bach-welt.js";
 import * as Haus from "../public/offen/hasenhaus-welt.js";
 import * as Spiel from "../public/offen/spielplatz-welt.js";
+import * as Werk from "../public/offen/werkstatt-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
 
@@ -361,7 +362,8 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Haus.SKILLS.every((k) => Tal.SKILLS_AT.hasenhaus.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("hasenhaus")) && T.parents.skills[k]), "hasenhaus: its skills are not all listed in skills.js and the texts");
-  for (const k of ["sonne", "weiter", "jetzt", "danach", "gestern", "morgen", "wetter"]) check(T.hasenhaus[k], `hasenhaus: no text ${k}`);
+  for (const k of ["sonne", "weiter", "jetzt", "danach", "gestern", "morgen", "wetter", "uhr", "stunde", "welcheUhr"]) check(T.hasenhaus[k], `hasenhaus: no text ${k}`);
+  for (const t of Object.values(Haus.TUN)) check(T.hasenhaus.um[t], `hasenhaus: no clock sentence for ${t}`);
   for (const d of Haus.TAGE) check(T.hasenhaus.tage[d], `hasenhaus: no name for ${d}`);
   for (const z of Haus.ZEITEN) check(T.hasenhaus.zeiten[z] && T.hasenhaus.tun[Haus.TUN[z]], `hasenhaus: no words for ${z}`);
   for (const w of Haus.WETTER) check(T.hasenhaus.wetterName[w], `hasenhaus: no word for ${w}`);
@@ -378,13 +380,18 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       const s = world.state;
       check(Haus.byId[st.id].answer(s, st.p) === st.answer, `hasenhaus: ${st.id} answer not read from the world`);
       if (st.id === "jetzt") check(st.answer === Haus.ZEITEN[s.zeit], "hasenhaus: the time of day");
+      if (st.id === "jetztSagt") check((st.answer === "ja") === (st.p.sagt === Haus.ZEITEN[s.zeit]) && T.hasenhaus.sagt[st.p.sagt], "hasenhaus: the owl's claim");
       if (st.id === "danach") check(st.answer === Haus.TUN[Haus.ZEITEN[s.zeit + 1]], "hasenhaus: what the hare does next");
       if (st.id === "gestern") check(s.zeit === 3 && st.answer >= 0 && st.answer <= 6 && Math.abs(st.answer - s.tag) === 1, "hasenhaus: yesterday or tomorrow in this week");
       if (st.id === "wetter") check(s.wetter[s.tag - 1] === st.answer && st.answer !== s.wetter[s.tag], "hasenhaus: yesterday's weather");
       if (st.id === "wochentag") check(st.answer !== s.tag, "hasenhaus: a day but today");
+      if (st.id === "uhr") check(st.answer === s.stunde && Haus.STUNDEN[Haus.ZEITEN[s.zeit]].includes(s.stunde), "hasenhaus: the clock does not fit the time of day");
+      if (st.form === "zahl" || st.form === "uhren") check(st.p.wahl.length === 3 && new Set(st.p.wahl).size === 3 && st.p.wahl.includes(st.answer), "hasenhaus: three hours to pick, the right one among them");
       S.answer(rec, st.skill, right(st), now);
       for (const e of st.after) check(world.send(e), `hasenhaus: the world refused ${e.type} after ${st.id}`);
+      if (st.id === "uhrbild") check(world.state.stunde === st.answer, "hasenhaus: the clock does not show the hour asked for");
     }
+    check(Haus.STUNDEN[Haus.ZEITEN[world.state.zeit]].includes(world.state.stunde), "hasenhaus: the clock at night");
     check(world.state.zeit === 3, "hasenhaus: the day does not end at night");
     return p;
   };
@@ -421,13 +428,14 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const round = (rec, world, right) => {
     check(world.send({ type: "wuerfeln", augen: Spiel.augen(rec, rnd) }), "spielplatz: the child cannot roll");
     const p = Spiel.plan(rec, world.state, rnd, now);
-    check(p.steps.length >= 1 && p.steps.length <= 3 && p.steps[0].id === "wuerfel", `spielplatz: ${p.steps.map((s) => s.id)} in a round`);
+    check(p.steps.length >= 1 && p.steps.length <= 3 && ["wuerfel", "wuerfelSagt"].includes(p.steps[0].id), `spielplatz: ${p.steps.map((s) => s.id)} in a round`);
     for (const st of p.steps) {
       check(S.isOpen(rec, st.skill, now), `spielplatz: ${st.skill} asked before it was open`);
       for (const e of st.events) check(world.send(e), `spielplatz: the world refused ${e.type}`);
       const s = world.state;
       check(Spiel.byId[st.id].answer(s, st.p) === st.answer, `spielplatz: ${st.id} answer not read from the world`);
       if (st.id === "wuerfel") check(s.wurf.zu === st.p.zu && st.answer >= 1 && st.answer <= 6, "spielplatz: the die");
+      if (st.id === "wuerfelSagt") check(!s.wurf.zu && (st.answer === "ja") === (st.p.sagt === s.wurf.augen) && Math.abs(st.p.sagt - s.wurf.augen) <= 1, "spielplatz: the owl's claim about the die");
       if (st.id === "finger") check(s.finger.zu && st.answer === s.finger.n, "spielplatz: the fingers are hidden when asked");
       if (st.id === "schaetzen") check(st.p.zahlen.includes(st.answer) && Math.max(st.answer / s.baelle, s.baelle / st.answer) <= 1.5, `spielplatz: ${st.answer} is not near ${s.baelle}`);
       if (st.id === "eimer") check(s.eimer.tuch !== null && st.answer === s.eimer.je, "spielplatz: the cloth over a bucket");
@@ -455,15 +463,69 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   for (const k of Spiel.SKILLS) check(rec.skills[k]?.wasSure, `spielplatz: ${k} never became sicher`);
 }
 
+// ---- The workshop (werkstatt-welt.js): the box opens, every question right after the event that makes its
+// state, the answer read from the world; what the child paints is put right by the mouse.
+{
+  const rnd = seeded(31);
+  const now = Date.now();
+  const { default: T } = await import("../public/offen/lang/de.js");
+  check(Werk.SKILLS.every((k) => Tal.SKILLS_AT.werkstatt.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("werkstatt")) && T.parents.skills[k]), "werkstatt: its skills are not all listed in skills.js and the texts");
+  for (const k of ["kiste", "kippen", "malt", "nach", "gleich", "falter", "haelfte"]) check(T.werkstatt[k], `werkstatt: no text ${k}`);
+  for (const d of Werk.DINGE) check(T.werkstatt.namen[d] && T.werkstatt.dinge[d], `werkstatt: no words for ${d}`);
+  const w0 = Werk.create();
+  check(w0.send({ type: "auspacken", dinge: ["kugel", "wuerfel"] }) && w0.send({ type: "kippen" }) && w0.state.bank.join() === "wuerfel" && !w0.send({ type: "kippen" }), "werkstatt: the ball rolls, the cube stays");
+  check(!w0.send({ type: "falter", cols: 4, rows: 3, felder: "100000000000" }), "werkstatt: a butterfly is symmetric");
+  const round = (rec, right) => {
+    const world = Werk.create();
+    check(world.send({ type: "auspacken", dinge: Werk.kiste(rec, rnd) }), "werkstatt: the box cannot open");
+    const p = Werk.plan(rec, world.state, rnd, now);
+    check(p.steps.length >= 1 && p.steps.length <= 3, `werkstatt: ${p.steps.map((s) => s.id)} in a round`);
+    for (const st of p.steps) {
+      check(S.isOpen(rec, st.skill, now), `werkstatt: ${st.skill} asked before it was open`);
+      for (const e of st.events) check(world.send(e), `werkstatt: the world refused ${e.type}`);
+      const s = world.state;
+      check(Werk.byId[st.id].answer(s, st.p) === st.answer, `werkstatt: ${st.id} answer not read from the world`);
+      if (st.id === "kippen") check(!Werk.ROLLT[st.answer] && s.bank.filter((d) => !Werk.ROLLT[d]).length === 1, "werkstatt: one thing stays");
+      if (st.id === "name") check(s.bank.includes(st.answer), "werkstatt: the solid is on the bench");
+      if (st.id === "bild") check(st.p.bilder.filter((b) => b === st.answer).length === 1 && st.p.bilder.length === 3 && new Set(st.p.bilder).size === 3, "werkstatt: one picture exactly the same");
+      if (st.id === "falter") check(st.answer.includes("1") && s.falter.rechts === "0".repeat(st.answer.length), "werkstatt: the right half to paint");
+      // The child paints: right, or one cell off.
+      const ok = right(st);
+      const target = ok ? st.answer : (st.answer[0] === "1" ? "0" : "1") + st.answer.slice(1);
+      if (st.id === "nachmalen") for (let i = 0; i < target.length; i++) if (target[i] === "1") world.send({ type: "setzen", i });
+      if (st.id === "nachmalen") check((world.state.kopie === st.answer) === ok, "werkstatt: the copy");
+      S.answer(rec, st.skill, ok, now);
+      for (const e of st.after) check(world.send(e), `werkstatt: the world refused ${e.type} after ${st.id}`);
+      if (st.id === "nachmalen") check(world.state.kopie === world.state.vorlage.felder, "werkstatt: the mouse puts the copy right");
+      if (st.id === "falter") check(world.state.falter.rechts === Werk.gespiegelt(world.state.falter), "werkstatt: the mouse puts the butterfly right");
+    }
+    for (const e of p.end) check(world.send(e), "werkstatt: the evening cannot come");
+    return p;
+  };
+  for (let e = 0; e < 100; e++) {
+    const p = round(S.valid(null), () => true);
+    check(p.steps.length === 1 && p.steps[0].id === "name", `werkstatt: a new child gets ${p.steps.map((s) => s.id)}`);
+  }
+  const rec = S.valid(null);
+  const sureAt = {};
+  for (let r = 0; r < 600; r++) {
+    round(rec, () => rnd() < 0.95);
+    for (const k of Werk.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = r + 1;
+  }
+  console.log("The workshop, a good child, sicher after round: " + Werk.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Werk.SKILLS) check(rec.skills[k]?.wasSure, `werkstatt: ${k} never became sicher`);
+}
+
 // ---- The edge of the wood with the nests (waldrand-welt.js): a simulated world, every question right after the
 // event that makes its state, the answer read from the world.
 {
   const rnd = seeded(13);
   const { default: T } = await import("../public/offen/lang/de.js");
   const now = Date.now();
-  for (const q of Wald.QUESTIONS) check(["ding", "nest", "drin"].includes(q.form), `waldrand: ${q.id} has no form`);
+  for (const q of Wald.QUESTIONS) check(["ding", "nest", "drin", "klang", "nach"].includes(q.form), `waldrand: ${q.id} has no form`);
   check(Wald.SKILLS.every((k) => Tal.SKILLS_AT.waldrand.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("waldrand")) && T.parents.skills[k]), "waldrand: its skills are not all listed in skills.js and the texts");
-  for (const k of ["korb", "next", "dann", "luecke", "wind", "vogel", "kuckuck", "passt"]) check(T.waldrand[k], `waldrand: no text ${k}`);
+  for (const k of ["korb", "next", "dann", "luecke", "wind", "vogel", "kuckuck", "passt", "hoer", "jetzt", "nachHoer", "nach"]) check(T.waldrand[k], `waldrand: no text ${k}`);
+  for (const d of Wald.KLAENGE) check(T.waldrand.klaenge[d], `waldrand: no word for ${d}`);
   const w0 = Wald.create();
   check(!w0.send({ type: "abholen" }), "waldrand: no garland, no bird");
   check(w0.send({ type: "anfangen", muster: ["pilz", "blatt"] }) && w0.send({ type: "haengen", ding: "pilz" }) && w0.send({ type: "nest", zeichen: "pilz" }) && !w0.send({ type: "nest", zeichen: "pilz" }), "waldrand: one nest per kind");
@@ -487,12 +549,15 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
         const n = s.nester[st.p.nest];
         check(!n.schild && n.drin.filter((d) => d !== n.zeichen).length === 1 && n.drin[st.answer] !== n.zeichen && n.drin.length >= 3, "waldrand: the cuckoo's thing is not the only odd one");
       }
+      if (st.id === "takt") check(s.takt.schlaege.length >= 2 * s.takt.muster.length && s.takt.schlaege.every((d, i) => d === Wald.nth(s.takt.muster, i)) && st.answer === Wald.nth(s.takt.muster, s.takt.schlaege.length), "waldrand: the rhythm is not heard twice before the question");
+      if (st.id === "nachmachen") check(s.takt.schlaege.length === 4 && new Set(s.takt.schlaege).size === 2, "waldrand: four beats of both sounds to clap back");
       S.answer(rec, st.skill, right(st), now);
       asked[st.skill] = (asked[st.skill] ?? 0) + 1;
       for (const e of st.after) check(world.send(e), `waldrand: the world refused ${e.type} after ${st.id}`);
     }
     for (const e of p.end) check(world.send(e), "waldrand: the round cannot end");
     check(world.state.nester.every((n) => n.drin.length <= Wald.VOLL), "waldrand: a nest overflows");
+    check(world.state.takt === null, "waldrand: the rhythm goes on after the round");
     return p;
   };
   for (let e = 0; e < 100; e++) {

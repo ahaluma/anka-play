@@ -36,6 +36,10 @@ const MINI = {
     <circle cx="20" cy="10" r="5" class="m-sun"/><circle cx="46" cy="9" r="3.5" class="m-yellow"/>
     <path d="M18 38V30L30 22 42 30V38Z" class="m-wall"/><path d="M15 31 30 20 45 31" class="m-roof"/>
     <ellipse cx="48" cy="30" rx="1.6" ry="4.5" class="m-ear"/><ellipse cx="52" cy="30" rx="1.6" ry="4.5" class="m-ear"/><circle cx="50" cy="36" r="4" class="m-ear"/>`,
+  // The workshop: a ball, a cube and a roll on a bench, a little painted board above.
+  werkstatt: `<rect x="2" y="30" width="56" height="5" rx="2" class="m-trunk"/>
+    <circle cx="12" cy="23" r="7" class="m-apple"/><path d="M22 19h11v11H22Z" class="m-blue"/><rect x="37" y="20" width="16" height="10" rx="5" class="m-yellow"/>
+    <rect x="22" y="2" width="16" height="12" rx="1.5" class="m-card"/><rect x="24" y="4" width="4" height="4" class="m-dot"/><rect x="32" y="8" width="4" height="4" class="m-dot"/>`,
   // The playground: a die with five pips beside a ball pit.
   spielplatz: `<rect x="4" y="6" width="22" height="22" rx="4" class="m-card"/>
     <circle cx="10" cy="12" r="2.2" class="m-dot"/><circle cx="20" cy="12" r="2.2" class="m-dot"/><circle cx="15" cy="17" r="2.2" class="m-dot"/><circle cx="10" cy="22" r="2.2" class="m-dot"/><circle cx="20" cy="22" r="2.2" class="m-dot"/>

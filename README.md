@@ -31,15 +31,19 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the meadow (with the sky folded in): `wiese.js` the screen, `wiese-welt.js` its world, question catalogue
     and run (every question right after the event that makes its state);
   - the edge of the wood (with the nests folded in): `waldrand.js` the screen, `waldrand-welt.js` its world:
-    a garland the child hangs, birds that take it into the nests, the cuckoo;
+    a chain the child hangs, birds that take it into the nests, the cuckoo, the owl's clapping rhythms;
   - the hut (chance and data: marbles out of a glass, a column picture of them): `huette.js` the screen,
     `huette-welt.js` its world, question catalogue and loop;
   - the stream: `bach.js` the screen, `bach-welt.js` its world: stones the child washes ashore, built into a
     dam, a bridge of the longer stick, a fence of sticks in order, a seesaw that tips;
   - the hare's house (time): `hasenhaus.js` the screen, `hasenhaus-welt.js` its world: one round is one day,
-    the sun wanders from morning to night, the week row keeps each day's weather;
+    the sun wanders from morning to night, the clock beside the house shows the full hour, the week row keeps
+    each day's weather;
   - the playground (amounts at a glance): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child rolls, the owl shows fingers, the balls of every roll stay in the pit for estimating;
+  - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`
+    its world: solids come out of the box and roll off the tipped bench, the mouse paints patterns and half
+    butterflies the child copies or completes;
   - `tal.js` lists the skills of each newer place.
 - `public/memory/`: the memory world, its own door on Home: three tables in a ring (numbers and dots, shapes,
   sums and their results from plus up to divided). `deck.js` the boards and levels, `memory.js` the screen.
