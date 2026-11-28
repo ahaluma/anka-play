@@ -9,6 +9,7 @@
 const PAD = { rot: "roten", gruen: "grünen" }; // auf der roten Seerose
 const TO = { rot: "rote", gruen: "grüne" }; // auf die rote Seerose
 const OTHER = { rot: "gruen", gruen: "rot" };
+const KUGEL = { rot: "Rote", blau: "Blaue", gelb: "Gelbe" }; // eine rote Kugel
 const sitzen = (k, w) => (k === 1 ? "sitzt einer" : k === 0 ? "sitzt keiner" : `sitzen ${w}`);
 
 export default {
@@ -53,7 +54,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", bau: "Bau", wiese: "Wiese", waldrand: "Waldrand",
-    nester: "Nester", pfuetze: "Pfütze", huegel: "Hügel", garten: "Garten", bach: "Bach",
+    nester: "Nester", pfuetze: "Pfütze", huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach",
   },
   portals: "Wege zu anderen Orten",
 
@@ -172,6 +173,22 @@ export default {
     trifft: "Kommt der Maulwurf genau bei der Karotte raus?",
   },
 
+  // Die Hütte: ein Glas mit Murmeln. Kugeln rollen hinein (das zeigt das Bild), das Kind zieht eine nach der
+  // anderen, jede kommt in den Korb ihrer Farbe und stapelt sich dort zu einer Säule. Gesagt wird nur die Anweisung und die Frage;
+  // die gefragte Farbe zeigt zusätzlich eine Kugel mit Fragezeichen am Glas.
+  huette: {
+    title: "Hütte",
+    draw: "Zieh eine Kugel aus dem Glas!",
+    jar: "Glas",
+    board: "Körbe",
+    ball: (f) => `${KUGEL[f]} Kugel`,
+    kann: (f) => `Kann jetzt eine ${KUGEL[f].toLowerCase()} Kugel aus dem Glas kommen?`,
+    sicher: (f) => `Kommt jetzt sicher eine ${KUGEL[f].toLowerCase()} Kugel aus dem Glas?`,
+    eher: "Welche Farbe kommt eher aus dem Glas?",
+    meiste: "In welchem Korb liegen die meisten Kugeln?",
+    basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
+  },
+
   bach: {
     title: "Bach",
     wash: "Tipp ins Wasser! Dann bringt der Bach Steine.",
@@ -236,6 +253,10 @@ export default {
       ordnen3: "drei Dinge der Größe nach ordnen",
       pfeil: "einem Pfeil folgen: oben, unten, links, rechts",
       pfeilweg: "einen Weg aus Pfeilen lesen",
+      moeglich: "möglich oder unmöglich: Kann diese Farbe kommen?",
+      gewiss: "sicher oder nur möglich",
+      eher: "was eher kommt (wahrscheinlicher)",
+      saeulen: "ein Säulenbild lesen: wovon die meisten",
     },
     stands: { zu: "noch nicht dran", neu: "neu", uebt: "übt", sicher: "sicher", lange: "lange sicher", wackelt: "wackelt" },
   },

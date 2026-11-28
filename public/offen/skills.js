@@ -57,6 +57,12 @@ export const SKILLS = [
   // The garden (garten-welt.js): directions and ways. One arrow first; a way of several arrows once it is sicher.
   { id: "pfeil", strand: "wege", after: [], places: ["garten"] },
   { id: "pfeilweg", strand: "wege", after: ["pfeil"], places: ["garten"] },
+  // The hut (huette-welt.js): chance and data. What can come out of the glass first; what comes for sure, what
+  // comes more likely and reading the board's columns once that is sicher.
+  { id: "moeglich", strand: "daten", after: [], places: ["huette"] },
+  { id: "gewiss", strand: "daten", after: ["moeglich"], places: ["huette"] },
+  { id: "eher", strand: "daten", after: ["moeglich"], places: ["huette"] },
+  { id: "saeulen", strand: "daten", after: ["moeglich"], places: ["huette"] },
 ];
 /** The skills a place practises: the pond's are the ones without `places`. Counting, comparing and laying an
  *  amount come back everywhere, so a skill is the same skill at every place. */

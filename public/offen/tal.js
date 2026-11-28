@@ -10,6 +10,7 @@
 import { isOpen, often } from "./skills.js";
 import { SKILLS as WIESE_SKILLS } from "./wiese-welt.js";
 import { SKILLS as GARTEN_SKILLS } from "./garten-welt.js";
+import { SKILLS as HUETTE_SKILLS } from "./huette-welt.js";
 
 export const MIN_Q = 3;
 export const MAX_Q = 5;
@@ -41,6 +42,7 @@ export function draw(rec, ids, rnd, now) {
 export const SKILLS_AT = {
   wiese: WIESE_SKILLS,
   garten: GARTEN_SKILLS,
+  huette: HUETTE_SKILLS,
   waldrand: ["muster2", "muster3"],
   nester: ["sortieren", "regel"],
   pfuetze: ["vergleichen", "bildmerken"],
