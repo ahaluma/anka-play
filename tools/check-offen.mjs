@@ -30,6 +30,7 @@ import * as A from "../public/offen/apfel.js";
 import * as Tal from "../public/offen/tal.js";
 import * as Wiese from "../public/offen/wiese-welt.js";
 import * as Wald from "../public/offen/waldrand-welt.js";
+import * as Huegel from "../public/offen/huegel-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
 
@@ -283,7 +284,7 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
 {
   const rnd = seeded(7);
   const now = Date.now();
-  const PLAN = { pfuetze: Tal.pfuetze, huegel: Tal.huegel, bach: Tal.bach };
+  const PLAN = { bach: Tal.bach };
   const fresh = S.valid(null);
   for (const [place, plan] of Object.entries(PLAN))
     for (let e = 0; e < 100; e++) {
@@ -307,7 +308,7 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
       }
       for (const id of Tal.SKILLS_AT[place]) if (S.isSure(rec, id, now) && sureAt[id] === undefined) sureAt[id] = e + 1;
     }
-  const ids = Object.entries(Tal.SKILLS_AT).filter(([place]) => !["wiese", "garten", "huette", "waldrand"].includes(place)).flatMap(([, ids]) => ids);
+  const ids = Object.entries(Tal.SKILLS_AT).filter(([place]) => !["wiese", "garten", "huette", "waldrand", "huegel"].includes(place)).flatMap(([, ids]) => ids);
   console.log("The newer places, a good counter, sicher after event: " + ids.map((id) => `${id} ${sureAt[id] ?? "–"}`).join(", "));
   for (const id of ids) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
   for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Tal.SKILLS_AT[k.places[0]].includes(k.id), `${k.id} missing from its place's list`);
@@ -375,6 +376,58 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   }
   console.log("The edge of the wood, a good child, sicher after round: " + Wald.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", ") + `; nests ${world.state.nester.length}`);
   for (const k of Wald.SKILLS) check(rec.skills[k]?.wasSure, `waldrand: ${k} never became sicher`);
+}
+
+// ---- The hill with the puddle (huegel-welt.js): the child places the animals, every question right after the
+// event that makes its state, the answer read from the world.
+{
+  const rnd = seeded(17);
+  const now = Date.now();
+  const { default: T } = await import("../public/offen/lang/de.js");
+  check(Huegel.SKILLS.every((k) => Tal.SKILLS_AT.huegel.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("huegel")) && T.parents.skills[k]), "huegel: its skills are not all listed in skills.js and the texts");
+  for (const k of ["sit", "huepft", "wind", "schau", "spiegel", "weg"]) check(T.huegel[k], `huegel: no text ${k}`);
+  for (const p of Huegel.PLAETZE) check(T.huegel.at[p] && T.huegel.to[p], `huegel: no words for ${p}`);
+  const w0 = Huegel.create();
+  check(w0.send({ type: "ankommen", arten: ["hase", "maus"] }) && w0.send({ type: "setzen", art: "hase", platz: "auf" }) && !w0.send({ type: "setzen", art: "maus", platz: "auf" }), "huegel: one animal per place");
+  check(!w0.send({ type: "weglaufen", art: "hase" }), "huegel: running away only behind the cloud");
+  const round = (rec, right, asked = {}) => {
+    const world = Huegel.create();
+    const arten = Huegel.arten(rec, rnd);
+    check(world.send({ type: "ankommen", arten }), "huegel: the animals cannot come");
+    // The child places them somewhere.
+    for (const art of arten) check(world.send({ type: "setzen", art, platz: Huegel.shuffled(rnd, Huegel.frei(world.state))[0] }), "huegel: no free place");
+    const p = Huegel.plan(rec, world.state, rnd, now);
+    check(p.steps.length >= 1 && p.steps.length <= 5, `huegel: ${p.steps.length} questions in a round`);
+    for (const st of p.steps) {
+      check(S.isOpen(rec, st.skill, now), `huegel: ${st.skill} asked before it was open`);
+      for (const e of st.events) check(world.send(e), `huegel: the world refused ${e.type}`);
+      const s = world.state;
+      check(Huegel.byId[st.id].answer(s, st.p) === st.answer, `huegel: ${st.id} answer not read from the world`);
+      if (st.id === "wer") check(Huegel.auf(s, st.p.platz) === st.answer && Huegel.lageSkill(st.p.platz) === st.skill, "huegel: who sits there");
+      if (st.id === "setz") check(!Huegel.auf(s, st.answer), "huegel: the place to set onto is taken");
+      if (st.id === "spiegel") check(s.spiegel && s.spiegel.statt !== s.spiegel.art && Huegel.auf(s, st.answer) === s.spiegel.art, "huegel: the changed place in the mirror");
+      if (st.id === "weg") check(s.weg?.art === st.answer && !s.wolke && Huegel.sitzen(s).length >= 2, "huegel: who ran away");
+      S.answer(rec, st.skill, right(st), now);
+      asked[st.skill] = (asked[st.skill] ?? 0) + 1;
+      for (const e of st.after) check(world.send(e), `huegel: the world refused ${e.type} after ${st.id}`);
+      check(!world.state.spiegel && !world.state.wolke && !world.state.weg, `huegel: ${st.id} leaves the hill changed`);
+    }
+    for (const e of p.end) check(world.send(e), "huegel: the evening cannot come");
+    return { p, arten };
+  };
+  for (let e = 0; e < 100; e++) {
+    const fresh = S.valid(null);
+    const { p, arten } = round(fresh, () => true);
+    check(arten.length === 2 && p.steps.length <= 2 && p.steps[0].id === "wer" && p.steps[0].skill === "lage1", `huegel: a new child gets ${p.steps.map((s) => s.id)}`);
+  }
+  const rec = S.valid(null);
+  const sureAt = {};
+  for (let r = 0; r < 500; r++) {
+    round(rec, () => rnd() < 0.95);
+    for (const k of Huegel.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = r + 1;
+  }
+  console.log("The hill, a good child, sicher after round: " + Huegel.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Huegel.SKILLS) check(rec.skills[k]?.wasSure, `huegel: ${k} never became sicher`);
 }
 
 // ---- The meadow (wiese-welt.js): a simulated world with its own question catalogue and run.

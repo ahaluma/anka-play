@@ -26,15 +26,11 @@ const MINI = {
     <path d="M12 12q18 8 36 0" class="m-branch"/>
     <path d="M17 19a4 4 0 0 1 8 0Z" class="m-apple"/><ellipse cx="30" cy="18" rx="3.5" ry="2.2" class="m-pad"/><path d="M35 19a4 4 0 0 1 8 0Z" class="m-apple"/>
     <path d="M20 31a10 7 0 0 0 20 0Z" class="m-nest"/><ellipse cx="30" cy="30" rx="3" ry="3.6" class="m-blue"/>`,
-  // A puddle with a leaf on it and a flower mirrored in it.
-  pfuetze: `<ellipse cx="30" cy="27" rx="27" ry="11" class="m-water"/>
-    <path d="M18 4v12" class="m-stalk"/><circle cx="18" cy="5" r="4" class="m-yellow"/>
-    <path d="M18 22v8" class="m-stalk m-faint"/><circle cx="18" cy="32" r="3.5" class="m-yellow m-faint"/>
-    <path d="M36 28c-1-6 4-10 11-9c0 6-5 10-11 9Z" class="m-pad"/>`,
-  // A hill with a bench, a hare on it.
-  huegel: `<path d="M0 38Q30 6 60 38Z" class="m-grass"/>
-    <rect x="17" y="23" width="26" height="4" rx="1.5" class="m-trunk"/><rect x="19" y="27" width="3" height="7" class="m-trunk"/><rect x="38" y="27" width="3" height="7" class="m-trunk"/>
-    <ellipse cx="28" cy="12" rx="1.6" ry="4.5" class="m-ear"/><ellipse cx="32" cy="12" rx="1.6" ry="4.5" class="m-ear"/><circle cx="30" cy="19" r="4.5" class="m-ear"/>`,
+  // A hill with a bench, a hare on it, and the puddle below.
+  huegel: `<path d="M0 30Q30 0 60 30Z" class="m-grass"/>
+    <rect x="17" y="17" width="26" height="4" rx="1.5" class="m-trunk"/><rect x="19" y="21" width="3" height="7" class="m-trunk"/><rect x="38" y="21" width="3" height="7" class="m-trunk"/>
+    <ellipse cx="28" cy="6" rx="1.6" ry="4.5" class="m-ear"/><ellipse cx="32" cy="6" rx="1.6" ry="4.5" class="m-ear"/><circle cx="30" cy="13" r="4.5" class="m-ear"/>
+    <ellipse cx="30" cy="35" rx="22" ry="4.5" class="m-water"/>`,
   // A stream with stones of different shapes on the bank.
   bach: `<path d="M0 6Q30 16 60 6V18Q30 28 0 18Z" class="m-water"/>
     <circle cx="12" cy="31" r="5" class="m-stone"/><path d="M24 36 30 25 36 36Z" class="m-stone"/><rect x="42" y="27" width="10" height="10" rx="1" class="m-stone"/>`,

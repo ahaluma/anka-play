@@ -7,7 +7,7 @@
 //
 // VERSION and FILES are written by tools/check-offline.mjs --write (run it after changing any file).
 
-const VERSION = "9778a3669a63";
+const VERSION = "c6025998982a";
 const CACHE = `anka-${VERSION}`;
 
 const FILES = [
@@ -50,13 +50,13 @@ const FILES = [
   "/offen/figures.js",
   "/offen/garten-welt.js",
   "/offen/garten.js",
+  "/offen/huegel-welt.js",
   "/offen/huegel.js",
   "/offen/huette-welt.js",
   "/offen/huette.js",
   "/offen/lang/de.js",
   "/offen/offen.css",
   "/offen/owl.js",
-  "/offen/pfuetze.js",
   "/offen/places.js",
   "/offen/portals.js",
   "/offen/questions.js",
