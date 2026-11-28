@@ -33,6 +33,7 @@ import * as Wald from "../public/offen/waldrand-welt.js";
 import * as Huegel from "../public/offen/huegel-welt.js";
 import * as Bach from "../public/offen/bach-welt.js";
 import * as Haus from "../public/offen/hasenhaus-welt.js";
+import * as Spiel from "../public/offen/spielplatz-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
 
@@ -401,6 +402,57 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   }
   console.log("The hare's house, a good child, sicher after day: " + Haus.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Haus.SKILLS) check(rec.skills[k]?.wasSure, `hasenhaus: ${k} never became sicher`);
+}
+
+// ---- The playground (spielplatz-welt.js): the child rolls, every question right after the event that makes its
+// state, the answer read from the world; the balls of every roll stay in the pit for estimating.
+{
+  const rnd = seeded(29);
+  const now = Date.now();
+  const { default: T } = await import("../public/offen/lang/de.js");
+  check(Spiel.SKILLS.every((k) => Tal.SKILLS_AT.spielplatz.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("spielplatz")) && T.parents.skills[k]), "spielplatz: its skills are not all listed in skills.js and the texts");
+  for (const k of ["wuerfel", "schnell", "punkte", "punkteZu", "fingerAn", "finger", "schaetzen", "eher", "sind", "eimerAn", "eimer"]) check(T.spielplatz[k], `spielplatz: no text ${k}`);
+  for (let n = 4; n <= 40; n++) {
+    const z = Spiel.paar(n, rnd);
+    if (z) check(z.length === 2 && z[0] !== z[1] && Spiel.SCHAETZ.includes(z[0]) && Spiel.SCHAETZ.includes(z[1]), `spielplatz: the pair for ${n}`);
+  }
+  const w0 = Spiel.create();
+  check(!w0.send({ type: "rein" }) && w0.send({ type: "wuerfeln", augen: 3 }) && !w0.send({ type: "wuerfeln", augen: 2 }) && w0.send({ type: "rein" }) && w0.state.baelle === 3, "spielplatz: one die at a time, its balls into the pit");
+  const round = (rec, world, right) => {
+    check(world.send({ type: "wuerfeln", augen: Spiel.augen(rec, rnd) }), "spielplatz: the child cannot roll");
+    const p = Spiel.plan(rec, world.state, rnd, now);
+    check(p.steps.length >= 1 && p.steps.length <= 3 && p.steps[0].id === "wuerfel", `spielplatz: ${p.steps.map((s) => s.id)} in a round`);
+    for (const st of p.steps) {
+      check(S.isOpen(rec, st.skill, now), `spielplatz: ${st.skill} asked before it was open`);
+      for (const e of st.events) check(world.send(e), `spielplatz: the world refused ${e.type}`);
+      const s = world.state;
+      check(Spiel.byId[st.id].answer(s, st.p) === st.answer, `spielplatz: ${st.id} answer not read from the world`);
+      if (st.id === "wuerfel") check(s.wurf.zu === st.p.zu && st.answer >= 1 && st.answer <= 6, "spielplatz: the die");
+      if (st.id === "finger") check(s.finger.zu && st.answer === s.finger.n, "spielplatz: the fingers are hidden when asked");
+      if (st.id === "schaetzen") check(st.p.zahlen.includes(st.answer) && Math.max(st.answer / s.baelle, s.baelle / st.answer) <= 1.5, `spielplatz: ${st.answer} is not near ${s.baelle}`);
+      if (st.id === "eimer") check(s.eimer.tuch !== null && st.answer === s.eimer.je, "spielplatz: the cloth over a bucket");
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `spielplatz: the world refused ${e.type} after ${st.id}`);
+      check(!world.state.wurf && !world.state.finger && !world.state.eimer, `spielplatz: ${st.id} leaves something out`);
+    }
+    for (const e of p.end) check(world.send(e), "spielplatz: the evening cannot come");
+    check(world.state.baelle <= Spiel.VOLL + 16, "spielplatz: the pit overflows");
+    return p;
+  };
+  for (let e = 0; e < 100; e++) {
+    const fresh = S.valid(null);
+    const p = round(fresh, Spiel.create(), () => true);
+    check(p.steps.length === 1 && !p.steps[0].p.zu && p.steps[0].answer <= 3, `spielplatz: a new child gets ${p.steps.map((s) => s.id)}`);
+  }
+  const rec = S.valid(null);
+  const world = Spiel.create();
+  const sureAt = {};
+  for (let r = 0; r < 500; r++) {
+    round(rec, world, () => rnd() < 0.95);
+    for (const k of Spiel.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = r + 1;
+  }
+  console.log("The playground, a good child, sicher after round: " + Spiel.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Spiel.SKILLS) check(rec.skills[k]?.wasSure, `spielplatz: ${k} never became sicher`);
 }
 
 // ---- The edge of the wood with the nests (waldrand-welt.js): a simulated world, every question right after the

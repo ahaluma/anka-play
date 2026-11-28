@@ -3,7 +3,7 @@
 //   #/            Home: who plays, the language, the door to the pond (engine/ui/home.js)
 //   #/teich       the pond (offen/teich.js)
 //   #/apfelbaum   the apple tree (offen/apfelbaum.js)
-//   #/wiese, #/hasenhaus, #/waldrand, #/huette, #/huegel, #/garten, #/bach   the newer places (offen/<id>.js);
+//   #/wiese, #/hasenhaus, #/waldrand, #/huette, #/huegel, #/garten, #/bach, #/spielplatz   the newer places (offen/<id>.js);
 //                 #/himmel, the sky that became part of the meadow, leads to #/wiese; #/bau, the burrow that
 //                 became part of the pond, to #/teich; #/nester to #/waldrand;
 //                 #/pfuetze to #/huegel
@@ -11,7 +11,7 @@
 // Every place links to two others of its world (offen/places.js).
 
 /** The places of the open Tal, each its own screen (offen/places.js links them in a ring). */
-export const TAL = ["teich", "wiese", "hasenhaus", "apfelbaum", "waldrand", "huette", "huegel", "garten", "bach"];
+export const TAL = ["teich", "wiese", "hasenhaus", "apfelbaum", "waldrand", "huette", "huegel", "garten", "bach", "spielplatz"];
 
 export function parse(hash = location.hash) {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");

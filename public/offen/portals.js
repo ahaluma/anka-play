@@ -36,6 +36,11 @@ const MINI = {
     <circle cx="20" cy="10" r="5" class="m-sun"/><circle cx="46" cy="9" r="3.5" class="m-yellow"/>
     <path d="M18 38V30L30 22 42 30V38Z" class="m-wall"/><path d="M15 31 30 20 45 31" class="m-roof"/>
     <ellipse cx="48" cy="30" rx="1.6" ry="4.5" class="m-ear"/><ellipse cx="52" cy="30" rx="1.6" ry="4.5" class="m-ear"/><circle cx="50" cy="36" r="4" class="m-ear"/>`,
+  // The playground: a die with five pips beside a ball pit.
+  spielplatz: `<rect x="4" y="6" width="22" height="22" rx="4" class="m-card"/>
+    <circle cx="10" cy="12" r="2.2" class="m-dot"/><circle cx="20" cy="12" r="2.2" class="m-dot"/><circle cx="15" cy="17" r="2.2" class="m-dot"/><circle cx="10" cy="22" r="2.2" class="m-dot"/><circle cx="20" cy="22" r="2.2" class="m-dot"/>
+    <rect x="30" y="20" width="28" height="17" rx="4" class="m-bed"/>
+    <circle cx="36" cy="22" r="3.5" class="m-apple"/><circle cx="43" cy="21" r="3.5" class="m-yellow"/><circle cx="50" cy="22" r="3.5" class="m-blue"/><circle cx="39" cy="27" r="3.5" class="m-blue"/><circle cx="47" cy="27" r="3.5" class="m-apple"/>`,
   // A stream with stones of different shapes on the bank.
   bach: `<path d="M0 6Q30 16 60 6V18Q30 28 0 18Z" class="m-water"/>
     <circle cx="12" cy="31" r="5" class="m-stone"/><path d="M24 36 30 25 36 36Z" class="m-stone"/><rect x="42" y="27" width="10" height="10" rx="1" class="m-stone"/>`,

@@ -57,7 +57,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
-    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus",
+    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz",
   },
   portals: "Wege zu anderen Orten",
 
@@ -180,6 +180,23 @@ export default {
     basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
   },
 
+  spielplatz: {
+    title: "Spielplatz",
+    wuerfelLabel: "Würfel",
+    // Die Anweisung kommt bei jeder Runde einmal (28.11.).
+    wuerfel: "Tipp auf den Würfel!",
+    schnell: "Tipp auf den Würfel und schau schnell hin!",
+    punkte: "Wie viele Punkte hat der Würfel?",
+    punkteZu: "Wie viele Punkte hatte der Würfel?",
+    fingerAn: "Die Eule zeigt dir Finger. Schau schnell hin!",
+    finger: "Wie viele Finger waren es?",
+    schaetzen: (a, b) => `Sind im Bällebad eher ${a} oder eher ${b} Bälle?`,
+    eher: (n) => `eher ${n}`,
+    sind: (n) => `Es sind ${n} Bälle.`,
+    eimerAn: "Die Eule füllt die Eimer. In jeden kommen gleich viele.",
+    eimer: "Wie viele Bälle sind unter dem Tuch?",
+  },
+
   hasenhaus: {
     title: "Hasenhaus",
     sunLabel: "Sonne",
@@ -269,6 +286,10 @@ export default {
       wasser: "mehr Wasser im Glas",
       schwerer: "schwerer",
       ordnen3: "drei Dinge der Größe nach ordnen",
+      wuerfelbild: "Würfelbilder auf einen Blick",
+      fingerbild: "Fingerbilder auf einen Blick",
+      schaetzen: "schätzen: eher wenige oder viele",
+      gruppen: "gleich viele in jedem Eimer",
       tageszeit: "Morgen, Mittag, Abend, Nacht",
       ablauf: "was im Tag als Nächstes kommt",
       gestern: "gestern, heute, morgen",
