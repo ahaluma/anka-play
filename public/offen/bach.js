@@ -1,170 +1,224 @@
-// The stream of the open Tal (#/bach): shapes and sizes. The child taps the water and the stream washes stones
-// ashore, one per tap: nothing to get wrong. "Zeig mir das Dreieck!" Later shapes turned, big and small: "Wo ist
-// noch ein Dreieck?" Sticks, a pumpkin and pebbles come with the water: "Welcher Stock ist länger?" "Was ist
-// schwerer?" "Welcher Turm ist höher?" "Leg die Stöcke vom kurzen zum langen!" The plan comes from tal.js.
+// The stream of the open Tal (#/bach): shapes and sizes, built into something that stays. The world is simulated
+// in bach-welt.js; this screen only draws it and plays its events. A round: the child taps the water and the
+// stream washes stones ashore, one per tap (nothing to get wrong; "Tipp ins Wasser!" only once a visit). "Leg das
+// Dreieck in die Mauer!": the stone goes into the wall (the dam) in the water. "Jetzt bringt der Bach neue Steine." "Wo ist
+// noch ein Dreieck?" "Jetzt bringt der Bach zwei Stöcke." "Welcher Stock ist länger?": it is laid across the
+// water. Three sticks, laid from short to long, stand as a fence; two things go onto the seesaw and it tips. In
+// the evening the stream takes what lies loose; the dam, the bridge and the fence stay.
 
 import { textsIn } from "../engine/i18n.js";
 import { el, button, wait, shake } from "../engine/ui/parts.js";
 import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
-import * as P from "./tal.js";
+import * as Welt from "./bach-welt.js";
 import { figure } from "./figures.js";
 import { setup } from "./scene.js";
+import { isOpen } from "./skills.js";
+
+const FIG = { kuerbis: "kuerbis", stein: "stein", apfel: "apple", kiesel: "kiesel" };
 
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.bach;
-  const S = setup(root, { place: "bach", X, title: Y.title, skills: P.SKILLS_AT.bach });
-  const { rec, count, scene, below, askTap, cards, tapTimes, onward } = S;
+  const S = setup(root, { place: "bach", X, title: Y.title, skills: Welt.SKILLS });
+  const { rec, count, scene, askTap } = S;
 
+  // The water with the dam and the bridge; the bank with what lies loose (stones and things, sticks below); the
+  // yard with the fence and the seesaw.
   const water = el("div", "bach-water");
+  water.setAttribute("aria-label", Y.water);
+  const damm = el("div", "bach-damm");
+  const bruecke = el("span", "bach-bruecke");
+  water.append(bruecke, damm);
   const bank = el("div", "bach-bank");
-  scene.append(water, bank);
+  const pile = el("div", "bach-pile");
+  const sticks = el("div", "bach-sticks");
+  bank.append(pile, sticks);
+  const yard = el("div", "bach-yard");
+  const zaun = el("div", "bach-zaun");
+  const wippe = el("div", "bach-wippe");
+  const beam = el("div", "bach-beam");
+  wippe.append(beam, el("span", "bach-post"));
+  yard.append(zaun, wippe);
+  wippe.hidden = !isOpen(rec, "schwerer"); // the seesaw stands there once weighing is practised
+  scene.append(water, bank, yard);
 
-  const stone = (form, tap = true, style = "") => {
-    const s = tap ? button(`bach-stone f-${form}`, Y.names[form]) : el("span", `bach-stone f-${form}`);
-    s.dataset.item = form;
+  const world = Welt.create();
+  const nodes = new Map(); // id -> the thing on the bank
+
+  const shape = (form, style = "") => {
     const f = figure(form);
     if (style) f.style.transform = style;
-    s.append(f);
-    return s;
+    return f;
   };
-  const stick = (len, i) => {
-    const s = button("bach-stick", Y.stick);
-    s.dataset.len = len;
-    s.dataset.at = i;
-    s.style.setProperty("--len", len);
-    s.append(el("span", "bach-wood"));
-    return s;
-  };
-  const clearBank = async () => {
-    if (!bank.children.length) return;
-    bank.classList.add("away");
-    await wait(450);
-    bank.classList.remove("away");
-    bank.replaceChildren();
-  };
-  const turned = () => {
-    const r = [0, 30, 45, 90, 135, 200][Math.floor(Math.random() * 6)];
-    const k = [0.6, 0.8, 1, 1][Math.floor(Math.random() * 4)];
-    return `rotate(${r}deg) scale(${k})`;
-  };
-
-  async function event() {
-    voice.newTask();
-    const p = P.bach(rec);
-    scene.classList.remove("bye");
-    bank.replaceChildren();
-    water.replaceChildren();
-    // The free action: every tap on the water washes the next stone ashore.
-    const stones = [];
-    await tapTimes(Y.wash, water, p.stones.length, (k) => {
-      const s = stone(p.stones.at(k));
-      s.classList.add("wash");
-      bank.append(s);
-      stones.push(s);
-    });
-    await wait(500);
-    let first = true;
-
-    for (const st of p.steps) {
-      voice.newTask();
-      if (st.ask === "form") {
-        if (!first || !stones.length) {
-          await clearBank();
-          stones.length = 0;
-          for (const f of P.shuffled(Math.random, p.stones)) {
-            const s = stone(f);
-            s.classList.add("wash");
-            bank.append(s);
-            stones.push(s);
-          }
-          await wait(500);
-        }
-        first = false;
-        await askTap(Y.form[st.form], st.skill, stones, (n) => n.dataset.item === st.form);
-        continue;
-      }
-      first = false;
-      await clearBank();
-      if (st.ask === "noch") {
-        // The owl holds one stone in the water; below, the same shape turned or smaller, and two others.
-        water.replaceChildren(stone(st.form, false));
-        const nodes = cards(st.choices, (f) => {
-          const g = figure(f, "turned");
-          g.style.transform = turned();
-          return g;
-        }, (f) => Y.names[f]);
-        await askTap(Y.noch[st.form], st.skill, nodes, (n) => n.dataset.item === st.form);
-        below.replaceChildren();
-        water.replaceChildren();
-      } else if (st.ask === "stock") {
-        const two = P.shuffled(Math.random, [st.a, st.b]).map((len, i) => stick(len, i));
-        const pile = el("div", "bach-sticks");
-        pile.append(...two);
-        bank.append(pile);
-        await wait(400);
-        const best = st.more ? Math.max(st.a, st.b) : Math.min(st.a, st.b);
-        await askTap(st.more ? Y.laenger : Y.kuerzer, st.skill, two, (n) => Number(n.dataset.len) === best);
-      } else if (st.ask === "waage") {
-        // The scale tips towards the heavier side: the pumpkin.
-        const left = Math.random() < 0.5;
-        const scale = el("div", `bach-scale ${left ? "down-l" : "down-r"}`);
-        const beam = el("div", "bach-beam");
-        const pans = ["l", "r"].map((side) => {
-          const heavy = side === "l" ? left : !left;
-          const b = button(`bach-pan ${side}`, Y.things[heavy ? "kuerbis" : "kiesel"]);
-          b.dataset.heavy = heavy ? "1" : "";
-          b.append(figure(heavy ? "kuerbis" : "kiesel"));
-          beam.append(b);
-          return b;
-        });
-        scale.append(beam, el("span", "bach-post"));
-        bank.append(scale);
-        await wait(500);
-        await askTap(st.more ? Y.schwerer : Y.leichter, st.skill, pans, (n) => !!n.dataset.heavy === st.more);
-      } else if (st.ask === "turm") {
-        const a = 2 + Math.floor(Math.random() * 4);
-        const b = a + (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 2));
-        const towers = [a, Math.max(1, b)].map((h) => {
-          const t = button("bach-tower", Y.tower);
-          t.dataset.h = h;
-          for (let i = 0; i < h; i++) t.append(el("span", "bach-pebble"));
-          return t;
-        });
-        const row = el("div", "bach-towers");
-        row.append(...towers);
-        bank.append(row);
-        await wait(400);
-        const hs = towers.map((t) => Number(t.dataset.h));
-        const best = st.more ? Math.max(...hs) : Math.min(...hs);
-        await askTap(st.more ? Y.hoeher : Y.niedriger, st.skill, towers, (n) => Number(n.dataset.h) === best);
-      } else {
-        await ordnen(st);
-      }
+  const make = (x) => {
+    if (x.art === "stein") {
+      const n = button(`bach-stone f-${x.form}`, Y.names[x.form]);
+      n.append(shape(x.form, `rotate(${x.dreh}deg) scale(${x.dreh ? (x.gross ? 1 : 0.62) : 0.85})`));
+      return n;
     }
+    if (x.art === "stock") {
+      const n = button("bach-stick", Y.stick);
+      n.style.setProperty("--len", x.len);
+      n.append(el("span", "bach-wood"));
+      return n;
+    }
+    const n = button(`bach-ding d-${x.ding}`, Y.things[x.ding]);
+    n.append(figure(FIG[x.ding]));
+    return n;
+  };
+  const put = (x) => {
+    const n = make(x);
+    n.dataset.id = x.id;
+    n.classList.add("wash");
+    (x.art === "stock" ? sticks : pile).append(n);
+    nodes.set(x.id, n);
+    return n;
+  };
+  const leave = async (ids) => {
+    const gone = ids.map((id) => nodes.get(id)).filter(Boolean);
+    gone.forEach((n) => n.classList.add("away"));
+    await wait(450);
+    gone.forEach((n) => n.remove());
+    ids.forEach((id) => nodes.delete(id));
+  };
+  const drawDamm = (fresh = false) => {
+    damm.replaceChildren(
+      ...world.state.damm.map((form, i, all) => {
+        const s = el("span", `bach-dstone f-${form}${fresh && i === all.length - 1 ? " wash" : ""}`);
+        s.dataset.form = form;
+        s.append(shape(form));
+        return s;
+      }),
+    );
+  };
+  const drawBruecke = () => {
+    bruecke.classList.toggle("on", world.state.bruecke !== null);
+    if (world.state.bruecke !== null) bruecke.style.setProperty("--len", world.state.bruecke);
+  };
+  const drawZaun = () => {
+    zaun.replaceChildren(
+      ...world.state.zaun.map((len) => {
+        const p = el("span", "bach-post-z");
+        p.style.setProperty("--len", len);
+        return p;
+      }),
+    );
+  };
+  const drawWippe = () => {
+    const w = world.state.wippe;
+    beam.replaceChildren();
+    wippe.classList.remove("down-links", "down-rechts");
+    if (!w) return;
+    for (const side of ["links", "rechts"]) {
+      const t = el("span", `bach-seat ${side}`);
+      t.append(figure(FIG[w[side]]));
+      beam.append(t);
+    }
+  };
 
-    voice.newTask();
-    scene.classList.add("bye");
-    await wait(600);
-    await onward();
-    return event();
+  /** Send one event to the world and show it. Every change on the screen comes through here. */
+  async function act(e) {
+    const before = world.state;
+    if (!world.send(e)) throw new Error(`bach: the event ${e.type} cannot happen`);
+    const s = world.state;
+    if (e.type === "bringen") {
+      for (const x of s.ufer.filter((x) => !before.ufer.some((y) => y.id === x.id))) {
+        put(x);
+        sound.tap();
+        await wait(350);
+      }
+      await wait(250);
+    } else if (e.type === "damm") {
+      await leave([e.id]);
+      drawDamm(true);
+      sound.tap();
+      await wait(500);
+    } else if (e.type === "bruecke") {
+      await leave([e.id]);
+      drawBruecke();
+      bruecke.classList.add("wash");
+      sound.tap();
+      await wait(600);
+      bruecke.classList.remove("wash");
+    } else if (e.type === "zaun") {
+      await leave(e.ids);
+      sticks.querySelectorAll(".bach-line").forEach((l) => l.remove());
+      drawZaun();
+      sound.tap();
+      await wait(500);
+    } else if (e.type === "wippe") {
+      await leave([e.links, e.rechts]);
+      drawWippe();
+      await wait(500);
+      wippe.classList.add(`down-${Welt.tips(s.wippe)}`); // it tips a moment later, so the child sees it move
+      sound.tap();
+      await wait(1100);
+    } else if (e.type === "abend") {
+      await leave([...nodes.keys()]);
+      drawWippe();
+    }
   }
 
-  /** "Leg die Stöcke vom kurzen zum langen!": three sticks, tapped in order. One answer for the skill. */
-  async function ordnen(st) {
-    const lens = P.shuffled(Math.random, [3, 5, 8]);
-    const sticks = lens.map((len, i) => stick(len, i));
-    const pile = el("div", "bach-sticks");
-    pile.append(...sticks);
+  /** What the stream brings is announced before, so the child watches the water; the picture says the rest. */
+  async function announce(st) {
+    const e = st.events.at(0);
+    if (e?.type !== "bringen") return;
+    const art = e.sachen[0].art;
+    await voice.tell(art === "stein" ? Y.bringt.steine : art === "ding" ? Y.bringt.dinge : e.sachen.length === 3 ? Y.bringt.stoecke3 : Y.bringt.stoecke2);
+  }
+
+  /** The free action: every tap on the water washes the next stone ashore. Said at each round's start (28.11.). */
+  function washAll(say) {
+    const list = Welt.steine(rec);
+    water.classList.add("offer");
+    const asked = say ? voice.ask(Y.wash, true, true) : Promise.resolve();
+    return new Promise((resolve) => {
+      let busy = Promise.resolve();
+      let k = 0;
+      const f = () => {
+        if (document.body.classList.contains("listening") || k >= list.length) return;
+        const x = list[k++]; // taken before the animation, so quick taps wash each stone once
+        busy = busy.then(() => act({ type: "bringen", sachen: [x] }));
+        if (k === list.length) {
+          water.removeEventListener("click", f);
+          water.classList.remove("offer");
+          busy.then(() => asked).then(resolve);
+        }
+      };
+      water.addEventListener("click", f);
+    });
+  }
+
+  async function ask(st, fresh) {
+    const isRight = (n) => Number(n.dataset.id) === st.answer;
+    if (st.id === "form") {
+      const stones = world.state.ufer.filter((x) => x.art === "stein").map((x) => nodes.get(x.id));
+      return askTap(Y.form[st.p.form], st.skill, stones, isRight);
+    }
+    if (st.id === "noch") {
+      // The dam shows the shape that is meant.
+      const hint = [...damm.children].filter((d) => d.dataset.form === st.p.form);
+      hint.forEach((d) => d.classList.add("hint"));
+      const right = await askTap(Y.noch[st.p.form], st.skill, fresh, isRight);
+      hint.forEach((d) => d.classList.remove("hint"));
+      return right;
+    }
+    if (st.id === "stock") return askTap(Y.laenger, st.skill, fresh, isRight);
+    if (st.id === "waage") return askTap(Y.schwerer, st.skill, fresh, isRight);
+    return ordnen(st, fresh);
+  }
+
+  /** "Leg die Stöcke vom kurzen zum langen!": three sticks, tapped in order into a line. One answer for the
+   *  skill; after a miss the owl lays them in order. Then they stand as the fence. */
+  async function ordnen(st, three) {
     const line = el("div", "bach-line");
-    bank.append(pile, line);
+    sticks.append(line);
     await voice.ask(Y.ordnen, true, true);
-    const sorted = [...lens].sort((a, b) => a - b);
     let right = true;
     for (let i = 0; i < 3; i++) {
       const node = await new Promise((resolve) => {
-        const left = sticks.filter((s) => s.parentNode === pile);
+        const left = three.filter((s) => s.parentNode === sticks);
         const offs = left.map((s) => {
           const f = () => {
             if (document.body.classList.contains("listening")) return;
@@ -179,7 +233,7 @@ export async function render(root) {
           };
         });
       });
-      if (Number(node.dataset.len) !== sorted.at(i)) {
+      if (Number(node.dataset.id) !== st.answer[i]) {
         right = false;
         shake(node);
         break;
@@ -192,9 +246,8 @@ export async function render(root) {
     count(st.skill, right);
     await voice.tell(right ? X.right : X.wrong);
     if (!right) {
-      // The owl lays them in order.
-      for (const len of sorted) {
-        const s = sticks.find((x) => Number(x.dataset.len) === len);
+      for (const id of st.answer) {
+        const s = nodes.get(id);
         if (s.parentNode !== line) {
           line.append(s);
           sound.tap();
@@ -203,9 +256,32 @@ export async function render(root) {
       }
       await wait(600);
     }
+    return right;
   }
 
-  event().catch(() => {});
+  async function round() {
+    voice.newTask();
+    await washAll(true);
+    voice.newTask();
+    await wait(400);
+    const p = Welt.plan(rec, world.state);
+    for (const st of p.steps) {
+      voice.newTask();
+      await announce(st);
+      const from = world.state.id;
+      for (const e of st.events) await act(e);
+      const fresh = [...nodes.entries()].filter(([id]) => id >= from).map(([, n]) => n);
+      await ask(st, fresh);
+      for (const e of st.after) await act(e);
+      await wait(300);
+    }
+    voice.newTask();
+    for (const e of p.end) await act(e);
+    await S.onward();
+    return round();
+  }
+
+  round().catch(() => {});
   return () => {
     voice.clear();
     document.querySelectorAll(".offen-fly").forEach((g) => g.remove());
