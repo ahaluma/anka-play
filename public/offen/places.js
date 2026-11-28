@@ -5,15 +5,17 @@
 
 export const PLACES = [
   // The ring follows the old paths of the Tal, so related places stand side by side (decided 28.11.):
-  // Teich, Bau, Wiese, Apfelbaum, Waldrand, Nester, Pfütze, Hügel, Garten, Bach, and back to the pond. The sky became
-  // part of the meadow (#/himmel leads there). The garden (ways and directions) stands beside the hill (where is it).
+  // Teich, Bau, Wiese, Apfelbaum, Waldrand, Nester, Hütte, Pfütze, Hügel, Garten, Bach, and back to the pond. The sky became
+  // part of the meadow (#/himmel leads there). The garden (ways and directions) stands beside the hill (where is it). The hut (chance and
+  // data: marbles out of a glass, a column picture of them) stands beside the nests (sorting by colour).
   { id: "teich", links: ["bach", "bau"] },
   { id: "bau", links: ["teich", "wiese"] },
   { id: "wiese", links: ["bau", "apfelbaum"] },
   { id: "apfelbaum", links: ["wiese", "waldrand"] },
   { id: "waldrand", links: ["apfelbaum", "nester"] },
-  { id: "nester", links: ["waldrand", "pfuetze"] },
-  { id: "pfuetze", links: ["nester", "huegel"] },
+  { id: "nester", links: ["waldrand", "huette"] },
+  { id: "huette", links: ["nester", "pfuetze"] },
+  { id: "pfuetze", links: ["huette", "huegel"] },
   { id: "huegel", links: ["pfuetze", "garten"] },
   { id: "garten", links: ["huegel", "bach"] },
   { id: "bach", links: ["garten", "teich"] },

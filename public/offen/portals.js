@@ -52,6 +52,11 @@ const MINI = {
     <path d="M15.5 37a8 7 0 0 1 0-14a8 7 0 0 1 0 14Z" class="m-hole"/><circle cx="15.5" cy="28" r="3.2" class="m-mole"/>
     <path d="M42 7c0-2 7-2 7 0l-3 10q-.5 1-1 0Z" class="m-apple"/>
     <path d="M24 28h14M33 24l5 4-5 4" class="m-flight"/>`,
+  // The hut: a glass with red, blue and yellow marbles, a short column of marbles beside it.
+  huette: `<rect x="8" y="5" width="26" height="32" rx="6" class="m-glass"/><rect x="10" y="2" width="22" height="5" rx="2" class="m-trunk"/>
+    <circle cx="15" cy="31" r="4" class="m-apple"/><circle cx="24" cy="31" r="4" class="m-blue"/><circle cx="19" cy="24" r="4" class="m-yellow"/>
+    <circle cx="27" cy="23" r="4" class="m-apple"/>
+    <circle cx="46" cy="33" r="4" class="m-apple"/><circle cx="46" cy="25" r="4" class="m-apple"/><circle cx="55" cy="33" r="4" class="m-blue"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,
