@@ -56,8 +56,8 @@ export default {
 
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
-    home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", bau: "Bau", wiese: "Wiese", waldrand: "Waldrand",
-    nester: "Nester", pfuetze: "Pfütze", huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach",
+    home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
+    pfuetze: "Pfütze", huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach",
   },
   portals: "Wege zu anderen Orten",
 
@@ -114,21 +114,19 @@ export default {
 
   waldrand: {
     title: "Waldrand",
-    grow: "Tipp auf den Waldrand! Dann wächst die Reihe.",
-    next: "Was wächst als Nächstes?",
-    fehler: "Wo stimmt die Reihe nicht?",
+    korb: "Tipp auf den Korb! Dann wächst die Girlande.",
+    korbName: "Korb",
+    next: "Was kommt als Nächstes an die Girlande?",
+    dann: "Und was kommt dann?",
+    luecke: "Was fehlt an der Girlande?",
+    // Whatever comes is announced before (28.11.).
+    wind: "Jetzt kommt der Wind.",
+    vogel: "Jetzt holt ein Vogel etwas von der Girlande.",
+    kuckuck: "Jetzt kommt der Kuckuck.",
+    nest: (d) => `In welches Nest gehört ${{ pilz: "der Pilz", blatt: "das Blatt", beere: "die Beere", zapfen: "der Zapfen" }[d]}?`,
+    passt: "Was passt in diesem Nest nicht?",
     things: { pilz: "Pilz", blatt: "Blatt", beere: "Beere", zapfen: "Zapfen" },
-  },
-
-
-
-  nester: {
-    title: "Nester",
-    call: "Tipp in den Himmel! Dann kommen Vögel.",
-    nest: "In welches Nest gehört der Vogel?",
-    anders: "Welcher Vogel passt hier nicht?",
-    bird: "Vogel",
-    nests: { blau: "blaues Nest", gelb: "gelbes Nest", rot: "rotes Nest", gross: "großes Nest", klein: "kleines Nest" },
+    nestName: (d) => `Nest für ${{ pilz: "Pilze", blatt: "Blätter", beere: "Beeren", zapfen: "Zapfen" }[d]}`,
   },
 
   pfuetze: {
@@ -232,11 +230,11 @@ export default {
       reihe20: "Zahlenreihe bis 20",
       weiter: "auf dem Zahlenweg weiter und zurück",
       muster2: "Muster mit zwei Dingen fortsetzen",
-      muster3: "Muster mit drei Dingen, Fehler finden",
+      muster3: "Muster mit drei Dingen fortsetzen",
       erster: "Erster, Zweiter, Letzter",
       vorher: "vorher und nachher",
-      sortieren: "nach einem Merkmal sortieren",
-      regel: "eine Regel finden: was passt nicht",
+      sortieren: "ins Nest mit dem passenden Schild sortieren",
+      regel: "eine Regel finden: wohin es gehört, was nicht passt",
       vergleichen: "genau vergleichen",
       bildmerken: "ein Bild merken",
       lage1: "auf, unter, neben",

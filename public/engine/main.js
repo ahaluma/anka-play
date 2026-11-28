@@ -12,7 +12,6 @@ const screens = {
   apfelbaum: () => import("../offen/apfelbaum.js"),
   wiese: () => import("../offen/wiese.js"),
   waldrand: () => import("../offen/waldrand.js"),
-  nester: () => import("../offen/nester.js"),
   huette: () => import("../offen/huette.js"),
   pfuetze: () => import("../offen/pfuetze.js"),
   huegel: () => import("../offen/huegel.js"),

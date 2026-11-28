@@ -30,6 +30,8 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world and plan, in the shared frame `scene.js`;
   - the meadow (with the sky folded in): `wiese.js` the screen, `wiese-welt.js` its world, question catalogue
     and run (every question right after the event that makes its state);
+  - the edge of the wood (with the nests folded in): `waldrand.js` the screen, `waldrand-welt.js` its world:
+    a garland the child hangs, birds that take it into the nests, the cuckoo;
   - the hut (chance and data: marbles out of a glass, a column picture of them): `huette.js` the screen,
     `huette-welt.js` its world, question catalogue and loop;
   - the other newer places: `<place>.js` the screen, `tal.js` their plans.

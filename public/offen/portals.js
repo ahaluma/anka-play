@@ -21,15 +21,11 @@ const MINI = {
   wiese: `<rect x="0" y="22" width="60" height="18" rx="4" class="m-grass"/>
     <circle cx="10" cy="31" r="5" class="m-stone"/><circle cx="23" cy="31" r="5" class="m-stone"/><circle cx="36" cy="31" r="5" class="m-stone"/><circle cx="49" cy="31" r="5" class="m-stone"/>
     <ellipse cx="27" cy="11" rx="5" ry="6" class="m-wing"/><ellipse cx="35" cy="11" rx="5" ry="6" class="m-wing"/>`,
-  // Two fir trees and a row: mushroom, leaf, mushroom, leaf.
-  waldrand: `<path d="M8 30 16 4 24 30Z" class="m-fir"/><path d="M36 30 44 6 52 30Z" class="m-fir"/>
-    <path d="M4 37a5 5 0 0 1 10 0Z" class="m-apple"/><ellipse cx="22" cy="35" rx="4" ry="2.5" class="m-pad"/>
-    <path d="M30 37a5 5 0 0 1 10 0Z" class="m-apple"/><ellipse cx="48" cy="35" rx="4" ry="2.5" class="m-pad"/>`,
-  // Three nests on a branch, blue, yellow and red eggs.
-  nester: `<path d="M2 18h56" class="m-branch"/>
-    <path d="M4 26a8 6 0 0 0 16 0Z" class="m-nest"/><ellipse cx="12" cy="24" rx="3" ry="4" class="m-blue"/>
-    <path d="M22 34a8 6 0 0 0 16 0Z" class="m-nest"/><ellipse cx="30" cy="32" rx="3" ry="4" class="m-yellow"/>
-    <path d="M40 26a8 6 0 0 0 16 0Z" class="m-nest"/><ellipse cx="48" cy="24" rx="3" ry="4" class="m-apple"/>`,
+  // Two fir trees with a garland between them (mushroom, leaf, mushroom), a nest below.
+  waldrand: `<path d="M2 30 9 4 16 30Z" class="m-fir"/><path d="M44 30 51 4 58 30Z" class="m-fir"/>
+    <path d="M12 12q18 8 36 0" class="m-branch"/>
+    <path d="M17 19a4 4 0 0 1 8 0Z" class="m-apple"/><ellipse cx="30" cy="18" rx="3.5" ry="2.2" class="m-pad"/><path d="M35 19a4 4 0 0 1 8 0Z" class="m-apple"/>
+    <path d="M20 31a10 7 0 0 0 20 0Z" class="m-nest"/><ellipse cx="30" cy="30" rx="3" ry="3.6" class="m-blue"/>`,
   // A puddle with a leaf on it and a flower mirrored in it.
   pfuetze: `<ellipse cx="30" cy="27" rx="27" ry="11" class="m-water"/>
     <path d="M18 4v12" class="m-stalk"/><circle cx="18" cy="5" r="4" class="m-yellow"/>

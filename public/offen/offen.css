@@ -238,31 +238,29 @@ button.apfel-apple { cursor: pointer; }
 .f-worm { fill: #8cc152; } .f-pupa { fill: #b7a36a; } .f-twig { fill: none; stroke: var(--o-wood); stroke-width: 3; stroke-linecap: round; }
 @media (prefers-reduced-motion: reduce) { .wiese-seeker, .wiese-visit { animation: none; } }
 
-/* Waldrand: fir trees at the back, the row on the moss in front. */
-.scene-waldrand { background: linear-gradient(var(--o-sky) 0 30%, #cfe3b5 30%); }
-.wald-trees { display: flex; justify-content: space-around; padding: 10px 8px 0; }
-.wald-tree { width: 46px; height: 70px; background: #5f9a5a; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.wald-row { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px; min-height: 160px; padding: 18px 10px; }
-.wald-row.away { animation: go-away 0.5s ease-in forwards; }
-.wald-thing { display: grid; place-items: center; width: clamp(34px, 10.5vw, 48px); height: clamp(34px, 10.5vw, 48px); padding: 0; border: 0; border-radius: 10px; background: none; }
+/* Waldrand (offen/waldrand.js), with the nests: two fir trees with the garland string between them, the basket and
+   the air where a bird carries a thing, the nests below. All of it fits a small phone in one screen. */
+.scene-waldrand { background: linear-gradient(var(--o-sky) 0 34%, #cfe3b5 34%); }
+.wald-top { display: flex; align-items: flex-start; gap: 2px; padding: 10px 6px 0; }
+.wald-tree { flex: 0 0 26px; height: 78px; background: #5f9a5a; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.wald-string { --t: clamp(28px, 8.6vw, 40px); flex: 1; display: flex; justify-content: center; align-items: flex-start; gap: 1px; min-height: calc(var(--t) + 14px); margin-top: 10px; padding-top: 4px; border-top: 3px solid var(--o-trunk); border-radius: 0 0 40% 40% / 0 0 14px 14px; }
+.wald-thing { display: grid; place-items: center; width: var(--t, 36px); height: var(--t, 36px); padding: 0; border: 0; border-radius: 10px; background: none; }
 .wald-thing .fig { width: 100%; height: 100%; }
-.wald-thing.bud { opacity: 0.25; }
-.wald-thing.gap { border: 3px dashed var(--o-ink); color: var(--o-ink); font-size: 22px; font-weight: 900; }
-
-/* Nester: birds on a branch in the sky, the nests below with their signs. */
-.scene-nester { background: linear-gradient(#cfe6f2 0 50%, var(--o-grass) 50%); }
-.nester-sky { min-height: 150px; padding: 18px 10px 0; }
-.nester-branch { display: flex; justify-content: center; align-items: flex-end; gap: 6px; min-height: 100px; border-bottom: 12px solid var(--o-wood); border-radius: 0 0 8px 8px; }
-.nester-bird { display: block; padding: 0; border: 0; background: none; border-radius: 12px; }
-.nester-bird.big { width: clamp(54px, 16vw, 70px); height: clamp(54px, 16vw, 70px); }
-.nester-bird.small { width: clamp(32px, 9.5vw, 42px); height: clamp(32px, 9.5vw, 42px); }
-.nester-nests { display: flex; justify-content: space-around; align-items: flex-end; gap: 8px; padding: 22px 8px 16px; }
-.nester-nest { position: relative; display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 130px; min-height: 120px; padding: 6px 4px 30px; border: 0; background: none; border-radius: 18px; }
-.nester-in { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; min-height: 50px; }
-.nester-in .nester-bird.big { width: 40px; height: 40px; } .nester-in .nester-bird.small { width: 26px; height: 26px; }
-.nester-bowl { width: 100%; height: 34px; border-radius: 0 0 60px 60px; background: #b08758; box-shadow: inset 0 6px 0 #8f6a40; }
-.nester-nest.n-klein .nester-bowl { width: 60%; height: 24px; }
-.nester-sign { position: absolute; bottom: -4px; width: 38px; height: 38px; }
+.wald-thing.gap { border: 3px dashed var(--o-ink); }
+.wald-middle { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 4px 12px; }
+.wald-korb { flex: 0 0 74px; height: 50px; padding: 0; border: 0; border-radius: 6px 6px 26px 26px; background: repeating-linear-gradient(90deg, #b08758 0 9px, #9a7244 9px 12px); box-shadow: inset 0 6px 0 #8f6a40; }
+.wald-korb.offer { animation: nudge 1.4s ease-in-out infinite; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .wald-korb.offer { animation: none; } }
+.wald-air { flex: 1; display: flex; justify-content: center; }
+.wald-bird { position: relative; display: block; width: 58px; height: 58px; }
+.wald-bird.kuckuck { --bird: #8c8577; }
+.wald-bird .carried { --t: 30px; position: absolute; right: -14px; bottom: -8px; }
+.wald-nests { display: flex; justify-content: space-around; align-items: flex-end; gap: 6px; padding: 8px 6px 14px; }
+.wald-nest { --t: clamp(22px, 6.6vw, 28px); position: relative; display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 120px; min-height: 104px; padding: 4px 2px 28px; border: 0; background: none; border-radius: 16px; }
+.wald-nest.asked { box-shadow: 0 0 0 4px var(--o-star); }
+.wald-in { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1px; min-height: 46px; }
+.wald-bowl { width: 100%; height: 30px; border-radius: 0 0 60px 60px; background: #b08758; box-shadow: inset 0 6px 0 #8f6a40; }
+.wald-sign { position: absolute; bottom: -2px; display: grid; place-items: center; width: 34px; height: 34px; padding: 3px; border-radius: 8px; background: #fff8e6; box-shadow: 0 0 0 2px var(--o-trunk); }
 
 /* Pfütze: things at the edge above, the puddle with their mirror image and the places for the leaf. */
 .scene-pfuetze { background: var(--o-grass); }
