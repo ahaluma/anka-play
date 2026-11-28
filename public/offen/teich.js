@@ -590,7 +590,7 @@ export async function render(root) {
     } else await voice.ask(X.rest(OTHER[pad]), true, true);
   }
 
-  /** "Verteil die Frösche! Auf jede Seerose gleich viele." From the shore onto both pads, the same on each; with an
+  /** "Verteil die Frösche gleich auf beide Seerosen!" From the shore onto both pads, the same on each; with an
    *  odd number one frog stays on the shore. Then Fertig, and a question about what came out. */
   async function shareOut(withRest) {
     const n = at.shore;

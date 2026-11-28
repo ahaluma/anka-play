@@ -24,8 +24,8 @@ export default {
   wrong: "Falsch.",
   make: (pad, k, w) => `${k === 1 ? "Einen Frosch" : `${w[0].toUpperCase()}${w.slice(1)} Frösche`} auf die ${TO[pad]} Seerose!`,
   rest: (pad) => `Die anderen auf die ${TO[pad]}!`,
-  shareOut: "Verteil die Frösche! Auf jede Seerose gleich viele.",
-  shareOutRest: "Verteil die Frösche! Was übrig ist, bleibt am Ufer.",
+  shareOut: "Verteil die Frösche gleich auf beide Seerosen!",
+  shareOutRest: "Verteil die Frösche gleich auf beide Seerosen! Was übrig ist, bleibt am Ufer.",
   leftIs: "Einer bleibt übrig.",
   total: "Wie viele auf beiden zusammen?",
   now: (pad) => `Wie viele jetzt auf der ${PAD[pad]}?`,
@@ -41,7 +41,7 @@ export default {
   no: "Nein",
   point: (word) => `Wo sind ${word}? Zeig!`,
 
-  share: "Mach es gerecht!",
+  share: "Mach es auf beiden Seerosen gleich!",
   done: "Fertig",
 
   look: (pad) => `Schau auf die ${TO[pad]}!`,
@@ -207,7 +207,7 @@ export default {
       zaehlen10: "zählen bis 10",
       dazu: "einer mehr",
       weg: "einer weniger",
-      verteilen: "gerecht verteilen",
+      verteilen: "gleich auf beide verteilen",
       umverteilen: "umverteilen, bis es gleich ist",
       fuenfer: "Fünferfreunde",
       zehner: "Zehnerfreunde",

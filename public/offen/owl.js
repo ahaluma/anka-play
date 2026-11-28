@@ -2,7 +2,7 @@
 // onto the pads, and which questions of the catalogue (questions.js) a GameRun (runs.js) asks, in which order.
 // Pure functions with a chance source `rnd` (0 to 1), so tools/check-offen.mjs can play thousands of events.
 //
-// An event at the pond: frogs come to the shore (placement: free, "Drei auf die rote!", or "Verteil die Frösche!"),
+// An event at the pond: frogs come to the shore (placement: free, "Drei auf die rote!", or "Verteil die Frösche gleich auf beide Seerosen!"),
 // then a GameRun (runs.js): per position the owl takes questions of the catalogue (questions.js) or skips the
 // position. Each question comes with the chance of its skill's stand: almost always while the child practises
 // it, about every fourth event when it is sicher, every tenth when it is long sicher. So "Wie viele?" gets rarer
@@ -42,7 +42,7 @@ export function target(rec, n, rnd = Math.random, now = Date.now()) {
  * How the frogs get onto the pads, and how many come:
  *   { kind: "free", n }           "Setz die Frösche auf die Seerosen."
  *   { kind: "make", n, pad, k }   "Setz drei Frösche auf die rote Seerose."            legen
- *   { kind: "share", n }          "Verteil die Frösche gerecht auf die zwei Seerosen."  verteilen
+ *   { kind: "share", n }          "Verteil die Frösche gleich auf beide Seerosen!"  verteilen
  *   { kind: "rest", n }           the same with an odd number: one stays on the shore    verteilen
  * Sharing comes in slowly: 2 and 4 frogs for the first ten answers, then 6, and up to 10 once counting to 10
  * is open. Once sharing is sicher, about every third time the number is odd and one frog is left over. That is
