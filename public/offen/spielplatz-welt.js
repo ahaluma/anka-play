@@ -104,7 +104,8 @@ export const naeher = (n, [a, b]) => (Math.max(a / n, n / a) < Math.max(b / n, n
 
 // ---- The question catalogue --------------------------------------------------------------------------------
 //   id, skill; params (s, rnd, rec) => p or null; events (s, p) => before; answer (s, p) => read from the world;
-//   after (s, p, answer) => what follows; form: zahl (number buttons) | wahl (two numbers to choose)
+//   after (s, p, answer) => what follows; form: zahl (number buttons) | wahl (two numbers to choose) |
+//            stimmt ("Die Eule sagt: … Stimmt das?" ja or nein)
 export const QUESTIONS = [
   // The die of the child's roll (rolled by the screen before the plan): open at first, then under the cup.
   {
@@ -115,6 +116,21 @@ export const QUESTIONS = [
     answer: (s) => s.wurf.augen,
     after: () => [{ type: "rein" }],
     form: "zahl",
+  },
+  // "Die Eule sagt: Der Würfel hat 4 Punkte. Stimmt das?" The die stays open; half the time the owl is right.
+  {
+    id: "wuerfelSagt",
+    skill: "wuerfelbild",
+    params: (s, rnd, rec) => {
+      if (!s.wurf || s.wurf.zu || answers(rec, "wuerfelbild") < 6) return null;
+      const a = s.wurf.augen;
+      const off = [a - 1, a + 1].filter((x) => x >= 1 && x <= 6);
+      return { sagt: rnd() < 0.5 ? a : pick(rnd, off) };
+    },
+    events: () => [],
+    answer: (s, p) => (p.sagt === s.wurf.augen ? "ja" : "nein"),
+    after: () => [{ type: "rein" }],
+    form: "stimmt",
   },
   // "Wie viele Finger waren es?" Up to 5 with one hand at first, then up to 10.
   {
@@ -187,7 +203,7 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
     steps.push({ id, skill: q.skill, form: q.form, p, events, answer, after });
     return true;
   };
-  add("wuerfel");
+  if (!(answers(rec, "wuerfelbild") >= 6 && rnd() < 0.25 && add("wuerfelSagt"))) add("wuerfel");
   if (answers(rec, "wuerfelbild") >= 3) {
     const more = shuffled(rnd, [
       ["finger", "fingerbild"],

@@ -236,5 +236,20 @@ export function setup(root, { place, X, title, skills }) {
     }
   }
 
-  return { rec, count, scene, below, caption, askNumber, askTap, cards, tapTimes, done, onward, countAlong, signButton };
+  /** "Die Eule sagt: … Stimmt das?" Ja or Nein; `truth` says whether the owl is right. */
+  const askStimmt = async (claim, skill, truth) => {
+    const box = el("div", "answers words");
+    const nodes = ["ja", "nein"].map((v) => {
+      const b = signButton("btn word-btn", v === "ja" ? X.yes : X.no, v === "ja" ? "ok" : "no");
+      b.dataset.item = v;
+      box.append(b);
+      return b;
+    });
+    below.replaceChildren(box);
+    const right = await askTap(X.eule(claim), skill, nodes, (b) => (b.dataset.item === "ja") === truth);
+    below.replaceChildren();
+    return right;
+  };
+
+  return { rec, count, scene, below, caption, askNumber, askTap, cards, tapTimes, done, onward, countAlong, signButton, askStimmt };
 }

@@ -82,7 +82,7 @@ export function plan(rec, rnd = Math.random, now = Date.now()) {
   if (early(rec)) {
     // Two or three apples, the child picks one: "Wie viele Äpfel hängen auf dem Baum?" and the picking, no more.
     const n = between(rnd, 2, 3);
-    return { n, pick: 1, share: null, askFirst: true, askBasket: false, askLeft: false, oneFalls: false, fall: false };
+    return { n, pick: 1, share: null, askFirst: true, askBasket: false, askLeft: false, oneFalls: false, fall: false, sagt: null };
   }
   const big = isOpen(rec, "zaehlen10", now);
   const top = big ? 10 : 5;
@@ -125,5 +125,9 @@ export function plan(rec, rnd = Math.random, now = Date.now()) {
   ];
   for (const f of fill) if (questions(p) < MIN_Q) f();
   if (questions(p) > MAX_Q) p.askBasket = false;
+  // Now and then the first question is a check: "Die Eule sagt: Am Baum hängen 5 Äpfel. Stimmt das?" Half the
+  // time the owl is right, else one off.
+  p.sagt = null;
+  if (p.askFirst && answers(rec, first) >= 6 && rnd() < 0.3) p.sagt = rnd() < 0.5 ? n : n === 1 || rnd() < 0.5 ? n + 1 : n - 1;
   return p;
 }

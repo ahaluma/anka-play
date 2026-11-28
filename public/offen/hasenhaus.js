@@ -43,7 +43,7 @@ export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.hasenhaus;
   const S = setup(root, { place: "hasenhaus", X, title: Y.title, skills: Welt.SKILLS });
-  const { rec, scene, below, askTap, cards, onward } = S;
+  const { rec, scene, below, askTap, askStimmt, cards, onward } = S;
 
   // The sky with the sun and the moon; the house with the hare; the week row.
   const sky = el("div", "hs-sky z-dawn");
@@ -147,6 +147,7 @@ export async function render(root) {
       below.replaceChildren();
       return right;
     }
+    if (st.form === "stimmt") return askStimmt(Y.sagt[st.p.sagt], st.skill, st.answer === "ja");
     if (st.form === "zahl") {
       const right = await askTap(Y.uhr, st.skill, cards(st.p.wahl, (h) => el("b", "hs-stunde", Y.stunde(h)), (h) => Y.stunde(h)), (n) => Number(n.dataset.item) === st.answer);
       below.replaceChildren();

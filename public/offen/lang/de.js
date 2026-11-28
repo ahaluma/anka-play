@@ -44,6 +44,8 @@ export default {
   same: "Sitzen auf beiden gleich viele?",
   yes: "Ja",
   no: "Nein",
+  // Eine Prüffrage: Die Eule sagt etwas, das Kind prüft es am Bild.
+  eule: (claim) => `Die Eule sagt: ${claim} Stimmt das?`,
   point: (word) => `Wo sind ${word}? Zeig!`,
 
   share: "Mach es auf beiden Seerosen gleich!",
@@ -69,6 +71,7 @@ export default {
     grow: "Tipp auf den Baum, bis alle Äpfel rot sind!",
     pick: (k, w) => (k === 1 ? "Pflück einen Apfel!" : `Pflück ${w} Äpfel!`),
     first: "Wie viele Äpfel hängen auf dem Baum?",
+    sagt: (n, w) => (n === 1 ? "Am Baum hängt ein Apfel." : `Am Baum hängen ${w} Äpfel.`),
     left: "Wie viele hängen noch am Baum?",
     inBasket: "Wie viele Äpfel sind im Korb?",
     basketNow: "Wie viele sind jetzt im Korb?",
@@ -210,6 +213,7 @@ export default {
     schnell: "Tipp auf den Würfel und schau schnell hin!",
     punkte: "Wie viele Punkte hat der Würfel?",
     punkteZu: "Wie viele Punkte hatte der Würfel?",
+    sagt: (n) => (n === "1" ? "Der Würfel hat einen Punkt." : `Der Würfel hat ${n} Punkte.`),
     fingerAn: "Die Eule zeigt dir Finger. Schau schnell hin!",
     finger: "Wie viele Finger waren es?",
     schaetzen: (a, b) => `Sind im Bällebad eher ${a} oder eher ${b} Bälle?`,
@@ -227,6 +231,7 @@ export default {
     neu: (tag) => `Ein neuer Tag. Heute ist ${tag}.`,
     weiter: "Jetzt wandert die Sonne weiter.",
     jetzt: "Ist es jetzt Morgen, Mittag, Abend oder Nacht?",
+    sagt: { morgen: "Jetzt ist Morgen.", mittag: "Jetzt ist Mittag.", abend: "Jetzt ist Abend.", nacht: "Jetzt ist Nacht." },
     danach: "Was macht der Hase als Nächstes?",
     heute: (tag) => `Heute ist ${tag}.`,
     gestern: "Tipp auf gestern!",

@@ -380,6 +380,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       const s = world.state;
       check(Haus.byId[st.id].answer(s, st.p) === st.answer, `hasenhaus: ${st.id} answer not read from the world`);
       if (st.id === "jetzt") check(st.answer === Haus.ZEITEN[s.zeit], "hasenhaus: the time of day");
+      if (st.id === "jetztSagt") check((st.answer === "ja") === (st.p.sagt === Haus.ZEITEN[s.zeit]) && T.hasenhaus.sagt[st.p.sagt], "hasenhaus: the owl's claim");
       if (st.id === "danach") check(st.answer === Haus.TUN[Haus.ZEITEN[s.zeit + 1]], "hasenhaus: what the hare does next");
       if (st.id === "gestern") check(s.zeit === 3 && st.answer >= 0 && st.answer <= 6 && Math.abs(st.answer - s.tag) === 1, "hasenhaus: yesterday or tomorrow in this week");
       if (st.id === "wetter") check(s.wetter[s.tag - 1] === st.answer && st.answer !== s.wetter[s.tag], "hasenhaus: yesterday's weather");
@@ -427,13 +428,14 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const round = (rec, world, right) => {
     check(world.send({ type: "wuerfeln", augen: Spiel.augen(rec, rnd) }), "spielplatz: the child cannot roll");
     const p = Spiel.plan(rec, world.state, rnd, now);
-    check(p.steps.length >= 1 && p.steps.length <= 3 && p.steps[0].id === "wuerfel", `spielplatz: ${p.steps.map((s) => s.id)} in a round`);
+    check(p.steps.length >= 1 && p.steps.length <= 3 && ["wuerfel", "wuerfelSagt"].includes(p.steps[0].id), `spielplatz: ${p.steps.map((s) => s.id)} in a round`);
     for (const st of p.steps) {
       check(S.isOpen(rec, st.skill, now), `spielplatz: ${st.skill} asked before it was open`);
       for (const e of st.events) check(world.send(e), `spielplatz: the world refused ${e.type}`);
       const s = world.state;
       check(Spiel.byId[st.id].answer(s, st.p) === st.answer, `spielplatz: ${st.id} answer not read from the world`);
       if (st.id === "wuerfel") check(s.wurf.zu === st.p.zu && st.answer >= 1 && st.answer <= 6, "spielplatz: the die");
+      if (st.id === "wuerfelSagt") check(!s.wurf.zu && (st.answer === "ja") === (st.p.sagt === s.wurf.augen) && Math.abs(st.p.sagt - s.wurf.augen) <= 1, "spielplatz: the owl's claim about the die");
       if (st.id === "finger") check(s.finger.zu && st.answer === s.finger.n, "spielplatz: the fingers are hidden when asked");
       if (st.id === "schaetzen") check(st.p.zahlen.includes(st.answer) && Math.max(st.answer / s.baelle, s.baelle / st.answer) <= 1.5, `spielplatz: ${st.answer} is not near ${s.baelle}`);
       if (st.id === "eimer") check(s.eimer.tuch !== null && st.answer === s.eimer.je, "spielplatz: the cloth over a bucket");

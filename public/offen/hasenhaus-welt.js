@@ -110,7 +110,8 @@ export const tut = (s) => (s.zeit === null ? null : TUN[ZEITEN[s.zeit]]);
 //   answer   (s, p) => the right answer, read from the world after the events
 //   after    (s, p, answer) => what happens after it
 //   form     zeit: cards of the four skies | tun: cards of what the hare does | tag: tap a day in the week row |
-//            wetter: cards of the weather | zahl: cards of three hours | uhren: cards of three clocks
+//            wetter: cards of the weather | zahl: cards of three hours | uhren: cards of three clocks |
+//            stimmt: "Die Eule sagt: … Stimmt das?" ja or nein
 export const QUESTIONS = [
   // "Ist es jetzt Morgen, Mittag, Abend oder Nacht?" right after the sun wandered on.
   {
@@ -121,6 +122,20 @@ export const QUESTIONS = [
     answer: (s) => ZEITEN[s.zeit],
     after: () => [],
     form: "zeit",
+  },
+  // "Die Eule sagt: Jetzt ist Abend. Stimmt das?" right after the sun wandered on; half the time she is right.
+  {
+    id: "jetztSagt",
+    skill: "tageszeit",
+    params: (s, rnd, rec) => {
+      if (s.zeit === null || s.zeit >= 3 || answers(rec, "tageszeit") < 6) return null;
+      const z = ZEITEN[s.zeit + 1];
+      return { stunde: stunde(s.zeit + 1, rnd), sagt: rnd() < 0.5 ? z : pick(rnd, ZEITEN.filter((x) => x !== z)) };
+    },
+    events: (s, p) => [{ type: "weiter", stunde: p.stunde }],
+    answer: (s, p) => (ZEITEN[s.zeit] === p.sagt ? "ja" : "nein"),
+    after: () => [],
+    form: "stimmt",
   },
   // "Was macht der Hase als Nächstes?" before the sun wanders on; then it does.
   {
@@ -249,8 +264,8 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
     }
     if (asked() < 3 && want(rec, "uhr", rnd, now) && rnd() < 0.5 && add(answers(rec, "uhr") >= 4 && rnd() < 0.5 ? "uhrbild" : "uhr")) continue;
     if (asked() < 3 && want(rec, "ablauf", rnd, now) && rnd() < 0.5 && add("danach")) continue;
-    const jetzt = steps.filter((s) => s.id === "jetzt").length; // twice a day at most, so it stays fresh
-    if (asked() < 3 && jetzt < 2 && (want(rec, "tageszeit", rnd, now) || (k === first && !asked())) && add("jetzt")) continue;
+    const jetzt = steps.filter((s) => s.id === "jetzt" || s.id === "jetztSagt").length; // twice a day at most, so it stays fresh
+    if (asked() < 3 && jetzt < 2 && (want(rec, "tageszeit", rnd, now) || (k === first && !asked())) && ((rnd() < 0.3 && add("jetztSagt")) || add("jetzt"))) continue;
     plain();
   }
   // At night, the week: one question about it at most.

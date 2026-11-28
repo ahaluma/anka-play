@@ -20,7 +20,7 @@ export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.spielplatz;
   const S = setup(root, { place: "spielplatz", X, title: Y.title, skills: Welt.SKILLS });
-  const { rec, scene, below, askNumber, askTap, cards, onward } = S;
+  const { rec, scene, below, askNumber, askTap, askStimmt, cards, onward } = S;
 
   // Above: the owl's hands and the big die with its cup. Below: the ball pit and the buckets.
   const top = el("div", "sp-top");
@@ -162,6 +162,7 @@ export async function render(root) {
   }
 
   async function ask(st) {
+    if (st.id === "wuerfelSagt") return askStimmt(Y.sagt(String(st.p.sagt)), st.skill, st.answer === "ja");
     if (st.id === "wuerfel") return askNumber(st.p.zu ? Y.punkteZu : Y.punkte, st.skill, st.answer, 6, 1);
     if (st.id === "finger") return askNumber(Y.finger, st.skill, st.answer, st.answer > 5 ? 10 : 5, 1);
     if (st.id === "eimer") return askNumber(Y.eimer, st.skill, st.answer, 5, 1);
