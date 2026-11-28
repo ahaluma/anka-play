@@ -8,6 +8,7 @@
 // w = Zahlwort ("drei"), W = großgeschrieben ("Drei").
 const PAD = { rot: "roten", gruen: "grünen" }; // auf der roten Seerose
 const TO = { rot: "rote", gruen: "grüne" }; // auf die rote Seerose
+const OTHER = { rot: "gruen", gruen: "rot" };
 const sitzen = (k, w) => (k === 1 ? "sitzt einer" : k === 0 ? "sitzt keiner" : `sitzen ${w}`);
 
 export default {
@@ -23,8 +24,8 @@ export default {
   wrong: "Falsch.",
   make: (pad, k, w) => `${k === 1 ? "Einen Frosch" : `${w[0].toUpperCase()}${w.slice(1)} Frösche`} auf die ${TO[pad]} Seerose!`,
   rest: (pad) => `Die anderen auf die ${TO[pad]}!`,
-  shareOut: "Verteil gerecht! Auf jede Seerose gleich viele.",
-  shareOutRest: "Verteil gerecht! Was übrig ist, bleibt am Ufer.",
+  shareOut: "Verteil die Frösche! Auf jede Seerose gleich viele.",
+  shareOutRest: "Verteil die Frösche! Was übrig ist, bleibt am Ufer.",
   leftIs: "Einer bleibt übrig.",
   total: "Wie viele auf beiden zusammen?",
   now: (pad) => `Wie viele jetzt auf der ${PAD[pad]}?`,
@@ -32,8 +33,8 @@ export default {
   count: (pad) => `Wie viele auf der ${PAD[pad]}?`,
 
   // Wenn einer dazukommt oder geht, wird es vorher angekündigt: Das Kind schaut dann an die richtige Stelle.
-  comes: (pad) => `Jetzt kommt einer auf die ${TO[pad]} Seerose.`,
-  goes: (pad) => `Jetzt springt einer von der ${PAD[pad]} Seerose.`,
+  comes: (pad) => `Jetzt hüpft einer von der ${PAD[OTHER[pad]]} auf die ${TO[pad]} Seerose.`,
+  goes: (pad) => `Jetzt hüpft einer von der ${PAD[pad]} auf die ${TO[OTHER[pad]]} Seerose.`,
   dive: (pad) => `Jetzt tauchen die Frösche auf der ${PAD[pad]} Seerose ab.`,
   same: "Sitzen auf beiden gleich viele?",
   yes: "Ja",

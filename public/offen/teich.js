@@ -325,19 +325,19 @@ export async function render(root) {
     zone[pad].box.classList.add("asked");
     await voice.tell(more ? X.comes(pad) : X.goes(pad));
     await wait(300);
-    if (!more) {
-      // The frog jumps off the pad.
-      const frogs = zone[pad].frogs.children;
-      frogs[frogs.length - 1]?.classList.add("leave");
-      await wait(500);
-    }
+    // One frog hops from one pad over to the other: it leaves the first and pops up on the second. Both together
+    // stay the same (28.11.).
+    const [from, to] = more ? [OTHER[pad], pad] : [pad, OTHER[pad]];
+    const leaving = zone[from].frogs.children;
+    leaving[leaving.length - 1]?.classList.add("leave");
+    await wait(500);
     for (const e of q.events(at, pad)) world.send(e);
     signs[pad].textContent = "?";
     signs[pad].classList.remove("known");
     sound.tap();
     draw();
-    const frogs = zone[pad].frogs.children;
-    if (more && frogs.length) frogs[frogs.length - 1].classList.add("pop");
+    const arrived = zone[to].frogs.children;
+    arrived[arrived.length - 1]?.classList.add("pop");
     await wait(500);
     const k = answerOf(q, at, pad);
     if (!(await askNumber(X.now(pad), skillOf(q, at, pad), k, q.choices(at, pad)))) {
@@ -590,7 +590,7 @@ export async function render(root) {
     } else await voice.ask(X.rest(OTHER[pad]), true, true);
   }
 
-  /** "Verteil die Frösche gerecht auf die zwei Seerosen." From the shore onto both pads, the same on each; with an
+  /** "Verteil die Frösche! Auf jede Seerose gleich viele." From the shore onto both pads, the same on each; with an
    *  odd number one frog stays on the shore. Then Fertig, and a question about what came out. */
   async function shareOut(withRest) {
     const n = at.shore;

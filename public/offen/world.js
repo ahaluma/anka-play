@@ -7,8 +7,8 @@
 // Events:
 //   { type: "kommen", n }          n frogs come out of the water onto the shore (a new event starts)
 //   { type: "huepf", from, to }    one frog hops from one place to another (the child, or the owl helping)
-//   { type: "dazu", pad }          one frog comes out of the water onto a pad
-//   { type: "weg", pad }           one frog jumps from a pad into the water
+//   { type: "dazu", pad }          one frog comes out of the water onto a pad (no question uses it any more)
+//   { type: "weg", pad }           one frog jumps from a pad into the water (the same)
 //   { type: "platsch" }            all frogs jump into the water (the event ends)
 // An event that cannot happen (no frog to hop) is refused and changes nothing.
 

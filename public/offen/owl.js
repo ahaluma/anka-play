@@ -2,7 +2,7 @@
 // onto the pads, and which questions of the catalogue (questions.js) a GameRun (runs.js) asks, in which order.
 // Pure functions with a chance source `rnd` (0 to 1), so tools/check-offen.mjs can play thousands of events.
 //
-// An event at the pond: frogs come to the shore (placement: free, "Drei auf die rote!", or "Verteil gerecht!"),
+// An event at the pond: frogs come to the shore (placement: free, "Drei auf die rote!", or "Verteil die Frösche!"),
 // then a GameRun (runs.js): per position the owl takes questions of the catalogue (questions.js) or skips the
 // position. Each question comes with the chance of its skill's stand: almost always while the child practises
 // it, about every fourth event when it is sicher, every tenth when it is long sicher. So "Wie viele?" gets rarer
