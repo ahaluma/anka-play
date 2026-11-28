@@ -9,6 +9,7 @@ import { SKILLS as HUETTE_SKILLS } from "./huette-welt.js";
 import { SKILLS as WALDRAND_SKILLS } from "./waldrand-welt.js";
 import { SKILLS as HUEGEL_SKILLS } from "./huegel-welt.js";
 import { SKILLS as BACH_SKILLS } from "./bach-welt.js";
+import { SKILLS as HASENHAUS_SKILLS } from "./hasenhaus-welt.js";
 
 export const SKILLS_AT = {
   wiese: WIESE_SKILLS,
@@ -17,4 +18,5 @@ export const SKILLS_AT = {
   waldrand: WALDRAND_SKILLS,
   huegel: HUEGEL_SKILLS,
   bach: BACH_SKILLS,
+  hasenhaus: HASENHAUS_SKILLS,
 };

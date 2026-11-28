@@ -31,6 +31,11 @@ const MINI = {
     <rect x="17" y="17" width="26" height="4" rx="1.5" class="m-trunk"/><rect x="19" y="21" width="3" height="7" class="m-trunk"/><rect x="38" y="21" width="3" height="7" class="m-trunk"/>
     <ellipse cx="28" cy="6" rx="1.6" ry="4.5" class="m-ear"/><ellipse cx="32" cy="6" rx="1.6" ry="4.5" class="m-ear"/><circle cx="30" cy="13" r="4.5" class="m-ear"/>
     <ellipse cx="30" cy="35" rx="22" ry="4.5" class="m-water"/>`,
+  // The hare's house: a sky with the sun on its arc and the moon, the hare's ears behind a little roof.
+  hasenhaus: `<rect x="0" y="0" width="60" height="26" rx="4" class="m-sky"/><path d="M6 24a24 18 0 0 1 48 0" class="m-flight m-faint"/>
+    <circle cx="20" cy="10" r="5" class="m-sun"/><circle cx="46" cy="9" r="3.5" class="m-yellow"/>
+    <path d="M18 38V30L30 22 42 30V38Z" class="m-wall"/><path d="M15 31 30 20 45 31" class="m-roof"/>
+    <ellipse cx="48" cy="30" rx="1.6" ry="4.5" class="m-ear"/><ellipse cx="52" cy="30" rx="1.6" ry="4.5" class="m-ear"/><circle cx="50" cy="36" r="4" class="m-ear"/>`,
   // A stream with stones of different shapes on the bank.
   bach: `<path d="M0 6Q30 16 60 6V18Q30 28 0 18Z" class="m-water"/>
     <circle cx="12" cy="31" r="5" class="m-stone"/><path d="M24 36 30 25 36 36Z" class="m-stone"/><rect x="42" y="27" width="10" height="10" rx="1" class="m-stone"/>`,

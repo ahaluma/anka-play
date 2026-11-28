@@ -57,7 +57,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
-    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach",
+    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus",
   },
   portals: "Wege zu anderen Orten",
 
@@ -180,6 +180,26 @@ export default {
     basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
   },
 
+  hasenhaus: {
+    title: "Hasenhaus",
+    sunLabel: "Sonne",
+    // Die Anweisung kommt bei jedem neuen Tag einmal (28.11.).
+    sonne: "Tipp auf die Sonne! Dann geht sie auf.",
+    neu: (tag) => `Ein neuer Tag. Heute ist ${tag}.`,
+    weiter: "Jetzt wandert die Sonne weiter.",
+    jetzt: "Ist es jetzt Morgen, Mittag, Abend oder Nacht?",
+    danach: "Was macht der Hase als Nächstes?",
+    heute: (tag) => `Heute ist ${tag}.`,
+    gestern: "Tipp auf gestern!",
+    morgen: "Tipp auf morgen!",
+    wetter: "Wie war das Wetter gestern?",
+    wochentag: (tag) => `Tipp auf den ${tag}!`,
+    tage: { montag: "Montag", dienstag: "Dienstag", mittwoch: "Mittwoch", donnerstag: "Donnerstag", freitag: "Freitag", samstag: "Samstag", sonntag: "Sonntag" },
+    zeiten: { morgen: "Morgen", mittag: "Mittag", abend: "Abend", nacht: "Nacht" },
+    tun: { fruehstueck: "frühstücken", spielen: "spielen", baden: "baden", schlafen: "schlafen" },
+    wetterName: { sonne: "Sonne", wolke: "Wolken", regen: "Regen" },
+  },
+
   bach: {
     title: "Bach",
     wash: "Tipp ins Wasser! Dann bringt der Bach Steine.",
@@ -188,7 +208,13 @@ export default {
     noch: { kreis: "Wo ist noch ein runder Stein?", dreieck: "Wo ist noch ein Dreieck?", quadrat: "Wo ist noch ein Quadrat?", rechteck: "Wo ist noch ein Rechteck?" },
     names: { kreis: "runder Stein", dreieck: "Dreieck", quadrat: "Quadrat", rechteck: "Rechteck" },
     // Was der Bach bringt, wird vorher angekündigt.
-    bringt: { steine: "Jetzt bringt der Bach neue Steine.", stoecke2: "Jetzt bringt der Bach zwei Stöcke.", stoecke3: "Jetzt bringt der Bach drei Stöcke.", dinge: "Jetzt bringt der Bach etwas." },
+    bringt: { steine: "Jetzt bringt der Bach neue Steine.", stoecke2: "Jetzt bringt der Bach zwei Stöcke.", stoecke3: "Jetzt bringt der Bach drei Stöcke.", dinge: "Jetzt bringt der Bach etwas.", tuerme: "Jetzt bringt der Bach Kiesel für zwei Türme.", glaeser: "Jetzt kommt Wasser in zwei Gläser." },
+    malt: { haus: "Die Eule malt ein Haus in den Sand.", baum: "Die Eule malt einen Baum in den Sand.", boot: "Die Eule malt ein Boot in den Sand.", eis: "Die Eule malt ein Eis in den Sand." },
+    bau: "Bau es mit den Steinen!",
+    hoeher: "Welcher Turm ist höher?",
+    wasser: "In welchem Glas ist mehr Wasser?",
+    tower: "Turm",
+    glass: "Glas",
     laenger: "Welcher Stock ist länger?",
     schwerer: "Was ist schwerer?",
     ordnen: "Leg die Stöcke vom kurzen zum langen!",
@@ -237,9 +263,16 @@ export default {
       lage2: "vor, hinter, zwischen",
       formen: "Formen erkennen",
       formen2: "Formen gedreht, groß und klein",
+      bauen: "ein Bild aus Formen bauen",
       laenger: "länger und kürzer",
-      schwerer: "höher und schwerer",
+      hoeher: "höher und niedriger: Türme",
+      wasser: "mehr Wasser im Glas",
+      schwerer: "schwerer",
       ordnen3: "drei Dinge der Größe nach ordnen",
+      tageszeit: "Morgen, Mittag, Abend, Nacht",
+      ablauf: "was im Tag als Nächstes kommt",
+      gestern: "gestern, heute, morgen",
+      woche: "die Wochentage",
       pfeil: "einem Pfeil folgen: oben, unten, links, rechts",
       pfeilweg: "einen Weg aus Pfeilen lesen",
       moeglich: "möglich oder unmöglich: Kann diese Farbe kommen?",

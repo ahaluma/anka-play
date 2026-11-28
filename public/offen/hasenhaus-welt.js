@@ -1,0 +1,215 @@
+// The hare's house of the open Tal (#/hasenhaus): time. A simulated world like the other places: the state, the
+// events that change it, the question catalogue and the plan of a round, in one file. Pure, no screen:
+// hasenhaus.js draws it, tools/check-offen.mjs plays it in Node.
+//
+// One round is one day at the hare's house. Above the house the sky, below it the week: seven days in a row,
+// Monday first, each with the weather it had. A round:
+//   1. A new day (announced: "Ein neuer Tag. Heute ist Dienstag."). The day gets its weather in the week row.
+//   2. "Tipp auf die Sonne! Dann geht sie auf." (each new day): the child taps, the sun rises, the hare has
+//      breakfast. Free, nothing to get wrong.
+//   3. The sun wanders on three times: to noon (the hare plays), to the evening (the hare has a bath), into the
+//      night (the hare sleeps). Before a step: "Was macht der Hase als Nächstes?" After a step (announced: "Jetzt
+//      wandert die Sonne weiter."): "Ist es jetzt Morgen, Mittag, Abend oder Nacht?"
+//   4. At night, the week: "Heute ist Mittwoch. Tipp auf gestern!" ("… auf morgen!"), "Wie war das Wetter
+//      gestern?" (the week row shows it), "Tipp auf den Freitag!"
+// Every question comes right after the event that makes its state; the answer is read from the world.
+//
+// State:
+//   tag      today, 0 (Montag) to 6 (Sonntag), or -1 before the first day
+//   zeit     0 Morgen, 1 Mittag, 2 Abend, 3 Nacht, or null before sunrise
+//   wetter   the weather of each day of this week so far: [sonne | wolke | regen | null] × 7
+// Events:
+//   { type: "tag", wetter }   a new day with its weather; after Sunday a new week begins (the row is empty again)
+//   { type: "auf" }           the sun rises: morning
+//   { type: "weiter" }        the sun wanders on: noon, evening, night
+
+import { isOpen, often, stand } from "./skills.js";
+
+export const ZEITEN = ["morgen", "mittag", "abend", "nacht"];
+/** What the hare does at each time of day. */
+export const TUN = { morgen: "fruehstueck", mittag: "spielen", abend: "baden", nacht: "schlafen" };
+export const WETTER = ["sonne", "wolke", "regen"];
+export const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"];
+/** The skills of the hare's house, in the order the parents' table shows them. */
+export const SKILLS = ["tageszeit", "ablauf", "gestern", "woche"];
+
+const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
+const pick = (rnd, list) => list[Math.floor(rnd() * list.length)];
+export function shuffled(rnd, list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
+
+export const empty = () => ({ tag: -1, zeit: null, wetter: Array(7).fill(null) });
+
+const RULES = {
+  tag: (s, e) => {
+    if (!WETTER.includes(e.wetter) || (s.zeit !== null && s.zeit !== 3)) return null;
+    const tag = (s.tag + 1) % 7;
+    const wetter = tag === 0 ? Array(7).fill(null) : [...s.wetter];
+    wetter[tag] = e.wetter;
+    return { tag, zeit: null, wetter };
+  },
+  auf: (s) => (s.tag >= 0 && s.zeit === null ? { ...s, zeit: 0 } : null),
+  weiter: (s) => (s.zeit !== null && s.zeit < 3 ? { ...s, zeit: s.zeit + 1 } : null),
+};
+
+/** The state after an event, or null when it cannot happen. Pure. */
+export function next(state, event) {
+  const rule = RULES[event.type];
+  return rule ? rule(state, event) : null;
+}
+
+/** A world with a state and listeners that hear each change. */
+export function create(state = empty()) {
+  const listeners = [];
+  const w = {
+    state: structuredClone(state),
+    send(event) {
+      const s = next(w.state, event);
+      if (!s) return false;
+      w.state = s;
+      for (const f of listeners) f(event, w.state);
+      return true;
+    },
+    on(f) {
+      listeners.push(f);
+    },
+    fork: () => create(w.state),
+  };
+  return w;
+}
+
+/** What the hare is doing now, or null before sunrise. */
+export const tut = (s) => (s.zeit === null ? null : TUN[ZEITEN[s.zeit]]);
+
+// ---- The question catalogue --------------------------------------------------------------------------------
+//   id       unique name
+//   skill    the skill it counts for
+//   params   (s, rnd, rec) => p, or null when it does not fit the world now
+//   events   (s, p) => what happens right before it is asked
+//   answer   (s, p) => the right answer, read from the world after the events
+//   after    (s, p, answer) => what happens after it
+//   form     zeit: cards of the four skies | tun: cards of what the hare does | tag: tap a day in the week row |
+//            wetter: cards of the weather
+export const QUESTIONS = [
+  // "Ist es jetzt Morgen, Mittag, Abend oder Nacht?" right after the sun wandered on.
+  {
+    id: "jetzt",
+    skill: "tageszeit",
+    params: (s) => (s.zeit !== null && s.zeit < 3 ? {} : null),
+    events: () => [{ type: "weiter" }],
+    answer: (s) => ZEITEN[s.zeit],
+    after: () => [],
+    form: "zeit",
+  },
+  // "Was macht der Hase als Nächstes?" before the sun wanders on; then it does.
+  {
+    id: "danach",
+    skill: "ablauf",
+    params: (s) => (s.zeit !== null && s.zeit < 3 ? {} : null),
+    events: () => [],
+    answer: (s) => TUN[ZEITEN[s.zeit + 1]],
+    after: () => [{ type: "weiter" }],
+    form: "tun",
+  },
+  // "Heute ist Mittwoch. Tipp auf gestern!" / "… auf morgen!" on the week row, at night.
+  {
+    id: "gestern",
+    skill: "gestern",
+    params: (s, rnd) => {
+      if (s.zeit !== 3) return null;
+      const can = [s.tag >= 1 && "gestern", s.tag <= 5 && "morgen"].filter(Boolean);
+      return can.length ? { wann: pick(rnd, can) } : null;
+    },
+    events: () => [],
+    answer: (s, p) => s.tag + (p.wann === "gestern" ? -1 : 1),
+    after: () => [],
+    form: "tag",
+  },
+  // "Wie war das Wetter gestern?" The week row shows it; only when yesterday's weather differs from today's.
+  {
+    id: "wetter",
+    skill: "gestern",
+    params: (s) => (s.zeit === 3 && s.tag >= 1 && s.wetter[s.tag - 1] !== s.wetter[s.tag] ? {} : null),
+    events: () => [],
+    answer: (s) => s.wetter[s.tag - 1],
+    after: () => [],
+    form: "wetter",
+  },
+  // "Tipp auf den Freitag!" Any day but today.
+  {
+    id: "wochentag",
+    skill: "woche",
+    params: (s, rnd) => (s.zeit === 3 ? { tag: pick(rnd, [0, 1, 2, 3, 4, 5, 6].filter((t) => t !== s.tag)) } : null),
+    events: () => [],
+    answer: (s, p) => p.tag,
+    after: () => [],
+    form: "tag",
+  },
+];
+export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
+
+const want = (rec, id, rnd, now) => isOpen(rec, id, now) && rnd() < often(rec, id, now);
+
+/** The weather of the next day: often the same as today, so a different yesterday is worth asking about. */
+export const wetter = (state, rnd = Math.random) => (state.tag >= 0 && rnd() < 0.3 ? state.wetter[state.tag] : pick(rnd, WETTER));
+
+/**
+ * One day after sunrise (the screen sends "tag" and "auf" first). Returns { steps, end: [] }: each step
+ * { id, skill, form, p, events, answer, after }, or a plain step { id: "weiter", plain: true, events } where the
+ * sun only wanders on. Very easy at first: one "Ist es jetzt …?" and the day goes on.
+ */
+export function plan(rec, state, rnd = Math.random, now = Date.now()) {
+  const w = create(state);
+  const steps = [];
+  const add = (id) => {
+    const q = byId[id];
+    if (!isOpen(rec, q.skill, now)) return false;
+    const p = q.params(w.state, rnd, rec);
+    if (!p) return false;
+    const events = q.events(w.state, p);
+    const ahead = w.fork();
+    if (!events.every((e) => ahead.send(e))) return false;
+    const answer = q.answer(ahead.state, p);
+    const after = q.after(ahead.state, p, answer);
+    if (!after.every((e) => ahead.send(e))) return false;
+    for (const e of [...events, ...after]) w.send(e);
+    steps.push({ id, skill: q.skill, form: q.form, p, events, answer, after });
+    return true;
+  };
+  const plain = () => {
+    w.send({ type: "weiter" });
+    steps.push({ id: "weiter", plain: true, events: [{ type: "weiter" }] });
+  };
+  const early = answers(rec, "tageszeit") < 4;
+  const asked = () => steps.filter((s) => !s.plain).length;
+  // The three steps of the sun, each with at most one question.
+  const first = early ? 0 : between(rnd, 0, 2); // where the one question of a new child comes, or the first one
+  for (let k = 0; k < 3; k++) {
+    if (early) {
+      if (k === first) add("jetzt");
+      else plain();
+      continue;
+    }
+    if (asked() < 3 && want(rec, "ablauf", rnd, now) && rnd() < 0.5 && add("danach")) continue;
+    const jetzt = steps.filter((s) => s.id === "jetzt").length; // twice a day at most, so it stays fresh
+    if (asked() < 3 && jetzt < 2 && (want(rec, "tageszeit", rnd, now) || (k === first && !asked())) && add("jetzt")) continue;
+    plain();
+  }
+  // At night, the week: one question about it at most.
+  if (!early) {
+    const week = shuffled(rnd, [
+      ["gestern", "gestern"],
+      ["wetter", "gestern"],
+      ["wochentag", "woche"],
+    ]).filter(([, k]) => want(rec, k, rnd, now));
+    for (const [id] of week) if (add(id)) break;
+  }
+  return { steps, end: [] };
+}

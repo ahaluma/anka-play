@@ -52,9 +52,18 @@ export const SKILLS = [
   { id: "lage2", strand: "raum", after: ["lage1"], places: ["huegel"] },
   { id: "formen", strand: "raum", after: [], places: ["bach"] },
   { id: "formen2", strand: "raum", after: ["formen"], places: ["bach"] },
+  { id: "bauen", strand: "raum", after: ["formen"], places: ["bach"] },
   { id: "laenger", strand: "groessen", after: [], places: ["bach"] },
+  { id: "hoeher", strand: "groessen", after: ["laenger"], places: ["bach"] },
+  { id: "wasser", strand: "groessen", after: ["laenger"], places: ["bach"] },
   { id: "schwerer", strand: "groessen", after: ["laenger"], places: ["bach"] },
   { id: "ordnen3", strand: "groessen", after: ["laenger"], places: ["bach"] },
+  // The hare's house (hasenhaus-welt.js): time. Morning, noon, evening, night first; what comes next in the
+  // hare's day and yesterday and tomorrow on the week row once that is sicher; the names of the days after that.
+  { id: "tageszeit", strand: "zeit", after: [], places: ["hasenhaus"] },
+  { id: "ablauf", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
+  { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
+  { id: "woche", strand: "zeit", after: ["gestern"], places: ["hasenhaus"] },
   // The garden (garten-welt.js): directions and ways. One arrow first; a way of several arrows once it is sicher.
   { id: "pfeil", strand: "wege", after: [], places: ["garten"] },
   { id: "pfeilweg", strand: "wege", after: ["pfeil"], places: ["garten"] },

@@ -330,7 +330,25 @@ button.apfel-apple { cursor: pointer; }
 .bach-yard { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; min-height: 96px; padding: 6px 14px 10px; }
 .bach-zaun { display: flex; align-items: flex-end; gap: 8px; min-width: 60px; }
 .bach-post-z { display: block; width: 14px; height: calc(var(--len) * 8px); border-radius: 6px 6px 2px 2px; background: var(--o-wood); box-shadow: inset -3px 0 0 #7f5d3c; }
-.bach-wippe { position: relative; width: min(52%, 200px); height: 90px; }
+.bach-wippe { position: relative; width: min(42%, 170px); height: 90px; }
+.bach-pile { align-items: flex-end; }
+.bach-bild { position: relative; align-self: center; width: 140px; height: 140px; flex: none; }
+.bach-bild[hidden] { display: none; }
+.bach-bild.draw { animation: wash 0.6s ease-out; }
+.bach-slot { position: absolute; display: block; }
+.bach-slot .fig { width: 100%; height: 100%; }
+.bach-slot:not(.full) .fig { opacity: 0.3; } /* a pale shadow in the sand: the symbol's own fill cannot be restyled through <use> */
+.bach-tower { display: flex; flex-direction: column-reverse; align-items: center; padding: 4px; border: 0; background: none; border-radius: 12px; }
+.bach-pebble { display: block; width: 46px; height: 18px; margin-top: -2px; border-radius: 50%; background: var(--o-stone); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.12); }
+.bach-yturm { display: flex; flex-direction: column-reverse; align-items: center; min-width: 30px; }
+.bach-yturm .bach-pebble { width: 30px; height: 12px; }
+.bach-yturm.wash { animation: wash 0.5s ease-out; }
+.bach-glas { position: relative; width: 48px; height: 78px; padding: 0; border: 3px solid rgba(255, 255, 255, 0.95); border-top-width: 0; border-radius: 0 0 10px 10px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
+.bach-fill { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--fill) * 19%); background: #6fb3d6; }
+.bach-glas.pour { transform: rotate(-70deg) translate(-10px, -20px); transition: transform 0.5s ease-in; }
+.bach-blume { position: relative; display: block; width: 28px; height: calc(14px + var(--grow, 0) * 5px); transition: height 0.8s ease-out; }
+.bach-stalk { position: absolute; left: 12px; bottom: 0; top: 10px; width: 4px; border-radius: 2px; background: #5f9e4f; }
+.bach-bloom { position: absolute; left: 3px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #f6c445 30%, #e8736f 32%); }
 .bach-post { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; margin-left: -16px; border: 16px solid transparent; border-bottom: 30px solid #7f6a55; border-top: 0; }
 .bach-beam { position: absolute; left: 0; right: 0; bottom: 28px; height: 8px; border-radius: 4px; background: #7f6a55; transition: transform 0.8s ease-in-out; }
 .bach-wippe.down-links .bach-beam { transform: rotate(-12deg); } .bach-wippe.down-rechts .bach-beam { transform: rotate(12deg); }
@@ -413,3 +431,50 @@ button.apfel-apple { cursor: pointer; }
 .app:has(.scene-huette) > .caption { min-height: 1.4em; }
 .m-glass { fill: #d6ecf5; stroke: #fff; stroke-width: 1.5; }
 @media (prefers-reduced-motion: reduce) { .hu-glas.offer, .hu-ball.in, .hu-ball.lands { animation: none; } }
+
+/* Hasenhaus (time): the sky with the sun and the moon, the house with the hare, the week row. */
+.f-sun { fill: #f6c445; } .f-ray { fill: none; stroke: #f0a830; stroke-width: 2.6; stroke-linecap: round; }
+.f-ball { fill: #e8736f; } .f-ballline { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.f-bubble { fill: #dbeef8; stroke: #9cc7de; stroke-width: 1.2; } .f-tub { fill: #f4f6f9; stroke: #9aa6b5; stroke-width: 1.6; }
+.f-bedframe { fill: none; stroke: #8a6644; stroke-width: 3; stroke-linecap: round; } .f-blanket { fill: #7fa7d8; } .f-pillow { fill: #fff; stroke: #c9d2de; stroke-width: 1; }
+.f-moon { fill: #f2d04c; }
+.scene-hasenhaus { background: var(--o-grass); }
+.hs-sky { position: relative; height: 170px; overflow: hidden; transition: background 0.9s; }
+.hs-sky.z-dawn { background: linear-gradient(#2f3a63, #6b6d9a); }
+.hs-sky.z-morgen { background: linear-gradient(#9fd0ee, #f6d6a8); }
+.hs-sky.z-mittag { background: linear-gradient(#7fc0ea, #bfe2f5); }
+.hs-sky.z-abend { background: linear-gradient(#7c6fae, #f2a46b); }
+.hs-sky.z-nacht { background: linear-gradient(#1d2547, #34406e); }
+.hs-sun { position: absolute; left: 6%; top: 88%; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #f9d45c 55%, rgba(249, 212, 92, 0.35) 57%); transition: left 0.9s ease-in-out, top 0.9s ease-in-out; }
+.hs-sun.offer { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55); animation: glitter 1.4s ease-in-out infinite; }
+.hs-sky:not(.z-dawn) .hs-sun:not(.offer) { pointer-events: none; }
+.z-morgen .hs-sun { left: 16%; top: 62%; } .z-mittag .hs-sun { left: 50%; top: 24%; } .z-abend .hs-sun { left: 84%; top: 62%; background: radial-gradient(circle, #f08a4b 55%, rgba(240, 138, 75, 0.35) 57%); }
+.z-nacht .hs-sun { left: 96%; top: 120%; }
+.hs-moon { position: absolute; left: 22%; top: 24%; width: 40px; height: 40px; border-radius: 50%; box-shadow: 10px -6px 0 0 #f2e6a8; opacity: 0; transition: opacity 0.9s; pointer-events: none; }
+.z-nacht .hs-moon { opacity: 1; }
+.hs-stars { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s; pointer-events: none; background: radial-gradient(circle at 60% 30%, #fff 1.5px, transparent 2px), radial-gradient(circle at 75% 55%, #fff 1.5px, transparent 2px), radial-gradient(circle at 40% 60%, #fff 1.2px, transparent 2px), radial-gradient(circle at 88% 20%, #fff 1.5px, transparent 2px); }
+.z-nacht .hs-stars, .z-dawn .hs-stars { opacity: 1; }
+.hs-ground { display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 130px; padding: 0 12px 10px; }
+.hs-house { position: relative; display: block; width: 116px; height: 110px; flex: none; }
+.hs-roof { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 58px solid transparent; border-bottom: 44px solid #c8604f; border-top: 0; }
+.hs-wall { position: absolute; left: 12px; right: 12px; top: 44px; bottom: 0; background: #f1e3c4; border-radius: 0 0 4px 4px; }
+.hs-window { position: absolute; left: 24px; top: 56px; width: 24px; height: 22px; border-radius: 3px; background: #9fd0ee; box-shadow: inset 0 0 0 3px #8a6644; }
+.hs-door { position: absolute; right: 24px; bottom: 0; width: 26px; height: 42px; border-radius: 12px 12px 0 0; background: #8a6644; }
+.hs-hare { display: block; width: 74px; height: 74px; flex: none; transition: transform 0.5s; }
+.hs-hare .fig { width: 100%; height: 100%; }
+.hs-hare.asleep { transform: rotate(-80deg) translateX(-14px); }
+.hs-prop { display: block; width: 54px; height: 54px; flex: none; }
+.hs-prop .fig { width: 100%; height: 100%; }
+.hs-prop.pop { animation: pop 0.5s ease-out both; }
+.hs-woche { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding: 10px 8px 14px; background: #e9dcc0; }
+.hs-tag { aspect-ratio: 1; min-width: 0; padding: 3px; border: 2px solid rgba(0, 0, 0, 0.12); border-radius: 10px; background: rgba(255, 255, 255, 0.55); }
+.hs-tag .fig { width: 100%; height: 100%; }
+.hs-tag.vorbei { background: rgba(255, 255, 255, 0.85); }
+.hs-tag.heute { border-color: var(--o-star); box-shadow: 0 0 0 3px var(--o-star); background: #fff; }
+.hs-tag.pop { animation: pop 0.6s ease-out both; }
+.hs-mini { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; }
+.hs-mini .hs-sun { width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none; }
+.hs-mini .hs-moon { width: 20px; height: 20px; box-shadow: 5px -3px 0 0 #f2e6a8; }
+.hs-mini.z-morgen { background: linear-gradient(#9fd0ee, #f6d6a8); } .hs-mini.z-mittag { background: linear-gradient(#7fc0ea, #bfe2f5); }
+.hs-mini.z-abend { background: linear-gradient(#7c6fae, #f2a46b); } .hs-mini.z-nacht { background: linear-gradient(#1d2547, #34406e); }
+@media (prefers-reduced-motion: reduce) { .hs-sun, .hs-sky, .hs-moon, .hs-hare { transition: none; } .hs-sun.offer, .hs-prop.pop, .hs-tag.pop { animation: none; } }

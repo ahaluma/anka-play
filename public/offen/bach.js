@@ -4,7 +4,9 @@
 // Dreieck in die Mauer!": the stone goes into the wall (the dam) in the water. "Jetzt bringt der Bach neue Steine." "Wo ist
 // noch ein Dreieck?" "Jetzt bringt der Bach zwei Stöcke." "Welcher Stock ist länger?": it is laid across the
 // water. Three sticks, laid from short to long, stand as a fence; two things go onto the seesaw and it tips. In
-// the evening the stream takes what lies loose; the dam, the bridge and the fence stay.
+// the evening the stream takes what lies loose; the dam, the bridge and the fence stay. Two towers of pebbles:
+// "Welcher Turm ist höher?" (it stands in the yard). Two glasses: "In welchem Glas ist mehr Wasser?" (it waters
+// the flower, which grows).
 
 import { textsIn } from "../engine/i18n.js";
 import { el, button, wait, shake } from "../engine/ui/parts.js";
@@ -15,6 +17,13 @@ import { figure } from "./figures.js";
 import { setup } from "./scene.js";
 import { isOpen } from "./skills.js";
 
+/** Where each part of a picture sits in the sand: centre x, y and size in px of a 140 px square, and a turn. */
+const TEILE = {
+  haus: [{ x: 70, y: 40, s: 96 }, { x: 70, y: 100, s: 80 }],
+  baum: [{ x: 70, y: 46, s: 90 }, { x: 70, y: 110, s: 70, r: 90 }],
+  boot: [{ x: 74, y: 44, s: 80 }, { x: 70, y: 102, s: 116 }],
+  eis: [{ x: 70, y: 40, s: 76 }, { x: 70, y: 98, s: 82, r: 180 }],
+};
 const FIG = { kuerbis: "kuerbis", stein: "stein", apfel: "apple", kiesel: "kiesel" };
 
 export async function render(root) {
@@ -31,15 +40,20 @@ export async function render(root) {
   const bruecke = el("span", "bach-bruecke");
   water.append(bruecke, damm);
   const bank = el("div", "bach-bank");
+  const bild = el("div", "bach-bild"); // the picture the owl draws in the sand
+  bild.hidden = true;
   const pile = el("div", "bach-pile");
   const sticks = el("div", "bach-sticks");
-  bank.append(pile, sticks);
+  bank.append(bild, pile, sticks);
   const yard = el("div", "bach-yard");
   const zaun = el("div", "bach-zaun");
+  const yturm = el("span", "bach-yturm"); // the higher tower stands here
+  const blume = el("span", "bach-blume"); // the flower the fuller glass waters
+  blume.append(el("span", "bach-stalk"), el("span", "bach-bloom"));
   const wippe = el("div", "bach-wippe");
   const beam = el("div", "bach-beam");
   wippe.append(beam, el("span", "bach-post"));
-  yard.append(zaun, wippe);
+  yard.append(zaun, yturm, blume, wippe);
   wippe.hidden = !isOpen(rec, "schwerer"); // the seesaw stands there once weighing is practised
   scene.append(water, bank, yard);
 
@@ -61,6 +75,18 @@ export async function render(root) {
       const n = button("bach-stick", Y.stick);
       n.style.setProperty("--len", x.len);
       n.append(el("span", "bach-wood"));
+      return n;
+    }
+    if (x.art === "turm") {
+      const n = button("bach-tower", Y.tower);
+      for (let i = 0; i < x.h; i++) n.append(el("span", "bach-pebble"));
+      return n;
+    }
+    if (x.art === "glas") {
+      const n = button("bach-glas", Y.glass);
+      const f = el("span", "bach-fill");
+      f.style.setProperty("--fill", x.fill);
+      n.append(f);
       return n;
     }
     const n = button(`bach-ding d-${x.ding}`, Y.things[x.ding]);
@@ -105,6 +131,25 @@ export async function render(root) {
       }),
     );
   };
+  const drawBild = () => {
+    const b = world.state.bild;
+    bild.hidden = !b;
+    if (!b) return bild.replaceChildren();
+    bild.replaceChildren(
+      ...b.teile.map((t, i) => {
+        const at = TEILE[b.name][i];
+        const s = el("span", `bach-slot${t.drin ? " full" : ""}`);
+        s.style.cssText = `left:${at.x - at.s / 2}px;top:${at.y - at.s / 2}px;width:${at.s}px;height:${at.s}px`;
+        s.append(shape(t.form, at.r ? `rotate(${at.r}deg)` : ""));
+        return s;
+      }),
+    );
+  };
+  const drawTurm = () => {
+    yturm.replaceChildren(...Array.from({ length: world.state.turm ?? 0 }, () => el("span", "bach-pebble")));
+  };
+  const drawBlume = () => blume.style.setProperty("--grow", world.state.blume);
+  drawBlume();
   const drawWippe = () => {
     const w = world.state.wippe;
     beam.replaceChildren();
@@ -154,7 +199,38 @@ export async function render(root) {
       wippe.classList.add(`down-${Welt.tips(s.wippe)}`); // it tips a moment later, so the child sees it move
       sound.tap();
       await wait(1100);
+    } else if (e.type === "turm") {
+      await leave([e.id]);
+      drawTurm();
+      yturm.classList.add("wash");
+      sound.tap();
+      await wait(550);
+      yturm.classList.remove("wash");
+    } else if (e.type === "giessen") {
+      nodes.get(e.id).classList.add("pour");
+      await wait(600);
+      await leave([e.id]);
+      drawBlume();
+      sound.tap();
+      await wait(900);
+    } else if (e.type === "zeichnen") {
+      drawBild();
+      bild.classList.add("draw");
+      sound.tap();
+      await wait(800);
+      bild.classList.remove("draw");
+    } else if (e.type === "legen") {
+      await leave([e.id]);
+      drawBild();
+      sound.tap();
+      await wait(350);
     } else if (e.type === "abend") {
+      if (world.state.bild === null && !bild.hidden) {
+        bild.classList.add("away");
+        await wait(450);
+        bild.classList.remove("away");
+        drawBild();
+      }
       await leave([...nodes.keys()]);
       drawWippe();
     }
@@ -163,9 +239,11 @@ export async function render(root) {
   /** What the stream brings is announced before, so the child watches the water; the picture says the rest. */
   async function announce(st) {
     const e = st.events.at(0);
+    if (e?.type === "zeichnen") return voice.tell(Y.malt[e.bild]);
     if (e?.type !== "bringen") return;
     const art = e.sachen[0].art;
-    await voice.tell(art === "stein" ? Y.bringt.steine : art === "ding" ? Y.bringt.dinge : e.sachen.length === 3 ? Y.bringt.stoecke3 : Y.bringt.stoecke2);
+    const text = { stein: Y.bringt.steine, ding: Y.bringt.dinge, turm: Y.bringt.tuerme, glas: Y.bringt.glaeser }[art];
+    await voice.tell(text ?? (e.sachen.length === 3 ? Y.bringt.stoecke3 : Y.bringt.stoecke2));
   }
 
   /** The free action: every tap on the water washes the next stone ashore. Said at each round's start (28.11.). */
@@ -206,7 +284,51 @@ export async function render(root) {
     }
     if (st.id === "stock") return askTap(Y.laenger, st.skill, fresh, isRight);
     if (st.id === "waage") return askTap(Y.schwerer, st.skill, fresh, isRight);
+    if (st.id === "bild") return bauen(st);
+    if (st.id === "turm") return askTap(Y.hoeher, st.skill, fresh, isRight);
+    if (st.id === "glas") return askTap(Y.wasser, st.skill, fresh, isRight);
     return ordnen(st, fresh);
+  }
+
+  /** "Bau es mit den Steinen!": the child taps the stones in any order; each goes into the part of its shape.
+   *  One answer for the skill; after a miss the owl lays in the rest. Plays the step's `after` itself. */
+  async function bauen(st) {
+    await voice.ask(Y.bau, true, true);
+    let right = true;
+    const left = new Set(st.answer);
+    while (left.size) {
+      const node = await new Promise((resolve) => {
+        const all = world.state.ufer.filter((x) => x.art === "stein").map((x) => nodes.get(x.id));
+        const offs = all.map((s) => {
+          const f = () => {
+            if (document.body.classList.contains("listening")) return;
+            offs.forEach((off) => off());
+            resolve(s);
+          };
+          s.classList.add("choosable");
+          s.addEventListener("click", f);
+          return () => {
+            s.removeEventListener("click", f);
+            s.classList.remove("choosable");
+          };
+        });
+      });
+      const id = Number(node.dataset.id);
+      if (!left.has(id)) {
+        right = false;
+        shake(node);
+        break;
+      }
+      left.delete(id);
+      await act({ type: "legen", id });
+    }
+    if (right) sound.right();
+    else sound.wrong();
+    count(st.skill, right);
+    await voice.tell(right ? X.right : X.wrong);
+    for (const id of st.answer) if (left.has(id)) await act({ type: "legen", id });
+    if (!right) await wait(600);
+    return right;
   }
 
   /** "Leg die Stöcke vom kurzen zum langen!": three sticks, tapped in order into a line. One answer for the
@@ -272,7 +394,7 @@ export async function render(root) {
       for (const e of st.events) await act(e);
       const fresh = [...nodes.entries()].filter(([id]) => id >= from).map(([, n]) => n);
       await ask(st, fresh);
-      for (const e of st.after) await act(e);
+      if (st.form !== "bauen") for (const e of st.after) await act(e);
       await wait(300);
     }
     voice.newTask();

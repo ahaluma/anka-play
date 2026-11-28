@@ -32,6 +32,7 @@ import * as Wiese from "../public/offen/wiese-welt.js";
 import * as Wald from "../public/offen/waldrand-welt.js";
 import * as Huegel from "../public/offen/huegel-welt.js";
 import * as Bach from "../public/offen/bach-welt.js";
+import * as Haus from "../public/offen/hasenhaus-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
 
@@ -291,11 +292,12 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Bach.SKILLS.every((k) => Tal.SKILLS_AT.bach.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bach")) && T.parents.skills[k]), "bach: its skills are not all listed in skills.js and the texts");
-  for (const k of ["wash", "laenger", "schwerer", "ordnen"]) check(T.bach[k], `bach: no text ${k}`);
+  for (const b of Object.keys(Bach.BILDER)) check(T.bach.malt[b], `bach: no text for the picture ${b}`);
+  for (const k of ["wash", "laenger", "schwerer", "ordnen", "hoeher", "wasser", "tower", "glass", "bau"]) check(T.bach[k], `bach: no text ${k}`);
   for (const f of Bach.FORMEN) check(T.bach.form[f] && T.bach.noch[f] && T.bach.names[f], `bach: no words for ${f}`);
   for (const d of Bach.DINGE) check(T.bach.things[d], `bach: no word for ${d}`);
-  for (const k of ["steine", "stoecke2", "stoecke3", "dinge"]) check(T.bach.bringt[k], `bach: no text bringt.${k}`);
-  for (const q of Bach.QUESTIONS) check(["tap", "reihe"].includes(q.form), `bach: ${q.id} has no form`);
+  for (const k of ["steine", "stoecke2", "stoecke3", "dinge", "tuerme", "glaeser"]) check(T.bach.bringt[k], `bach: no text bringt.${k}`);
+  for (const q of Bach.QUESTIONS) check(["tap", "reihe", "bauen"].includes(q.form), `bach: ${q.id} has no form`);
   const w0 = Bach.create();
   check(w0.send({ type: "bringen", sachen: [{ art: "stein", form: "kreis", dreh: 0, gross: false }] }) && !w0.send({ type: "bruecke", id: 1 }) && w0.send({ type: "damm", id: 1 }) && !w0.send({ type: "damm", id: 1 }), "bach: a stone goes into the dam once, not across the water");
   const round = (rec, world, right, asked = {}) => {
@@ -316,12 +318,19 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
         check(fresh.length === 2 && Math.abs(a - b) >= 2 && Math.max(a, b) <= 10, `bach: sticks ${a} and ${b}`);
       }
       if (st.id === "waage") check(fresh.length === 2 && fresh[0].ding !== fresh[1].ding, "bach: two different things");
+      if (st.id === "bild") check(s.bild?.name === st.p.bild && st.answer.length === Bach.BILDER[st.p.bild].length && st.answer.every((id, i) => s.ufer.filter((x) => x.art === "stein" && x.form === Bach.BILDER[st.p.bild][i]).length === 1 && s.ufer.find((x) => x.id === id).form === Bach.BILDER[st.p.bild][i]), "bach: the picture's shapes lie on the bank, each once");
+      if (st.id === "turm") check(fresh.length === 2 && fresh[0].h !== fresh[1].h, "bach: two towers of different heights");
+      if (st.id === "glas") check(fresh.length === 2 && fresh[0].fill !== fresh[1].fill, "bach: two glasses with different water");
+      const blume = s.blume;
       if (st.id === "ordnen") check(st.answer.length === 3 && st.answer.every((id, i) => !i || s.ufer.find((x) => x.id === id).len > s.ufer.find((x) => x.id === st.answer[i - 1]).len), "bach: the order of the sticks");
       S.answer(rec, st.skill, right(st), now);
       asked[st.skill] = (asked[st.skill] ?? 0) + 1;
       for (const e of st.after) check(world.send(e), `bach: the world refused ${e.type} after ${st.id}`);
       if (st.id === "stock") check(world.state.bruecke === Math.max(...fresh.map((x) => x.len)), "bach: the longer stick goes across the water");
       if (st.id === "waage") check(world.state.wippe && Bach.GEWICHT[world.state.wippe[Bach.tips(world.state.wippe)]] === Math.max(...fresh.map((x) => Bach.GEWICHT[x.ding])), "bach: the seesaw tips to the heavier");
+      if (st.id === "bild") check(world.state.bild.teile.every((x) => x.drin), "bach: the picture is built");
+      if (st.id === "turm") check(world.state.turm === Math.max(...fresh.map((x) => x.h)), "bach: the higher tower stands in the yard");
+      if (st.id === "glas") check(world.state.blume === Math.min(Bach.BLUME, blume + Math.max(...fresh.map((x) => x.fill))), "bach: the fuller glass waters the flower");
       check(world.state.ufer.length <= 8, "bach: too much on the bank");
     }
     for (const e of p.end) check(world.send(e), "bach: the evening cannot come");
@@ -342,6 +351,56 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   }
   console.log("The stream, a good child, sicher after round: " + Bach.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Bach.SKILLS) check(rec.skills[k]?.wasSure, `bach: ${k} never became sicher`);
+}
+
+// ---- The hare's house (hasenhaus-welt.js): one round is one day; every question right after the event that
+// makes its state, the answer read from the world; the week row keeps the weather of each day.
+{
+  const rnd = seeded(23);
+  const now = Date.now();
+  const { default: T } = await import("../public/offen/lang/de.js");
+  check(Haus.SKILLS.every((k) => Tal.SKILLS_AT.hasenhaus.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("hasenhaus")) && T.parents.skills[k]), "hasenhaus: its skills are not all listed in skills.js and the texts");
+  for (const k of ["sonne", "weiter", "jetzt", "danach", "gestern", "morgen", "wetter"]) check(T.hasenhaus[k], `hasenhaus: no text ${k}`);
+  for (const d of Haus.TAGE) check(T.hasenhaus.tage[d], `hasenhaus: no name for ${d}`);
+  for (const z of Haus.ZEITEN) check(T.hasenhaus.zeiten[z] && T.hasenhaus.tun[Haus.TUN[z]], `hasenhaus: no words for ${z}`);
+  for (const w of Haus.WETTER) check(T.hasenhaus.wetterName[w], `hasenhaus: no word for ${w}`);
+  const w0 = Haus.create();
+  check(!w0.send({ type: "auf" }) && w0.send({ type: "tag", wetter: "sonne" }) && w0.send({ type: "auf" }) && !w0.send({ type: "tag", wetter: "regen" }), "hasenhaus: a new day only at night");
+  const round = (rec, world, right) => {
+    check(world.send({ type: "tag", wetter: Haus.wetter(world.state, rnd) }) && world.send({ type: "auf" }), "hasenhaus: the day cannot begin");
+    const p = Haus.plan(rec, world.state, rnd, now);
+    check(p.steps.filter((s) => !s.plain).length >= 1 && p.steps.filter((s) => !s.plain).length <= 4, "hasenhaus: questions in a day");
+    for (const st of p.steps) {
+      for (const e of st.events) check(world.send(e), `hasenhaus: the world refused ${e.type}`);
+      if (st.plain) continue;
+      check(S.isOpen(rec, st.skill, now), `hasenhaus: ${st.skill} asked before it was open`);
+      const s = world.state;
+      check(Haus.byId[st.id].answer(s, st.p) === st.answer, `hasenhaus: ${st.id} answer not read from the world`);
+      if (st.id === "jetzt") check(st.answer === Haus.ZEITEN[s.zeit], "hasenhaus: the time of day");
+      if (st.id === "danach") check(st.answer === Haus.TUN[Haus.ZEITEN[s.zeit + 1]], "hasenhaus: what the hare does next");
+      if (st.id === "gestern") check(s.zeit === 3 && st.answer >= 0 && st.answer <= 6 && Math.abs(st.answer - s.tag) === 1, "hasenhaus: yesterday or tomorrow in this week");
+      if (st.id === "wetter") check(s.wetter[s.tag - 1] === st.answer && st.answer !== s.wetter[s.tag], "hasenhaus: yesterday's weather");
+      if (st.id === "wochentag") check(st.answer !== s.tag, "hasenhaus: a day but today");
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `hasenhaus: the world refused ${e.type} after ${st.id}`);
+    }
+    check(world.state.zeit === 3, "hasenhaus: the day does not end at night");
+    return p;
+  };
+  for (let e = 0; e < 100; e++) {
+    const p = round(S.valid(null), Haus.create(), () => true);
+    const qs = p.steps.filter((s) => !s.plain);
+    check(qs.length === 1 && qs[0].id === "jetzt", `hasenhaus: a new child gets ${qs.map((s) => s.id)}`);
+  }
+  const rec = S.valid(null);
+  const world = Haus.create();
+  const sureAt = {};
+  for (let r = 0; r < 500; r++) {
+    round(rec, world, () => rnd() < 0.95);
+    for (const k of Haus.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = r + 1;
+  }
+  console.log("The hare's house, a good child, sicher after day: " + Haus.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Haus.SKILLS) check(rec.skills[k]?.wasSure, `hasenhaus: ${k} never became sicher`);
 }
 
 // ---- The edge of the wood with the nests (waldrand-welt.js): a simulated world, every question right after the
