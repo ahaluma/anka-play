@@ -1,10 +1,11 @@
 // The apple tree of the open Tal (#/apfelbaum). The child taps the bare crown and apples grow, one per tap, until
-// the tree is full: nothing to get wrong. "Wie viele Äpfel hängen auf dem Baum?" comes first,
-// every round while counting is practised, then about every third round. Then the child picks as many as the
-// owl says (or they fall by themselves), then:
-// "Wie viele hängen noch?" Once sharing fairly is sicher at the pond, hares come and the picked apples are
-// shared: "Gib jedem gleich viele.", later with a rest: "Wie viele bleiben übrig?". The world (apfel.js) changes
-// only through events; the screen draws its state.
+// the tree is full: nothing to get wrong ("Tipp auf den Baum …" said once a visit; after that the crown bobs).
+// "Wie viele Äpfel hängen auf dem Baum?" comes first, every round while counting is practised, then about every
+// third round. Then the child picks as many as the owl says (or the wind shakes them down, announced first), then:
+// "Wie viele hängen noch?" One more falls in the wind: "Wie viele sind jetzt im Korb?" Once sharing fairly is
+// sicher at the pond, hares come (announced) and the picked apples are shared: "Gib jedem Hasen gleich viele!",
+// later with a rest: "Wie viele bleiben übrig?". Very easy at first: two or three apples, pick one. The world
+// (apfel.js) changes only through events; the screen draws its state.
 
 import { textsIn, num } from "../engine/i18n.js";
 import { el, button, wait } from "../engine/ui/parts.js";
@@ -129,14 +130,15 @@ export async function render(root) {
     growTo = p.n;
     mode = "grow";
     draw();
-    await voice.ask(Y.grow, true, true);
+    // Said at each bare tree, once (28.11.: once per new start, not per tap).
+    const asked = voice.ask(Y.grow, true, true);
     await new Promise((resolve) => {
       onGrow = () => {
         if (world.state.tree >= p.n || !send({ type: "wachs" })) return;
         sound.tap();
         draw();
         crown.querySelectorAll(".on-tree")[world.state.tree - 1]?.classList.add("pop");
-        if (world.state.tree >= p.n) resolve();
+        if (world.state.tree >= p.n) asked.then(resolve);
       };
     });
     onGrow = null;
@@ -160,7 +162,9 @@ export async function render(root) {
     }
 
     if (p.fall) {
-      // The apples fall into the basket by themselves, one after the other.
+      // The apples fall into the basket by themselves, one after the other (announced first, 28.11.).
+      voice.newTask();
+      await voice.tell(Y.wind);
       while (world.state.basket < p.pick) {
         send({ type: "pflueck" });
         sound.tap();
@@ -194,7 +198,7 @@ export async function render(root) {
     // One more apple falls by itself (seen, not told): "Wie viele sind jetzt im Korb?"
     if (p.oneFalls) {
       voice.newTask();
-      await wait(500);
+      await voice.tell(Y.wind);
       send({ type: "pflueck" });
       sound.tap();
       draw();
@@ -210,6 +214,7 @@ export async function render(root) {
     // Hares come: "Gib jedem gleich viele."
     if (p.share) {
       voice.newTask();
+      await voice.tell(Y.hares(p.share.hares));
       send({ type: "hasen", n: p.share.hares });
       draw();
       await wait(700);

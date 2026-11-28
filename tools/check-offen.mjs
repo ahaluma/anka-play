@@ -267,6 +267,7 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
     }
     check(A.questions(p) >= A.MIN_Q && A.questions(p) <= A.MAX_Q, `apple tree: ${A.questions(p)} questions in one event`);
     check(!p.oneFalls || !p.share, "apple tree: one more apple falls while the basket is shared");
+    check(!p.askBasket || p.fall, "apple tree: asked what is in the basket right after picking the owl's number");
   }
   console.log(`Apple tree, 300 events after the pond: ${shares} with sharing, ${rests} with a rest; ` + ["teilen", "rest", "zerlegen5", "zerlegen10"].map((id) => `${id} ${S.stand(rec, id, now)}`).join(", "));
   check(firsts > 50 && firsts < 160, `"Wie viele Äpfel hängen auf dem Baum?" in ${firsts} of 300 rounds for a sure counter, wanted about every third`);
@@ -274,7 +275,7 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   for (let e = 0; e < 200; e++) {
     const fresh = S.valid(null);
     const ap = A.plan(fresh, rnd, now);
-    check(A.questions(ap) >= A.MIN_Q, `apple tree: a new child gets only ${A.questions(ap)} questions`);
+    check(A.questions(ap) === 1 && ap.askFirst && ap.pick === 1 && ap.n <= 3 && !ap.fall, `apple tree: a new child gets ${A.questions(ap)} questions on ${ap.n} apples`);
   }
   for (const id of ["teilen", "rest", "zerlegen5", "zerlegen10"]) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
 }

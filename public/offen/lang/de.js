@@ -76,6 +76,9 @@ export default {
     shareRest: "Was übrig bleibt, bleibt im Korb.",
     each: "Wie viele hat jeder Hase?",
     rest: "Wie viele bleiben übrig?",
+    // Whatever comes is announced before (28.11.).
+    wind: "Jetzt kommt der Wind.",
+    hares: (n) => (n === 3 ? "Jetzt kommen drei Hasen." : "Jetzt kommen zwei Hasen."),
   },
 
   wiese: {
@@ -114,14 +117,14 @@ export default {
 
   waldrand: {
     title: "Waldrand",
-    korb: "Tipp auf den Korb! Dann wächst die Girlande.",
+    korb: "Tipp auf den Korb! Dann wächst die Kette.",
     korbName: "Korb",
-    next: "Was kommt als Nächstes an die Girlande?",
+    next: "Was kommt als Nächstes an die Kette?",
     dann: "Und was kommt dann?",
-    luecke: "Was fehlt an der Girlande?",
+    luecke: "Was fehlt an der Kette?",
     // Whatever comes is announced before (28.11.).
     wind: "Jetzt kommt der Wind.",
-    vogel: "Jetzt holt ein Vogel etwas von der Girlande.",
+    vogel: "Jetzt holt ein Vogel etwas von der Kette.",
     kuckuck: "Jetzt kommt der Kuckuck.",
     nest: (d) => `In welches Nest gehört ${{ pilz: "der Pilz", blatt: "das Blatt", beere: "die Beere", zapfen: "der Zapfen" }[d]}?`,
     passt: "Was passt in diesem Nest nicht?",
