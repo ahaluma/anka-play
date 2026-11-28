@@ -11,6 +11,7 @@ import { SKILLS as HUEGEL_SKILLS } from "./huegel-welt.js";
 import { SKILLS as BACH_SKILLS } from "./bach-welt.js";
 import { SKILLS as HASENHAUS_SKILLS } from "./hasenhaus-welt.js";
 import { SKILLS as SPIELPLATZ_SKILLS } from "./spielplatz-welt.js";
+import { SKILLS as WERKSTATT_SKILLS } from "./werkstatt-welt.js";
 
 export const SKILLS_AT = {
   wiese: WIESE_SKILLS,
@@ -21,4 +22,5 @@ export const SKILLS_AT = {
   bach: BACH_SKILLS,
   hasenhaus: HASENHAUS_SKILLS,
   spielplatz: SPIELPLATZ_SKILLS,
+  werkstatt: WERKSTATT_SKILLS,
 };

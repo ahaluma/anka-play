@@ -64,6 +64,11 @@ export const SKILLS = [
   { id: "ablauf", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
   { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
   { id: "woche", strand: "zeit", after: ["gestern"], places: ["hasenhaus"] },
+  // The workshop (werkstatt-welt.js): solids; the same picture; copying a pattern; the other half of a butterfly.
+  { id: "koerper", strand: "raum", after: [], places: ["werkstatt"] },
+  { id: "genau", strand: "raum", after: [], places: ["werkstatt"] },
+  { id: "nachmalen", strand: "raum", after: ["genau"], places: ["werkstatt"] },
+  { id: "symmetrie", strand: "raum", after: ["nachmalen"], places: ["werkstatt"] },
   // The playground (spielplatz-welt.js): amounts at a glance. Dice patterns first; fingers beside it; estimating
   // and equal buckets once the dice are sicher.
   { id: "wuerfelbild", strand: "zahlen", after: [], places: ["spielplatz"] },

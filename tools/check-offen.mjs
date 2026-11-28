@@ -34,6 +34,7 @@ import * as Huegel from "../public/offen/huegel-welt.js";
 import * as Bach from "../public/offen/bach-welt.js";
 import * as Haus from "../public/offen/hasenhaus-welt.js";
 import * as Spiel from "../public/offen/spielplatz-welt.js";
+import * as Werk from "../public/offen/werkstatt-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
 
@@ -453,6 +454,59 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   }
   console.log("The playground, a good child, sicher after round: " + Spiel.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Spiel.SKILLS) check(rec.skills[k]?.wasSure, `spielplatz: ${k} never became sicher`);
+}
+
+// ---- The workshop (werkstatt-welt.js): the box opens, every question right after the event that makes its
+// state, the answer read from the world; what the child paints is put right by the mouse.
+{
+  const rnd = seeded(31);
+  const now = Date.now();
+  const { default: T } = await import("../public/offen/lang/de.js");
+  check(Werk.SKILLS.every((k) => Tal.SKILLS_AT.werkstatt.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("werkstatt")) && T.parents.skills[k]), "werkstatt: its skills are not all listed in skills.js and the texts");
+  for (const k of ["kiste", "kippen", "malt", "nach", "gleich", "falter", "haelfte"]) check(T.werkstatt[k], `werkstatt: no text ${k}`);
+  for (const d of Werk.DINGE) check(T.werkstatt.namen[d] && T.werkstatt.dinge[d], `werkstatt: no words for ${d}`);
+  const w0 = Werk.create();
+  check(w0.send({ type: "auspacken", dinge: ["kugel", "wuerfel"] }) && w0.send({ type: "kippen" }) && w0.state.bank.join() === "wuerfel" && !w0.send({ type: "kippen" }), "werkstatt: the ball rolls, the cube stays");
+  check(!w0.send({ type: "falter", cols: 4, rows: 3, felder: "100000000000" }), "werkstatt: a butterfly is symmetric");
+  const round = (rec, right) => {
+    const world = Werk.create();
+    check(world.send({ type: "auspacken", dinge: Werk.kiste(rec, rnd) }), "werkstatt: the box cannot open");
+    const p = Werk.plan(rec, world.state, rnd, now);
+    check(p.steps.length >= 1 && p.steps.length <= 3, `werkstatt: ${p.steps.map((s) => s.id)} in a round`);
+    for (const st of p.steps) {
+      check(S.isOpen(rec, st.skill, now), `werkstatt: ${st.skill} asked before it was open`);
+      for (const e of st.events) check(world.send(e), `werkstatt: the world refused ${e.type}`);
+      const s = world.state;
+      check(Werk.byId[st.id].answer(s, st.p) === st.answer, `werkstatt: ${st.id} answer not read from the world`);
+      if (st.id === "kippen") check(!Werk.ROLLT[st.answer] && s.bank.filter((d) => !Werk.ROLLT[d]).length === 1, "werkstatt: one thing stays");
+      if (st.id === "name") check(s.bank.includes(st.answer), "werkstatt: the solid is on the bench");
+      if (st.id === "bild") check(st.p.bilder.filter((b) => b === st.answer).length === 1 && st.p.bilder.length === 3 && new Set(st.p.bilder).size === 3, "werkstatt: one picture exactly the same");
+      if (st.id === "falter") check(st.answer.includes("1") && s.falter.rechts === "0".repeat(st.answer.length), "werkstatt: the right half to paint");
+      // The child paints: right, or one cell off.
+      const ok = right(st);
+      const target = ok ? st.answer : (st.answer[0] === "1" ? "0" : "1") + st.answer.slice(1);
+      if (st.id === "nachmalen") for (let i = 0; i < target.length; i++) if (target[i] === "1") world.send({ type: "setzen", i });
+      if (st.id === "nachmalen") check((world.state.kopie === st.answer) === ok, "werkstatt: the copy");
+      S.answer(rec, st.skill, ok, now);
+      for (const e of st.after) check(world.send(e), `werkstatt: the world refused ${e.type} after ${st.id}`);
+      if (st.id === "nachmalen") check(world.state.kopie === world.state.vorlage.felder, "werkstatt: the mouse puts the copy right");
+      if (st.id === "falter") check(world.state.falter.rechts === Werk.gespiegelt(world.state.falter), "werkstatt: the mouse puts the butterfly right");
+    }
+    for (const e of p.end) check(world.send(e), "werkstatt: the evening cannot come");
+    return p;
+  };
+  for (let e = 0; e < 100; e++) {
+    const p = round(S.valid(null), () => true);
+    check(p.steps.length === 1 && p.steps[0].id === "name", `werkstatt: a new child gets ${p.steps.map((s) => s.id)}`);
+  }
+  const rec = S.valid(null);
+  const sureAt = {};
+  for (let r = 0; r < 600; r++) {
+    round(rec, () => rnd() < 0.95);
+    for (const k of Werk.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = r + 1;
+  }
+  console.log("The workshop, a good child, sicher after round: " + Werk.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Werk.SKILLS) check(rec.skills[k]?.wasSure, `werkstatt: ${k} never became sicher`);
 }
 
 // ---- The edge of the wood with the nests (waldrand-welt.js): a simulated world, every question right after the

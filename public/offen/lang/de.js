@@ -57,7 +57,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
-    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz",
+    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz", werkstatt: "Werkstatt",
   },
   portals: "Wege zu anderen Orten",
 
@@ -180,6 +180,23 @@ export default {
     basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
   },
 
+  werkstatt: {
+    title: "Werkstatt",
+    kisteLabel: "Kiste",
+    feld: "Feld",
+    bildLabel: "Bild",
+    // Die Anweisung kommt bei jeder Runde einmal (28.11.).
+    kiste: "Tipp auf die Kiste!",
+    namen: { kugel: "Tipp auf die Kugel!", wuerfel: "Tipp auf den Würfel!", rolle: "Tipp auf die Rolle!" },
+    dinge: { kugel: "Kugel", wuerfel: "Würfel", rolle: "Rolle" },
+    kippen: "Gleich kippt die Maus das Brett. Was bleibt liegen?",
+    malt: "Die Maus malt ein Muster.",
+    nach: "Mal das gleiche Muster! Dann tipp auf den Haken.",
+    gleich: "Welches Bild ist genau gleich wie das Muster?",
+    falter: "Die Maus malt einen halben Schmetterling.",
+    haelfte: "Mal die andere Hälfte! Dann tipp auf den Haken.",
+  },
+
   spielplatz: {
     title: "Spielplatz",
     wuerfelLabel: "Würfel",
@@ -286,6 +303,10 @@ export default {
       wasser: "mehr Wasser im Glas",
       schwerer: "schwerer",
       ordnen3: "drei Dinge der Größe nach ordnen",
+      koerper: "Kugel, Würfel, Rolle: was rollt",
+      genau: "genau gleiche Bilder finden",
+      nachmalen: "ein Muster nachmalen",
+      symmetrie: "die andere Hälfte malen (Symmetrie)",
       wuerfelbild: "Würfelbilder auf einen Blick",
       fingerbild: "Fingerbilder auf einen Blick",
       schaetzen: "schätzen: eher wenige oder viele",

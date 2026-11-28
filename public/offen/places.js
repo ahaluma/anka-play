@@ -5,7 +5,7 @@
 
 export const PLACES = [
   // The ring follows the old paths of the Tal, so related places stand side by side (decided 28.11.):
-  // Teich, Wiese, Hasenhaus, Apfelbaum, Waldrand, Hütte, Hügel, Garten, Bach, Spielplatz, and back to the pond. The sky became
+  // Teich, Wiese, Hasenhaus, Apfelbaum, Waldrand, Hütte, Hügel, Werkstatt, Garten, Bach, Spielplatz, and back to the pond. The sky became
   // part of the meadow (#/himmel leads there), the burrow part of the pond (#/bau leads there), the nests part of
   // the edge of the wood (#/nester leads there), the puddle part of the hill (#/pfuetze leads there). The garden (ways and directions) stands beside the hill (where is it). The hut (chance and
   // data: marbles out of a glass, a column picture of them) stands beside the edge of the wood (sorting, with the nests).
@@ -16,8 +16,10 @@ export const PLACES = [
   { id: "apfelbaum", links: ["hasenhaus", "waldrand"] },
   { id: "waldrand", links: ["apfelbaum", "huette"] },
   { id: "huette", links: ["waldrand", "huegel"] },
-  { id: "huegel", links: ["huette", "garten"] },
-  { id: "garten", links: ["huegel", "bach"] },
+  { id: "huegel", links: ["huette", "werkstatt"] },
+  // The workshop (solids, the same picture, copying, symmetry) stands beside the hill (looking closely).
+  { id: "werkstatt", links: ["huegel", "garten"] },
+  { id: "garten", links: ["werkstatt", "bach"] },
   { id: "bach", links: ["garten", "spielplatz"] },
   // The playground (amounts at a glance) stands beside the pond (counting).
   { id: "spielplatz", links: ["bach", "teich"] },

@@ -40,6 +40,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     the sun wanders from morning to night, the week row keeps each day's weather;
   - the playground (amounts at a glance): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child rolls, the owl shows fingers, the balls of every roll stay in the pit for estimating;
+  - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`
+    its world: solids come out of the box and roll off the tipped bench, the mouse paints patterns and half
+    butterflies the child copies or completes;
   - `tal.js` lists the skills of each newer place.
 - `public/memory/`: the memory world, its own door on Home: three tables in a ring (numbers and dots, shapes,
   sums and their results from plus up to divided). `deck.js` the boards and levels, `memory.js` the screen.
