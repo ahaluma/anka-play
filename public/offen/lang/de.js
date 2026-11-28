@@ -76,6 +76,9 @@ export default {
     shareRest: "Was übrig bleibt, bleibt im Korb.",
     each: "Wie viele hat jeder Hase?",
     rest: "Wie viele bleiben übrig?",
+    // Whatever comes is announced before (28.11.).
+    wind: "Jetzt kommt der Wind.",
+    hares: (n) => (n === 3 ? "Jetzt kommen drei Hasen." : "Jetzt kommen zwei Hasen."),
   },
 
   wiese: {

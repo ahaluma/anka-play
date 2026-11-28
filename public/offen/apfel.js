@@ -55,9 +55,12 @@ export const countSkill = (k) => (k <= 5 ? "zaehlen5" : "zaehlen10");
 /** The skill of "Wie viele sind jetzt im Korb?" after one more apple fell: one more, once it is open. */
 export const oneMoreSkill = (rec, k, now = Date.now()) => (isOpen(rec, "dazu", now) ? "dazu" : countSkill(k));
 
-/** Questions per event at the tree (picking not counted): long sequences, but not overdone. */
-export const MIN_Q = 3;
+/** Questions per event at the tree (picking not counted): very few at first, then longer, but not overdone. */
+export const MIN_Q = 2;
 export const MAX_Q = 5;
+const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
+/** A child new here: a small tree and one question besides picking (asked for every place 28.11.: very easy at first). */
+export const early = (rec) => answers(rec, "zaehlen5") + answers(rec, "legen") < 6;
 
 /** How many questions a plan asks. */
 export const questions = (p) => [p.askFirst, p.askBasket, p.askLeft, p.oneFalls, !!p.share].filter(Boolean).length;
@@ -76,6 +79,11 @@ export const questions = (p) => [p.askFirst, p.askBasket, p.askLeft, p.oneFalls,
  * "Wie viele bleiben übrig?". Up to 5 until counting to 10 is open.
  */
 export function plan(rec, rnd = Math.random, now = Date.now()) {
+  if (early(rec)) {
+    // Two or three apples, the child picks one: "Wie viele Äpfel hängen auf dem Baum?" and the picking, no more.
+    const n = between(rnd, 2, 3);
+    return { n, pick: 1, share: null, askFirst: true, askBasket: false, askLeft: false, oneFalls: false, fall: false };
+  }
   const big = isOpen(rec, "zaehlen10", now);
   const top = big ? 10 : 5;
   const wantShare = rec.wrongRow < 3 && isOpen(rec, "teilen", now) && rnd() < often(rec, "teilen", now);
@@ -104,11 +112,13 @@ export function plan(rec, rnd = Math.random, now = Date.now()) {
   const askFirst = isOpen(rec, first, now) && (DRAN.includes(stand(rec, first, now)) || rnd() < 1 / 3);
   // Fill up to MIN_Q questions: the basket, one more falling (not while sharing: the basket goes to the hares),
   // what still hangs, and the first question last, so it keeps its own rhythm (every third round once sure).
-  const p = { n, pick, share, askFirst, askBasket: rnd() < 0.3, askLeft, oneFalls: false, fall };
+  // "Wie viele Äpfel sind im Korb?" only when they fell by themselves: after picking the owl's number it would ask
+  // what the child just did (28.11.: no pointless steps).
+  const p = { n, pick, share, askFirst, askBasket: fall && rnd() < 0.6, askLeft, oneFalls: false, fall };
   const basketSkill = countSkill(pick);
   if (!isOpen(rec, basketSkill, now)) p.askBasket = false;
   const fill = [
-    () => isOpen(rec, basketSkill, now) && !p.askBasket && (p.askBasket = true),
+    () => fall && isOpen(rec, basketSkill, now) && !p.askBasket && (p.askBasket = true),
     () => !share && !p.oneFalls && (p.oneFalls = true),
     () => isOpen(rec, skill, now) && !p.askLeft && (p.askLeft = true),
     () => isOpen(rec, first, now) && !p.askFirst && (p.askFirst = true),
