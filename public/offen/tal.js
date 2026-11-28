@@ -1,5 +1,6 @@
-// What the owl plans at the newer places of the open Tal (Waldrand, Nester, Pfütze, Hügel, Bach; the meadow,
-// with the sky folded into it, is its own simulated world in wiese-welt.js). Pure, no screen: each place's screen (wiese.js, waldrand.js, …) draws the plan, tools/check-offen.mjs
+// What the owl plans at the newer places of the open Tal (Pfütze, Hügel, Bach; the meadow, with the sky folded
+// into it, and the edge of the wood, with the nests, are their own simulated worlds in wiese-welt.js and
+// waldrand-welt.js). Pure, no screen: each place's screen (wiese.js, waldrand.js, …) draws the plan, tools/check-offen.mjs
 // plays it in Node.
 //
 // Every place follows the same beat as the pond: something happens, the child acts freely (nothing to get wrong:
@@ -11,6 +12,7 @@ import { isOpen, often } from "./skills.js";
 import { SKILLS as WIESE_SKILLS } from "./wiese-welt.js";
 import { SKILLS as GARTEN_SKILLS } from "./garten-welt.js";
 import { SKILLS as HUETTE_SKILLS } from "./huette-welt.js";
+import { SKILLS as WALDRAND_SKILLS } from "./waldrand-welt.js";
 
 export const MIN_Q = 3;
 export const MAX_Q = 5;
@@ -43,70 +45,11 @@ export const SKILLS_AT = {
   wiese: WIESE_SKILLS,
   garten: GARTEN_SKILLS,
   huette: HUETTE_SKILLS,
-  waldrand: ["muster2", "muster3"],
-  nester: ["sortieren", "regel"],
+  waldrand: WALDRAND_SKILLS,
   pfuetze: ["vergleichen", "bildmerken"],
   huegel: ["lage1", "lage2"],
   bach: ["formen", "formen2", "laenger", "schwerer", "ordnen3"],
 };
-
-// ---- Waldrand: patterns ---------------------------------------------------------------------------------
-// A row of mushrooms, leaves, berries and cones grows by itself as the child taps (pale buds show how many still
-// come). "Was wächst als Nächstes?" two or three times, the row growing with each answer. With three things,
-// sometimes a new row with one mistake: "Wo stimmt die Reihe nicht?"
-//   returns { unit, shown, steps: [{ ask: "next", skill } | { ask: "fehler", row, wrong, skill }] }
-export const THINGS = ["pilz", "blatt", "beere", "zapfen"];
-const UNITS2 = [[0, 1], [0, 0, 1], [0, 1, 1]];
-const UNITS3 = [[0, 1, 2], [0, 0, 1, 2], [0, 1, 1, 2], [0, 1, 2, 2]];
-export function waldrand(rec, rnd = Math.random, now = Date.now()) {
-  const skill = draw(rec, ["muster2", "muster3"], rnd, now) ?? "muster2";
-  const kinds = shuffled(rnd, THINGS);
-  const unit = pick(rnd, skill === "muster3" ? UNITS3 : UNITS2).map((k) => kinds.at(k));
-  const shown = unit.length * 2;
-  const steps = [];
-  const want = length(rnd);
-  const fehler = skill === "muster3" && rnd() < 0.5;
-  while (steps.length < want - (fehler ? 1 : 0)) steps.push({ ask: "next", skill });
-  if (fehler) {
-    const row = [...unit, ...unit, ...unit];
-    const wrong = between(rnd, unit.length, row.length - 1);
-    row[wrong] = pick(rnd, THINGS.filter((t) => t !== row.at(wrong)));
-    steps.push({ ask: "fehler", row, wrong, skill });
-  }
-  return { unit, shown, steps };
-}
-/** What grows at position i of a row made of `unit`. */
-export const nth = (unit, i) => unit.at(i % unit.length);
-
-// ---- Nester: sorting ------------------------------------------------------------------------------------
-// The child taps the sky and birds land on the branch. Each nest has a sign (a blue egg, a big or a small one):
-// "In welches Nest gehört der Vogel?" Once that is sicher: four birds, one does not fit: "Welcher Vogel passt
-// hier nicht?"
-//   returns { by, nests, birds: [{ farbe, gross }], steps: [{ ask: "nest", bird, skill } | { ask: "anders", four, odd, skill }] }
-export const FARBEN = ["blau", "gelb", "rot"];
-export function nester(rec, rnd = Math.random, now = Date.now()) {
-  const by = rnd() < 0.65 ? "farbe" : "groesse";
-  const nests = by === "farbe" ? shuffled(rnd, FARBEN).slice(0, wasSure(rec, "sortieren") ? 3 : 2) : ["gross", "klein"];
-  const want = length(rnd);
-  const steps = [];
-  const birds = [];
-  const anders = isOpen(rec, "regel", now) && rnd() < often(rec, "regel", now) ? (rnd() < 0.5 ? 2 : 1) : 0;
-  for (let i = 0; i < want - anders; i++) {
-    const nest = between(rnd, 0, nests.length - 1);
-    const bird = by === "farbe" ? { farbe: nests.at(nest), gross: rnd() < 0.5 } : { farbe: pick(rnd, FARBEN), gross: nests.at(nest) === "gross" };
-    birds.push(bird);
-    steps.push({ ask: "nest", bird: i, nest, skill: "sortieren" });
-  }
-  for (let i = 0; i < anders; i++) {
-    const kind = rnd() < 0.6 ? "farbe" : "groesse";
-    const [a, b] = shuffled(rnd, FARBEN);
-    const big = rnd() < 0.5;
-    const odd = between(rnd, 0, 3);
-    const four = [0, 1, 2, 3].map((k) => (kind === "farbe" ? { farbe: k === odd ? b : a, gross: big } : { farbe: a, gross: k === odd ? !big : big }));
-    steps.push({ ask: "anders", four, odd, skill: "regel" });
-  }
-  return { by, nests, birds, steps };
-}
 
 // ---- Pfütze: look closely, remember a picture -----------------------------------------------------------
 // Things stand at the edge and their mirror image is in the puddle. The child taps the water and it ripples.

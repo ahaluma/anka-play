@@ -29,6 +29,7 @@ import { PLACES, placeById } from "../public/offen/places.js";
 import * as A from "../public/offen/apfel.js";
 import * as Tal from "../public/offen/tal.js";
 import * as Wiese from "../public/offen/wiese-welt.js";
+import * as Wald from "../public/offen/waldrand-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
 
@@ -282,7 +283,7 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
 {
   const rnd = seeded(7);
   const now = Date.now();
-  const PLAN = { waldrand: Tal.waldrand, nester: Tal.nester, pfuetze: Tal.pfuetze, huegel: Tal.huegel, bach: Tal.bach };
+  const PLAN = { pfuetze: Tal.pfuetze, huegel: Tal.huegel, bach: Tal.bach };
   const fresh = S.valid(null);
   for (const [place, plan] of Object.entries(PLAN))
     for (let e = 0; e < 100; e++) {
@@ -300,23 +301,80 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
       check(p.steps.length >= Tal.MIN_Q && p.steps.length <= Tal.MAX_Q, `${place}: ${p.steps.length} questions in one event`);
       for (const st of p.steps) {
         check(S.isOpen(rec, st.skill, now), `${place}: ${st.skill} asked before it was open`);
-        if (st.ask === "fehler") check(st.row.at(st.wrong) !== Tal.nth(p.unit, st.wrong) && st.row.every((k, i) => i === st.wrong || k === Tal.nth(p.unit, i)), "waldrand: the row has not exactly one mistake");
-        if (st.ask === "nest") check(st.nest < p.nests.length && (p.by === "farbe" ? p.birds[st.bird].farbe === p.nests[st.nest] : p.birds[st.bird].gross === (p.nests[st.nest] === "gross")), "nester: the bird's nest does not match");
-        if (st.ask === "anders") {
-          const key = (b) => `${b.farbe}${b.gross}`;
-          const same = st.four.filter((b, i) => i !== st.odd).map(key);
-          check(new Set(same).size === 1 && key(st.four[st.odd]) !== same[0], "nester: the odd bird is not the only different one");
-        }
         if (st.ask === "stock") check(Math.abs(st.a - st.b) >= 2 && st.b >= 1 && st.b <= 12, `bach: sticks ${st.a} and ${st.b}`);
         if (st.ask === "noch") check(st.choices.includes(st.form) && new Set(st.choices).size === st.choices.length, "bach: the shape is not among the choices");
         S.answer(rec, st.skill, rnd() < 0.95, now);
       }
       for (const id of Tal.SKILLS_AT[place]) if (S.isSure(rec, id, now) && sureAt[id] === undefined) sureAt[id] = e + 1;
     }
-  const ids = Object.entries(Tal.SKILLS_AT).filter(([place]) => !["wiese", "garten", "huette"].includes(place)).flatMap(([, ids]) => ids);
+  const ids = Object.entries(Tal.SKILLS_AT).filter(([place]) => !["wiese", "garten", "huette", "waldrand"].includes(place)).flatMap(([, ids]) => ids);
   console.log("The newer places, a good counter, sicher after event: " + ids.map((id) => `${id} ${sureAt[id] ?? "–"}`).join(", "));
   for (const id of ids) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
   for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Tal.SKILLS_AT[k.places[0]].includes(k.id), `${k.id} missing from its place's list`);
+}
+
+// ---- The edge of the wood with the nests (waldrand-welt.js): a simulated world, every question right after the
+// event that makes its state, the answer read from the world.
+{
+  const rnd = seeded(13);
+  const { default: T } = await import("../public/offen/lang/de.js");
+  const now = Date.now();
+  for (const q of Wald.QUESTIONS) check(["ding", "nest", "drin"].includes(q.form), `waldrand: ${q.id} has no form`);
+  check(Wald.SKILLS.every((k) => Tal.SKILLS_AT.waldrand.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("waldrand")) && T.parents.skills[k]), "waldrand: its skills are not all listed in skills.js and the texts");
+  for (const k of ["korb", "next", "dann", "luecke", "wind", "vogel", "kuckuck", "passt"]) check(T.waldrand[k], `waldrand: no text ${k}`);
+  const w0 = Wald.create();
+  check(!w0.send({ type: "abholen" }), "waldrand: no garland, no bird");
+  check(w0.send({ type: "anfangen", muster: ["pilz", "blatt"] }) && w0.send({ type: "haengen", ding: "pilz" }) && w0.send({ type: "nest", zeichen: "pilz" }) && !w0.send({ type: "nest", zeichen: "pilz" }), "waldrand: one nest per kind");
+  /** One round, played as the screen plays it; `right` says how the child answers. Returns the plan. */
+  const round = (rec, world, right, asked = {}) => {
+    const p = Wald.plan(rec, world.state, rnd, now);
+    for (const e of p.before) check(world.send(e), `waldrand: the world refused ${e.type} before the round`);
+    check(p.taps >= 4 && p.taps <= Wald.LAENGE - 2, `waldrand: ${p.taps} taps`);
+    for (let i = 0; i < p.taps; i++) check(world.send({ type: "haengen", ding: Wald.nth(world.state.muster, i) }), "waldrand: a tap cannot hang");
+    check(p.steps.length >= 1 && p.steps.length <= 5, `waldrand: ${p.steps.length} questions in a round`);
+    for (const st of p.steps) {
+      check(S.isOpen(rec, st.skill, now), `waldrand: ${st.skill} asked before it was open`);
+      for (const e of st.events) check(world.send(e), `waldrand: the world refused ${e.type}`);
+      const s = world.state;
+      const q = Wald.byId[st.id];
+      check(q.answer(s, st.p) === st.answer, `waldrand: ${st.id} answer not read from the world`);
+      if (st.id === "naechstes") check(st.answer === Wald.nth(s.muster, s.girlande.length), "waldrand: the next thing does not continue the pattern");
+      if (st.id === "luecke") check(s.girlande.includes(null) && st.p.at >= 2, "waldrand: no gap after the wind");
+      if (st.id === "nest") check(s.vogel && s.nester[st.answer].zeichen === s.vogel && (st.skill === "regel") === !s.nester[st.answer].schild, "waldrand: the bird's nest does not match");
+      if (st.id === "kuckuck") {
+        const n = s.nester[st.p.nest];
+        check(!n.schild && n.drin.filter((d) => d !== n.zeichen).length === 1 && n.drin[st.answer] !== n.zeichen && n.drin.length >= 3, "waldrand: the cuckoo's thing is not the only odd one");
+      }
+      S.answer(rec, st.skill, right(st), now);
+      asked[st.skill] = (asked[st.skill] ?? 0) + 1;
+      for (const e of st.after) check(world.send(e), `waldrand: the world refused ${e.type} after ${st.id}`);
+    }
+    for (const e of p.end) check(world.send(e), "waldrand: the round cannot end");
+    check(world.state.nester.every((n) => n.drin.length <= Wald.VOLL), "waldrand: a nest overflows");
+    return p;
+  };
+  for (let e = 0; e < 100; e++) {
+    const fresh = S.valid(null);
+    const p = round(fresh, Wald.create(), () => true);
+    check(p.steps.length === 2 && p.steps.every((st) => ["muster2", "sortieren"].includes(st.skill)), `waldrand: a new child gets ${p.steps.map((s) => s.id)}`);
+    check(Wald.kinds(p.before[0].muster).length === 2 && p.before[0].muster.length === 2, "waldrand: a new child starts with more than AB");
+  }
+  const rec = S.valid(null);
+  const world = Wald.create();
+  const sureAt = {};
+  const asked = Object.fromEntries(Wald.SKILLS.map((k) => [k, [0, 0, 0]]));
+  for (let r = 0; r < 500; r++) {
+    const stands = Object.fromEntries(Wald.SKILLS.map((k) => [k, S.stand(rec, k, now)]));
+    const got = {};
+    round(rec, world, () => rnd() < 0.95, got);
+    for (const k of Wald.SKILLS) {
+      const at = ["neu", "uebt", "wackelt"].includes(stands[k]) ? 0 : stands[k] === "zu" ? 1 : 2;
+      if (S.isOpen(rec, k, now) && at !== 1) (asked[k][at] ??= 0), (asked[k][at] += got[k] ?? 0), (asked[k][at + 1] = (asked[k][at + 1] ?? 0));
+      if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = r + 1;
+    }
+  }
+  console.log("The edge of the wood, a good child, sicher after round: " + Wald.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", ") + `; nests ${world.state.nester.length}`);
+  for (const k of Wald.SKILLS) check(rec.skills[k]?.wasSure, `waldrand: ${k} never became sicher`);
 }
 
 // ---- The meadow (wiese-welt.js): a simulated world with its own question catalogue and run.
