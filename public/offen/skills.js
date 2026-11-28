@@ -52,6 +52,7 @@ export const SKILLS = [
   { id: "lage2", strand: "raum", after: ["lage1"], places: ["huegel"] },
   { id: "formen", strand: "raum", after: [], places: ["bach"] },
   { id: "formen2", strand: "raum", after: ["formen"], places: ["bach"] },
+  { id: "bauen", strand: "raum", after: ["formen"], places: ["bach"] },
   { id: "laenger", strand: "groessen", after: [], places: ["bach"] },
   { id: "hoeher", strand: "groessen", after: ["laenger"], places: ["bach"] },
   { id: "wasser", strand: "groessen", after: ["laenger"], places: ["bach"] },

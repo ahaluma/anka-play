@@ -9,6 +9,8 @@
 //   2. Shapes: "Leg das Dreieck in die Mauer!" The stone goes into the dam (the owl puts the right one in after a
 //      miss), so the dam grows. Later the stream brings stones turned and big or small, one of them the shape of
 //      a stone in the dam: "Wo ist noch ein Dreieck?" (the dam shows which one).
+//   2b. Building: the owl draws a house in the sand: "Bau das Haus mit den Steinen!" The child lays the stones
+//      from the bank into it (once "formen" is sicher; only a picture whose shapes lie on the bank, each once).
 //   3. Lengths: the stream brings two sticks: "Welcher Stock ist länger?" The longer one is laid across the water
 //      as a bridge. Later three sticks: "Leg die Stöcke vom kurzen zum langen!", and they stand as a fence.
 //   4. Height and amount: two towers of pebbles: "Welcher Turm ist höher?" The higher one stands in the yard. Two
@@ -27,6 +29,7 @@
 //   wippe    null, or { links, rechts }: the things on the seesaw
 //   turm     the height of the tower in the yard, or null
 //   blume    how tall the flower in the yard has grown from watering
+//   bild     null, or { name, teile: [{ form, drin }] }: the picture the owl drew in the sand
 //   id       the next id
 // Events:
 //   { type: "bringen", sachen }     the stream washes things ashore (without ids; they get the next ones)
@@ -36,7 +39,10 @@
 //   { type: "wippe", links, rechts }   two things from the bank onto the seesaw
 //   { type: "turm", id }            a tower of pebbles from the bank into the yard (the old one goes)
 //   { type: "giessen", id }         a glass of water from the bank onto the flower in the yard: it grows
-//   { type: "abend" }               the stream takes what lies loose; the seesaw is emptied
+//   { type: "zeichnen", bild }      the owl draws a picture in the sand (haus, baum, boot, eis), its parts empty
+//   { type: "legen", id }           a stone from the bank into the part of the picture with its shape
+//   { type: "abend" }               the stream takes what lies loose and the picture in the sand; the seesaw is
+//                                   emptied
 
 import { isOpen, often, stand } from "./skills.js";
 
@@ -45,8 +51,10 @@ export const FORMEN = ["kreis", "dreieck", "quadrat", "rechteck"];
 export const GEWICHT = { kuerbis: 5, stein: 3, apfel: 2, kiesel: 1 };
 export const DINGE = Object.keys(GEWICHT);
 /** The skills of the stream, in the order the parents' table shows them. */
-export const SKILLS = ["formen", "formen2", "laenger", "ordnen3", "hoeher", "wasser", "schwerer"];
+export const SKILLS = ["formen", "formen2", "bauen", "laenger", "ordnen3", "hoeher", "wasser", "schwerer"];
 export const DAMM = 6;
+/** The pictures the owl draws in the sand, and the shapes they are built of (each shape once). */
+export const BILDER = { haus: ["dreieck", "quadrat"], baum: ["kreis", "rechteck"], boot: ["dreieck", "rechteck"], eis: ["kreis", "dreieck"] };
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
 const pick = (rnd, list) => list[Math.floor(rnd() * list.length)];
@@ -61,7 +69,7 @@ export function shuffled(rnd, list) {
 const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
 const DRAN = ["neu", "uebt", "wackelt"];
 
-export const empty = () => ({ ufer: [], damm: [], bruecke: null, zaun: [], wippe: null, turm: null, blume: 0, id: 1 });
+export const empty = () => ({ ufer: [], damm: [], bruecke: null, zaun: [], wippe: null, turm: null, blume: 0, bild: null, id: 1 });
 /** How tall the flower in the yard can grow from watering (it starts again with a new visit). */
 export const BLUME = 12;
 const item = (s, id) => s.ufer.find((x) => x.id === id);
@@ -79,7 +87,13 @@ const RULES = {
   wippe: (s, e) => (e.links !== e.rechts && item(s, e.links)?.art === "ding" && item(s, e.rechts)?.art === "ding" && !s.wippe ? { ...s, ufer: without(s, [e.links, e.rechts]), wippe: { links: item(s, e.links).ding, rechts: item(s, e.rechts).ding } } : null),
   turm: (s, e) => (item(s, e.id)?.art === "turm" ? { ...s, ufer: without(s, [e.id]), turm: item(s, e.id).h } : null),
   giessen: (s, e) => (item(s, e.id)?.art === "glas" ? { ...s, ufer: without(s, [e.id]), blume: Math.min(BLUME, s.blume + item(s, e.id).fill) } : null),
-  abend: (s) => ({ ...s, ufer: [], wippe: null }),
+  zeichnen: (s, e) => (!s.bild && BILDER[e.bild] ? { ...s, bild: { name: e.bild, teile: BILDER[e.bild].map((form) => ({ form, drin: false })) } } : null),
+  legen: (s, e) => {
+    const x = item(s, e.id);
+    const at = s.bild?.teile.findIndex((t) => !t.drin && t.form === x?.form) ?? -1;
+    return x?.art === "stein" && at >= 0 ? { ...s, ufer: without(s, [e.id]), bild: { ...s.bild, teile: s.bild.teile.map((t, i) => (i === at ? { ...t, drin: true } : t)) } } : null;
+  },
+  abend: (s) => ({ ...s, ufer: [], wippe: null, bild: null }),
 };
 
 /** The state after an event, or null when it cannot happen. Pure. */
@@ -135,6 +149,22 @@ export const QUESTIONS = [
     answer: (s, p) => stones(s).find((x) => x.form === p.form).id,
     after: (s, p, answer) => [{ type: "damm", id: answer }],
     form: "tap",
+  },
+  // "Die Eule malt ein Haus in den Sand. Bau es mit den Steinen!" A picture whose shapes all lie on the bank,
+  // each exactly once; the child lays them in, in any order. One answer for the skill.
+  {
+    id: "bild",
+    skill: "bauen",
+    params: (s, rnd) => {
+      if (s.bild) return null;
+      const once = (f) => stones(s).filter((x) => x.form === f).length === 1;
+      const fits = Object.keys(BILDER).filter((b) => BILDER[b].every(once));
+      return fits.length ? { bild: pick(rnd, fits) } : null;
+    },
+    events: (s, p) => [{ type: "zeichnen", bild: p.bild }],
+    answer: (s, p) => BILDER[p.bild].map((f) => stones(s).find((x) => x.form === f).id),
+    after: (s, p, answer) => answer.map((id) => ({ type: "legen", id })),
+    form: "bauen",
   },
   // "Wo ist noch ein Dreieck?" The stream brings three stones, turned, big or small: one the shape of a stone in
   // the dam (and of none on the bank), two of other shapes.
@@ -265,6 +295,8 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
     return true;
   };
   const early = answers(rec, "formen") < 4;
+  // Building first, while the washed stones still all lie on the bank.
+  if (want(rec, "bauen", rnd, now)) add("bild");
   // Shapes: one, or two with more stones on the bank; the turned ones once "formen" is sicher.
   const forms = early ? 1 : want(rec, "formen", rnd, now) ? between(rnd, 1, 2) : rnd() < 0.4 ? 1 : 0;
   for (let i = 0; i < forms; i++) add("form");

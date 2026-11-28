@@ -189,6 +189,8 @@ export default {
     names: { kreis: "runder Stein", dreieck: "Dreieck", quadrat: "Quadrat", rechteck: "Rechteck" },
     // Was der Bach bringt, wird vorher angekündigt.
     bringt: { steine: "Jetzt bringt der Bach neue Steine.", stoecke2: "Jetzt bringt der Bach zwei Stöcke.", stoecke3: "Jetzt bringt der Bach drei Stöcke.", dinge: "Jetzt bringt der Bach etwas.", tuerme: "Jetzt bringt der Bach Kiesel für zwei Türme.", glaeser: "Jetzt kommt Wasser in zwei Gläser." },
+    malt: { haus: "Die Eule malt ein Haus in den Sand.", baum: "Die Eule malt einen Baum in den Sand.", boot: "Die Eule malt ein Boot in den Sand.", eis: "Die Eule malt ein Eis in den Sand." },
+    bau: "Bau es mit den Steinen!",
     hoeher: "Welcher Turm ist höher?",
     wasser: "In welchem Glas ist mehr Wasser?",
     tower: "Turm",
@@ -241,6 +243,7 @@ export default {
       lage2: "vor, hinter, zwischen",
       formen: "Formen erkennen",
       formen2: "Formen gedreht, groß und klein",
+      bauen: "ein Bild aus Formen bauen",
       laenger: "länger und kürzer",
       hoeher: "höher und niedriger: Türme",
       wasser: "mehr Wasser im Glas",
