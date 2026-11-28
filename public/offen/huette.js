@@ -1,0 +1,151 @@
+// The hut of the open Tal (#/huette): chance and data, as a loop. The world is simulated in huette-welt.js; this
+// screen only draws it and plays its events. Marbles roll into a glass (seen, not said), "Zieh eine Kugel aus dem
+// Glas!", the child taps the glass and one comes out by chance; it lies down on the board in the column of its
+// colour (free, cannot be wrong). After a draw, often one question: can this colour come, does it come for sure,
+// which colour comes more likely, of which colour lie the most on the board. The next draw shows what the glass
+// does. When the glass is empty the board is cleared and new marbles roll in.
+
+import { textsIn } from "../engine/i18n.js";
+import { el, button, wait, shake } from "../engine/ui/parts.js";
+import { voice } from "../engine/ui/voice.js";
+import { sound } from "../engine/ui/sound.js";
+import * as Welt from "./huette-welt.js";
+import { setup } from "./scene.js";
+
+export async function render(root) {
+  const X = await textsIn(new URL("./lang/", import.meta.url));
+  const Y = X.huette;
+  const S = setup(root, { place: "huette", X, title: Y.title, skills: Welt.SKILLS });
+  const { rec, scene, below, askTap } = S;
+
+  const row = el("div", "hu-row");
+  const glas = button("hu-glas", Y.jar);
+  const pile = el("span", "hu-pile");
+  const frage = el("span", "hu-frage"); // the asked colour: a marble with a question mark beside the glass
+  glas.append(pile);
+  const brett = el("div", "hu-brett");
+  brett.setAttribute("aria-label", Y.board);
+  const cols = {};
+  for (const f of Welt.FARBEN) {
+    const c = button(`hu-col c-${f}`, Y.ball(f));
+    c.dataset.f = f;
+    cols[f] = c;
+    brett.append(c);
+  }
+  const glasBox = el("div", "hu-glasbox");
+  glasBox.append(frage, glas);
+  row.append(glasBox, brett);
+  scene.append(row);
+
+  const world = Welt.create();
+  const ball = (f, cls = "") => {
+    const b = el("span", `hu-ball b-${f} ${cls}`.trim());
+    b.setAttribute("aria-label", Y.ball(f));
+    return b;
+  };
+
+  /** Send one event to the world and show it. Every change on the screen comes through here. */
+  async function act(e) {
+    if (!world.send(e)) return false;
+    if (e.type === "einfuellen") {
+      // The marbles roll in one by one, in a mixed order.
+      const order = Welt.FARBEN.flatMap((f) => Array(e.kugeln[f] ?? 0).fill(f)).sort(() => Math.random() - 0.5);
+      for (const f of order) {
+        pile.append(ball(f, "in"));
+        sound.tap();
+        await wait(260);
+      }
+      await wait(400);
+    } else if (e.type === "ziehen") {
+      glas.classList.add("shake");
+      sound.tap();
+      await wait(380);
+      glas.classList.remove("shake");
+      const out = [...pile.children].filter((b) => b.classList.contains(`b-${e.farbe}`)).at(-1);
+      out?.classList.add("out");
+      await wait(330);
+      out?.remove();
+      cols[e.farbe].append(ball(e.farbe, "lands"));
+      sound.tap();
+      await wait(450);
+    } else if (e.type === "abraeumen") {
+      brett.querySelectorAll(".hu-ball").forEach((b) => b.classList.add("away"));
+      await wait(500);
+      brett.querySelectorAll(".hu-ball").forEach((b) => b.remove());
+    }
+    return true;
+  }
+
+  /** The child's draw: "Zieh eine Kugel aus dem Glas!", tap the glass. Free, cannot be wrong. */
+  function pull() {
+    glas.classList.add("offer");
+    voice.ask(Y.draw, true, true);
+    return new Promise((resolve) => {
+      const f = async () => {
+        if (document.body.classList.contains("listening")) return;
+        glas.removeEventListener("click", f);
+        glas.classList.remove("offer");
+        await act(Welt.draw(world.state));
+        resolve();
+      };
+      glas.addEventListener("click", f);
+    });
+  }
+
+  /** One question on the world as it is now. */
+  async function question(st) {
+    voice.newTask();
+    if (st.form === "janein") {
+      frage.replaceChildren(ball(st.p.farbe, "q"));
+      frage.classList.add("on");
+      const box = el("div", "answers words");
+      const nodes = ["ja", "nein"].map((v) => {
+        const b = S.signButton("btn word-btn", v === "ja" ? X.yes : X.no, v === "ja" ? "ok" : "no");
+        b.dataset.v = v;
+        box.append(b);
+        return b;
+      });
+      below.replaceChildren(box);
+      await askTap(st.id === "kann" ? Y.kann(st.p.farbe) : Y.sicher(st.p.farbe), st.skill, nodes, (b) => b.dataset.v === st.answer);
+      frage.classList.remove("on");
+      frage.replaceChildren();
+    } else if (st.form === "farbe") {
+      // A marble of each colour in the glass, no words.
+      const box = el("div", "answers hu-picks");
+      const nodes = st.options.map((f) => {
+        const b = button("btn hu-pick", Y.ball(f));
+        b.dataset.f = f;
+        b.append(ball(f));
+        box.append(b);
+        return b;
+      });
+      below.replaceChildren(box);
+      await askTap(Y.eher, st.skill, nodes, (b) => b.dataset.f === st.answer);
+    } else await askTap(Y.meiste, st.skill, Object.values(cols), (b) => b.dataset.f === st.answer);
+    below.replaceChildren();
+    await wait(300);
+  }
+
+  async function round() {
+    voice.newTask();
+    await act(Welt.pour(rec));
+    for (const st of Welt.ask(rec, world.state, "anfang")) await question(st);
+    while (Welt.total(world.state.glas)) {
+      await pull();
+      await wait(250);
+      for (const st of Welt.ask(rec, world.state, "zug")) await question(st);
+    }
+    for (const st of Welt.ask(rec, world.state, "leer")) await question(st);
+    voice.newTask();
+    await wait(500);
+    await act({ type: "abraeumen" });
+    await wait(300);
+    return round();
+  }
+
+  round().catch(() => {});
+  return () => {
+    voice.clear();
+    document.querySelectorAll(".offen-fly").forEach((g) => g.remove());
+  };
+}
