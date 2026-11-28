@@ -160,6 +160,12 @@ export async function render(root) {
     });
   }
 
+  /** Whoever comes is announced before, so the child watches the right place (28.11.). */
+  async function announce(e) {
+    const text = !e ? null : e.type === "landen" ? Y.kommt(Y.farbe[e.farbe]) : e.type === "zudecken" ? Y.deckt : e.type === "schnecke" ? Y.schnecke : e.type === "anstellen" ? Y.anstellen : null;
+    if (text) await voice.tell(text);
+  }
+
   /** The number buttons for an answer on the path: 1 to 10, or 11 to 20. Read, not counted: no dots. */
   const numberRange = (answer) => (answer > 10 ? [20, 11] : [Math.min(world.state.laenge, 10), 1]);
 
@@ -266,6 +272,7 @@ export async function render(root) {
     await wait(500);
     for (const st of p.steps) {
       voice.newTask();
+      await announce(st.events.at(0));
       for (const e of st.events) await act(e);
       await ask(st);
       for (const e of st.after) await act(e);

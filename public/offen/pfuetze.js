@@ -57,7 +57,8 @@ export async function render(root) {
     for (const st of p.steps) {
       voice.newTask();
       if (st.ask === "blatt") {
-        // A leaf drifts down onto one place, stays a moment, and the wind blows it away.
+        // A leaf drifts down onto one place (announced first), stays a moment, and the wind blows it away.
+        await voice.tell(Y.fall);
         const leaf = el("span", "pf-leaf pop");
         leaf.append(figure("blatt"));
         spotNodes.at(p.leaf).append(leaf);

@@ -26,7 +26,6 @@ const ZONES = ["gruen", "rot", "shore"];
 const OTHER = { rot: "gruen", gruen: "rot" };
 const w = (n) => helpers.w(n);
 const W = (n) => helpers.big(helpers.w(n));
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
@@ -317,15 +316,17 @@ export async function render(root) {
     }
   }
 
-  /** One more or one fewer: the pad's number is shown, a frog hops on or jumps off, "Wie viele sind es jetzt?" */
+  /** One more or one fewer: the pad's number is shown, the change is announced ("Jetzt kommt einer auf die rote
+   *  Seerose."), so the child watches the right pad, then a frog hops on or jumps off: "Wie viele jetzt?" */
   async function askOne(q, pad) {
     const more = q.id === "einer-dazu";
     showSign(pad);
     const before = at[pad];
     zone[pad].box.classList.add("asked");
-    await wait(600);
+    await voice.tell(more ? X.comes(pad) : X.goes(pad));
+    await wait(300);
     if (!more) {
-      // The frog jumps off the pad: seen, not told.
+      // The frog jumps off the pad.
       const frogs = zone[pad].frogs.children;
       frogs[frogs.length - 1]?.classList.add("leave");
       await wait(500);
@@ -347,20 +348,6 @@ export async function render(root) {
     zone[pad].box.classList.remove("asked");
   }
 
-  // The frogs grumble once per event before the first comparing question; when both pads hold the same, they
-  // only joke.
-  let grumbled = false;
-  async function grumble() {
-    if (grumbled) return;
-    grumbled = true;
-    const a = at.rot;
-    const b = at.gruen;
-    const full = a === b ? pick(["rot", "gruen"]) : a > b ? "rot" : "gruen";
-    zone[full].box.classList.add("grumble");
-    await voice.tell(X.grumble);
-    zone[full].box.classList.remove("grumble");
-  }
-
   /** After a miss at comparing: "Falsch.", then both numbers are shown and the right pad lights up (none when
    *  both hold the same). Seen, not told. */
   async function explain(word) {
@@ -378,7 +365,6 @@ export async function render(root) {
   }
 
   async function askSame(q) {
-    await grumble();
     await voice.ask(X.same, true, true);
     const { value, node } = await choose(["ja", "nein"], { ja: X.yes, nein: X.no });
     below.replaceChildren();
@@ -388,7 +374,6 @@ export async function render(root) {
       sound.right();
       count(skill, true);
       await praise();
-      if (same) await voice.tell(X.joke);
     } else {
       sound.wrong();
       shake(node);
@@ -402,7 +387,6 @@ export async function render(root) {
     const word = q.id === "zeig-mehr" ? "mehr" : "weniger";
     const truth = answerOf(q, at);
     const skill = skillOf(q, at);
-    await grumble();
     await voice.ask(X.point(word), true, true);
     mode = "pick";
     draw();
@@ -530,10 +514,14 @@ export async function render(root) {
     const skill = skillOf(q, at, shown);
     const truth = answerOf(q, at, shown);
     const pad = OTHER[shown];
-    hidden = pad;
     signs[pad].textContent = "?";
     signs[pad].classList.remove("known");
     showSign(shown);
+    // Announced before they dive, so the child watches that pad.
+    zone[pad].box.classList.add("asked");
+    await voice.tell(X.dive(pad));
+    zone[pad].box.classList.remove("asked");
+    hidden = pad;
     draw();
     await wait(800);
     await voice.ask(X.partner(n, shown, at[shown], w(at[shown]), pad), true, true);
@@ -656,7 +644,6 @@ export async function render(root) {
     hidden = null;
     masked = null;
     selected = null;
-    grumbled = false;
     world.send({ type: "platsch" });
     for (const p of ["rot", "gruen"]) {
       signs[p].textContent = "?";
