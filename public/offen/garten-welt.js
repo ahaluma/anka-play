@@ -190,9 +190,13 @@ export const context = (rec) => ({ sure: (id) => wasSure(rec, id), answers: (id)
 /** Before the first loop: the mole comes up in the garden. */
 export const start = (state = empty()) => (state.maul ? [] : [{ type: "auftauchen", x: 1, y: 1 }]);
 
-/** Where the next carrot grows: a bed 2 to 5 steps from the mole (2 or 3 while it is hard). */
-export function carrot(rec, state, rnd = Math.random) {
-  const far = rec.wrongRow >= 3 ? 3 : 5;
+/** Where the next carrot grows: a bed 2 to 5 steps from the mole (2 or 3 while it is hard). Once ways of arrows
+ *  are open, half the time near enough for a way the child can read, so "Kommt er genau bei der Karotte raus?"
+ *  can be asked. */
+export function carrot(rec, state, rnd = Math.random, now = Date.now()) {
+  const ctx = context(rec);
+  const near = isOpen(rec, "pfeilweg", now) && !ctx.easy && rnd() < 0.5;
+  const far = rec.wrongRow >= 3 ? 3 : near ? wayLength(ctx, () => 0.999) : 5;
   const beds = Array.from({ length: state.n * state.n }, (_, i) => ({ x: i % state.n, y: Math.floor(i / state.n) }));
   const spots = beds.filter((c) => dist(c, state.maul) >= 2 && dist(c, state.maul) <= far);
   const c = pick(rnd, spots);
