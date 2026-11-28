@@ -139,6 +139,9 @@ const SYMBOLS = {
   // ---- The hare's house (hasenhaus.js): the weather and what the hare does through the day.
   sonne: `<symbol id="fig-sonne" viewBox="0 0 40 40"><path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4 4M28 28l4 4M8 32l4-4M28 12l4-4" class="f-ray"/>
       <circle cx="20" cy="20" r="8.5" class="f-sun"/></symbol>`,
+  klatsch: `<symbol id="fig-klatsch" viewBox="0 0 40 40"><path d="M20 2v5M12 4l2.5 4M28 4l-2.5 4" class="f-ray"/>
+      <rect x="7" y="12" width="11" height="24" rx="5.5" transform="rotate(-14 12.5 24)" class="f-hand"/><rect x="22" y="12" width="11" height="24" rx="5.5" transform="rotate(14 27.5 24)" class="f-hand"/></symbol>`,
+  stampf: `<symbol id="fig-stampf" viewBox="0 0 40 40"><path d="M3 37h34" class="f-ground"/><path d="M12 4h9v19c0 3 3 4 7 5s6 3 6 5v2H11c-2 0-3-1-3-3l1-21c0-4 1-7 3-7Z" class="f-hand"/></symbol>`,
   ball: `<symbol id="fig-ball" viewBox="0 0 40 40"><circle cx="20" cy="22" r="13" class="f-ball"/>
       <path d="M8 18q12 6 24 0M10 29q10-5 20 0" class="f-ballline"/></symbol>`,
   wanne: `<symbol id="fig-wanne" viewBox="0 0 40 40"><circle cx="13" cy="13" r="4" class="f-bubble"/><circle cx="22" cy="9" r="3" class="f-bubble"/><circle cx="29" cy="14" r="3.5" class="f-bubble"/>

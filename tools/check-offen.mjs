@@ -520,9 +520,10 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const rnd = seeded(13);
   const { default: T } = await import("../public/offen/lang/de.js");
   const now = Date.now();
-  for (const q of Wald.QUESTIONS) check(["ding", "nest", "drin"].includes(q.form), `waldrand: ${q.id} has no form`);
+  for (const q of Wald.QUESTIONS) check(["ding", "nest", "drin", "klang", "nach"].includes(q.form), `waldrand: ${q.id} has no form`);
   check(Wald.SKILLS.every((k) => Tal.SKILLS_AT.waldrand.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("waldrand")) && T.parents.skills[k]), "waldrand: its skills are not all listed in skills.js and the texts");
-  for (const k of ["korb", "next", "dann", "luecke", "wind", "vogel", "kuckuck", "passt"]) check(T.waldrand[k], `waldrand: no text ${k}`);
+  for (const k of ["korb", "next", "dann", "luecke", "wind", "vogel", "kuckuck", "passt", "hoer", "jetzt", "nachHoer", "nach"]) check(T.waldrand[k], `waldrand: no text ${k}`);
+  for (const d of Wald.KLAENGE) check(T.waldrand.klaenge[d], `waldrand: no word for ${d}`);
   const w0 = Wald.create();
   check(!w0.send({ type: "abholen" }), "waldrand: no garland, no bird");
   check(w0.send({ type: "anfangen", muster: ["pilz", "blatt"] }) && w0.send({ type: "haengen", ding: "pilz" }) && w0.send({ type: "nest", zeichen: "pilz" }) && !w0.send({ type: "nest", zeichen: "pilz" }), "waldrand: one nest per kind");
@@ -546,12 +547,15 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
         const n = s.nester[st.p.nest];
         check(!n.schild && n.drin.filter((d) => d !== n.zeichen).length === 1 && n.drin[st.answer] !== n.zeichen && n.drin.length >= 3, "waldrand: the cuckoo's thing is not the only odd one");
       }
+      if (st.id === "takt") check(s.takt.schlaege.length >= 2 * s.takt.muster.length && s.takt.schlaege.every((d, i) => d === Wald.nth(s.takt.muster, i)) && st.answer === Wald.nth(s.takt.muster, s.takt.schlaege.length), "waldrand: the rhythm is not heard twice before the question");
+      if (st.id === "nachmachen") check(s.takt.schlaege.length === 4 && new Set(s.takt.schlaege).size === 2, "waldrand: four beats of both sounds to clap back");
       S.answer(rec, st.skill, right(st), now);
       asked[st.skill] = (asked[st.skill] ?? 0) + 1;
       for (const e of st.after) check(world.send(e), `waldrand: the world refused ${e.type} after ${st.id}`);
     }
     for (const e of p.end) check(world.send(e), "waldrand: the round cannot end");
     check(world.state.nester.every((n) => n.drin.length <= Wald.VOLL), "waldrand: a nest overflows");
+    check(world.state.takt === null, "waldrand: the rhythm goes on after the round");
     return p;
   };
   for (let e = 0; e < 100; e++) {

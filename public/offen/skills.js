@@ -42,6 +42,7 @@ export const SKILLS = [
   { id: "weiter", strand: "zahlen", after: ["reihe10"], places: ["wiese"] },
   { id: "muster2", strand: "ordnen", after: [], places: ["waldrand"] },
   { id: "muster3", strand: "ordnen", after: ["muster2"], places: ["waldrand"] },
+  { id: "rhythmus", strand: "ordnen", after: ["muster2"], places: ["waldrand"] },
   { id: "erster", strand: "ordnen", after: [], places: ["wiese"] },
   { id: "vorher", strand: "ordnen", after: ["erster"], places: ["wiese"] },
   { id: "sortieren", strand: "ordnen", after: [], places: ["waldrand"] },

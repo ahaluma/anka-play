@@ -252,6 +252,15 @@ button.apfel-apple { cursor: pointer; }
 .wald-korb.offer { animation: nudge 1.4s ease-in-out infinite; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .wald-korb.offer { animation: none; } }
 .wald-air { flex: 1; display: flex; justify-content: center; }
+.wald-takt { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; }
+.wald-beat { display: grid; place-items: center; width: clamp(30px, 8.4vw, 38px); height: clamp(30px, 8.4vw, 38px); border-radius: 50%; background: rgba(255, 255, 255, 0.7); }
+.wald-beat .fig { width: 84%; height: 84%; }
+.wald-beat.gap { border: 3px dashed var(--o-ink); background: none; }
+.wald-beat.pop { animation: pop 0.35s ease-out both; }
+.wald-takt.zu .wald-beat { visibility: hidden; }
+.wald-takt.kind .wald-beat { background: #fff3c4; }
+.wald-klang { display: grid; place-items: center; width: 100%; aspect-ratio: 1; max-width: 96px; margin: 0 auto; }
+.wald-klang .fig { width: 100%; height: 100%; }
 .wald-bird { position: relative; display: block; width: 58px; height: 58px; }
 .wald-bird.kuckuck { --bird: #8c8577; }
 .wald-bird .carried { --t: 30px; position: absolute; right: -14px; bottom: -8px; }
@@ -434,6 +443,7 @@ button.apfel-apple { cursor: pointer; }
 
 /* Hasenhaus (time): the sky with the sun and the moon, the house with the hare, the week row. */
 .f-sun { fill: #f6c445; } .f-ray { fill: none; stroke: #f0a830; stroke-width: 2.6; stroke-linecap: round; }
+.f-hand { fill: #f2c49b; stroke: #b9805a; stroke-width: 1.6; } .f-ground { fill: none; stroke: #8a6644; stroke-width: 3; stroke-linecap: round; }
 .f-ball { fill: #e8736f; } .f-ballline { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
 .f-bubble { fill: #dbeef8; stroke: #9cc7de; stroke-width: 1.2; } .f-tub { fill: #f4f6f9; stroke: #9aa6b5; stroke-width: 1.6; }
 .f-bedframe { fill: none; stroke: #8a6644; stroke-width: 3; stroke-linecap: round; } .f-blanket { fill: #7fa7d8; } .f-pillow { fill: #fff; stroke: #c9d2de; stroke-width: 1; }

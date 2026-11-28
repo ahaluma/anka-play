@@ -15,7 +15,9 @@
 //      trace. Once sorting is sicher, the sign falls off a nest that holds two things or more: then only what is
 //      inside says where a thing goes (a rule that is not said). And the cuckoo comes: it lays a thing that does
 //      not belong into a nest: "Was passt in diesem Nest nicht?"
-//   4. The wind takes the rest of the garland, a new one starts.
+//   4. Later the owl claps a rhythm, a pattern to listen to: "Hör gut zu! Die Eule klatscht und stampft." Then:
+//      "Was kommt jetzt? Klatschen oder stampfen?" Or later: "Hör gut zu und mach es nach!"
+//   5. The wind takes the rest of the garland, a new one starts.
 // Every question comes right after the event that makes its state; the answer is read from the world.
 //
 // State:
@@ -24,6 +26,7 @@
 //   nester    [{ zeichen, schild, drin }] the nests: the thing they collect, whether the sign still hangs on it,
 //             what is inside (oldest first)
 //   vogel     the thing a bird holds over the nests, or null
+//   takt      the owl's rhythm, { muster, schlaege } (its unit and the beats heard so far), or null
 // Events:
 //   { type: "anfangen", muster }    a new garland: an empty string, this pattern
 //   { type: "haengen", ding }       the next thing is hung at the end (the child's tap, its answer, the owl's fix)
@@ -36,12 +39,19 @@
 //   { type: "kuckuck", nest, ding, at }   the cuckoo lays a thing into a nest, at place `at` among the others
 //   { type: "rauswerfen", nest, at }      the thing at `at` is thrown out of the nest
 //   { type: "abwehen" }             the wind takes the rest of the garland
+//   { type: "takt", muster }        the owl starts a rhythm: no beat yet
+//   { type: "schlag", ding }        the owl claps or stamps: one beat (the next of the rhythm, or the child's)
+//   { type: "still" }               the rhythm is over
 
 import { isOpen, often, stand } from "./skills.js";
 
 export const THINGS = ["pilz", "blatt", "beere", "zapfen"];
 /** The skills of the edge of the wood, in the order the parents' table shows them. */
-export const SKILLS = ["muster2", "muster3", "sortieren", "regel"];
+export const SKILLS = ["muster2", "muster3", "rhythmus", "sortieren", "regel"];
+/** The two sounds of the owl's rhythm. */
+export const KLAENGE = ["klatsch", "stampf"];
+/** Beats of a rhythm at most. */
+export const TAKT = 10;
 /** Things on the garland at most (it must fit a small phone in one line). */
 export const LAENGE = 8;
 /** Things shown in a nest at most: once more come in, the oldest drops out. */
@@ -62,7 +72,7 @@ export function shuffled(rnd, list) {
 const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
 const DRAN = ["neu", "uebt", "wackelt"];
 
-export const empty = () => ({ muster: [], girlande: [], nester: [], vogel: null });
+export const empty = () => ({ muster: [], girlande: [], nester: [], vogel: null, takt: null });
 /** What belongs at place i of a garland made of `muster`. */
 export const nth = (muster, i) => muster[i % muster.length];
 /** The kinds of a pattern, in the order they first come. */
@@ -87,6 +97,9 @@ const RULES = {
   },
   rauswerfen: (s, e) => (s.nester[e.nest]?.drin[e.at] ? { ...s, nester: s.nester.map((n, i) => (i === e.nest ? { ...n, drin: n.drin.filter((d, j) => j !== e.at) } : n)) } : null),
   abwehen: (s) => (s.vogel ? null : { ...s, girlande: [] }),
+  takt: (s, e) => (e.muster?.length >= 2 && e.muster.every((d) => KLAENGE.includes(d)) && new Set(e.muster).size === 2 ? { ...s, takt: { muster: [...e.muster], schlaege: [] } } : null),
+  schlag: (s, e) => (s.takt && KLAENGE.includes(e.ding) && s.takt.schlaege.length < TAKT ? { ...s, takt: { ...s.takt, schlaege: [...s.takt.schlaege, e.ding] } } : null),
+  still: (s) => (s.takt ? { ...s, takt: null } : null),
 };
 
 /** The state after an event, or null when it cannot happen. Pure. */
@@ -121,7 +134,8 @@ export function create(state = empty()) {
 //   events   (s, p) => what happens right before it is asked (seen; the screen announces it)
 //   answer   (s, p) => the right answer, read from the world after the events
 //   after    (s, p, answer) => what happens after it (the right thing is hung up, put into its nest …)
-//   form     ding: a thing chosen from cards below | nest: tap a nest | drin: tap a thing in a nest
+//   form     ding: a thing chosen from cards below | nest: tap a nest | drin: tap a thing in a nest |
+//            klang: clap or stamp chosen from two cards | nach: the child claps and stamps the beats back
 export const QUESTIONS = [
   // "Was kommt als Nächstes an die Girlande?" The answer is hung up, so the garland grows.
   {
@@ -160,6 +174,24 @@ export const QUESTIONS = [
     after: (s, p) => [{ type: "rauswerfen", nest: p.nest, at: p.at }],
     form: "drin",
   },
+  // "Hör gut zu! Die Eule klatscht und stampft." The rhythm twice (and later a little more): "Was kommt jetzt?"
+  {
+    id: "takt",
+    skill: "rhythmus",
+    events: (s, p) => [{ type: "takt", muster: p.muster }, ...Array.from({ length: p.n }, (_, i) => ({ type: "schlag", ding: nth(p.muster, i) }))],
+    answer: (s) => nth(s.takt.muster, s.takt.schlaege.length),
+    after: (s, p, answer) => [{ type: "schlag", ding: answer }, { type: "still" }],
+    form: "klang",
+  },
+  // "Hör gut zu und mach es nach!" Four beats; the child claps and stamps them back. The answer is the beats.
+  {
+    id: "nachmachen",
+    skill: "rhythmus",
+    events: (s, p) => [{ type: "takt", muster: p.muster }, ...Array.from({ length: 4 }, (_, i) => ({ type: "schlag", ding: nth(p.muster, i) }))],
+    answer: (s) => s.takt.schlaege.join(" "),
+    after: () => [{ type: "still" }],
+    form: "nach",
+  },
 ];
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 export const skillOf = (q, s, p) => (typeof q.skill === "function" ? q.skill(s, p) : q.skill);
@@ -178,6 +210,13 @@ export function muster(rec, rnd = Math.random, now = Date.now()) {
   const two = rec.skills.muster2?.wasSure ? pick(rnd, UNITS2) : UNITS2[0];
   const unit = three ? pick(rnd, UNITS3) : two;
   const k = shuffled(rnd, THINGS);
+  return unit.map((i) => k[i]);
+}
+
+/** The owl's rhythm: AB at first (klatsch, stampf or stampf, klatsch), later AAB or ABB too. */
+export function rhythmus(rec, rnd = Math.random) {
+  const unit = answers(rec, "rhythmus") < 4 ? UNITS2[0] : pick(rnd, UNITS2);
+  const k = shuffled(rnd, KLAENGE);
   return unit.map((i) => k[i]);
 }
 
@@ -243,6 +282,12 @@ export function plan(rec, state = empty(), rnd = Math.random, now = Date.now()) 
   if (ohne.length && want(rec, "regel", rnd, now)) {
     const { n, i } = pick(rnd, ohne);
     add("kuckuck", { nest: i, ding: pick(rnd, THINGS.filter((d) => d !== n.zeichen)), at: between(rnd, 0, n.drin.length) });
+  }
+  // The owl's rhythm, a pattern to listen to; once it was heard four times, sometimes to clap back.
+  if (steps.length < 4 && want(rec, "rhythmus", rnd, now)) {
+    const r = rhythmus(rec, rnd);
+    if (answers(rec, "rhythmus") >= 4 && rnd() < 0.4) add("nachmachen", { muster: r });
+    else add("takt", { muster: r, n: r.length * 2 + (answers(rec, "rhythmus") < 4 ? 0 : between(rnd, 0, r.length - 1)) });
   }
   // Very few questions this time (all sicher): one more "Was kommt als Nächstes?" keeps the round alive.
   if (steps.length < 2 && w.state.girlande.length < LAENGE && !steps.some((s) => s.id === "nest")) add("naechstes");

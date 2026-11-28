@@ -130,6 +130,11 @@ export default {
     passt: "Was passt in diesem Nest nicht?",
     things: { pilz: "Pilz", blatt: "Blatt", beere: "Beere", zapfen: "Zapfen" },
     nestName: (d) => `Nest für ${{ pilz: "Pilze", blatt: "Blätter", beere: "Beeren", zapfen: "Zapfen" }[d]}`,
+    hoer: "Hör gut zu! Die Eule klatscht und stampft.",
+    jetzt: "Was kommt jetzt? Klatschen oder stampfen?",
+    nachHoer: "Hör gut zu! Dann mach es nach.",
+    nach: "Jetzt du! Klatsch und stampf wie die Eule.",
+    klaenge: { klatsch: "klatschen", stampf: "stampfen" },
   },
 
   huegel: {
@@ -297,6 +302,7 @@ export default {
       weiter: "auf dem Zahlenweg weiter und zurück",
       muster2: "Muster mit zwei Dingen fortsetzen",
       muster3: "Muster mit drei Dingen fortsetzen",
+      rhythmus: "Klatsch-Rhythmen hören und fortsetzen",
       erster: "Erster, Zweiter, Letzter",
       vorher: "vorher und nachher",
       sortieren: "ins Nest mit dem passenden Schild sortieren",

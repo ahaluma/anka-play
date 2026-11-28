@@ -3,7 +3,8 @@
 // the basket and the garland between the two trees grows, one thing per tap (nothing to get wrong). "Was kommt
 // als Nächstes an die Girlande?", the answer is hung up; the wind blows one away: "Was fehlt?" Then birds take
 // the garland down into the nests below: "In welches Nest gehört der Zapfen?" The nests stay and fill up; once
-// sorting is sicher their signs fall off and the cuckoo comes: "Was passt in diesem Nest nicht?"
+// sorting is sicher their signs fall off and the cuckoo comes: "Was passt in diesem Nest nicht?" Later the owl claps
+// a rhythm, the beats show above the basket: "Was kommt jetzt? Klatschen oder stampfen?" or "Mach es nach!"
 
 import { textsIn } from "../engine/i18n.js";
 import { el, button, wait } from "../engine/ui/parts.js";
@@ -17,7 +18,7 @@ export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.waldrand;
   const S = setup(root, { place: "waldrand", X, title: Y.title, skills: Welt.SKILLS });
-  const { rec, scene, below, askTap, cards, onward } = S;
+  const { rec, count, scene, below, askTap, cards, onward } = S;
 
   const top = el("div", "wald-top");
   const string = el("div", "wald-string");
@@ -70,6 +71,13 @@ export async function render(root) {
     return b;
   };
 
+  const beat = (d, cls = "") => {
+    const b = el("span", `wald-beat ${cls}`.trim());
+    if (d) b.append(figure(d));
+    return b;
+  };
+  let takt = null; // the row of the owl's beats, in the air above the basket
+
   /** Send one event to the world and show it. Every change on the screen comes through here. */
   async function act(e) {
     const gapAt = world.state.girlande.indexOf(null);
@@ -117,6 +125,21 @@ export async function render(root) {
       sound.tap();
       await wait(600);
       air.replaceChildren();
+    } else if (e.type === "takt") {
+      takt = el("div", "wald-takt");
+      air.replaceChildren(takt);
+      await wait(300);
+    } else if (e.type === "schlag") {
+      takt.querySelector(".gap")?.remove();
+      const b = beat(e.ding, "pop");
+      takt.classList.remove("zu");
+      takt.append(b);
+      sound.move(e.ding === "klatsch" ? "👏" : "🦶");
+      await wait(620); // one beat
+    } else if (e.type === "still") {
+      await wait(500);
+      air.replaceChildren();
+      takt = null;
     } else if (e.type === "rauswerfen") {
       nestNodes[e.nest].querySelector(".wald-in").children[e.at]?.classList.add("away");
       await wait(500);
@@ -127,6 +150,7 @@ export async function render(root) {
   /** Whatever comes is announced before, so the child watches the right place (28.11.). */
   async function announce(e) {
     const text = !e ? null : e.type === "wind" ? Y.wind : e.type === "abholen" ? Y.vogel : e.type === "kuckuck" ? Y.kuckuck : null;
+    if (e?.type === "takt") return voice.tell(e.nach ? Y.nachHoer : Y.hoer);
     if (text) await voice.tell(text);
   }
 
@@ -153,7 +177,59 @@ export async function render(root) {
     });
   }
 
+  /** "Mach es nach!": the owl's beats hide, the child claps and stamps with two big buttons, as many beats. */
+  async function nachmachen(st) {
+    const soll = st.answer.split(" ");
+    takt.classList.add("zu");
+    const mine = el("div", "wald-takt kind");
+    air.append(mine);
+    await voice.ask(Y.nach, true, true);
+    const box = el("div", "answers tal-cards");
+    const got = [];
+    await new Promise((resolve) => {
+      for (const d of Welt.KLAENGE) {
+        const b = button("btn tal-card", Y.klaenge[d]);
+        const k = el("span", "wald-klang");
+        k.append(figure(d));
+        b.append(k);
+        b.addEventListener("click", () => {
+          if (document.body.classList.contains("listening") || got.length >= soll.length) return;
+          got.push(d);
+          sound.move(d === "klatsch" ? "👏" : "🦶");
+          mine.append(beat(d, "pop"));
+          if (got.length === soll.length) resolve();
+        });
+        box.append(b);
+      }
+      below.replaceChildren(box);
+    });
+    below.replaceChildren();
+    const right = got.join(" ") === st.answer;
+    if (right) sound.right();
+    else sound.wrong();
+    count(st.skill, right);
+    await voice.tell(right ? X.right : X.wrong);
+    if (!right) {
+      takt.classList.remove("zu"); // the owl's beats again, to compare
+      await wait(1400);
+    }
+    mine.remove();
+    return right;
+  }
+
   async function ask(st, i, steps) {
+    if (st.form === "nach") return nachmachen(st);
+    if (st.form === "klang") {
+      takt.append(beat(null, "gap"));
+      const nodes = cards(Welt.KLAENGE, (d) => {
+        const k = el("span", "wald-klang");
+        k.append(figure(d));
+        return k;
+      }, (d) => Y.klaenge[d]);
+      const right = await askTap(Y.jetzt, st.skill, nodes, (n) => n.dataset.item === st.answer);
+      below.replaceChildren();
+      return right;
+    }
     if (st.form === "ding") {
       const gap = st.id === "naechstes" ? thing(null, "gap") : null;
       if (gap) string.append(gap);
@@ -193,7 +269,7 @@ export async function render(root) {
     await wait(400);
     for (const [i, st] of p.steps.entries()) {
       voice.newTask();
-      await announce(st.events.at(0));
+      await announce(st.id === "nachmachen" ? { type: "takt", nach: true } : st.events.at(0));
       for (const e of st.events) await act(e);
       await ask(st, i, p.steps);
       for (const e of st.after) await act(e);
