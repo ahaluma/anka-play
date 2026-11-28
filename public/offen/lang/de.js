@@ -16,7 +16,7 @@ export default {
   title: "Teich",
   open: "Teich frei spielen",
   stars: "Sterne",
-  pads: { rot: "rote Seerose", gruen: "grüne Seerose", shore: "Ufer" },
+  pads: { rot: "rote Seerose", gruen: "grüne Seerose", shore: "Ufer", bau: "Bau der Frösche" },
   frog: "Frosch",
 
   place: "Setz die Frösche auf die Seerosen.",
@@ -36,7 +36,11 @@ export default {
   // Wenn einer dazukommt oder geht, wird es vorher angekündigt: Das Kind schaut dann an die richtige Stelle.
   comes: (pad) => `Jetzt hüpft einer von der ${PAD[OTHER[pad]]} auf die ${TO[pad]} Seerose.`,
   goes: (pad) => `Jetzt hüpft einer von der ${PAD[pad]} auf die ${TO[OTHER[pad]]} Seerose.`,
-  dive: (pad) => `Jetzt tauchen die Frösche auf der ${PAD[pad]} Seerose ab.`,
+  // Before frogs hop into the burrow: how many there are is said first (28.11.).
+  intoBau: (pad, k, w) => `Auf der ${PAD[pad]} Seerose sitzen ${w}. Jetzt hüpfen ein paar in den Bau.`,
+  intoBauAll: (k, w, pad) => `Zusammen sind es ${w} Frösche. Jetzt hüpfen alle von der ${PAD[pad]} Seerose in den Bau.`,
+  // The question says again how many there were, so the child need not keep it in mind (28.11.).
+  imBau: (both, w, pad) => `${both ? `Zusammen waren es ${w}.` : `Eben saßen ${w} auf der ${PAD[pad]} Seerose.`} Wie viele sind jetzt im Bau?`,
   same: "Sitzen auf beiden gleich viele?",
   yes: "Ja",
   no: "Nein",
@@ -49,7 +53,6 @@ export default {
   sum: (a, b, c, minus = false) => `${a[0].toUpperCase()}${a.slice(1)} ${minus ? "minus" : "plus"} ${b} ist ${c}.`,
   won: (pad) => `Yeaaah! ${pad === "rot" ? "Rot" : "Grün"} hat gewonnen!`,
   masked: (pad) => `Wie viele waren auf der ${PAD[pad]}?`,
-  partner: (n, pad, k, w, other) => `${n === 5 ? "Fünf" : "Zehn"} Frösche. Auf der ${PAD[pad]} ${k === 1 ? "einer" : k === 0 ? "keiner" : w}. Wie viele auf der ${PAD[other]}?`,
 
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
@@ -73,14 +76,6 @@ export default {
     shareRest: "Was übrig bleibt, bleibt im Korb.",
     each: "Wie viele hat jeder Hase?",
     rest: "Wie viele bleiben übrig?",
-  },
-
-  bau: {
-    title: "Bau",
-    sendIn: "Schick die Hasen in den Bau!",
-    out: "Wie viele sind draußen?",
-    inside: "Wie viele sind noch drin?",
-    now: "Wie viele sind jetzt draußen?",
   },
 
   wiese: {
@@ -228,7 +223,7 @@ export default {
       umverteilen: "umverteilen, bis es gleich ist",
       fuenfer: "Fünferfreunde",
       zehner: "Zehnerfreunde",
-      zerlegen5: "zerlegen bis 5: wie viele noch drin",
+      zerlegen5: "zerlegen bis 5: wie viele im Bau",
       zerlegen10: "zerlegen bis 10",
       teilen: "gerecht teilen",
       rest: "teilen mit Rest",

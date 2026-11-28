@@ -9,8 +9,8 @@
 
 /** The skills of the pond, in learning order. `after`: the skills that must have been sicher first; none means
  *  open from the start. Comparing runs beside counting from the first event: "mehr" and "gleich viele" at
- *  once, "weniger" (the hardest word) once "mehr" is sicher. Skills taught at other places, like "zerlegen bis
- *  5" at the burrow, do not block here yet. */
+ *  once, "weniger" (the hardest word) once "mehr" is sicher. Skills taught at other places, like "teilen" at
+ *  the apple tree, do not block here yet. */
 export const SKILLS = [
   { id: "zaehlen5", strand: "zahlen", after: [] },
   { id: "mehr", strand: "zahlen", after: [] },
@@ -25,9 +25,10 @@ export const SKILLS = [
   { id: "umverteilen", strand: "zahlen", after: ["verteilen"] },
   { id: "fuenfer", strand: "zahlen", after: ["zaehlen5", "umverteilen"] },
   { id: "zehner", strand: "zahlen", after: ["zaehlen10", "fuenfer"] },
-  // Taught at the burrow (bau.js): how many are still inside, when some came out.
-  { id: "zerlegen5", strand: "zahlen", after: ["zaehlen5"], places: ["bau"] },
-  { id: "zerlegen10", strand: "zahlen", after: ["zerlegen5", "zaehlen10"], places: ["bau"] },
+  // How many hopped into the burrow at the pond, when the number before is known (the burrow became part of the
+  // pond, 28.11.).
+  { id: "zerlegen5", strand: "zahlen", after: ["zaehlen5"] },
+  { id: "zerlegen10", strand: "zahlen", after: ["zerlegen5", "zaehlen10"] },
   // Taught at the apple tree (apfelbaum.js): sharing apples among two or three hares, then what is left over.
   { id: "teilen", strand: "zahlen", after: ["verteilen"], places: ["apfelbaum"] },
   { id: "rest", strand: "zahlen", after: ["teilen"], places: ["apfelbaum"] },

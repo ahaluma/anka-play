@@ -3,9 +3,9 @@
 Small maths and thinking games for children from 3 to 12 („अङ्क“ / *anka* = number), in German, English
 and Nepali.
 
-**Status: Neubau.** AnkaPlay is being rebuilt from the ground up, step by step. Three places so far: the pond
-(„Teich“: frogs on two lily pads), the apple tree (picking, sharing among hares, the rest) and the burrow (hares
-come out: how many are still inside?). An owl asks what the child is ready for, a simulated world is behind each
+**Status: Neubau.** AnkaPlay is being rebuilt from the ground up, step by step. The pond („Teich“: frogs on two lily pads, and
+their burrow on the shore: how many hopped in?), the apple tree (picking, sharing among hares, the rest), the
+meadow, the garden, the hut and more. An owl asks what the child is ready for, a simulated world is behind each
 place, and every place has portals to exactly two others, each with a small picture of where it leads.
 The old game (maps, stations, Berg, Eltern area) is kept in the git history at commit `5bad194`.
 
@@ -27,8 +27,7 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   `skills.js` what a child can (shared by all places), `figures.js` the drawn figures.
   - the pond: `teich.js` the screen, `world.js` the simulated frogs, `questions.js` the question catalogue,
     `owl.js` which question comes next, `runs.js`;
-  - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world and plan; the burrow: `bau.js`, `hasen.js`;
-    both use the shared frame `scene.js`;
+  - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world and plan, in the shared frame `scene.js`;
   - the meadow (with the sky folded in): `wiese.js` the screen, `wiese-welt.js` its world, question catalogue
     and run (every question right after the event that makes its state);
   - the hut (chance and data: marbles out of a glass, a column picture of them): `huette.js` the screen,

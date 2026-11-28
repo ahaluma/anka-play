@@ -76,10 +76,16 @@ export async function render(root) {
     } else shoreBox.append(box);
     zone[z] = { box, frogs };
   }
+  // The frogs' burrow on the shore (the place Bau became part of the pond, 28.11.).
+  const bau = el("div", "offen-bau");
+  bau.setAttribute("aria-label", X.pads.bau);
+  const hole = el("div", "offen-hole");
+  bau.append(hole);
+  shoreBox.append(bau);
 
   let mode = "wait"; // wait | place | share | pick (tap a pad to answer) | hidden
   let selected = null; // the zone of the tapped frog
-  let hidden = null; // the pad whose frogs dove
+  let peek = false; // the frogs in the burrow look out to be counted
   let masked = null; // the pad whose frogs wear their masks: { pad, on } on = invisible behind them
   let onMoved = () => {};
   let onPad = null;
@@ -88,7 +94,6 @@ export async function render(root) {
     for (const z of ZONES) {
       const { box, frogs } = zone[z];
       frogs.replaceChildren();
-      box.classList.toggle("under", hidden === z);
       if (masked?.pad === z && masked.on) {
         // Invisible: one mask floats over the pad, never one per frog, so nothing gives the number away.
         const m = el("span", "offen-masked");
@@ -101,12 +106,6 @@ export async function render(root) {
       // The scene shows what to do, no words: frogs that can be moved bob; once one is lifted, the places glow.
       box.classList.toggle("offer", (mode === "place" || mode === "share") && selected === null && at[z] > 0 && (mode !== "share" || z !== "shore"));
       for (let i = 0; i < at[z]; i++) {
-        if (hidden === z) {
-          const r = el("span", "offen-frog bubble");
-          r.append(figure("ring"));
-          frogs.append(r);
-          continue;
-        }
         const movable = (mode === "place" || (mode === "share" && z !== "shore"));
         const f = movable ? button("offen-frog", X.frog) : el("span", "offen-frog");
         f.append(figure("frog"));
@@ -119,6 +118,14 @@ export async function render(root) {
         frogs.append(f);
       }
     }
+    // The burrow: only its entrance is seen; the frogs inside look out only to be counted.
+    hole.replaceChildren();
+    if (peek)
+      for (let i = 0; i < (at.bau ?? 0); i++) {
+        const f = el("span", "offen-frog peek");
+        f.append(figure("frog"));
+        hole.append(f);
+      }
   };
 
   const move = (from, to) => {
@@ -509,37 +516,51 @@ export async function render(root) {
     showSign(pad);
   }
 
-  async function askPartner(q, shown) {
-    const n = world.total;
-    const skill = skillOf(q, at, shown);
-    const truth = answerOf(q, at, shown);
-    const pad = OTHER[shown];
-    signs[pad].textContent = "?";
-    signs[pad].classList.remove("known");
-    showSign(shown);
-    // Announced before they dive, so the child watches that pad.
-    zone[pad].box.classList.add("asked");
-    await voice.tell(X.dive(pad));
-    zone[pad].box.classList.remove("asked");
-    hidden = pad;
-    draw();
-    await wait(800);
-    await voice.ask(X.partner(n, shown, at[shown], w(at[shown]), pad), true, true);
-    const { value, node } = await choose(Array.from({ length: n + 1 }, (_, i) => i));
-    below.replaceChildren();
-    const right = value === truth;
-    if (right) sound.right();
-    else {
-      sound.wrong();
-      shake(node);
+  /** "Wie viele sind jetzt im Bau?" How many there were is known first (the sign on the pad, or both pads
+   *  together make 5 or 10); then they hop into the burrow all at once, so they are not counted on the way. */
+  async function askBau(q, p) {
+    const skill = skillOf(q, at, p);
+    if (p.both) {
+      signs.rot.textContent = signs.gruen.textContent = "?";
+      signs.rot.classList.remove("known");
+      signs.gruen.classList.remove("known");
+    } else showSign(p.pad);
+    zone[p.pad].box.classList.add("asked");
+    // Announced before, so the child watches that pad (28.11.).
+    await voice.tell(p.both ? X.intoBauAll(p.k, w(p.k), p.pad) : X.intoBau(p.pad, p.k, w(p.k)));
+    await wait(300);
+    const frogs = [...zone[p.pad].frogs.children].slice(-p.n);
+    frogs.forEach((f) => f.classList.add("leave"));
+    await wait(500);
+    for (const e of q.events(at, p)) world.send(e);
+    if (!p.both) {
+      signs[p.pad].textContent = "?";
+      signs[p.pad].classList.remove("known");
     }
-    count(skill, right);
-    hidden = null;
+    sound.tap();
     draw();
-    await (right ? praise() : oops());
-    if (!right) await countAlong(pad);
-    showSign(pad);
+    bau.classList.remove("pop");
+    void bau.offsetWidth;
+    bau.classList.add("pop");
+    zone[p.pad].box.classList.remove("asked");
+    await wait(500);
+    bau.classList.add("asked");
+    const truth = answerOf(q, at, p);
+    const right = await askNumber(X.imBau(p.both, w(p.k), p.pad), skill, truth, topFor(p.k));
+    // The frogs inside look out: on a miss the owl counts them, otherwise they are only seen.
+    peek = true;
+    draw();
+    if (!right) {
+      const inside = [...hole.children];
+      for (let i = 0; i < inside.length; i++) {
+        inside[i].classList.add("counted");
+        inside[i].dataset.n = num(i + 1);
+        await Promise.all([voice.tell(W(i + 1)), wait(500)]);
+      }
+    } else await wait(800);
+    bau.classList.remove("asked");
   }
+
 
   /** "Setz drei Frösche auf die rote Seerose." The child places, then taps Fertig. The other frogs go on the
    *  other pad afterwards. */
@@ -641,7 +662,7 @@ export async function render(root) {
   async function event() {
     voice.newTask();
     below.replaceChildren();
-    hidden = null;
+    peek = false;
     masked = null;
     selected = null;
     world.send({ type: "platsch" });
@@ -687,12 +708,13 @@ export async function render(root) {
       "einer-dazu": askOne,
       "einer-weg": askOne,
       "mach-gerecht": askShare,
-      partner: askPartner,
+      "im-bau": askBau,
     };
     const run = Owl.plan(RUNS.teich, rec, at);
-    for (const [i, { q, p }] of run.entries()) {
+    for (const [i, { q, p: planned }] of run.entries()) {
       voice.newTask();
       if (!q.fits(at, Owl.context(rec))) continue;
+      const p = q.still && !q.still(at, planned) ? q.params(at, Math.random, Owl.context(rec)) : planned;
       if (q.events && q.form !== "action" && !q.events(at, p).every((e) => World.next(at, e))) continue;
       await ASK[q.id](q, p);
       // Only after "Wo sind mehr?": the pad with more wins. After "gleich viele?" or "weniger" it makes no sense.

@@ -15,6 +15,7 @@
 //   answer    the right answer, or a method (scene, p) => answer
 //   form      how the screen asks: number | yesno | pad | action
 //   say       the sentence in lang/de.js
+//   still     (scene, p) => does what the owl chose when planning still fit? If not, params are drawn again
 //   events    (scene, p) => the events it sends to the world before it is asked (a frog hops on, …). For an
 //             `action` the child sends the events; these are what the owl assumes when it plans ahead.
 
@@ -27,6 +28,16 @@ const top = (k) => (k <= 5 ? 5 : 10);
 const pads = ["rot", "gruen"];
 const OTHER = { rot: "gruen", gruen: "rot" };
 
+const splitSkill = (k) => (k <= 5 ? "zerlegen5" : "zerlegen10");
+/** Who can hop into the burrow: all frogs of one pad while both pads make 5 or 10 (the friends of 5 and 10), or
+ *  some of one pad with 2 or more (zerlegen). `n` is how many hop in; left out, the owl draws it. */
+const intoBau = (s, c) => {
+  const out = [];
+  const friend = partnerSkill(both(s));
+  if (friend && c.open(friend)) for (const pad of pads) if (s[pad] > 0 && s[OTHER[pad]] > 0) out.push({ pad, k: both(s), n: s[pad], both: true, skill: friend });
+  for (const pad of pads) if (s[pad] >= 2 && c.open(splitSkill(s[pad]))) out.push({ pad, k: s[pad], both: false, skill: splitSkill(s[pad]) });
+  return out;
+};
 const fewOn = (s) => pads.filter((p) => s[p] >= 1 && s[p] <= 5);
 
 export const QUESTIONS = [
@@ -149,17 +160,28 @@ export const QUESTIONS = [
     form: "action",
     say: "share",
   },
-  // ---- verstecken: one pad's frogs dive, the friends of 5 and 10
+  // ---- verstecken: frogs hop into the burrow on the shore (the place Bau became part of the pond, 28.11.). How
+  // many were there is known first: the sign on the pad, or the friends of 5 and 10 on both pads together. Then
+  // they hop in all at once, so they are not counted on the way: the ones left over are seen, the ones inside not.
   {
-    id: "partner",
+    id: "im-bau",
     position: "verstecken",
-    skill: (s) => partnerSkill(both(s)),
-    fits: (s, c) => !c.easy && partnerSkill(both(s)) !== null,
-    params: (s, rnd) => (rnd() < 0.5 ? "rot" : "gruen"), // the pad that stays visible
-    answer: (s, p) => s[OTHER[p]],
-    choices: (s) => both(s),
+    skill: (s, p) => p.skill,
+    fits: (s, c) => !c.easy && intoBau(s, c).length > 0,
+    params: (s, rnd, c) => {
+      const all = intoBau(s, c);
+      const pick = (xs) => xs[Math.floor(rnd() * xs.length)];
+      const friends = all.filter((o) => o.both);
+      const k = (n) => ({ ...n, n: n.n ?? 1 + Math.floor(rnd() * (n.k - 1)) });
+      return k(friends.length && (c.dran(friends[0].skill) || rnd() < 0.5) ? pick(friends) : pick(all));
+    },
+    // Planned ahead on a copy of the world; when the pond turned out different (a question skipped), it is drawn again.
+    still: (s, p) => (p.both ? both(s) === p.k && s[p.pad] === p.n && s[OTHER[p.pad]] > 0 : s[p.pad] === p.k),
+    events: (s, p) => Array.from({ length: p.n }, () => ({ type: "huepf", from: p.pad, to: "bau" })),
+    answer: (s) => s.bau, // read after they hopped in
+    choices: (s, p) => p.k,
     form: "number",
-    say: "partner",
+    say: "imBau",
   },
 ];
 

@@ -3,14 +3,14 @@
 //   #/            Home: who plays, the language, the door to the pond (engine/ui/home.js)
 //   #/teich       the pond (offen/teich.js)
 //   #/apfelbaum   the apple tree (offen/apfelbaum.js)
-//   #/bau         the burrow (offen/bau.js)
 //   #/wiese, #/waldrand, #/nester, #/huette, #/pfuetze, #/huegel, #/garten, #/bach   the newer places (offen/<id>.js);
-//                 #/himmel, the sky that became part of the meadow, leads to #/wiese
+//                 #/himmel, the sky that became part of the meadow, leads to #/wiese; #/bau, the burrow that
+//                 became part of the pond, to #/teich
 //   #/memory-zahlen  the memory world: tables zahlen, formen, rechnen (memory/memory.js)
 // Every place links to two others of its world (offen/places.js).
 
 /** The places of the open Tal, each its own screen (offen/places.js links them in a ring). */
-export const TAL = ["teich", "bau", "wiese", "apfelbaum", "waldrand", "nester", "huette", "pfuetze", "huegel", "garten", "bach"];
+export const TAL = ["teich", "wiese", "apfelbaum", "waldrand", "nester", "huette", "pfuetze", "huegel", "garten", "bach"];
 
 export function parse(hash = location.hash) {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
@@ -18,6 +18,7 @@ export function parse(hash = location.hash) {
   const q = Object.fromEntries(new URLSearchParams(query));
   if (TAL.includes(parts[0])) return { screen: parts[0], q };
   if (parts[0] === "himmel") return { screen: "wiese", q };
+  if (parts[0] === "bau") return { screen: "teich", q };
   const mem = /^memory-(zahlen|formen|rechnen|original)$/.exec(parts[0] ?? "");
   if (mem) return { screen: "memory", table: mem[1], q };
   return { screen: "home", q };

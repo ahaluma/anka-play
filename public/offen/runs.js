@@ -17,7 +17,7 @@ export const RUNS = {
       { id: "vergleichen", questions: ["gleich-viele", "zeig-mehr", "zeig-weniger"], most: 3 },
       { id: "veraendern", questions: ["einer-dazu", "einer-weg"], most: 1 },
       { id: "gerecht", questions: ["mach-gerecht"], most: 1 },
-      { id: "verstecken", questions: ["partner"], most: 1 },
+      { id: "verstecken", questions: ["im-bau"], most: 1 },
     ],
     min: 3,
     max: 6,

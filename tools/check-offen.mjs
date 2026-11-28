@@ -27,7 +27,6 @@ import { RUNS } from "../public/offen/runs.js";
 import { QUESTIONS, byId, skillOf, answerOf } from "../public/offen/questions.js";
 import { PLACES, placeById } from "../public/offen/places.js";
 import * as A from "../public/offen/apfel.js";
-import * as H from "../public/offen/hasen.js";
 import * as Tal from "../public/offen/tal.js";
 import * as Wiese from "../public/offen/wiese-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
@@ -94,9 +93,11 @@ function play(events, skill, seed = 1) {
     const block = (blocks[Math.floor(e / 20)] ??= { events: 0, withCount: 0, questions: 0 });
     block.events++;
     if (steps.some((s) => s.q.id === "wie-viele")) block.withCount++;
-    for (const { q, p } of steps) {
+    for (const step of steps) {
+      const { q } = step;
       const ctx = { open: (id) => S.isOpen(rec, id, now), dran: () => false, easy: rec.wrongRow >= 3 };
       if (!q.fits(world.state, { ...ctx, dran: (id) => ["neu", "uebt", "wackelt"].includes(S.stand(rec, id, now)) })) continue; // the screen checks again
+      const p = q.still && !q.still(world.state, step.p) ? q.params(world.state, rnd, ctx) : step.p;
       const red = world.state.rot;
       const green = world.state.gruen;
       if (q.form !== "action") for (const ev of q.events?.(world.state, p) ?? []) check(world.send(ev), `${q.id}: the world refused ${ev.type}`);
@@ -180,6 +181,25 @@ function play(events, skill, seed = 1) {
   check(!byId["einer-dazu"].fits({ shore: 0, rot: 3, gruen: 0 }, ctx) || byId["einer-dazu"].params({ shore: 0, rot: 3, gruen: 0 }, Math.random, ctx) === "gruen", "einer-dazu: only onto a pad whose partner has a frog");
 }
 
+// The burrow at the pond: some frogs of a pad hop in, or all of one pad while both make 5 or 10 (28.11.).
+{
+  const ctx = { open: () => true, dran: () => false, easy: false };
+  const q = byId["im-bau"];
+  check(!q.fits({ shore: 0, rot: 1, gruen: 1, bau: 0 }, ctx), "im-bau: needs 2 on a pad, or 5 or 10 together");
+  for (let i = 0; i < 200; i++) {
+    const w = World.create();
+    const n = 2 + (i % 9);
+    w.send({ type: "kommen", n });
+    for (let k = 0; k < n; k++) w.send({ type: "huepf", from: "shore", to: k % 3 ? "rot" : "gruen" });
+    if (!q.fits(w.state, ctx)) continue;
+    const p = q.params(w.state, Math.random, ctx);
+    const before = { ...w.state };
+    for (const e of q.events(w.state, p)) check(w.send(e), "im-bau: its frogs can hop in");
+    check(answerOf(q, w.state, p) === p.n && p.n >= 1 && w.state.bau === p.n, "im-bau: the answer is how many hopped in");
+    check(p.both ? p.k === before.rot + before.gruen && w.state[p.pad] === 0 : p.n < p.k && p.k === before[p.pad], "im-bau: the number known before fits");
+  }
+}
+
 const good = play(600, 0.95);
 console.log("A child with 95 % right, 600 events at the pond:");
 console.log("  sicher after event: " + S.skillsAt("teich").map(({ id }) => `${id} ${good.sureAt[id] ?? "–"}`).join(", "));
@@ -225,9 +245,6 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   check(w.send({ type: "wachsen", n: 3 }) && w.send({ type: "pflueck" }) && w.state.basket === 1, "an apple is picked");
   check(!w.send({ type: "gib", to: 0 }), "no hare to give to");
   check(w.send({ type: "hasen", n: 2 }) && w.send({ type: "gib", to: 1 }) && !w.send({ type: "gib", to: 0 }), "only apples in the basket can be given");
-  const h = H.create();
-  check(h.send({ type: "wohnen", n: 4 }) && h.send({ type: "raus" }) && !h.send({ type: "wohnen", n: 0 }), "hares live and come out");
-  check(!H.create().send({ type: "raus" }), "nobody inside to come out");
   let shares = 0;
   let rests = 0;
   let firsts = 0;
@@ -248,26 +265,14 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
     }
     check(A.questions(p) >= A.MIN_Q && A.questions(p) <= A.MAX_Q, `apple tree: ${A.questions(p)} questions in one event`);
     check(!p.oneFalls || !p.share, "apple tree: one more apple falls while the basket is shared");
-    const b = H.plan(rec, rnd, now);
-    check(b.out >= 1 && b.out < b.n, `burrow: ${b.out} of ${b.n} come out`);
-    check(b.steps.length >= H.MIN_Q && b.steps.length <= H.MAX_Q, `burrow: ${b.steps.length} questions in one event`);
-    let outside = b.out;
-    for (const st of b.steps) {
-      if (st.change) outside += st.change === "raus" ? 1 : -1;
-      check(outside >= 0 && outside <= b.n, "burrow: more hares out than live here");
-      if (st.ask === "in") S.answer(rec, st.skill, rnd() < 0.95, now);
-    }
   }
-  console.log(`Apple tree and burrow, 300 events after the pond: ${shares} with sharing, ${rests} with a rest; ` + ["teilen", "rest", "zerlegen5", "zerlegen10"].map((id) => `${id} ${S.stand(rec, id, now)}`).join(", "));
+  console.log(`Apple tree, 300 events after the pond: ${shares} with sharing, ${rests} with a rest; ` + ["teilen", "rest", "zerlegen5", "zerlegen10"].map((id) => `${id} ${S.stand(rec, id, now)}`).join(", "));
   check(firsts > 50 && firsts < 160, `"Wie viele Äpfel hängen auf dem Baum?" in ${firsts} of 300 rounds for a sure counter, wanted about every third`);
   check(A.plan(S.valid(null), rnd, now).askFirst, "a new child is always asked how many apples hang on the tree");
   for (let e = 0; e < 200; e++) {
     const fresh = S.valid(null);
     const ap = A.plan(fresh, rnd, now);
-    const bp = H.plan(fresh, rnd, now);
     check(A.questions(ap) >= A.MIN_Q, `apple tree: a new child gets only ${A.questions(ap)} questions`);
-    check(bp.steps.length >= H.MIN_Q, `burrow: a new child gets only ${bp.steps.length} questions`);
-    check(bp.steps.every((st) => S.isOpen(fresh, st.skill, now)), "burrow: a new child is asked for a skill that is not open");
   }
   for (const id of ["teilen", "rest", "zerlegen5", "zerlegen10"]) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
 }

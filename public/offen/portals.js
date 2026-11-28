@@ -17,10 +17,6 @@ const MINI = {
     <circle cx="22" cy="15" r="2.6" class="m-apple"/><circle cx="34" cy="11" r="2.6" class="m-apple"/>
     <circle cx="37" cy="20" r="2.6" class="m-apple"/><circle cx="27" cy="22" r="2.6" class="m-apple"/>
     <ellipse cx="30" cy="37" rx="22" ry="3" class="m-grass"/>`,
-  // A hill with the dark hole of the burrow and two ears looking out.
-  bau: `<path d="M2 38Q30 2 58 38Z" class="m-hill"/>
-    <ellipse cx="30" cy="31" rx="9" ry="7" class="m-hole"/>
-    <ellipse cx="27" cy="24" rx="1.8" ry="5" class="m-ear"/><ellipse cx="33" cy="24" rx="1.8" ry="5" class="m-ear"/>`,
   // A path of number stones in the grass, a butterfly above.
   wiese: `<rect x="0" y="22" width="60" height="18" rx="4" class="m-grass"/>
     <circle cx="10" cy="31" r="5" class="m-stone"/><circle cx="23" cy="31" r="5" class="m-stone"/><circle cx="36" cy="31" r="5" class="m-stone"/><circle cx="49" cy="31" r="5" class="m-stone"/>
