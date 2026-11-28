@@ -1,5 +1,5 @@
-/* The open Tal: the pond (offen/teich.js), the apple tree (apfelbaum.js) and the burrow (bau.js), linked by
-   portals (portals.js). At the pond: water above with two lily pads, the shore below. */
+/* The open Tal: the pond (offen/teich.js) and the apple tree (apfelbaum.js), linked by portals (portals.js). At
+   the pond: water above with two lily pads, the shore below with the frogs' burrow. */
 .offen-door { display: flex; justify-content: center; margin-top: 12px; text-decoration: none; color: var(--ink); }
 .offen-stars { display: inline-flex; align-items: center; gap: 6px; min-width: 70px; padding: 5px 12px 5px 8px; border: 3px solid var(--ink); border-radius: 999px; background: var(--card); font-weight: 900; font-size: 20px; }
 .offen-stars .fig { width: 24px; height: 24px; }
@@ -25,7 +25,15 @@
 
 .offen-pond { display: flex; flex-direction: column; overflow: hidden; padding: 0; touch-action: none; }
 .offen-water { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 22px 10px; background: var(--o-water); }
-.offen-shore { padding: 8px 10px 12px; background: var(--o-shore); }
+.offen-shore { display: flex; gap: 8px; align-items: stretch; padding: 8px 10px 12px; background: var(--o-shore); }
+.offen-shore .z-shore { flex: 1 1 auto; }
+/* The frogs' burrow on the shore: a mound with its dark entrance. The frogs inside are seen only when they look out. */
+.offen-bau { position: relative; flex: 0 0 96px; display: flex; align-items: flex-end; justify-content: center; min-height: 64px; border-radius: 48px 48px 10px 10px; background: var(--o-hill); transition: box-shadow 0.2s; }
+.offen-bau.asked { box-shadow: 0 0 0 5px var(--o-star); }
+.offen-hole { --frog: 22px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 1px; width: 76px; min-height: 40px; padding: 3px 2px 2px; border-radius: 38px 38px 0 0; background: var(--o-hole); }
+.offen-bau.pop { animation: bau-jump 0.45s ease-out; }
+@keyframes bau-jump { 40% { transform: scale(1.08, 0.94); } }
+@media (prefers-reduced-motion: reduce) { .offen-bau.pop { animation: none; } }
 
 .offen-zone { position: relative; display: grid; place-items: center; min-height: 110px; border-radius: 50%; }
 .offen-zone.z-shore { min-height: 64px; border-radius: 14px; }
@@ -45,10 +53,7 @@
 /* A bud: an apple still to grow, pale; the next one bobs, so one tap after the other is shown, not told. */
 .apfel-apple.bud { opacity: 0.28; filter: grayscale(1); }
 .apfel-apple.bud.next { animation: nudge 1.4s ease-in-out infinite; }
-.bau-meadow.offer { cursor: pointer; }
-.bau-meadow.offer .bau-hare { animation: nudge 1.6s ease-in-out infinite; }
-.bau-meadow.offer .bau-hare:nth-child(2n) { animation-delay: 0.4s; }
-@media (prefers-reduced-motion: reduce) { .offen-zone.offer .offen-frog, .apfel-apple.bud.next, .bau-meadow.offer .bau-hare { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .offen-zone.offer .offen-frog, .apfel-apple.bud.next { animation: none; } }
 
 .offen-frogs { --frog: clamp(26px, 8.2vw, 48px); position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; max-width: calc(5 * var(--frog) + 4px); padding: 6px 2px; }
 .offen-frog { position: relative; display: block; flex: 0 0 var(--frog); width: var(--frog); height: var(--frog); padding: 1px; border: 0; background: none; cursor: grab; touch-action: none; }
@@ -116,7 +121,7 @@ span.offen-frog { cursor: default; }
 
 /* ---- A new place's scene (offen/scene.js). */
 .offen-scene { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 0; }
-.offen-scene.bye .apfel-apple, .offen-scene.bye .bau-hare { animation: go-away 0.7s ease-in forwards; }
+.offen-scene.bye .apfel-apple { animation: go-away 0.7s ease-in forwards; }
 .offen-scene .asked { box-shadow: 0 0 0 5px var(--o-star); }
 .counted { position: relative; }
 .counted::after { content: attr(data-n); position: absolute; top: -6px; right: -4px; min-width: 18px; padding: 0 3px; border-radius: 9px; background: var(--o-star); color: var(--o-ink); font-size: 12px; font-weight: 900; text-align: center; }
@@ -140,17 +145,6 @@ button.apfel-apple { cursor: pointer; }
 .apfel-hare.tappable { border-color: var(--ink); cursor: pointer; }
 .apfel-hare-face { display: block; width: 52px; height: 52px; }
 
-/* The burrow: a hill with its hole, the meadow in front where the hares sit. */
-.scene-bau { background: linear-gradient(#d9ecf2 0 46%, #dcebc4 46%); }
-.bau-hill { position: relative; height: 170px; margin: 16px 12px 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: var(--o-hill); }
-.bau-hole { position: absolute; left: 50%; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; width: 150px; height: 90px; margin-left: -75px; border-radius: 75px 75px 0 0; background: var(--o-hole); }
-.bau-hole .bau-hare { --h: 30px; }
-/* The number of hares that live here sits on the line between the burrow and the meadow, in the middle (asked for 28.11.). */
-.bau-home { top: auto; bottom: 0; left: 50%; right: auto; z-index: 2; transform: translate(-50%, 50%); }
-.bau-in { top: auto; bottom: 96px; right: 14px; }
-.bau-meadow { --h: clamp(42px, 12vw, 58px); display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px; min-height: 120px; padding: 32px 10px 14px; }
-.bau-hare { display: block; width: var(--h); height: var(--h); }
-.bau-hare.leave { animation: leave 0.45s ease-in forwards; }
 @keyframes apple-fall { from { transform: translateY(-150px) rotate(-30deg); } 80% { transform: translateY(6px); } }
 .apfel-apple.fall { animation: apple-fall 0.45s ease-in; }
 @media (prefers-reduced-motion: reduce) { .apfel-apple.fall { animation: none; } }

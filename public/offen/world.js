@@ -3,7 +3,8 @@
 // catalogue (questions.js) read their answers from its state. The same world runs without a screen in
 // tools/check-offen.mjs, and the owl plays a run ahead on a copy (fork) before it asks it.
 //
-// State of the pond: { shore, rot, gruen } frogs on the shore, the red pad, the green pad.
+// State of the pond: { shore, rot, gruen, bau } frogs on the shore, the red pad, the green pad, in the burrow on
+// the shore (only its entrance is seen).
 // Events:
 //   { type: "kommen", n }          n frogs come out of the water onto the shore (a new event starts)
 //   { type: "huepf", from, to }    one frog hops from one place to another (the child, or the owl helping)
@@ -12,14 +13,14 @@
 //   { type: "platsch" }            all frogs jump into the water (the event ends)
 // An event that cannot happen (no frog to hop) is refused and changes nothing.
 
-export const PLACES = ["shore", "rot", "gruen"];
+export const PLACES = ["shore", "rot", "gruen", "bau"];
 
 const RULES = {
   kommen: (s, e) => (e.n > 0 ? { ...s, shore: s.shore + e.n } : null),
-  huepf: (s, e) => (e.from !== e.to && s[e.from] > 0 && PLACES.includes(e.to) ? { ...s, [e.from]: s[e.from] - 1, [e.to]: s[e.to] + 1 } : null),
+  huepf: (s, e) => (e.from !== e.to && s[e.from] > 0 && PLACES.includes(e.to) ? { ...s, [e.from]: s[e.from] - 1, [e.to]: (s[e.to] ?? 0) + 1 } : null),
   dazu: (s, e) => (e.pad !== "shore" && PLACES.includes(e.pad) ? { ...s, [e.pad]: s[e.pad] + 1 } : null),
   weg: (s, e) => (e.pad !== "shore" && s[e.pad] > 0 ? { ...s, [e.pad]: s[e.pad] - 1 } : null),
-  platsch: () => ({ shore: 0, rot: 0, gruen: 0 }),
+  platsch: () => ({ shore: 0, rot: 0, gruen: 0, bau: 0 }),
 };
 
 /** The state after an event, or null when it cannot happen. Pure. */
@@ -29,7 +30,7 @@ export function next(state, event) {
 }
 
 /** A world with a state, its history of events, and listeners that hear each change. */
-export function create(state = { shore: 0, rot: 0, gruen: 0 }) {
+export function create(state = { shore: 0, rot: 0, gruen: 0, bau: 0 }) {
   const listeners = [];
   const w = {
     state: { ...state },
