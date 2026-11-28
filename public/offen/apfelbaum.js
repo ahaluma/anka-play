@@ -130,9 +130,8 @@ export async function render(root) {
     growTo = p.n;
     mode = "grow";
     draw();
-    // Said once here; after that the bobbing crown and its buds say it (28.11.: an instruction once, not every round).
-    const asked = first ? voice.ask(Y.grow, true, true) : Promise.resolve();
-    first = false;
+    // Said at each bare tree, once (28.11.: once per new start, not per tap).
+    const asked = voice.ask(Y.grow, true, true);
     await new Promise((resolve) => {
       onGrow = () => {
         if (world.state.tree >= p.n || !send({ type: "wachs" })) return;
@@ -265,7 +264,6 @@ export async function render(root) {
     return event();
   }
 
-  let first = true;
   event().catch(() => {});
   return () => {
     voice.clear();

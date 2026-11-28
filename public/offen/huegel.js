@@ -127,7 +127,7 @@ export async function render(root) {
   }
 
   /** The free action: every tap on a free place lets the next animal from the edge sit there. "Tipp auf einen
-   *  Platz!" only in the first round here; after that the glowing places say it. */
+   *  Platz!" each round, when new animals wait (28.11.: once per new start, not per tap). */
   function placeAll(say) {
     hill.classList.add("offer");
     const asked = say ? voice.ask(Y.sit, true, true) : Promise.resolve();
@@ -175,12 +175,10 @@ export async function render(root) {
     return right;
   }
 
-  let first = true;
   async function round() {
     voice.newTask();
     await act({ type: "ankommen", arten: Welt.arten(rec) });
-    await placeAll(first);
-    first = false;
+    await placeAll(true);
     hill.classList.remove("offer");
     voice.newTask();
     await wait(500);

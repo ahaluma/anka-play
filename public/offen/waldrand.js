@@ -130,8 +130,8 @@ export async function render(root) {
     if (text) await voice.tell(text);
   }
 
-  /** The free action: every tap on the basket hangs the next thing of the pattern. "Tipp auf den Korb!" only in
-   *  the first round here; after that the nodding basket says it. */
+  /** The free action: every tap on the basket hangs the next thing of the pattern. "Tipp auf den Korb!" each time a
+   *  new chain begins (28.11.); while the child hangs on to one that is there, the nodding basket says it. */
   function hangUp(m, n, say) {
     korb.classList.add("offer");
     const asked = say ? voice.ask(Y.korb, true, true) : Promise.resolve();
@@ -182,15 +182,13 @@ export async function render(root) {
     box.classList.remove("asked");
   }
 
-  let first = true;
   async function round() {
     voice.newTask();
     scene.classList.remove("bye");
     const p = Welt.plan(rec, world.state);
     for (const e of p.before) await act(e);
     await wait(300);
-    await hangUp(world.state.muster, p.taps, first);
-    first = false;
+    await hangUp(world.state.muster, p.taps, !world.state.girlande.length);
     voice.newTask();
     await wait(400);
     for (const [i, st] of p.steps.entries()) {
