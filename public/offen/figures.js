@@ -115,6 +115,13 @@ const SYMBOLS = {
   bluete: `<symbol id="fig-bluete" viewBox="0 0 40 40"><path d="M2 32h36v8H2Z" class="f-soil"/><path d="M20 32V16" class="f-stalk"/>
       <circle cx="20" cy="7" r="4.5" class="f-petal"/><circle cx="26" cy="12" r="4.5" class="f-petal"/><circle cx="14" cy="12" r="4.5" class="f-petal"/>
       <circle cx="23" cy="18" r="4.5" class="f-petal"/><circle cx="17" cy="18" r="4.5" class="f-petal"/><circle cx="20" cy="13" r="3.6" class="f-heart"/></symbol>`,
+  // A hedgehog walking to the right: spiky back, light face with a nose in front, little legs.
+  igel: `<symbol id="fig-igel" viewBox="0 0 40 40">
+      <path d="M3 32L4 26L1 22L6 20L4 14L10 14L10 8L16 10L18 4L22 9L27 6L28 12L33 13L31 19L30 32Z" class="f-spikes"/>
+      <path d="M25 18Q33 18 39 28Q37 32 30 32L24 32Z" class="f-face"/>
+      <circle cx="38.6" cy="28.4" r="1.9" class="f-ink"/><circle cx="31" cy="23.5" r="1.5" class="f-ink"/>
+      <path d="M9 32v4M16 32v4M23 32v4M28 32v4" class="f-legs"/>
+    </symbol>`,
   // The caterpillar's story on the meadow: caterpillar on a leaf, the pupa hanging from a twig, then the butterfly.
   raupe: `<symbol id="fig-raupe" viewBox="0 0 40 40"><path d="M2 36C8 26 30 26 38 36Z" class="f-leafbig"/>
       <circle cx="9" cy="26" r="4.2" class="f-worm"/><circle cx="15" cy="24.5" r="4.2" class="f-worm"/><circle cx="21" cy="24" r="4.2" class="f-worm"/>
