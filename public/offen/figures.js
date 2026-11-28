@@ -132,6 +132,16 @@ const SYMBOLS = {
   regen: `<symbol id="fig-regen" viewBox="0 0 40 40"><path d="M9 22a7 7 0 0 1 1-14a9 9 0 0 1 17-2a7 7 0 0 1 4 16Z" class="f-cloud dark"/>
       <path d="M12 27l-2 6M20 27l-2 6M28 27l-2 6" class="f-rain"/></symbol>`,
   regenbogen: `<symbol id="fig-regenbogen" viewBox="0 0 40 40"><path d="M4 32a16 16 0 0 1 32 0" class="f-rb1"/><path d="M8.5 32a11.5 11.5 0 0 1 23 0" class="f-rb2"/><path d="M13 32a7 7 0 0 1 14 0" class="f-rb3"/></symbol>`,
+  // ---- The hare's house (hasenhaus.js): the weather and what the hare does through the day.
+  sonne: `<symbol id="fig-sonne" viewBox="0 0 40 40"><path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4 4M28 28l4 4M8 32l4-4M28 12l4-4" class="f-ray"/>
+      <circle cx="20" cy="20" r="8.5" class="f-sun"/></symbol>`,
+  ball: `<symbol id="fig-ball" viewBox="0 0 40 40"><circle cx="20" cy="22" r="13" class="f-ball"/>
+      <path d="M8 18q12 6 24 0M10 29q10-5 20 0" class="f-ballline"/></symbol>`,
+  wanne: `<symbol id="fig-wanne" viewBox="0 0 40 40"><circle cx="13" cy="13" r="4" class="f-bubble"/><circle cx="22" cy="9" r="3" class="f-bubble"/><circle cx="29" cy="14" r="3.5" class="f-bubble"/>
+      <path d="M3 19h34v4q0 11-11 11H14Q3 34 3 23Z" class="f-tub"/><path d="M10 34l-2 4M30 34l2 4" class="f-ballline"/></symbol>`,
+  bett: `<symbol id="fig-bett" viewBox="0 0 40 40"><path d="M4 12v24M36 22v14M4 30h32" class="f-bedframe"/>
+      <rect x="6" y="20" width="28" height="9" rx="3" class="f-blanket"/><ellipse cx="11" cy="18" rx="5" ry="3.5" class="f-pillow"/>
+      <path d="M26 6a5 5 0 1 0 6 6a4 4 0 0 1-6-6Z" class="f-moon"/></symbol>`,
   ei: `<symbol id="fig-ei" viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="11" ry="14" class="f-egg"/></symbol>`,
   riss: `<symbol id="fig-riss" viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="11" ry="14" class="f-egg"/><path d="M10 20l4 3 3-4 3 4 3-4 3 4 4-3" class="f-crack"/></symbol>`,
   kueken: `<symbol id="fig-kueken" viewBox="0 0 40 40"><path d="M9 30q11 9 22 0l-2 6H11Z" class="f-egg"/><circle cx="20" cy="20" r="10" class="f-chick"/>

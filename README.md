@@ -36,6 +36,8 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     `huette-welt.js` its world, question catalogue and loop;
   - the stream: `bach.js` the screen, `bach-welt.js` its world: stones the child washes ashore, built into a
     dam, a bridge of the longer stick, a fence of sticks in order, a seesaw that tips;
+  - the hare's house (time): `hasenhaus.js` the screen, `hasenhaus-welt.js` its world: one round is one day,
+    the sun wanders from morning to night, the week row keeps each day's weather;
   - `tal.js` lists the skills of each newer place.
 - `public/memory/`: the memory world, its own door on Home: three tables in a ring (numbers and dots, shapes,
   sums and their results from plus up to divided). `deck.js` the boards and levels, `memory.js` the screen.

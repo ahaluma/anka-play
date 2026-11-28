@@ -11,6 +11,7 @@ const screens = {
   teich: () => import("../offen/teich.js"),
   apfelbaum: () => import("../offen/apfelbaum.js"),
   wiese: () => import("../offen/wiese.js"),
+  hasenhaus: () => import("../offen/hasenhaus.js"),
   waldrand: () => import("../offen/waldrand.js"),
   huette: () => import("../offen/huette.js"),
   huegel: () => import("../offen/huegel.js"),
