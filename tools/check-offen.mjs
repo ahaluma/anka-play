@@ -397,7 +397,8 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
     for (const e of Garten.start(world.state)) check(world.send(e), "garten: the mole cannot come up");
     const c = Garten.carrot(rec, world.state, rnd);
     const d = Garten.dist(c, world.state.maul);
-    check(d >= 2 && d <= 5, `garten: the carrot grows ${d} beds from the mole`);
+    const early = !rec.skills.pfeil?.wasSure && (rec.skills.pfeil ? rec.skills.pfeil.right + rec.skills.pfeil.wrong : 0) < 10;
+    check(d >= 1 && d <= (early ? 2 : 5), `garten: the carrot grows ${d} beds from the mole`);
     check(world.send(c), "garten: the carrot cannot grow");
     for (const st of Garten.first(rec, world.state, rnd, now)) {
       const goal = Garten.key(world.state.karotte);
@@ -412,11 +413,13 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
       S.answer(rec, st.skill, right(st), now);
     }
     if (!world.state.karotte) return [];
+    const steps0 = Garten.dist(world.state.maul, world.state.karotte);
     while (Garten.key(world.state.maul) !== Garten.key(world.state.karotte)) {
       const m = world.state.maul;
       const k = world.state.karotte;
       check(world.send({ type: "graben", dir: k.x > m.x ? "rechts" : k.x < m.x ? "links" : k.y > m.y ? "runter" : "hoch" }), "garten: steering failed");
     }
+    check(world.state.spur.length === steps0, "garten: the trail does not hold the steered steps");
     check(world.send({ type: "fressen" }), "garten: the mole could not eat the carrot");
     const steps = Garten.guesses(rec, world.state, rnd, now);
     check(steps.length >= 1 && steps.length <= 2, `garten: ${steps.length} guesses after steering`);
