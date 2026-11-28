@@ -343,7 +343,7 @@ button.apfel-apple { cursor: pointer; }
 /* Garten (offen/garten.js): a plan of arrows on a strip of paper above, the 4 × 4 beds below, the arrow buttons under
    the scene. */
 .scene-garten { background: var(--o-grass); }
-.gt-zettel { display: flex; justify-content: center; gap: 6px; min-height: 54px; margin: 10px auto 0; padding: 5px 10px; border-radius: 10px; transition: opacity 0.3s; }
+.gt-zettel { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: calc(100% - 20px); min-height: 54px; margin: 10px auto 0; padding: 5px 10px; border-radius: 10px; transition: opacity 0.3s; }
 .gt-zettel:not(:empty) { background: #fffdf5; box-shadow: 0 2px 0 rgba(36, 48, 74, 0.18); }
 .gt-tile { display: grid; place-items: center; width: clamp(34px, 10vw, 44px); height: clamp(34px, 10vw, 44px); border-radius: 9px; background: #eef3f6; color: var(--o-ink); }
 .gt-tile .fig { width: 78%; height: 78%; }

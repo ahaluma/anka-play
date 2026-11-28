@@ -23,10 +23,13 @@
 //   maul     where the mole is: { x, y } (x from the left, y from the top), or null before he came
 //   karotte  the bed of the carrot: { x, y }, or null
 //   zettel   the mole's plan, a row of arrows: ["rechts", "hoch", …], or null
+//   spur     the arrows of the steps the child steered since the carrot grew (asked for 28.11.): steering →, →
+//            leaves the trail → → on the paper, so the child's own moves are written as arrows
 // Events:
 //   { type: "auftauchen", x, y }    the mole comes up at a bed (the first time)
 //   { type: "wachsen", x, y }       a carrot grows on a bed (not where the mole is; one at a time)
-//   { type: "graben", dir }         the mole digs one bed on: hoch | runter | links | rechts (refused at the edge)
+//   { type: "graben", dir }         the mole digs one bed on: hoch | runter | links | rechts (refused at the edge);
+//                                   the step is written on the trail
 //   { type: "fressen" }             the mole is on the carrot's bed and eats it
 //   { type: "zettel", pfeile }      a plan of 1 to 6 arrows lies by the garden
 //   { type: "ablaufen" }            the mole digs the plan, arrow by arrow; an arrow over the edge: he bumps, stays
@@ -64,18 +67,18 @@ export function walk(s, from, pfeile) {
   return way;
 }
 
-export const empty = () => ({ n: N, maul: null, karotte: null, zettel: null });
+export const empty = () => ({ n: N, maul: null, karotte: null, zettel: null, spur: [] });
 
 const RULES = {
   auftauchen: (s, e) => (inside(s, e) && !s.maul ? { ...s, maul: { x: e.x, y: e.y } } : null),
-  wachsen: (s, e) => (inside(s, e) && !s.karotte && !same(s.maul, e) ? { ...s, karotte: { x: e.x, y: e.y } } : null),
+  wachsen: (s, e) => (inside(s, e) && !s.karotte && !same(s.maul, e) ? { ...s, karotte: { x: e.x, y: e.y }, spur: [] } : null),
   graben: (s, e) => {
     if (!s.maul || !DIRS[e.dir]) return null;
     const c = step(s.maul, e.dir);
-    return inside(s, c) ? { ...s, maul: c } : null;
+    return inside(s, c) ? { ...s, maul: c, spur: [...(s.spur ?? []), e.dir] } : null;
   },
   fressen: (s) => (same(s.maul, s.karotte) ? { ...s, karotte: null } : null),
-  zettel: (s, e) => (Array.isArray(e.pfeile) && e.pfeile.length >= 1 && e.pfeile.length <= 6 && e.pfeile.every((d) => DIRS[d]) ? { ...s, zettel: [...e.pfeile] } : null),
+  zettel: (s, e) => (Array.isArray(e.pfeile) && e.pfeile.length >= 1 && e.pfeile.length <= 6 && e.pfeile.every((d) => DIRS[d]) ? { ...s, zettel: [...e.pfeile], spur: [] } : null),
   ablaufen: (s) => (s.maul && s.zettel ? { ...s, maul: walk(s, s.maul, s.zettel).at(-1) } : null),
   weglegen: (s) => (s.zettel ? { ...s, zettel: null } : null),
 };
@@ -190,15 +193,16 @@ export const context = (rec) => ({ sure: (id) => wasSure(rec, id), answers: (id)
 /** Before the first loop: the mole comes up in the garden. */
 export const start = (state = empty()) => (state.maul ? [] : [{ type: "auftauchen", x: 1, y: 1 }]);
 
-/** Where the next carrot grows: a bed 2 to 5 steps from the mole (2 or 3 while it is hard). Once ways of arrows
+/** Where the next carrot grows. At the very start one or two steps from the mole (asked for 28.11.), one to three
+ *  after ten guesses, two to five once one arrow is sicher (two or three while it is hard). Once ways of arrows
  *  are open, half the time near enough for a way the child can read, so "Kommt er genau bei der Karotte raus?"
  *  can be asked. */
 export function carrot(rec, state, rnd = Math.random, now = Date.now()) {
   const ctx = context(rec);
   const near = isOpen(rec, "pfeilweg", now) && !ctx.easy && rnd() < 0.5;
-  const far = rec.wrongRow >= 3 ? 3 : near ? wayLength(ctx, () => 0.999) : 5;
+  const [lo, hi] = !ctx.sure("pfeil") ? (ctx.answers("pfeil") < 10 ? [1, 2] : [1, 3]) : [2, rec.wrongRow >= 3 ? 3 : near ? wayLength(ctx, () => 0.999) : 5];
   const beds = Array.from({ length: state.n * state.n }, (_, i) => ({ x: i % state.n, y: Math.floor(i / state.n) }));
-  const spots = beds.filter((c) => dist(c, state.maul) >= 2 && dist(c, state.maul) <= far);
+  const spots = beds.filter((c) => dist(c, state.maul) >= lo && dist(c, state.maul) <= hi);
   const c = pick(rnd, spots);
   return { type: "wachsen", x: c.x, y: c.y };
 }
@@ -232,8 +236,10 @@ function ahead(q, w, rnd, ctx) {
  * to steer. Returns [] or [step].
  */
 export function first(rec, state, rnd = Math.random, now = Date.now()) {
-  if (rnd() >= 0.5) return [];
   const ctx = context(rec);
+  // At the very start the carrot is one or two steps away: steer first, no plan that leads the mole off.
+  if (!ctx.sure("pfeil") && ctx.answers("pfeil") < 10) return [];
+  if (rnd() >= 0.5) return [];
   const w = create(state);
   const skill = drawSkill(rec, ctx, rnd, now);
   const ids = skill === "pfeil" ? ["ein-pfeil"] : rnd() < 0.6 ? ["trifft", "weg-wo"] : ["weg-wo"];

@@ -30,6 +30,12 @@ export async function render(root) {
   mole.setAttribute("aria-label", Y.mole);
   const arrow = (dir, cls = "gt-arrow-fig") => figure("pfeil", `${cls} dir-${dir}`);
   const bed = (k) => beds[k];
+  const tile = (d, fresh = false) => {
+    const t = el("span", `gt-tile${fresh ? " pop" : ""}`);
+    t.setAttribute("aria-label", Y.dir[d]);
+    t.append(arrow(d));
+    return t;
+  };
   let carrotNode = null;
 
   garden.style.setProperty("--n", world.state.n);
@@ -60,9 +66,13 @@ export async function render(root) {
       sound.tap();
       await wait(500);
     } else if (e.type === "graben") {
+      // The step is written on the trail: steering →, → leaves → → on the paper.
+      if (before.spur?.length === 0) zettel.replaceChildren();
+      zettel.append(tile(e.dir, true));
       moveMole(s.maul);
       sound.tap();
     } else if (e.type === "wachsen") {
+      zettel.replaceChildren(); // a new carrot, a fresh trail
       carrotNode = el("span", "gt-veg grow");
       carrotNode.setAttribute("aria-label", Y.carrot);
       carrotNode.append(figure("karotte"));
@@ -77,12 +87,7 @@ export async function render(root) {
       carrotNode = null;
     } else if (e.type === "zettel") {
       zettel.replaceChildren(
-        ...s.zettel.map((d) => {
-          const t = el("span", "gt-tile pop");
-          t.setAttribute("aria-label", Y.dir[d]);
-          t.append(arrow(d));
-          return t;
-        }),
+        ...s.zettel.map((d) => tile(d, true)),
       );
       await wait(700);
     } else if (e.type === "ablaufen") {
