@@ -305,30 +305,39 @@ button.apfel-apple { cursor: pointer; }
 
 /* Bach: the stream on top, the bank below. */
 .scene-bach { background: var(--o-grass); }
-.bach-water { display: flex; justify-content: center; align-items: center; min-height: 92px; background: linear-gradient(#bcdcea, #9fcbe0); cursor: default; }
-.bach-water.offer { cursor: pointer; }
-.bach-bank { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; min-height: 200px; padding: 16px 10px; background: #e9dcc0; }
-.bach-bank.away { animation: go-away 0.45s ease-in forwards; }
-.bach-stone { display: block; width: clamp(54px, 17vw, 74px); height: clamp(54px, 17vw, 74px); padding: 0; border: 0; background: none; border-radius: 12px; }
-.bach-stone .fig { width: 100%; height: 100%; }
-.bach-water .bach-stone { width: 60px; height: 60px; }
-.bach-stone.wash { animation: wash 0.5s ease-out; }
+.bach-water { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 96px; padding: 0 10px; background: linear-gradient(#bcdcea, #9fcbe0); cursor: default; }
+.bach-water.offer { cursor: pointer; animation: glitter 1.6s ease-in-out infinite; }
+@keyframes glitter { 50% { filter: brightness(1.12) saturate(1.2); } }
+.bach-damm { display: flex; flex-wrap: wrap-reverse; justify-content: flex-end; align-content: flex-start; gap: 2px; width: 108px; pointer-events: none; }
+.bach-dstone { display: block; width: 34px; height: 34px; border-radius: 8px; }
+.bach-dstone .fig { width: 100%; height: 100%; }
+.bach-dstone.hint { box-shadow: 0 0 0 3px var(--o-star); background: rgba(255, 255, 255, 0.5); }
+.bach-dstone.wash, .bach-bruecke.wash { animation: wash 0.5s ease-out; }
+.bach-bruecke { position: absolute; left: 12px; top: 50%; display: none; width: calc(var(--len) * 5%); height: 22px; margin-top: -11px; border-radius: 9px; background: var(--o-wood); box-shadow: inset 0 -4px 0 #7f5d3c; pointer-events: none; }
+.bach-bruecke.on { display: block; }
+.bach-bank { display: flex; flex-direction: column; gap: 10px; min-height: 190px; padding: 12px 10px; background: #e9dcc0; }
+.bach-pile { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; min-height: 64px; }
+.bach-stone, .bach-ding { display: block; width: clamp(54px, 16vw, 70px); height: clamp(54px, 16vw, 70px); padding: 0; border: 0; background: none; border-radius: 12px; }
+.bach-stone .fig, .bach-ding .fig { width: 100%; height: 100%; }
+.bach-ding.d-kuerbis { width: clamp(64px, 19vw, 82px); height: clamp(64px, 19vw, 82px); }
+.bach-ding.d-kiesel, .bach-ding.d-apfel { width: clamp(46px, 13vw, 58px); height: clamp(46px, 13vw, 58px); }
+.bach-stone.wash, .bach-ding.wash, .bach-stick.wash { animation: wash 0.5s ease-out; }
 @keyframes wash { from { transform: translateY(-80px); opacity: 0; } }
-.bach-sticks, .bach-line { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; }
+.bach-sticks, .bach-line { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; }
 .bach-line { min-height: 20px; padding-top: 10px; border-top: 2px dashed rgba(0, 0, 0, 0.2); }
 .bach-stick { width: calc(var(--len) * 10%); min-width: 40px; height: 26px; padding: 4px 0; border: 0; background: none; border-radius: 8px; }
 .bach-wood { display: block; width: 100%; height: 100%; border-radius: 9px; background: var(--o-wood); box-shadow: inset 0 -4px 0 #7f5d3c; }
-.bach-scale { position: relative; width: min(92%, 320px); height: 170px; }
-.bach-post { position: absolute; left: 50%; bottom: 0; width: 14px; height: 90px; margin-left: -7px; background: #7f6a55; border-radius: 4px; }
-.bach-beam { position: absolute; left: 0; right: 0; top: 60px; height: 10px; border-radius: 5px; background: #7f6a55; }
-.bach-scale.down-l .bach-beam { transform: rotate(-12deg); } .bach-scale.down-r .bach-beam { transform: rotate(12deg); }
-.bach-pan { position: absolute; bottom: 8px; width: 70px; height: 70px; padding: 0; border: 0; background: none; border-radius: 12px; }
-.bach-pan.l { left: 0; } .bach-pan.r { right: 0; }
-.bach-pan .fig { width: 100%; height: 100%; }
-.bach-towers { display: flex; justify-content: center; align-items: flex-end; gap: 40px; }
-.bach-tower { display: flex; flex-direction: column-reverse; align-items: center; padding: 4px; border: 0; background: none; border-radius: 12px; }
-.bach-pebble { display: block; width: 58px; height: 24px; margin-top: -3px; border-radius: 50%; background: var(--o-stone); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12); }
-@media (prefers-reduced-motion: reduce) { .bach-stone.wash, .pf-water.ripple .pf-mirror { animation: none; } }
+.bach-yard { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; min-height: 96px; padding: 6px 14px 10px; }
+.bach-zaun { display: flex; align-items: flex-end; gap: 8px; min-width: 60px; }
+.bach-post-z { display: block; width: 14px; height: calc(var(--len) * 8px); border-radius: 6px 6px 2px 2px; background: var(--o-wood); box-shadow: inset -3px 0 0 #7f5d3c; }
+.bach-wippe { position: relative; width: min(52%, 200px); height: 90px; }
+.bach-post { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; margin-left: -16px; border: 16px solid transparent; border-bottom: 30px solid #7f6a55; border-top: 0; }
+.bach-beam { position: absolute; left: 0; right: 0; bottom: 28px; height: 8px; border-radius: 4px; background: #7f6a55; transition: transform 0.8s ease-in-out; }
+.bach-wippe.down-links .bach-beam { transform: rotate(-12deg); } .bach-wippe.down-rechts .bach-beam { transform: rotate(12deg); }
+.bach-seat { position: absolute; bottom: 6px; width: 50px; height: 50px; }
+.bach-seat.links { left: 0; } .bach-seat.rechts { right: 0; }
+.bach-seat .fig { width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .bach-water.offer, .bach-stone.wash, .bach-ding.wash, .bach-stick.wash, .bach-dstone.wash, .bach-bruecke.wash { animation: none; } .bach-beam { transition: none; } }
 
 /* Garten (offen/garten.js): a plan of arrows on a strip of paper above, the 4 × 4 beds below, the arrow buttons under
    the scene. */

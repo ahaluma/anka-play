@@ -31,6 +31,7 @@ import * as Tal from "../public/offen/tal.js";
 import * as Wiese from "../public/offen/wiese-welt.js";
 import * as Wald from "../public/offen/waldrand-welt.js";
 import * as Huegel from "../public/offen/huegel-welt.js";
+import * as Bach from "../public/offen/bach-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
 
@@ -280,39 +281,67 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   for (const id of ["teilen", "rest", "zerlegen5", "zerlegen10"]) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
 }
 
-// ---- The newer places (tal.js): plans of the right length, only open skills, and a good child becomes
-// sicher in every skill of every place. Counting is sure already (as after the pond).
+// ---- Every skill of a newer place is in its place's list (tal.js).
+for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Tal.SKILLS_AT[k.places[0]].includes(k.id), `${k.id} missing from its place's list`);
+
+// ---- The stream (bach-welt.js): the child washes stones ashore, every question right after the stream brings
+// its things, the answer read from the world, and what is built with it stays.
 {
-  const rnd = seeded(7);
+  const rnd = seeded(19);
   const now = Date.now();
-  const PLAN = { bach: Tal.bach };
-  const fresh = S.valid(null);
-  for (const [place, plan] of Object.entries(PLAN))
-    for (let e = 0; e < 100; e++) {
-      const p = plan(fresh, rnd, now);
-      check(p.steps.length >= Tal.MIN_Q && p.steps.length <= Tal.MAX_Q, `${place}: ${p.steps.length} questions for a new child`);
-      check(p.steps.every((st) => S.isOpen(fresh, st.skill, now)), `${place}: a new child is asked for a skill that is not open`);
-      check(p.steps.every((st) => Tal.SKILLS_AT[place].includes(st.skill)), `${place}: a question for a skill of another place`);
-    }
-  const rec = S.valid(null);
-  for (const id of ["zaehlen5", "zaehlen10"]) for (let i = 0; i < 20; i++) S.answer(rec, id, true, now);
-  const sureAt = {};
-  for (let e = 0; e < 400; e++)
-    for (const [place, plan] of Object.entries(PLAN)) {
-      const p = plan(rec, rnd, now);
-      check(p.steps.length >= Tal.MIN_Q && p.steps.length <= Tal.MAX_Q, `${place}: ${p.steps.length} questions in one event`);
-      for (const st of p.steps) {
-        check(S.isOpen(rec, st.skill, now), `${place}: ${st.skill} asked before it was open`);
-        if (st.ask === "stock") check(Math.abs(st.a - st.b) >= 2 && st.b >= 1 && st.b <= 12, `bach: sticks ${st.a} and ${st.b}`);
-        if (st.ask === "noch") check(st.choices.includes(st.form) && new Set(st.choices).size === st.choices.length, "bach: the shape is not among the choices");
-        S.answer(rec, st.skill, rnd() < 0.95, now);
+  const { default: T } = await import("../public/offen/lang/de.js");
+  check(Bach.SKILLS.every((k) => Tal.SKILLS_AT.bach.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bach")) && T.parents.skills[k]), "bach: its skills are not all listed in skills.js and the texts");
+  for (const k of ["wash", "laenger", "schwerer", "ordnen"]) check(T.bach[k], `bach: no text ${k}`);
+  for (const f of Bach.FORMEN) check(T.bach.form[f] && T.bach.noch[f] && T.bach.names[f], `bach: no words for ${f}`);
+  for (const d of Bach.DINGE) check(T.bach.things[d], `bach: no word for ${d}`);
+  for (const k of ["steine", "stoecke2", "stoecke3", "dinge"]) check(T.bach.bringt[k], `bach: no text bringt.${k}`);
+  for (const q of Bach.QUESTIONS) check(["tap", "reihe"].includes(q.form), `bach: ${q.id} has no form`);
+  const w0 = Bach.create();
+  check(w0.send({ type: "bringen", sachen: [{ art: "stein", form: "kreis", dreh: 0, gross: false }] }) && !w0.send({ type: "bruecke", id: 1 }) && w0.send({ type: "damm", id: 1 }) && !w0.send({ type: "damm", id: 1 }), "bach: a stone goes into the dam once, not across the water");
+  const round = (rec, world, right, asked = {}) => {
+    for (const x of Bach.steine(rec, rnd)) check(world.send({ type: "bringen", sachen: [x] }), "bach: the stream cannot wash a stone ashore");
+    const p = Bach.plan(rec, world.state, rnd, now);
+    check(p.steps.length >= ((rec.skills.formen?.right ?? 0) + (rec.skills.formen?.wrong ?? 0) < 4 ? 1 : 2) && p.steps.length <= 5, `bach: ${p.steps.length} questions in a round`);
+    for (const st of p.steps) {
+      check(S.isOpen(rec, st.skill, now), `bach: ${st.skill} asked before it was open`);
+      const from = world.state.id;
+      for (const e of st.events) check(world.send(e), `bach: the world refused ${e.type}`);
+      const s = world.state;
+      check(JSON.stringify(Bach.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `bach: ${st.id} answer not read from the world`);
+      const fresh = s.ufer.filter((x) => x.id >= from);
+      if (st.id === "form") check(s.ufer.filter((x) => x.art === "stein" && x.form === st.p.form).length === 1, "bach: the shape lies on the bank once");
+      if (st.id === "noch") check(fresh.length === 3 && s.ufer.filter((x) => x.art === "stein" && x.form === st.p.form).length === 1 && fresh.filter((x) => x.form === st.p.form).length === 1 && s.damm.includes(st.p.form) && fresh.some((x) => x.id === st.answer), "bach: one stone of the dam's shape among the new ones");
+      if (st.id === "stock") {
+        const [a, b] = fresh.map((x) => x.len);
+        check(fresh.length === 2 && Math.abs(a - b) >= 2 && Math.max(a, b) <= 10, `bach: sticks ${a} and ${b}`);
       }
-      for (const id of Tal.SKILLS_AT[place]) if (S.isSure(rec, id, now) && sureAt[id] === undefined) sureAt[id] = e + 1;
+      if (st.id === "waage") check(fresh.length === 2 && fresh[0].ding !== fresh[1].ding, "bach: two different things");
+      if (st.id === "ordnen") check(st.answer.length === 3 && st.answer.every((id, i) => !i || s.ufer.find((x) => x.id === id).len > s.ufer.find((x) => x.id === st.answer[i - 1]).len), "bach: the order of the sticks");
+      S.answer(rec, st.skill, right(st), now);
+      asked[st.skill] = (asked[st.skill] ?? 0) + 1;
+      for (const e of st.after) check(world.send(e), `bach: the world refused ${e.type} after ${st.id}`);
+      if (st.id === "stock") check(world.state.bruecke === Math.max(...fresh.map((x) => x.len)), "bach: the longer stick goes across the water");
+      if (st.id === "waage") check(world.state.wippe && Bach.GEWICHT[world.state.wippe[Bach.tips(world.state.wippe)]] === Math.max(...fresh.map((x) => Bach.GEWICHT[x.ding])), "bach: the seesaw tips to the heavier");
+      check(world.state.ufer.length <= 8, "bach: too much on the bank");
     }
-  const ids = Object.entries(Tal.SKILLS_AT).filter(([place]) => !["wiese", "garten", "huette", "waldrand", "huegel"].includes(place)).flatMap(([, ids]) => ids);
-  console.log("The newer places, a good counter, sicher after event: " + ids.map((id) => `${id} ${sureAt[id] ?? "–"}`).join(", "));
-  for (const id of ids) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
-  for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Tal.SKILLS_AT[k.places[0]].includes(k.id), `${k.id} missing from its place's list`);
+    for (const e of p.end) check(world.send(e), "bach: the evening cannot come");
+    check(!world.state.ufer.length, "bach: something still lies loose");
+    return p;
+  };
+  for (let e = 0; e < 100; e++) {
+    const fresh = S.valid(null);
+    const p = round(fresh, Bach.create(), () => true);
+    check(Bach.steine(S.valid(null), rnd).length === 2 && p.steps.length === 2 && p.steps[0].id === "form" && p.steps[1].id === "stock", `bach: a new child gets ${p.steps.map((s) => s.id)}`);
+  }
+  const rec = S.valid(null);
+  const world = Bach.create(); // one visit: the dam, the bridge and the fence stay
+  const sureAt = {};
+  for (let r = 0; r < 500; r++) {
+    round(rec, world, () => rnd() < 0.95);
+    for (const k of Bach.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = r + 1;
+  }
+  console.log("The stream, a good child, sicher after round: " + Bach.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Bach.SKILLS) check(rec.skills[k]?.wasSure, `bach: ${k} never became sicher`);
 }
 
 // ---- The edge of the wood with the nests (waldrand-welt.js): a simulated world, every question right after the
