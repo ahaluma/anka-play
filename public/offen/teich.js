@@ -472,7 +472,7 @@ export async function render(root) {
     await wait(800);
   }
 
-  /** Now and then (about every fifth comparison) the pad with more frogs wins: applause, confetti in the pond's
+  /** Now and then (about every fifth time, only right after "Wo sind mehr?") the pad with more frogs wins: applause, confetti in the pond's
    *  colours, "Yeaaah! Rot hat gewonnen!". A joke of the scene, not praise for the child, and no star. */
   async function cheer() {
     if (at.rot === at.gruen || Math.random() >= 0.2) return;
@@ -695,7 +695,8 @@ export async function render(root) {
       if (!q.fits(at, Owl.context(rec))) continue;
       if (q.events && q.form !== "action" && !q.events(at, p).every((e) => World.next(at, e))) continue;
       await ASK[q.id](q, p);
-      if (q.position === "vergleichen" && run[i + 1]?.q.position !== "vergleichen") await cheer();
+      // Only after "Wo sind mehr?": the pad with more wins. After "gleich viele?" or "weniger" it makes no sense.
+      if (q.id === "zeig-mehr") await cheer();
       await wait(300);
     }
 
