@@ -323,7 +323,8 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
       if (st.id === "vor") check(st.answer === st.p.at - 1 && s.falter.some((f) => f.deckt && f.stein === st.answer), "wiese: the hidden number is not the one before");
       if (st.id === "zwischen") check(st.answer === st.p.a + 1 && st.answer === st.p.b - 1, "wiese: the hidden number is not between");
       if (st.form === "number") check(st.answer >= 1 && st.answer <= s.gelegt && (st.answer > 10) === (st.skill === "reihe20") || st.skill === "stein", `wiese: ${st.answer} for ${st.skill}`);
-      if (st.form === "falter") check(s.reihe.includes(st.answer), "wiese: the butterfly asked for is not in the row");
+      if (st.form === "igel") check(s.reihe.includes(st.answer), "wiese: the hedgehog asked for is not in the line");
+      if (st.id === "reihe-wievielte") check(s.reihe.at(st.answer - 1) === st.p.ding, "wiese: the place in the line is wrong");
       if (st.form === "pic") check(Wiese.STORIES[s.geschichte.art].includes(st.answer), "wiese: the picture is not part of the story");
       for (const e of st.after) check(world.send(e), `wiese: the event ${e.type} after ${st.id} cannot happen`);
       if (st.id.startsWith("schnecke")) check(world.state.schnecke === st.answer, "wiese: the snail did not arrive where the answer said");
