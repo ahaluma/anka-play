@@ -401,8 +401,12 @@ button.apfel-apple { cursor: pointer; }
 .hu-frage .hu-ball { width: calc(var(--hb) + 6px); height: calc(var(--hb) + 6px); box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--o-star); }
 .hu-frage .hu-ball::before { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: calc(var(--hb) * 0.7); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); z-index: 1; }
 .hu-brett { display: flex; align-items: flex-end; gap: 6px; }
-.hu-col { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; width: calc(var(--hb) + 10px); height: calc(var(--hb) * 5 + 22px); padding: 4px 0 6px; border: 0; border-radius: 10px 10px 4px 4px; background: rgba(255, 255, 255, 0.45); cursor: default; }
-.hu-col.c-rot { border-bottom: 5px solid #e0483f; } .hu-col.c-blau { border-bottom: 5px solid #2f6fd6; } .hu-col.c-gelb { border-bottom: 5px solid #f2c230; }
+/* A woven basket per colour (asked 28.11.: only the glass may look like a glass). The marbles pile up in one
+   column from inside the basket, so the baskets side by side still read as a column picture. */
+.hu-col { position: relative; display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; width: calc(var(--hb) + 18px); height: calc(var(--hb) * 5 + 26px); padding: 0 0 calc(var(--hb) * 0.6); border: 0; border-radius: 12px; background: none; cursor: default; }
+.hu-col::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: calc(var(--hb) * 1.05); border-radius: 4px 4px 14px 14px; border-top: 5px solid var(--rim); background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.13) 0 3px, transparent 3px 8px), repeating-linear-gradient(#c8955a 0 5px, #a87643 5px 8px); box-shadow: 0 3px 0 rgba(36, 48, 74, 0.18); }
+.hu-col .hu-ball { flex: none; }
+.hu-col.c-rot { --rim: #e0483f; } .hu-col.c-blau { --rim: #2f6fd6; } .hu-col.c-gelb { --rim: #f2c230; }
 .hu-col.choosable { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95); }
 .hu-picks { display: flex; justify-content: center; gap: 14px; }
 .hu-pick { min-width: 64px; padding: 8px 14px; }

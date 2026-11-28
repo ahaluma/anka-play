@@ -173,18 +173,19 @@ export default {
   },
 
   // Die Hütte: ein Glas mit Murmeln. Kugeln rollen hinein (das zeigt das Bild), das Kind zieht eine nach der
-  // anderen, jede legt sich auf dem Brett in die Säule ihrer Farbe. Gesagt wird nur die Anweisung und die Frage;
+  // anderen, jede kommt in den Korb ihrer Farbe und stapelt sich dort zu einer Säule. Gesagt wird nur die Anweisung und die Frage;
   // die gefragte Farbe zeigt zusätzlich eine Kugel mit Fragezeichen am Glas.
   huette: {
     title: "Hütte",
     draw: "Zieh eine Kugel aus dem Glas!",
     jar: "Glas",
-    board: "Brett",
+    board: "Körbe",
     ball: (f) => `${KUGEL[f]} Kugel`,
     kann: (f) => `Kann jetzt eine ${KUGEL[f].toLowerCase()} Kugel aus dem Glas kommen?`,
     sicher: (f) => `Kommt jetzt sicher eine ${KUGEL[f].toLowerCase()} Kugel aus dem Glas?`,
     eher: "Welche Farbe kommt eher aus dem Glas?",
-    meiste: "Von welcher Farbe liegen die meisten Kugeln auf dem Brett?",
+    meiste: "In welchem Korb liegen die meisten Kugeln?",
+    basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
   },
 
   bach: {

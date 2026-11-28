@@ -1,9 +1,9 @@
 // The hut of the open Tal (#/huette): chance and data, as a loop. The world is simulated in huette-welt.js; this
 // screen only draws it and plays its events. Marbles roll into a glass (seen, not said), "Zieh eine Kugel aus dem
-// Glas!", the child taps the glass and one comes out by chance; it lies down on the board in the column of its
-// colour (free, cannot be wrong). After a draw, often one question: can this colour come, does it come for sure,
-// which colour comes more likely, of which colour lie the most on the board. The next draw shows what the glass
-// does. Once one colour is left the round ends (maybe one last question), glass and board empty, new marbles.
+// Glas!", the child taps the glass and one comes out by chance; it goes into the basket of its colour and piles up
+// there as a column (free, cannot be wrong). After a draw, often one question: can this colour come, does it come for sure,
+// which colour comes more likely, in which basket lie the most. The next draw shows what the glass
+// does. Once one colour is left the round ends (maybe one last question), glass and baskets empty, new marbles.
 
 import { textsIn } from "../engine/i18n.js";
 import { el, button, wait, shake } from "../engine/ui/parts.js";
@@ -27,7 +27,7 @@ export async function render(root) {
   brett.setAttribute("aria-label", Y.board);
   const cols = {};
   for (const f of Welt.FARBEN) {
-    const c = button(`hu-col c-${f}`, Y.ball(f));
+    const c = button(`hu-col c-${f}`, Y.basket(f));
     c.dataset.f = f;
     cols[f] = c;
     brett.append(c);

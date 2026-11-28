@@ -12,24 +12,24 @@
 //      Once the child has answered a few times, now and then a question comes right away.
 //   2. "Zieh eine Kugel aus dem Glas!" (said once a round; after that the glass only nods, 28.11.): the child taps
 //      the glass and one marble comes out, by chance, weighted by how many of each colour are inside. That is free
-//      and cannot be wrong. The marble lies down on the board beside the
-//      glass, in the column of its colour, so the child's own draws build a column picture (the trace).
+//      and cannot be wrong. The marble goes into the basket of its colour and
+//      piles up there as a column, so the child's own draws build a column picture (the trace).
 //   3. After a draw, often one question about the glass as it is now: "Kann jetzt eine gelbe Kugel aus dem Glas
 //      kommen?" (after the last yellow came out: no), "Kommt jetzt sicher eine rote Kugel aus dem Glas?", "Welche
-//      Farbe kommt eher aus dem Glas?", or about the board: "Von welcher Farbe liegen die meisten auf dem Brett?".
+//      Farbe kommt eher aus dem Glas?", or about the baskets: "In welchem Korb liegen die meisten Kugeln?".
 //      The next draw then shows what the glass does.
 //   Once only one colour is left in the glass, nothing is left to chance: the child does not draw on (asked
 //   28.11.: drawing the last marble is for nothing). Now and then a last question ("Kommt jetzt sicher eine rote
-//   Kugel aus dem Glas?" – yes; or the board's), then the glass and the board are emptied and new marbles roll in.
+//   Kugel aus dem Glas?" – yes; or the baskets'), then the glass and the baskets are emptied and new marbles roll in.
 // So every question's state comes from a change of the state before: the child's draw, or new marbles.
 //
 // State:
 //   glas    the marbles in the glass: { rot, blau, gelb }
-//   brett   the marbles drawn this round, lying on the board in a column per colour: { rot, blau, gelb }
+//   brett   the marbles drawn this round, in a basket per colour, piled up as a column (the board): { rot, blau, gelb }
 // Events:
-//   { type: "einfuellen", kugeln }   marbles roll into the empty glass (the board is empty), 1 to 7, up to 5 of a colour
-//   { type: "ziehen", farbe }        one marble of this colour comes out of the glass onto the board
-//   { type: "leeren" }               one colour or none is left in the glass: the glass and the board are emptied
+//   { type: "einfuellen", kugeln }   marbles roll into the empty glass (the baskets are empty), 1 to 7, up to 5 of a colour
+//   { type: "ziehen", farbe }        one marble of this colour comes out of the glass into its basket
+//   { type: "leeren" }               one colour or none is left in the glass: the glass and the baskets are emptied
 
 import { isOpen, often } from "./skills.js";
 
