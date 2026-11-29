@@ -21,5 +21,7 @@ export const RUNS = {
     ],
     min: 3,
     max: 6,
+    // Too many questions: the first positions stay (counting comes early, while the child has just seen the frogs).
+    cut: "first",
   },
 };
