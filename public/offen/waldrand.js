@@ -1,4 +1,5 @@
-// The edge of the wood of the open Tal (#/waldrand), with the nests folded in (28.11.): patterns and sorting. The
+// The beads of the open Tal (#/waldrand; the edge of the wood until 29.11.): patterns and sorting with a bead
+// necklace and bowls. The code still says garland, nest and bird for the necklace, the bowls and the owl's hand. The
 // world is simulated in waldrand-welt.js; this screen only draws it and plays its events. A round: the child taps
 // the basket and the garland between the two trees grows, one thing per tap (nothing to get wrong). "Was kommt
 // als Nächstes an die Girlande?", the answer is hung up; the wind blows one away: "Was fehlt?" Then birds take
@@ -22,10 +23,10 @@ export async function render(root) {
 
   const top = el("div", "wald-top");
   const string = el("div", "wald-string");
-  top.append(el("span", "wald-tree"), string, el("span", "wald-tree"));
+  top.append(el("span", "wald-knot"), string, el("span", "wald-knot"));
   const middle = el("div", "wald-middle");
   const korb = button("wald-korb", Y.korbName);
-  const air = el("div", "wald-air"); // where a bird or the cuckoo flies with its thing
+  const air = el("div", "wald-air"); // where a bead is carried to a bowl, or rolls in
   middle.append(korb, air);
   const nestRow = el("div", "wald-nests");
   scene.append(top, middle, nestRow);
@@ -37,7 +38,7 @@ export async function render(root) {
     const t = tap ? button(`wald-thing ${cls}`.trim(), Y.things[ding]) : el("span", `wald-thing ${cls}`.trim());
     if (ding) {
       t.dataset.item = ding;
-      t.append(figure(ding));
+      t.append(figure(`perle-${ding}`));
     }
     return t;
   };
@@ -57,7 +58,7 @@ export async function render(root) {
       box.append(inside, el("span", "wald-bowl"));
       if (n.schild) {
         const sign = el("span", "wald-sign");
-        sign.append(figure(n.zeichen));
+        sign.append(figure(`perle-${n.zeichen}`));
         box.append(sign);
       }
       return box;
@@ -65,8 +66,9 @@ export async function render(root) {
     nestRow.replaceChildren(...nestNodes);
   };
   const flyer = (ding, kuckuck = false) => {
-    const b = el("span", `wald-bird ${kuckuck ? "kuckuck" : "c-blau"} pop`);
-    b.append(figure("vogel"), thing(ding, "carried"));
+    // No bird any more: the bead itself floats over the bowls (taken by the owl, or rolling in).
+    const b = el("span", `wald-bird ${kuckuck ? "kuckuck" : ""} pop`);
+    b.append(thing(ding, "carried"));
     air.replaceChildren(b);
     return b;
   };
@@ -127,11 +129,13 @@ export async function render(root) {
       air.replaceChildren();
     } else if (e.type === "takt") {
       takt = el("div", "wald-takt");
+      takt.perlen = e.perlen ?? null; // the necklace this rhythm comes from: each beat shows its bead
       air.replaceChildren(takt);
       await wait(300);
     } else if (e.type === "schlag") {
       takt.querySelector(".gap")?.remove();
       const b = beat(e.ding, "pop");
+      if (takt.perlen) b.append(thing(Welt.nth(takt.perlen, takt.querySelectorAll(".wald-beat").length), "badge"));
       takt.classList.remove("zu");
       takt.append(b);
       sound.move(e.ding === "klatsch" ? "👏" : "🦶");
@@ -238,7 +242,7 @@ export async function render(root) {
       const other = Welt.THINGS.filter((d) => !ks.includes(d));
       const easy = (rec.skills.muster2?.right ?? 0) < 4;
       const options = Welt.shuffled(Math.random, easy || ks.length >= 3 ? ks : [...ks, other[0]]);
-      const nodes = cards(options, (d) => figure(d), (d) => Y.things[d]);
+      const nodes = cards(options, (d) => figure(`perle-${d}`), (d) => Y.things[d]);
       // The first garland question of the round says what to do; the next one only asks on.
       const again = steps.slice(0, i).some((x) => x.id === "naechstes");
       const text = st.id === "luecke" ? Y.luecke : again ? Y.dann : Y.next;

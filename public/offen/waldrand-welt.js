@@ -1,11 +1,13 @@
-// The edge of the wood of the open Tal (#/waldrand), with the nests folded in (#/nester leads here, 28.11.): a
+// The beads of the open Tal (#/waldrand; the edge of the wood with its garland, birds and nests until 29.11., asked
+// for as a simpler everyday setting for the same run): a necklace the child threads, then the beads are tidied into
+// bowls. The words below still say garland, nest and bird for the necklace, the bowls and the owl's hand. A
 // simulated world like the pond, the meadow, the garden and the hut. The state, the events that change it, the
 // question catalogue and the plan of a round, all in one file. Pure, no screen: waldrand.js draws it,
 // tools/check-offen.mjs plays it in Node.
 //
 // The game is a loop:
 //   1. "Tipp auf den Korb!" (said once a visit; after that the basket only nods): every tap hangs the next thing on
-//      the garland between the two trees: pilz, blatt, pilz, blatt … Free, nothing to get wrong. The garland is
+//      the garland between the two trees: rot, blau, rot, blau … Free, nothing to get wrong. The garland is
 //      the child's trace: it shows the pattern every later question asks about.
 //   2. The garland goes on: "Was kommt als Nächstes an die Girlande?" The child's answer is hung up (a wrong
 //      one is put right by the owl), so the garland grows by the answers. Later the wind blows one thing away:
@@ -21,7 +23,7 @@
 // Every question comes right after the event that makes its state; the answer is read from the world.
 //
 // State:
-//   muster    the pattern of this garland (a unit, repeated), e.g. ["pilz", "blatt"]
+//   muster    the pattern of this garland (a unit, repeated), e.g. ["rot", "blau"]
 //   girlande  what hangs on the string, left to right; null where the wind blew a thing away
 //   nester    [{ zeichen, schild, drin }] the nests: the thing they collect, whether the sign still hangs on it,
 //             what is inside (oldest first)
@@ -45,7 +47,8 @@
 
 import { isOpen, often, stand, asks } from "./skills.js";
 
-export const THINGS = ["pilz", "blatt", "beere", "zapfen"];
+/** The four kinds of bead: a red ball, a blue cube, a yellow flower, a green drop (colour and shape both tell them apart). */
+export const THINGS = ["rot", "blau", "gelb", "gruen"];
 /** The skills of the edge of the wood, in the order the parents' page shows them. */
 export const SKILLS = ["muster2", "muster3", "rhythmus", "sortieren", "regel"];
 /** The two sounds of the owl's rhythm. */
@@ -178,7 +181,7 @@ export const QUESTIONS = [
   {
     id: "takt",
     skill: "rhythmus",
-    events: (s, p) => [{ type: "takt", muster: p.muster }, ...Array.from({ length: p.n }, (_, i) => ({ type: "schlag", ding: nth(p.muster, i) }))],
+    events: (s, p) => [{ type: "takt", muster: p.muster, perlen: p.perlen }, ...Array.from({ length: p.n }, (_, i) => ({ type: "schlag", ding: nth(p.muster, i) }))],
     answer: (s) => nth(s.takt.muster, s.takt.schlaege.length),
     after: (s, p, answer) => [{ type: "schlag", ding: answer }, { type: "still" }],
     form: "klang",
@@ -187,7 +190,7 @@ export const QUESTIONS = [
   {
     id: "nachmachen",
     skill: "rhythmus",
-    events: (s, p) => [{ type: "takt", muster: p.muster }, ...Array.from({ length: 4 }, (_, i) => ({ type: "schlag", ding: nth(p.muster, i) }))],
+    events: (s, p) => [{ type: "takt", muster: p.muster, perlen: p.perlen }, ...Array.from({ length: 4 }, (_, i) => ({ type: "schlag", ding: nth(p.muster, i) }))],
     answer: (s) => s.takt.schlaege.join(" "),
     after: () => [{ type: "still" }],
     form: "nach",
@@ -285,11 +288,16 @@ export function plan(rec, state = empty(), rnd = Math.random, now = Date.now()) 
     const { n, i } = pick(rnd, ohne);
     add("kuckuck", { nest: i, ding: pick(rnd, THINGS.filter((d) => d !== n.zeichen)), at: between(rnd, 0, n.drin.length) });
   }
-  // The owl's rhythm, a pattern to listen to; once it was heard four times, sometimes to clap back.
+  // The owl's rhythm, a pattern to listen to; once it was heard four times, sometimes to clap back. With two kinds
+  // of bead it is the necklace's own pattern (the first kind a clap, the other a stamp), so the child hears the
+  // same pattern it just threaded (29.11.); while the rhythm is new, only when the necklace is AB.
   if (steps.length < 4 && want(rec, "rhythmus", rnd, now)) {
-    const r = rhythmus(rec, rnd);
-    if (answers(rec, "rhythmus") >= 4 && rnd() < 0.4) add("nachmachen", { muster: r });
-    else add("takt", { muster: r, n: r.length * 2 + (answers(rec, "rhythmus") < 4 ? 0 : between(rnd, 0, r.length - 1)) });
+    const ks = kinds(m);
+    const fromKette = ks.length === 2 && (answers(rec, "rhythmus") >= 4 || m.length === 2);
+    const r = fromKette ? m.map((d) => (d === ks[0] ? "klatsch" : "stampf")) : rhythmus(rec, rnd);
+    const perlen = fromKette ? m : null;
+    if (answers(rec, "rhythmus") >= 4 && rnd() < 0.4) add("nachmachen", { muster: r, perlen });
+    else add("takt", { muster: r, perlen, n: r.length * 2 + (answers(rec, "rhythmus") < 4 ? 0 : between(rnd, 0, r.length - 1)) });
   }
   // Very few questions this time (all sicher): one more "Was kommt als Nächstes?" keeps the round alive.
   if (steps.length < 2 && w.state.girlande.length < LAENGE && !steps.some((s) => s.id === "nest")) add("naechstes");

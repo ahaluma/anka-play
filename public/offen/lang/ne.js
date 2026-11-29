@@ -7,6 +7,7 @@ const D = (n) => String(n).replace(/[0-9]/g, (d) => "०१२३४५६७८
 const N = (w) => (w === "एक" ? "एउटा" : `${w}वटा`); // तीन → तीनवटा, एक → एउटा
 const PAD = { rot: "रातो", gruen: "हरियो" };
 const OTHER = { rot: "gruen", gruen: "rot" };
+const MOTI = { rot: "रातो", blau: "निलो", gelb: "पहेँलो", gruen: "हरियो" };
 const RANG = { rot: "रातो", blau: "निलो", gelb: "पहेँलो" };
 
 export default {
@@ -32,7 +33,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "पिकनिकमा", wiese: "चौरमा", hasenhaus: "खरायोको घरमा", apfelbaum: "स्याउको रुखमा", waldrand: "वनको छेउमा",
+      teich: "पिकनिकमा", wiese: "चौरमा", hasenhaus: "खरायोको घरमा", apfelbaum: "स्याउको रुखमा", waldrand: "मोतीको खेलमा",
       huette: "कुटीमा", huegel: "डाँडोमा", werkstatt: "कार्यशालामा", garten: "बगैँचामा", bach: "खोल्सोमा", spielplatz: "खेल मैदानमा",
     },
     start: (at) => `आऊ, ${at} सुरु गरौँ!`,
@@ -76,7 +77,7 @@ export default {
   masked: (pad) => `${PAD[pad]} कमलपातमा कतिवटा भ्यागुता थिए?`,
 
   places: {
-    home: "घर", teich: "पिकनिक", apfelbaum: "स्याउको रुख", wiese: "चौर", waldrand: "वनको छेउ",
+    home: "घर", teich: "पिकनिक", apfelbaum: "स्याउको रुख", wiese: "चौर", waldrand: "मोती",
     huegel: "डाँडो", garten: "बगैँचा", huette: "कुटी", bach: "खोल्सो", hasenhaus: "खरायोको घर", spielplatz: "खेल मैदान", werkstatt: "कार्यशाला",
   },
   portals: "अरू ठाउँ जाने बाटो",
@@ -134,19 +135,19 @@ export default {
   },
 
   waldrand: {
-    title: "वनको छेउ",
-    korb: "माला लामो बनाउन डालोमा थिच!",
-    korbName: "डालो",
+    title: "मोती",
+    korb: "माला लामो बनाउन बट्टामा थिच!",
+    korbName: "मोतीको बट्टा",
     next: "अब मालामा के आउँछ?",
     dann: "अनि त्यसपछि के आउँछ?",
     luecke: "मालामा के छुट्यो?",
-    wind: "अब हावा चल्छ।",
-    vogel: "अब एउटा चरा आएर मालाबाट केही टिपेर लैजान्छ।",
-    kuckuck: "अब कोइली आउँछ।",
-    nest: (d) => `${{ pilz: "च्याउ", blatt: "पात", beere: "ऐँसेलु", zapfen: "सल्लाको कोटो" }[d]} कुन गुँडमा जान्छ?`,
-    passt: "चम्किरहेको गुँडमा के मिल्दैन?",
-    things: { pilz: "च्याउ", blatt: "पात", beere: "ऐँसेलु", zapfen: "सल्लाको कोटो" },
-    nestName: (d) => `${{ pilz: "च्याउ", blatt: "पात", beere: "ऐँसेलु", zapfen: "सल्लाको कोटो" }[d]}को गुँड`,
+    wind: "अब एउटा मोती खस्छ।",
+    vogel: "अब लाटोकोसेरोले मालाबाट एउटा मोती झिक्छ।",
+    kuckuck: "अब एउटा मोती कचौरामा गुड्छ।",
+    nest: (d) => `${MOTI[d]} मोती कुन कचौरामा जान्छ?`,
+    passt: "चम्किरहेको कचौरामा के मिल्दैन?",
+    things: { rot: "रातो मोती", blau: "निलो मोती", gelb: "पहेँलो मोती", gruen: "हरियो मोती" },
+    nestName: (d) => `${MOTI[d]} मोतीको कचौरा`,
     hoer: "राम्ररी सुन! लाटोकोसेरो ताली बजाउँछ र खुट्टा बजार्छ।",
     jetzt: "अब के आउँछ: ताली कि खुट्टा?",
     nachHoer: "राम्ररी सुन, अनि उस्तै गर!",

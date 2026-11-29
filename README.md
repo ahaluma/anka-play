@@ -53,8 +53,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world and plan, in the shared frame `scene.js`;
   - the meadow (with the sky folded in): `wiese.js` the screen, `wiese-welt.js` its world, question catalogue
     and run (every question right after the event that makes its state);
-  - the edge of the wood (with the nests folded in): `waldrand.js` the screen, `waldrand-welt.js` its world:
-    a chain the child hangs, birds that take it into the nests, the cuckoo, the owl's clapping rhythms;
+  - the beads (id `waldrand`, the edge of the wood until 29.11.): `waldrand.js` the screen, `waldrand-welt.js` its
+    world: a bead necklace the child threads, the owl takes the beads off into bowls, a bead that rolls into the
+    wrong bowl, and the necklace's own pattern as a rhythm to clap and stamp;
   - the hut (chance and data: marbles out of a glass, a column picture of them): `huette.js` the screen,
     `huette-welt.js` its world, question catalogue and loop;
   - the stream: `bach.js` the screen, `bach-welt.js` its world: stones the child washes ashore, built into a

@@ -5,6 +5,7 @@
 const PAD = { rot: "red", gruen: "green" };
 const OTHER = { rot: "gruen", gruen: "rot" };
 const MARBLE = { rot: "red", blau: "blue", gelb: "yellow" };
+const BEAD = { rot: "red", blau: "blue", gelb: "yellow", gruen: "green" };
 const big = (s) => s[0].toUpperCase() + s.slice(1);
 const was = (w) => (w === "one" ? "one was" : `${w} were`);
 
@@ -31,7 +32,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "at the picnic", wiese: "on the meadow", hasenhaus: "at the hare's house", apfelbaum: "at the apple tree", waldrand: "in the woods",
+      teich: "at the picnic", wiese: "on the meadow", hasenhaus: "at the hare's house", apfelbaum: "at the apple tree", waldrand: "with the beads",
       huette: "in the hut", huegel: "on the hill", werkstatt: "in the workshop", garten: "in the garden", bach: "at the stream", spielplatz: "at the playground",
     },
     start: (at) => `Come, let's start ${at}!`,
@@ -75,7 +76,7 @@ export default {
   masked: (pad) => `How many frogs were on the ${PAD[pad]} lily pad?`,
 
   places: {
-    home: "Home", teich: "Picnic", apfelbaum: "Apple tree", wiese: "Meadow", waldrand: "Woods",
+    home: "Home", teich: "Picnic", apfelbaum: "Apple tree", wiese: "Meadow", waldrand: "Beads",
     huegel: "Hill", garten: "Garden", huette: "Hut", bach: "Stream", hasenhaus: "Hare's house", spielplatz: "Playground", werkstatt: "Workshop",
   },
   portals: "Ways to other places",
@@ -133,19 +134,19 @@ export default {
   },
 
   waldrand: {
-    title: "Woods",
-    korb: "Tap the basket! Then the chain grows.",
-    korbName: "Basket",
-    next: "What goes on the chain next?",
+    title: "Beads",
+    korb: "Tap the box! Then the necklace grows.",
+    korbName: "Bead box",
+    next: "What goes on the necklace next?",
     dann: "And what comes after that?",
-    luecke: "What is missing from the chain?",
-    wind: "Here comes the wind.",
-    vogel: "Now a bird takes something off the chain.",
-    kuckuck: "Here comes the cuckoo.",
-    nest: (d) => `Which nest does ${{ pilz: "the mushroom", blatt: "the leaf", beere: "the berry", zapfen: "the pine cone" }[d]} go in?`,
-    passt: "What does not belong in the glowing nest?",
-    things: { pilz: "Mushroom", blatt: "Leaf", beere: "Berry", zapfen: "Pine cone" },
-    nestName: (d) => `Nest for ${{ pilz: "mushrooms", blatt: "leaves", beere: "berries", zapfen: "pine cones" }[d]}`,
+    luecke: "What is missing from the necklace?",
+    wind: "Now a bead falls off.",
+    vogel: "Now the owl takes a bead off the necklace.",
+    kuckuck: "Now a bead rolls into a bowl.",
+    nest: (d) => `Which bowl does the ${BEAD[d]} bead go in?`,
+    passt: "What does not belong in the glowing bowl?",
+    things: { rot: "Red bead", blau: "Blue bead", gelb: "Yellow bead", gruen: "Green bead" },
+    nestName: (d) => `Bowl for ${BEAD[d]} beads`,
     hoer: "Listen carefully! The owl claps and stamps.",
     jetzt: "What comes now: clap or stamp?",
     nachHoer: "Listen carefully! Then do it the same way.",
