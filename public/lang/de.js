@@ -6,7 +6,7 @@ export default {
     "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn", "zwanzig",
   ],
   praise: ["Super!", "Toll!", "Prima!", "Klasse!", "Richtig!", "Genau!", "Juhu!", "Bravo!", "Spitze!", "Ja!"],
-  oops: ["Hmm.", "Fast!", "Noch nicht.", "Oh!", "Ups!"],
+  oops: ["Hmm.", "Fast!", "Falsch.", "Oh!", "Ups!"],
 
   app: "AnkaPlay",
 

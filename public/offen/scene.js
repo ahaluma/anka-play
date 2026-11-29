@@ -243,7 +243,7 @@ export function setup(root, { place, X, title }) {
       sound.wrong();
       shake(next);
     }
-    // "Noch nicht. Schau mal, hier.": the right one lights up while the owl says it.
+    // "Falsch. Schau mal, hier.": the right one lights up while the owl says it.
     show.forEach((n) => n.classList.add("answer"));
     await Promise.all([voice.tell(show.length ? X.wrongLook : X.wrong), wait(1100)]);
     show.forEach((n) => n.classList.remove("answer"));
