@@ -51,6 +51,10 @@ const calls = (W, T) => ({
   "hasenhaus.neu": Object.values(T.hasenhaus.tage).map((t) => [t]),
   "hasenhaus.heute": Object.values(T.hasenhaus.tage).map((t) => [t]),
   "hasenhaus.wochentag": Object.values(T.hasenhaus.tage).map((t) => [t]),
+  wrongIs: [[W[4]]],
+  "weg.start": Object.values(T.weg.at).map((a) => [a]), "weg.neu": Object.values(T.weg.at).map((a) => [a]),
+  "weg.besuch": Object.values(T.weg.at).map((a) => [a]), "weg.ueben": Object.values(T.weg.at).map((a) => [a]),
+  "weg.placeDone": Object.values(T.weg.at).map((a) => [a]),
   "hasenhaus.stunde": [[7], [12]], "hasenhaus.welcheUhr": [[8]],
   "hasenhaus.um.fruehstueck": [[7]], "hasenhaus.um.spielen": [[10]], "hasenhaus.um.baden": [[6]], "hasenhaus.um.schlafen": [[8]],
 });

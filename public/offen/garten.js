@@ -182,6 +182,7 @@ export async function render(root) {
     for (const st of Welt.guesses(rec, world.state)) await guess(st);
     // The next carrot just grows: the picture shows it, nothing is said (28.11.).
     await wait(400);
+    await S.roundEnd();
     return loop();
   }
 

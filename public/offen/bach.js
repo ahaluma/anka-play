@@ -325,7 +325,7 @@ export async function render(root) {
     if (right) sound.right();
     else sound.wrong();
     count(st.skill, right);
-    await voice.tell(right ? X.right : X.wrong);
+    await voice.tell(S.said(right));
     for (const id of st.answer) if (left.has(id)) await act({ type: "legen", id });
     if (!right) await wait(600);
     return right;
@@ -366,7 +366,7 @@ export async function render(root) {
     if (right) sound.right();
     else sound.wrong();
     count(st.skill, right);
-    await voice.tell(right ? X.right : X.wrong);
+    await voice.tell(S.said(right));
     if (!right) {
       for (const id of st.answer) {
         const s = nodes.get(id);

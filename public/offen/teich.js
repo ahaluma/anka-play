@@ -23,6 +23,7 @@ import { skillOf, answerOf } from "./questions.js";
 import { mountFigures, figure } from "./figures.js";
 import { fitScene, anweisung, hintOnIdle } from "./fit.js";
 import { SLOTS, numbersFor } from "./zahlen.js";
+import { tracker } from "./meilenstein.js";
 const ZONES = ["gruen", "rot", "shore"];
 const OTHER = { rot: "gruen", gruen: "rot" };
 const w = (n) => helpers.w(n);
@@ -255,8 +256,9 @@ export async function render(root) {
   };
 
   // ---- Counting what the owl's questions earn.
+  const track = tracker(rec, X);
   const count = (skill, right) => {
-    S.answer(rec, skill, right);
+    track.count(skill, right, () => S.answer(rec, skill, right));
     save();
     if (right) flyStar(rec.stars);
     else starNum.textContent = num(rec.stars);
@@ -291,9 +293,10 @@ export async function render(root) {
     });
     setTimeout(land, 1250);
   }
-  // Feedback is only "Richtig!" or "Falsch." (decided 28.11.); the stars in the top bar show what was earned.
-  const praise = () => voice.tell(X.right);
-  const oops = () => voice.tell(X.wrong);
+  // Changing praise, praise for keeping at it after misses, "Noch nicht." with the right number where there is
+  // one (meilenstein.js, 29.11.); the stars in the top bar show what was earned.
+  const praise = () => voice.tell(track.said(true));
+  const oops = (word) => voice.tell(track.said(false, word));
 
   /** The owl counts along: every frog of the pad lights up with its number. */
   async function countAlong(pad) {
@@ -344,7 +347,7 @@ export async function render(root) {
       shake(node);
     }
     count(skill, right);
-    await (right ? praise() : oops());
+    await (right ? praise() : oops(w(truth)));
     clearNumbers();
     return right;
   }
@@ -403,7 +406,7 @@ export async function render(root) {
     zone[pad].box.classList.remove("asked");
   }
 
-  /** After a miss at comparing: "Falsch.", then both numbers are shown and the right pad lights up (none when
+  /** After a miss at comparing: "Noch nicht.", then both numbers are shown and the right pad lights up (none when
    *  both hold the same). Seen, not told. */
   async function explain(word) {
     await oops();
@@ -766,6 +769,7 @@ export async function render(root) {
     pond.classList.add("bye");
     await wait(900);
     if (rec.stars && rec.stars % 10 === 0) celebrate(40);
+    await track.play(pond);
     offer(new Map([[nextBtn, "next"]])).then(() => event());
   }
 

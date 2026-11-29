@@ -1,0 +1,90 @@
+// What the owl says after an answer, and the moments when something was learned (asked for 29.11.). Shared by the
+// pond (teich.js) and every place in the shared frame (scene.js).
+//
+//   - praise changes, so it does not wear off; after two or more misses in a row a right answer praises keeping
+//     at it; a miss is "Noch nicht.", with the right number named where there is one;
+//   - when a skill becomes sicher for the first time, the end of the round shows it: a flower grows over the
+//     scene and flies to the house (the map, where it now blooms beside the place);
+//   - when that was the last skill of a place, the place gives the child its keepsake (weg.js KEEPSAKES), which
+//     stays on Home.
+
+import { el, button, wait } from "../engine/ui/parts.js";
+import { sound, celebrate } from "../engine/ui/sound.js";
+import { voice } from "../engine/ui/voice.js";
+import { figure } from "./figures.js";
+import * as Weg from "./weg.js";
+
+export const pick = (list) => (Array.isArray(list) ? list[Math.floor(Math.random() * list.length)] : list);
+
+/** Counts answers like skills.js answer(), and remembers what just became sicher and how the child was doing. */
+export function tracker(rec, X) {
+  const due = [];
+  let missesBefore = 0;
+  return {
+    /** Call around S.answer: `answer` is that call. */
+    count(skill, right, answer) {
+      const was = !!rec.skills[skill]?.wasSure;
+      missesBefore = rec.wrongRow;
+      answer();
+      if (!was && rec.skills[skill]?.wasSure && !due.includes(skill)) due.push(skill);
+    },
+    /** The sentence after an answer. `word`: the right number as a word, when a number was asked. */
+    said(right, word = null) {
+      if (right) return pick(missesBefore >= 2 ? X.effort : X.praise);
+      return word != null && X.wrongIs ? X.wrongIs(word) : X.wrong;
+    },
+    /** At the end of a round: show what was learned in it. */
+    async play(scene) {
+      if (!due.length) return;
+      const skills = due.splice(0);
+      const places = [...new Set(skills.flatMap((k) => Weg.doneWith(rec, k)))];
+      await bloom(scene, X);
+      for (const p of places) await gift(p, X);
+    },
+  };
+}
+
+/** A flower grows over the scene, then flies to the house in the top bar. */
+async function bloom(scene, X) {
+  voice.newTask();
+  sound.right();
+  celebrate(30);
+  const from = scene.getBoundingClientRect();
+  const home = document.querySelector(".topbar .who, .topbar .icon-btn");
+  const f = el("span", "weg-bloom");
+  f.append(figure("blume"));
+  f.setAttribute("aria-hidden", "true");
+  const x0 = from.left + from.width / 2 - 45;
+  const y0 = from.top + from.height / 2 - 45;
+  f.style.transform = `translate(${x0}px, ${y0}px) scale(0.2)`;
+  document.body.append(f);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(() => (f.style.transform = `translate(${x0}px, ${y0}px) scale(1.5)`));
+  await voice.tell(pick(X.weg.learned));
+  await wait(400);
+  if (home && !still) {
+    const to = home.getBoundingClientRect();
+    f.classList.add("going");
+    f.style.transform = `translate(${to.left + to.width / 2 - 45}px, ${to.top + to.height / 2 - 45}px) scale(0.3)`;
+    await wait(800);
+  }
+  f.remove();
+}
+
+/** The keepsake of a place: a card over everything, until tapped (or after a while). */
+async function gift(place, X) {
+  voice.newTask();
+  sound.applause?.();
+  celebrate(70);
+  const card = button("weg-gift", X.weg.weiter);
+  const disc = el("span", "weg-gift-disc");
+  disc.append(figure(Weg.KEEPSAKES[place]));
+  const text = X.weg.placeDone(X.weg.at[place]);
+  card.append(disc, el("span", "weg-gift-text", text), el("span", "weg-gift-go", X.weg.weiter));
+  document.body.append(card);
+  card.focus?.();
+  const tapped = new Promise((resolve) => card.addEventListener("click", resolve, { once: true }));
+  await voice.tell(text);
+  await Promise.race([tapped, wait(9000)]);
+  card.remove();
+}

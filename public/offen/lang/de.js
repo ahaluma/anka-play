@@ -3,7 +3,7 @@
 // die Zahl auf dem Schild), wird nicht auch noch gesagt. Ausnahme (28.11.): Kommt vor einer Frage einer dazu
 // oder geht einer, wird das vorher angekündigt ("Jetzt kommt einer auf die rote Seerose."), damit das Kind an
 // die richtige Stelle schaut. Gesagt wird, was das Kind
-// zum Handeln braucht (Frage, Anweisung), Richtig/Falsch, und Wörter, die das Bild nicht trägt (mehr, übrig).
+// zum Handeln braucht (Frage, Anweisung), Lob oder "Noch nicht.", und Wörter, die das Bild nicht trägt (mehr, übrig).
 // Jede Frage nach einer Zahl nennt den Ort: auf der roten, auf beiden zusammen, auf jeder Seerose.
 // w = Zahlwort ("drei"), W = großgeschrieben ("Drei").
 const PAD = { rot: "roten", gruen: "grünen" }; // auf der roten Seerose
@@ -22,7 +22,29 @@ export default {
   place: "Setz die Frösche auf die Seerosen.",
 
   right: "Richtig!",
-  wrong: "Falsch.",
+  // Lob wechselt, damit es nicht abnutzt; nach Fehlern wird das Dranbleiben gelobt (29.11.). Ein Fehler heißt
+  // "Noch nicht." statt "Falsch.", und wo es geht, wird die richtige Antwort genannt.
+  praise: ["Richtig!", "Genau!", "Super!", "Prima!", "Toll!", "Ja, genau!"],
+  effort: ["Geschafft! Gut drangeblieben.", "Super, du hast nicht aufgegeben!"],
+  wrong: "Noch nicht.",
+  wrongIs: (w) => `Noch nicht. Richtig ist ${w}.`,
+  wrongLook: "Noch nicht. Schau mal, hier.",
+  // Der Weg des Kindes (weg.js): Blütenblätter und Schätze auf der Karte, der Tipp der Eule (29.11.).
+  weg: {
+    at: {
+      teich: "am Teich", wiese: "auf der Wiese", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "am Waldrand",
+      huette: "in der Hütte", huegel: "auf dem Hügel", werkstatt: "in der Werkstatt", garten: "im Garten", bach: "am Bach", spielplatz: "auf dem Spielplatz",
+    },
+    start: (at) => `Komm, wir fangen ${at} an!`,
+    neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
+    besuch: (at) => `Warst du schon ${at}? Komm, wir schauen!`,
+    ueben: (at) => `Komm, wir spielen ${at}!`,
+    alles: "Du hast alle Schätze gefunden!",
+    schaetze: "Deine Schätze",
+    learned: ["Das kannst du jetzt richtig gut!", "Das hast du gelernt!"],
+    placeDone: (at) => `Du hast ${at} alles gelernt! Hier ist ein Geschenk für dich.`,
+    weiter: "Weiter",
+  },
   make: (pad, k, w) => `${k === 1 ? "Einen Frosch" : `${w[0].toUpperCase()}${w.slice(1)} Frösche`} auf die ${TO[pad]} Seerose!`,
   rest: (pad) => `Die anderen auf die ${TO[pad]}!`,
   shareOut: "Verteil die Frösche gleich auf beide Seerosen!",
