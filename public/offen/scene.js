@@ -21,6 +21,7 @@ import * as S from "./skills.js";
 import { mountFigures, figure } from "./figures.js";
 import { fitScene, anweisung, hintOnIdle } from "./fit.js";
 import { SLOTS, numbersFor } from "./zahlen.js";
+import { tracker, bedtime } from "./meilenstein.js";
 
 export const w = (n) => helpers.w(n);
 export const W = (n) => helpers.big(helpers.w(n));
@@ -82,8 +83,11 @@ export function setup(root, { place, X, title }) {
   }
 
 
+  // What was learned in a round, and what the owl says after an answer (meilenstein.js).
+  const track = tracker(rec, X);
+  const said = (right, word) => track.said(right, word);
   const count = (skill, right) => {
-    S.answer(rec, skill, right);
+    track.count(skill, right, () => S.answer(rec, skill, right));
     save();
     if (right) flyStar(rec.stars);
     else starNum.textContent = num(rec.stars);
@@ -160,7 +164,7 @@ export function setup(root, { place, X, title }) {
       shake(node);
     }
     count(skill, right);
-    await voice.tell(right ? X.right : X.wrong);
+    await voice.tell(said(right, w(truth)));
     numKeys.forEach((b) => label(b, null));
     return right;
   }
@@ -196,11 +200,12 @@ export function setup(root, { place, X, title }) {
       shake(node);
     }
     count(skill, right);
-    await voice.tell(right ? X.right : X.wrong);
-    if (!right) {
+    if (right) await voice.tell(said(true));
+    else {
+      // "Noch nicht. Schau mal, hier.": the right one lights up while the owl says it.
       const show = nodes.filter((n) => isRight(n));
       show.forEach((n) => n.classList.add("answer"));
-      await wait(1100);
+      await Promise.all([voice.tell(show.length ? X.wrongLook : X.wrong), wait(1100)]);
       show.forEach((n) => n.classList.remove("answer"));
     }
     return right;
@@ -249,7 +254,15 @@ export function setup(root, { place, X, title }) {
 
   /** Weiter: the → key; resolves when tapped. */
   const onward = async () => {
+    await roundEnd();
     await press([nextKey]);
+  };
+  /** The end of a round: what was learned in it is shown (a flower, a keepsake), and when today's play time is
+   *  up the owl says goodbye (then it never resolves: the child is on the way Home). Places that go on by
+   *  themselves without the ↻ key (garden, hut) call it between their rounds. */
+  const roundEnd = async () => {
+    await track.play(scene);
+    if (await bedtime(X)) await new Promise(() => {});
   };
 
   /** The owl counts along: each node lights up with its number. */
@@ -264,5 +277,5 @@ export function setup(root, { place, X, title }) {
   /** "Die Eule sagt: … Stimmt das?" Ja or Nein; `truth` says whether the owl is right. */
   const askStimmt = (claim, skill, truth) => askTap(X.eule(claim), skill, yesNo(), (b) => (b.dataset.item === "ja") === truth);
 
-  return { rec, count, scene, below: slot, caption, yesNo, askNumber, askTap, cards, tapTimes, done, onward, countAlong, signButton, askStimmt };
+  return { rec, count, said, roundEnd, scene, below: slot, caption, yesNo, askNumber, askTap, cards, tapTimes, done, onward, countAlong, signButton, askStimmt };
 }

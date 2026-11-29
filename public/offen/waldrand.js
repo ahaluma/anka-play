@@ -208,7 +208,7 @@ export async function render(root) {
     if (right) sound.right();
     else sound.wrong();
     count(st.skill, right);
-    await voice.tell(right ? X.right : X.wrong);
+    await voice.tell(S.said(right));
     if (!right) {
       takt.classList.remove("zu"); // the owl's beats again, to compare
       await wait(1400);

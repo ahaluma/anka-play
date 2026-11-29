@@ -5,6 +5,9 @@ import { parse } from "./router.js";
 import { load } from "./app.js";
 import { voice } from "./ui/voice.js";
 import { store } from "./store.js";
+import { state } from "./app.js";
+import * as spielzeit from "./spielzeit.js";
+import { href, go } from "./router.js";
 
 const root = document.getElementById("app");
 const screens = {
@@ -37,13 +40,21 @@ const screens = {
 let cleanup = null;
 let shown = 0;
 
+/** The screens where play time counts (engine/spielzeit.js): every place and the memory world. */
+const PLAYING = (screen) => !["home", "eltern"].includes(screen);
+
 async function show() {
   const route = parse();
+  // Play time is up for today: the map sleeps, the places wait until tomorrow (or extra time from the parents).
+  load();
+  if (PLAYING(route.screen) && spielzeit.isUp(state.kid)) return go(href.home());
   // The map on Home puts the child's owl beside the place played last (offen/karte.js).
   if (route.screen === "memory") store.set("lastPlace", "memory");
   else if (!["home", "eltern"].includes(route.screen)) store.set("lastPlace", route.screen);
   const mine = ++shown;
   voice.clear();
+  // Cards of the child's way (offen/meilenstein.js) belong to the screen that showed them.
+  document.querySelectorAll(".weg-gift, .weg-bloom, .weg-round").forEach((e) => e.remove());
   cleanup?.();
   cleanup = null;
   load();
@@ -59,6 +70,12 @@ async function show() {
 }
 
 window.addEventListener("hashchange", show);
+
+// Count the play time: every few seconds while a place is open and the page is in front.
+const TICK = 5000;
+setInterval(() => {
+  if (document.visibilityState === "visible" && PLAYING(document.body.dataset.screen ?? "home")) spielzeit.tick(state.kid, TICK);
+}, TICK);
 show();
 
 // Works without a connection after the first visit (sw.js). Network first, so a change still shows at once.

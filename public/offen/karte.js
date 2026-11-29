@@ -11,6 +11,8 @@ import { store } from "../engine/store.js";
 import { sound } from "../engine/ui/sound.js";
 import { miniScene } from "./portals.js";
 import { PLACES } from "./places.js";
+import { figure } from "./figures.js";
+import { KEEPSAKES } from "./weg.js";
 
 /** The map's picture is W × H; the places stand at these points in it. */
 const W = 360;
@@ -70,8 +72,32 @@ function trail() {
   return `<path d="${d}" class="k-trail"/><path d="M${m.x} ${m.y}Q150 210 ${SPOTS.huette.x} ${SPOTS.huette.y + 30}" class="k-trail"/>`;
 }
 
-/** The map. names: the places' names (offen/lang places, plus memory). owlOf(): the owl of the child playing. */
-export function karte(names, label, owlOf) {
+/** A ring of small petals round a place's disc: one for every skill there, bright once it was learned (weg.js). */
+function petals(total, learned) {
+  const r = 45;
+  let dots = "";
+  for (let i = 0; i < total; i++) {
+    const a = (i / total) * 2 * Math.PI - Math.PI / 2;
+    const x = (r * Math.cos(a)).toFixed(1);
+    const y = (r * Math.sin(a)).toFixed(1);
+    dots += i < learned ? `<circle cx="${x}" cy="${y}" r="5.2" class="petal on"/>` : `<circle cx="${x}" cy="${y}" r="2.6" class="petal"/>`;
+  }
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "-52 -52 104 104");
+  svg.setAttribute("class", "spot-petals");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = dots;
+  return svg;
+}
+
+/**
+ * The map. names: the places' names (offen/lang places, plus memory). owlOf(): the owl of the child playing.
+ * way (weg.js, optional): growth, the places with their learned skills (petals round the disc, a keepsake once a
+ * place is done, a sparkle where something new opened), tip, the place the owl suggests (it glows), and asleep:
+ * today's play time is up, the places cannot be opened.
+ */
+export function karte(names, label, owlOf, way = null) {
+  const grown = Object.fromEntries((way?.growth ?? []).map((g) => [g.id, g]));
   const box = el("nav", "karte card");
   box.setAttribute("aria-label", label);
   const land = el("div", "karte-land");
@@ -90,6 +116,21 @@ export function karte(names, label, owlOf) {
     a.setAttribute("aria-label", names[id]);
     const disc = el("span", "spot-disc");
     disc.append(miniScene(id === "memory" ? "memory-rechnen" : id, "spot-mini"));
+    const g = grown[id];
+    if (g?.total) disc.append(petals(g.total, g.learned));
+    if (g?.done) {
+      a.classList.add("done");
+      const k = el("span", "spot-keepsake");
+      k.append(figure(KEEPSAKES[id]));
+      disc.append(k);
+    } else if (g?.fresh) disc.append(el("span", "spot-sparkle", "✨"));
+    if (way?.tip?.place === id && !way.asleep) a.classList.add("tip");
+    // Today's play time is up (engine/spielzeit.js): the places sleep until tomorrow.
+    if (way?.asleep) {
+      a.classList.add("asleep");
+      a.setAttribute("aria-disabled", "true");
+      a.addEventListener("click", (e) => e.preventDefault());
+    }
     a.append(disc, el("span", "spot-name", names[id]));
     a.addEventListener("click", () => sound.tap());
     if (id === (SPOTS[last] ? last : "teich")) a.append(owlOf("spot-owl"));

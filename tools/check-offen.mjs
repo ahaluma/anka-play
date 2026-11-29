@@ -127,10 +127,27 @@ function play(events, skill, seed = 1) {
 // The stand rule.
 {
   const rec = S.valid(null);
-  for (let i = 0; i < 19; i++) S.answer(rec, "zaehlen5", true);
-  check(S.stand(rec, "zaehlen5") === "uebt", "19 right answers are not yet sicher");
+  for (let i = 0; i < 7; i++) S.answer(rec, "zaehlen5", true);
+  check(S.stand(rec, "zaehlen5") === "uebt", "7 right answers are not yet sicher");
   S.answer(rec, "zaehlen5", true);
+  check(S.stand(rec, "zaehlen5") === "sicher", "the first 8 all right is sicher (the faster way)");
+  for (let i = 0; i < 12; i++) S.answer(rec, "zaehlen5", true);
   check(S.stand(rec, "zaehlen5") === "sicher", "20 of 20 is sicher");
+  // One miss among the first 8: the usual way, 18 of the last 20 after at least 20 answers.
+  const slow = S.valid(null);
+  S.answer(slow, "mehr", false);
+  for (let i = 0; i < 18; i++) S.answer(slow, "mehr", true);
+  check(S.stand(slow, "mehr") === "uebt", "with a miss at the start: 18 right of 19 are not yet sicher");
+  S.answer(slow, "mehr", true);
+  check(S.stand(slow, "mehr") === "sicher", "19 of 20 is sicher");
+  // Sicher the faster way, then up to 2 misses before 20 answers keep it sicher, a third makes it wobble.
+  const fast = S.valid(null);
+  for (let i = 0; i < 8; i++) S.answer(fast, "gleich", true);
+  S.answer(fast, "gleich", false);
+  S.answer(fast, "gleich", false);
+  check(S.stand(fast, "gleich") === "sicher", "two misses after the faster way: still sicher");
+  S.answer(fast, "gleich", false);
+  check(S.stand(fast, "gleich") === "wackelt", "a third miss: wackelt");
   check(S.stand(rec, "zaehlen10") === "neu", "the next skill opens when the one before is sicher");
   check(S.stand(rec, "mehr") === "neu" && S.stand(rec, "gleich") === "neu", "comparing is open from the start, beside counting");
   check(S.stand(rec, "weniger") === "zu", "weniger waits until mehr is sicher");

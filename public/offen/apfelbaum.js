@@ -109,7 +109,7 @@ export async function render(root) {
     const right = world.state.basket === p.pick;
     right ? sound.right() : sound.wrong();
     count("legen", right);
-    await voice.tell(right ? X.right : X.wrong);
+    await voice.tell(S.said(right));
     if (!right) {
       while (world.state.basket !== p.pick) {
         send({ type: world.state.basket > p.pick ? "zurueck" : "pflueck" });
@@ -229,7 +229,7 @@ export async function render(root) {
       const fair = A.fair(world.state);
       fair ? sound.right() : sound.wrong();
       count("teilen", fair);
-      await voice.tell(fair ? X.right : X.wrong);
+      await voice.tell(S.said(fair));
       if (!fair) {
         // The owl shares again, one apple to each hare in turn.
         for (let i = 0; i < world.state.hares.length; i++)

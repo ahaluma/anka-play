@@ -13,6 +13,13 @@ import { sound } from "./sound.js";
 import { voice } from "./voice.js";
 import { owl } from "./owl.js";
 import { karte } from "../../offen/karte.js";
+import { store } from "../store.js";
+import { valid } from "../../offen/skills.js";
+import * as Weg from "../../offen/weg.js";
+import { figure, mountFigures } from "../../offen/figures.js";
+import { speak } from "./voice.js";
+import * as spielzeit from "../spielzeit.js";
+import { today } from "../profiles.js";
 
 /** How long the parents' button is held down before the page opens. */
 export const HOLD_MS = 1500;
@@ -33,7 +40,55 @@ export async function render(root) {
   doors.append(el("h2", "", T.home.whereTo));
   const mapBox = el("div", "karte-box");
   doors.append(mapBox);
-  const drawMap = () => mapBox.replaceChildren(karte({ ...X.places, memory: T.home.memory }, T.home.whereTo, (cls) => owl(state.kid?.hat ?? null, cls)));
+  // The child's way (offen/weg.js): what grew on the map, the keepsakes, and the owl's tip where to go next.
+  const tipBox = el("div", "weg-tip");
+  const treasures = el("div", "weg-schaetze");
+  doors.append(treasures);
+  mapBox.before(tipBox);
+  mountFigures();
+  const drawMap = () => {
+    const rec = valid(store.get(`offen:${state.kid?.id ?? "guest"}`, null));
+    const growth = Weg.growth(rec);
+    const tip = Weg.tip(rec, store.get("lastPlace", null));
+    const asleep = spielzeit.isUp(state.kid);
+    mapBox.replaceChildren(karte({ ...X.places, memory: T.home.memory }, T.home.whereTo, (cls) => owl(state.kid?.hat ?? null, cls), { growth, tip, asleep }));
+    drawTip(asleep ? null : tip, growth, asleep, rec.stars > 0);
+    drawTreasures(growth);
+  };
+
+  /** The owl's tip above the map: a tap on it goes there. Said aloud once per tip, when the voice reads. */
+  function drawTip(tip, growth, asleep, playedBefore) {
+    tipBox.replaceChildren();
+    let text = asleep ? X.zeit.sleeping : tip ? X.weg[tip.why](X.weg.at[tip.place]) : growth.every((g) => g.done) ? X.weg.alles : "";
+    // The first time on Home on a new day, after playing before: the owl is glad the child is back.
+    const day = `weg:day:${state.kid?.id ?? "guest"}`;
+    if (!asleep && playedBefore && store.get(day, null) !== today()) text = `${X.zeit.morning} ${text}`;
+    if (playedBefore) store.set(day, today());
+    tipBox.hidden = !text;
+    if (!text) return;
+    const box = tip ? link("weg-tip-in", `#/${tip.place}`) : el("div", "weg-tip-in" + (asleep ? " asleep" : ""));
+    box.append(owl(state.kid?.hat ?? null, "weg-tip-owl"), el("span", "weg-tip-text", text));
+    if (tip) box.addEventListener("click", () => sound.tap());
+    tipBox.append(box);
+    const said = `weg:tip:${state.kid?.id ?? "guest"}`;
+    if (profiles.readAloud(state.kid, "vorschule") && store.get(said, null) !== text) {
+      store.set(said, text);
+      speak(text);
+    }
+  }
+
+  /** The keepsakes: one place for each place of the Tal, filled once it is done. */
+  function drawTreasures(growth) {
+    treasures.replaceChildren(el("span", "weg-schaetze-title", X.weg.schaetze));
+    const row = el("div", "weg-schaetze-row");
+    for (const g of growth) {
+      const slot = el("span", "weg-schatz" + (g.done ? " on" : ""));
+      slot.setAttribute("aria-label", X.places[g.id]);
+      if (g.done) slot.append(figure(Weg.KEEPSAKES[g.id]));
+      row.append(slot);
+    }
+    treasures.append(row);
+  }
 
   root.append(top, who, doors, parentsButton());
 

@@ -109,6 +109,41 @@ export default {
   },
 
   // Einstellungen pro Kind
+  // Die tägliche Spielzeit (engine/spielzeit.js).
+  // Was das Kind neu kann, Ideen für den Alltag, das Ende (29.11.).
+  newTitle: "Diese Woche neu gelernt",
+  newPraise: "Loben Sie Ihr Kind dafür ganz konkret, zum Beispiel: „Du kannst jetzt bis zehn zählen!“ Das wirkt stärker als jeder Stern.",
+  everyday: "Im Alltag",
+  alltag: {
+    teich: "Beim Treppensteigen zählen; Kekse gerecht auf zwei Teller verteilen.",
+    wiese: "Hausnummern lesen: Welche kommt als Nächstes? Wer ist Erster in der Schlange?",
+    hasenhaus: "Beim Abendessen erzählen, was heute Morgen war und was morgen kommt.",
+    apfelbaum: "Obst gerecht teilen: Bekommt jeder gleich viel? Bleibt etwas übrig?",
+    waldrand: "Perlen nach einem Muster auffädeln; zusammen Klatsch-Rhythmen erfinden.",
+    huette: "Socken aus dem Wäschekorb ziehen: Welche Farbe kommt eher?",
+    huegel: "Verstecken mit dem Kuscheltier: Ist es unter, neben oder hinter dem Stuhl?",
+    werkstatt: "Dosen und Bälle rollen lassen; ein einfaches Bild genau nachmalen.",
+    garten: "Einen Weg ansagen: zwei Schritte vor, einmal nach links.",
+    bach: "Beim Aufräumen nach Größe ordnen; zwei Gläser vergleichen: Wo ist mehr Wasser?",
+    spielplatz: "Würfelspiele spielen; Finger zeigen und schnell sagen, wie viele es sind.",
+  },
+  doneTitle: (name) => `${name} hat alles gelernt!`,
+  doneNote:
+    "Ihr Kind hat alle Fähigkeiten von AnkaPlay gelernt. Es darf weiterspielen, wann es mag, die Eule drängt aber nicht mehr zum Üben. Feiern Sie es zusammen und drucken Sie die Urkunde aus. Der nächste Schritt ist das Rechnen in der Schule.",
+  certPrint: "Urkunde drucken",
+  certTitle: "Urkunde",
+  certText: (name, n) => `${name} hat in AnkaPlay alle ${n} Fähigkeiten gelernt: zählen, vergleichen, teilen, Formen, Muster, die Zeit und vieles mehr.`,
+  playTitle: "Spielzeit pro Tag",
+  playAbout:
+    "Ist die Zeit um, verabschiedet sich die Eule am Ende der Runde, nie mitten in einer Frage, und die Karte schläft bis morgen. Ohne Ihre Wahl gilt das Alter: unter 6 Jahren 20 Minuten, ab 6 Jahren 30 Minuten. Zusätzliche Zeit können Sie einmal am Tag geben: 15 Minuten unter 6 Jahren, 30 Minuten ab 6.",
+  playLabel: (name) => `Spielzeit pro Tag für ${name}`,
+  playByAge: (m) => `${m} Min. (Alter)`,
+  playMin: (m) => `${m} Min.`,
+  playFree: "Ohne Grenze",
+  playToday: (played, total) => `Heute gespielt: ${played} von ${total} Minuten.`,
+  playTodayFree: (played) => `Heute gespielt: ${played} Minuten.`,
+  playExtra: (m) => `+${m} Minuten für heute`,
+  playExtraDone: (m) => `Heute ${m} Minuten dazu gegeben`,
   settingsTitle: (name) => `Einstellungen für ${name}`,
   readAloudTitle: "Vorlesen",
   readAloudOn: "Die Eule liest jede Frage vor. Das brauchen Kinder, die noch nicht lesen.",
@@ -127,7 +162,7 @@ export default {
   how: [
     "Jeder Ort ist eine kleine Welt. Ihr Kind tut dort etwas: Frösche hüpfen lassen, Äpfel pflücken, Steine waschen. Danach fragt die Eule nach dem, was gerade geschehen ist.",
     "Jede Frage zählt für eine kleine Fähigkeit. Was Ihr Kind gerade übt, fragt die Eule oft. Was sicher sitzt, kommt nur ab und zu wieder, damit es nicht vergessen wird.",
-    "Sicher ist eine Fähigkeit nach mindestens 20 Antworten, wenn 18 der letzten 20 richtig waren. Nach einer Woche heißt sie „lange sicher“. Wackelt sie wieder, übt die Eule sie wie eine neue.",
+    "Sicher ist eine Fähigkeit nach mindestens 20 Antworten, wenn 18 der letzten 20 richtig waren, oder schon nach 8 Antworten, wenn alle davon richtig waren: So langweilt sich ein Kind nicht bei dem, was es schon kann. Nach einer Woche heißt sie „lange sicher“. Wackelt sie wieder, übt die Eule sie wie eine neue.",
     "Manche Fähigkeiten öffnen sich erst, wenn eine andere sicher ist. Zwischen den Orten ist nichts gesperrt: Jeder Ort hat Wege zu zwei anderen, und was Ihr Kind an einem Ort lernt, zählt an jedem anderen.",
     "Für jede richtige Antwort gibt es einen Stern. Es gibt keine Zeitvorgabe, keinen Wettbewerb und kein Verlieren. Die Spiele zeigen Bilder statt Wörter, damit Ihr Kind allein spielen kann. Am Anfang hilft es, wenn Sie daneben sitzen.",
   ],

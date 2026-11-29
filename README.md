@@ -26,6 +26,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 - `public/eltern/`: the parents' page (`#/eltern`), the one place for grown-ups: what each child can, place by place
   (`report.js`), reading aloud and deleting progress per child, adding and changing children, the language, how a
   child learns here, backup to a file (`engine/backup.js`) and privacy. The places show nothing for parents.
+- `public/engine/spielzeit.js`: the daily play time the parents set (by age without a choice: 20 minutes under 6,
+  30 from 6; extra time once a day: 15 or 30 minutes). When it is up the owl says goodbye at the end of the round
+  and the map sleeps until tomorrow.
 - `public/engine/`: what every place shares: who plays (`profiles.js`), languages (`i18n.js`, texts in
   `public/lang/`), the saved data on this device (`store.js`), and the screen parts in `ui/` (top bar, voice,
   sounds, buttons).
@@ -51,6 +54,12 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     its world: solids come out of the box and roll off the tipped bench, the mouse paints patterns and half
     butterflies the child copies or completes;
   - `tal.js` lists the skills of each place, in the order the parents' page shows them.
+  - `weg.js` what the child sees of their own way: a petal round a place on the map for every skill learned
+    there, a keepsake once all of a place is learned (kept on Home under the map), a sparkle where something new
+    opened, and the owl's tip above the map where to go next (only a suggestion: every place stays open);
+    `meilenstein.js` what the owl says after an answer (changing praise, "Noch nicht." with the right number) and
+    the moment at the end of a round when a skill or a whole place was learned; once the last place is done, every
+    keepsake comes together and the owl lets the child go (the parents' page then offers a certificate to print).
 - `public/memory/`: the memory world, its own door on Home: three tables in a ring (numbers and dots, shapes,
   sums and their results from plus up to divided). `deck.js` the boards and levels, `memory.js` the screen.
 - `public/datenschutz/`: the privacy policy.
@@ -60,6 +69,7 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 
 ```sh
 node tools/check-offen.mjs     # simulated children at all places, the owl's choices, the portals, the texts
+node tools/check-weg.mjs       # the child's way: keepsakes, petals that stay, the owl's tips
 node tools/check-memory.mjs    # the memory boards: one partner per card, right sums, levels
 node tools/check-eltern.mjs    # the parents' page: every skill under a place, the report, memory levels, the backup
 node tools/check-texts.mjs     # every text of the places, the memory world and the parents' page in English and Nepali too, no German left

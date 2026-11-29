@@ -160,7 +160,7 @@ export async function render(root) {
     if (right) sound.right();
     else sound.wrong();
     count(st.skill, right);
-    await voice.tell(right ? X.right : X.wrong);
+    await voice.tell(S.said(right));
     return right;
   }
 

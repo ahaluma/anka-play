@@ -135,6 +135,7 @@ export async function render(root) {
     await wait(500);
     await act({ type: "leeren" });
     await wait(300);
+    await S.roundEnd();
     return round();
   }
 

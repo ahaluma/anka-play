@@ -51,6 +51,10 @@ const calls = (W, T) => ({
   "hasenhaus.neu": Object.values(T.hasenhaus.tage).map((t) => [t]),
   "hasenhaus.heute": Object.values(T.hasenhaus.tage).map((t) => [t]),
   "hasenhaus.wochentag": Object.values(T.hasenhaus.tage).map((t) => [t]),
+  wrongIs: [[W[4]]],
+  "weg.start": Object.values(T.weg.at).map((a) => [a]), "weg.neu": Object.values(T.weg.at).map((a) => [a]),
+  "weg.besuch": Object.values(T.weg.at).map((a) => [a]), "weg.ueben": Object.values(T.weg.at).map((a) => [a]),
+  "weg.placeDone": Object.values(T.weg.at).map((a) => [a]),
   "hasenhaus.stunde": [[7], [12]], "hasenhaus.welcheUhr": [[8]],
   "hasenhaus.um.fruehstueck": [[7]], "hasenhaus.um.spielen": [[10]], "hasenhaus.um.baden": [[6]], "hasenhaus.um.schlafen": [[8]],
 });
@@ -88,6 +92,8 @@ const parentCalls = (l) => {
     removeConfirm: [[name]], resetConfirm: [[name]], progressOf: [[name]], settingsTitle: [[name]], readAloudLabel: [[name]],
     years: [[d(5)]], summary: [[d(134), d(12), d(58)]], placeSure: [[d(3), d(15)]], lastOf: [[d(18), d(20)]],
     total: [[d(40), d(5)]], memoryLevel: [[d(3), d(9)]],
+    playLabel: [[name]], playByAge: [[d(20)]], playMin: [[d(15)]], playToday: [[d(12), d(20)]], playTodayFree: [[d(12)]],
+    playExtra: [[d(15)]], playExtraDone: [[d(30)]], doneTitle: [[name]], certText: [[name, d(59)]],
   };
 };
 
