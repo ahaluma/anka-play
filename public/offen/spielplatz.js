@@ -14,6 +14,8 @@ import { setup, w } from "./scene.js";
 
 /** Where the pips of a die face sit, in a 3 × 3 grid. */
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+/** The other five faces of the die and their pips (seen only while it tumbles). */
+const SIDES = [["back", 6], ["left", 4], ["bottom", 5], ["top", 2], ["right", 3]];
 const FARBEN = ["rot", "gelb", "blau", "gruen"];
 
 export async function render(root) {
@@ -32,11 +34,23 @@ export async function render(root) {
     haende.append(h);
     return h;
   });
+  // The die is a small cube in 3D (asked 29.11.): the front face shows the roll, its top and right side are seen at
+  // a slant and stay without pips at rest, so only the front is counted. They show pips only while it tumbles.
   const die = button("sp-wuerfel", Y.wuerfelLabel);
   const face = el("span", "sp-face");
   for (let i = 0; i < 9; i++) face.append(el("span", "sp-pip"));
+  const cube = el("span", "sp-cube");
+  for (const [side, n] of SIDES) {
+    const f = el("span", `sp-side s-${side}`);
+    for (let i = 0; i < 9; i++) f.append(el("span", `sp-pip${PIPS[n].includes(i) ? " on" : ""}`));
+    cube.append(f);
+  }
+  for (const c of ["x", "y", "z"]) cube.append(el("span", `sp-core c-${c}`));
+  cube.append(face);
+  const hop = el("span", "sp-hop");
+  hop.append(cube);
   const cup = el("span", "sp-becher");
-  die.append(face, cup);
+  die.append(el("span", "sp-ring"), el("span", "sp-shadow"), hop, cup);
   top.append(haende, die);
   const pit = el("div", "sp-pit");
   const eimerRow = el("div", "sp-eimer-row");
@@ -97,9 +111,9 @@ export async function render(root) {
     if (e.type === "wuerfeln") {
       die.classList.add("roll");
       sound.tap();
-      await wait(600);
-      die.classList.remove("roll");
+      await wait(700);
       drawDie();
+      die.classList.remove("roll");
       await wait(300);
     } else if (e.type === "becher") {
       await wait(900); // a short look, then the cup
