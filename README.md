@@ -55,6 +55,7 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 ```sh
 node tools/check-offen.mjs     # simulated children at all places, the owl's choices, the portals, the texts
 node tools/check-memory.mjs    # the memory boards: one partner per card, right sums, levels
+node tools/check-texts.mjs     # every text of the places and the memory world in English and Nepali too, no German left
 node tools/check-offline.mjs   # sw.js lists every file (after a change: --write)
 ```
 
