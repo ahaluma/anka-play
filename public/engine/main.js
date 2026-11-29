@@ -4,6 +4,7 @@
 import { parse } from "./router.js";
 import { load } from "./app.js";
 import { voice } from "./ui/voice.js";
+import { store } from "./store.js";
 
 const root = document.getElementById("app");
 const screens = {
@@ -28,6 +29,9 @@ let shown = 0;
 
 async function show() {
   const route = parse();
+  // The map on Home puts the child's owl beside the place played last (offen/karte.js).
+  if (route.screen === "memory") store.set("lastPlace", "memory");
+  else if (!["home", "eltern"].includes(route.screen)) store.set("lastPlace", route.screen);
   const mine = ++shown;
   voice.clear();
   cleanup?.();

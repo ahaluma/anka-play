@@ -19,7 +19,8 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 
 - `public/index.html`, `public/app.css`: the one page. Routes after `#`, see `engine/router.js`.
 - `public/engine/ui/home.js`: Home, the child's start: who plays (each child taps their owl with a hat, `ui/owl.js`),
-  the doors to the pond and the memory world, and one small button at the bottom that opens the parents' page when
+  the map (`offen/karte.js`: an open meadow with every place on it and the memory table in the middle, the child's
+  owl beside the place played last), and one small button at the bottom that opens the parents' page when
   held down.
 - `public/eltern/`: the parents' page (`#/eltern`), the one place for grown-ups: what each child can, place by place
   (`report.js`), reading aloud and deleting progress per child, adding and changing children, the language, how a
