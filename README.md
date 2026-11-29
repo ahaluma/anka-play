@@ -6,7 +6,8 @@ and Nepali.
 **Status: Neubau.** AnkaPlay is being rebuilt from the ground up, step by step. The pond („Teich“: frogs on two lily pads, and
 their burrow on the shore: how many hopped in?), the apple tree (picking, sharing among hares, the rest), the
 meadow, the garden, the hut and more. An owl asks what the child is ready for, a simulated world is behind each
-place, and every place has portals to exactly two others, each with a small picture of where it leads.
+place. The map on Home (an open meadow) leads to every place; the house at the top left of a place leads back.
+Each place fits on one screen without scrolling, and every button has a fixed place (`offen/fit.js`, `offen/scene.js`).
 The old game (maps, stations, Berg, the old Eltern area) is kept in the git history at commit `5bad194`.
 
 ## Try it
@@ -28,7 +29,7 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 - `public/engine/`: what every place shares: who plays (`profiles.js`), languages (`i18n.js`, texts in
   `public/lang/`), the saved data on this device (`store.js`), and the screen parts in `ui/` (top bar, voice,
   sounds, buttons).
-- `public/offen/`: the places. `places.js` the places and their two links each, `portals.js` the portals,
+- `public/offen/`: the places. `places.js` the places in the order of the map's trail, `portals.js` the small pictures of the places (and the memory tables' portals), `karte.js` the map, `fit.js` one screen without scrolling,
   `skills.js` what a child can (shared by all places), `figures.js` the drawn figures.
   - the pond: `teich.js` the screen, `world.js` the simulated frogs, `questions.js` the question catalogue,
     `owl.js` which question comes next, `runs.js`;
