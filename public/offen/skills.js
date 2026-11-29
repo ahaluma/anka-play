@@ -3,7 +3,8 @@
 // the owl practises it. Pure functions: no screen, no storage (tools/check-offen.mjs runs them in Node).
 //
 // The rules (decided 28.11.):
-//   - a skill is "sicher" after at least 20 answers, with 90 % of the last 20 right (18 of 20);
+//   - a skill is "sicher" after at least 20 answers, with 90 % of the last 20 right (18 of 20), or sooner when the
+//     first 8 answers are all right (FAST, 29.11.);
 //   - one star for every right answer;
 //   - counting beyond 10 starts slowly once counting to 10 is sicher (not at the pond yet).
 
@@ -94,6 +95,10 @@ export const skillsAt = (place) => SKILLS.filter((k) => (k.places ?? ["teich"]).
 export const WINDOW = 20; // the last answers that decide the stand
 export const MIN = 20; // answers before a skill can be sicher
 export const SURE = 18; // of the last 20: sicher (90 %)
+/** The faster way for a child who already knows (29.11.): the first 8 answers all right is sicher too. Until 20
+ *  answers it stays sicher with at most 2 misses, as 18 of 20 allows; from 20 answers the usual rule. The check
+ *  after a week (lange) catches anything shaky. */
+export const FAST = 8;
 export const LONG_DAYS = 7; // sicher for this many days: lange sicher
 
 /** How often the owl practises a skill of this stand, per chance (the concept's table). */
@@ -133,7 +138,7 @@ const rightOfLast = (s) => s.last.reduce((a, b) => a + b, 0);
  *   zu       not yet: a skill before was never sicher
  *   neu      open, no answer yet
  *   uebt     fewer than 20 answers, or under 90 % of the last 20
- *   sicher   at least 20 answers and 18 of the last 20 right
+ *   sicher   at least 20 answers and 18 of the last 20 right, or the first 8 all right (FAST)
  *   lange    sicher for a week or more
  *   wackelt  was sicher, now under 18 of the last 20: practised again like a new one
  */
@@ -144,7 +149,8 @@ export function stand(rec, id, now = Date.now()) {
   if (!n && def?.after.some((id) => !rec.skills[id]?.wasSure)) return "zu"; // opens once the ones before were sicher
   if (!n) return "neu";
   const r = rightOfLast(s);
-  if (n >= MIN && r >= SURE) return s.sureSince && now - s.sureSince >= LONG_DAYS * DAY ? "lange" : "sicher";
+  const fast = n >= FAST && n < MIN && s.wrong <= (s.wasSure ? WINDOW - SURE : 0);
+  if ((n >= MIN && r >= SURE) || fast) return s.sureSince && now - s.sureSince >= LONG_DAYS * DAY ? "lange" : "sicher";
   return s.wasSure ? "wackelt" : "uebt";
 }
 
