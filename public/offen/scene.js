@@ -3,7 +3,7 @@
 // save room): the way to another place is the map on Home, the house at the top left.
 // Every answer has a fixed place (asked for 29.11., first at the pond): under the scene a slot of fixed height for
 // the place's picture cards and own controls, and under it the keys, always there: the place's numbers (if it asks
-// numbers) and ✗ (no), ✓ (yes, or done), → (next). A step only makes the keys it needs active; the others stay
+// numbers) and ✗ (no), ↻ (again), ✓ (yes, or done), the round arrow between ✗ and ✓ as a buffer. A step only makes the keys it needs active; the others stay
 // where they are, faded. So nothing on the screen moves when a question changes. The
 // skill record is the same at every place (key "offen:<child>"), so a skill learnt at the pond counts at the tree
 // too. What the child can is shown to the parents on their own page (eltern/eltern.js), never on a place.
@@ -19,7 +19,7 @@ import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
 import * as S from "./skills.js";
 import { mountFigures, figure } from "./figures.js";
-import { fitScene, anweisung } from "./fit.js";
+import { fitScene, anweisung, hintOnIdle } from "./fit.js";
 import { SLOTS, numbersFor } from "./zahlen.js";
 
 export const w = (n) => helpers.w(n);
@@ -114,6 +114,7 @@ export function setup(root, { place, X, title }) {
   const keys = el("div", `answers offen-keys${numKeys.length ? " with-numbers" : ""}`);
   keys.append(...numKeys, noKey, okKey, nextKey);
   below.append(keys);
+  hintOnIdle(keys);
   fitScene(scene, below);
   const allKeys = [...numKeys, noKey, okKey, nextKey];
   const idle = () => allKeys.forEach((b) => (b.disabled = true));
