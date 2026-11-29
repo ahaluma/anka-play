@@ -206,18 +206,18 @@ export default {
     trifft: "Kommt der Maulwurf genau bei der Karotte raus?",
   },
 
-  // Die Hütte: ein Glas mit Murmeln. Kugeln rollen hinein (das zeigt das Bild), das Kind zieht eine nach der
+  // Die Hütte: ein Kugelautomat. Kugeln rollen hinein (das zeigt das Bild), das Kind zieht eine nach der
   // anderen, jede kommt in den Korb ihrer Farbe und stapelt sich dort zu einer Säule. Gesagt wird nur die Anweisung und die Frage;
-  // die gefragte Farbe zeigt zusätzlich eine Kugel mit Fragezeichen am Glas.
+  // die gefragte Farbe zeigt zusätzlich eine Kugel mit Fragezeichen am Automaten.
   huette: {
     title: "Hütte",
-    draw: "Zieh eine Kugel aus dem Glas!",
-    jar: "Glas",
+    draw: "Dreh am Automaten!",
+    jar: "Kugelautomat",
     board: "Körbe",
     ball: (f) => `${KUGEL[f]} Kugel`,
-    kann: (f) => `Kann jetzt eine ${KUGEL[f].toLowerCase()} Kugel aus dem Glas kommen?`,
-    sicher: (f) => `Kommt jetzt sicher eine ${KUGEL[f].toLowerCase()} Kugel aus dem Glas?`,
-    eher: "Welche Farbe kommt öfter aus dem Glas?",
+    kann: (f) => `Kann jetzt eine ${KUGEL[f].toLowerCase()} Kugel aus dem Automaten kommen?`,
+    sicher: (f) => `Kommt jetzt sicher eine ${KUGEL[f].toLowerCase()} Kugel aus dem Automaten?`,
+    eher: "Welche Farbe kommt öfter aus dem Automaten?",
     meiste: "In welchem Korb liegen die meisten Kugeln?",
     basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
   },

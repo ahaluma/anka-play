@@ -197,6 +197,10 @@ const SYMBOLS = {
   teller: `<symbol id="fig-teller" viewBox="0 0 200 120" preserveAspectRatio="none"><ellipse cx="100" cy="60" rx="97" ry="57"/><ellipse cx="100" cy="60" rx="80" ry="45" class="f-plate-in"/></symbol>`,
   serviette: `<symbol id="fig-serviette" viewBox="0 0 40 40"><path d="M3 6Q20 3 37 6L36 34Q20 37 4 34Z" class="f-napkin"/>
       <path d="M4 11Q20 8 36.8 11M4 29Q20 32 36 29M9 6.5 9.5 34.5M31 5.5 30.5 34.5" class="f-napkin-line"/></symbol>`,
+  // A big paper napkin laid over a whole plate (29.11.): the biscuits stay underneath, only hidden.
+  tuch: `<symbol id="fig-tuch" viewBox="0 0 200 120"><path d="M6 14Q30 4 60 10T120 8T194 12L196 104Q170 116 140 110T80 112T4 106Z" class="f-napkin"/>
+      <path d="M8 26Q100 18 194 24M6 94Q100 102 195 92M52 9 50 111M100 8 101 112M148 9 150 111" class="f-napkin-line"/>
+      <path d="M6 14Q30 4 60 10T120 8T194 12" class="f-napkin-edge"/></symbol>`,
   pad: `<symbol id="fig-pad" viewBox="0 0 200 120" preserveAspectRatio="none">
       <path d="M100 60L29.8 21.8A96 56 0 1 1 23.3 26.3Z"/>
     </symbol>`,
@@ -219,7 +223,7 @@ export function figure(name, className = "") {
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", `fig fig-${name} ${className}`.trim());
   svg.setAttribute("aria-hidden", "true");
-  const wide = name === "pad" || name === "teller";
+  const wide = name === "pad" || name === "teller" || name === "tuch";
   if (wide) svg.setAttribute("preserveAspectRatio", "none");
   svg.setAttribute("viewBox", wide ? "0 0 200 120" : "0 0 40 40");
   const use = document.createElementNS(NS, "use");
