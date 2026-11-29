@@ -549,15 +549,46 @@ span.offen-frog { cursor: default; }
 .sp-finger:nth-child(2) { left: 12px; } .sp-finger:nth-child(3) { left: 27px; } .sp-finger:nth-child(4) { left: 42px; } .sp-finger:nth-child(5) { left: 57px; }
 .sp-finger.up { height: 56px; box-shadow: inset 0 3px 0 #f7dcc0; }
 .sp-hand.fist .sp-finger { height: 14px; }
-/* The die reads as a die, not a white square (asked 29.11.): a dark edge, a lit face, a solid side below and right,
-   and a soft shadow on the ground. */
-.sp-wuerfel { --die-depth: 5px 7px 0 #a99f8c, 0 12px 18px rgba(45, 52, 71, 0.35); position: relative; width: 104px; height: 104px; flex: none; padding: 10px; border: 2px solid #8c826f; border-radius: 20px; background: radial-gradient(circle at 30% 25%, #fff 0 45%, #efe9dd 100%); box-shadow: var(--die-depth), inset -3px -4px 0 #e2dacb; }
-.sp-wuerfel.offer { animation: glitter 1.4s ease-in-out infinite; box-shadow: var(--die-depth), inset -3px -4px 0 #e2dacb, 0 0 0 6px rgba(255, 255, 255, 0.7); }
-.sp-wuerfel.roll { animation: jiggle 0.2s linear 3; }
-.sp-face { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; place-items: center; }
-.sp-pip { width: 18px; height: 18px; border-radius: 50%; }
-.sp-pip.on { background: #2d3447; }
-.sp-becher { position: absolute; inset: -8px -6px; border-radius: 24px 24px 12px 12px; background: linear-gradient(#e8736f, #c8504c); transform: translateY(-140%); opacity: 0; transition: transform 0.4s ease-in, opacity 0.2s; pointer-events: none; }
+/* The die is a small cube in 3D (asked 29.11.): seen a little from above and right, so its top and right side show.
+   Only the front has dark pips at rest; the sides show theirs only while it tumbles. Plain CSS 3D transforms, a few
+   flat faces: cheap enough for old phones. */
+.sp-wuerfel { --s: 84px; --h: 42px; --rest: rotateX(-22deg) rotateY(-28deg); position: relative; width: 110px; height: 110px; flex: none; padding: 0; border: 0; background: none; box-shadow: none; }
+.sp-hop { position: absolute; inset: 0; display: grid; place-items: center; perspective: 480px; }
+.sp-cube { position: relative; display: block; width: var(--s); height: var(--s); transform-style: preserve-3d; transform: var(--rest); }
+.sp-face, .sp-side, .sp-core { position: absolute; inset: 0; backface-visibility: hidden; }
+.sp-face, .sp-side { display: grid; grid-template-columns: repeat(3, 1fr); place-items: center; padding: 8px; border-radius: 14px; }
+.sp-face { transform: translateZ(var(--h)); background: radial-gradient(circle at 30% 25%, #fff 0 50%, #f1ece2 100%); box-shadow: inset 0 0 0 2px #c9bfab; }
+.sp-side { background: #e9e1d1; box-shadow: inset 0 0 0 2px #b9ae98; }
+.s-top { transform: rotateX(90deg) translateZ(var(--h)); background: #fbf8f2; }
+.s-right { transform: rotateY(90deg) translateZ(var(--h)); background: #d9cfbc; }
+.s-left { transform: rotateY(-90deg) translateZ(var(--h)); }
+.s-bottom { transform: rotateX(-90deg) translateZ(var(--h)); }
+.s-back { transform: rotateY(180deg) translateZ(var(--h)); }
+/* The inside of the cube, so the rounded corners show no holes. */
+.sp-core { inset: 3px; background: #d4c9b4; backface-visibility: visible; }
+.c-x { transform: rotateY(90deg); } .c-y { transform: rotateX(90deg); }
+.sp-pip { width: 16px; height: 16px; border-radius: 50%; }
+.sp-face .sp-pip.on { background: radial-gradient(circle at 40% 35%, #4b5571, #1d2233 70%); box-shadow: 0 1px 0 #fff; }
+.sp-side .sp-pip.on { background: #2d3447; opacity: 0; transition: opacity 0.15s; }
+.sp-wuerfel.roll .sp-side .sp-pip.on { opacity: 1; }
+.sp-shadow { position: absolute; left: 12px; right: 4px; bottom: 0; height: 16px; border-radius: 50%; background: radial-gradient(rgba(45, 52, 71, 0.38), rgba(45, 52, 71, 0) 70%); }
+/* The roll: the die jumps up and tumbles over and over, then lands showing its new front. */
+.sp-wuerfel.roll .sp-cube { animation: tumble 0.7s cubic-bezier(0.3, 0.6, 0.4, 1); }
+.sp-wuerfel.roll .sp-hop { animation: toss 0.7s ease-out; }
+.sp-wuerfel.roll .sp-shadow { animation: shadow-toss 0.7s ease-out; }
+@keyframes tumble { from { transform: var(--rest) rotateX(-540deg) rotateY(360deg); } }
+@keyframes toss { 35% { transform: translateY(-12px); } 70% { transform: translateY(0); } 85% { transform: translateY(-5px); } }
+@keyframes shadow-toss { 35% { transform: scale(0.6); opacity: 0.5; } 70% { transform: none; opacity: 1; } }
+/* After "Tipp auf den Würfel!" the die calls for the tap until it is tapped: it hops and wobbles, and a yellow ring
+   pulses out from it (asked 29.11.). Only transform and opacity move. */
+.sp-ring { position: absolute; inset: 2px; border-radius: 26px; box-shadow: 0 0 0 6px #ffc21a, 0 0 16px 8px rgba(255, 194, 26, 0.55); opacity: 0; pointer-events: none; }
+.sp-wuerfel.offer .sp-ring { animation: ring-call 1.4s ease-out infinite; }
+.sp-wuerfel.offer .sp-hop { animation: die-call 1.4s ease-in-out infinite; }
+.sp-wuerfel.offer .sp-shadow { animation: shadow-call 1.4s ease-in-out infinite; }
+@keyframes ring-call { 0% { transform: scale(0.9); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.28); opacity: 0; } }
+@keyframes die-call { 0%, 50%, 100% { transform: none; } 15% { transform: translateY(-10px) rotate(-7deg); } 30% { transform: translateY(0) rotate(4deg); } 40% { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes shadow-call { 0%, 50%, 100% { transform: none; } 15% { transform: scale(0.65); opacity: 0.6; } 30% { transform: none; } }
+.sp-becher { position: absolute; inset: 4px 2px -2px; z-index: 2; border-radius: 24px 24px 12px 12px; background: linear-gradient(90deg, #c8504c, #e8736f 35%, #f29a8f 50%, #c8504c); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.15); transform: translateY(-140%); opacity: 0; transition: transform 0.4s ease-in, opacity 0.2s; pointer-events: none; }
 .sp-wuerfel.covered .sp-becher { transform: none; opacity: 1; }
 .sp-pit { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 2px; height: 112px; margin: 0 14px; padding: 8px; overflow: hidden; border-radius: 16px; background: #d4e6f5; box-shadow: inset 0 0 0 3px rgba(77, 134, 214, 0.35); }
 .sp-pit.rollout .sp-ball { animation: go-away 0.6s ease-in forwards; }
@@ -572,7 +603,7 @@ span.offen-frog { cursor: default; }
 .sp-cloth { position: absolute; inset: -6px -8px auto; height: 0; border-radius: 10px; background: repeating-linear-gradient(45deg, #f4ecdc 0 8px, #e5d6b8 8px 16px); transition: height 0.4s; }
 .sp-eimer.tuch .sp-cloth { height: 92px; }
 .sp-zahl { display: block; font-size: 2rem; text-align: center; }
-@media (prefers-reduced-motion: reduce) { .sp-wuerfel.offer, .sp-wuerfel.roll, .sp-ball.drop, .sp-pit.rollout .sp-ball { animation: none; } .sp-becher, .sp-finger, .sp-cloth { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sp-wuerfel .sp-hop, .sp-wuerfel .sp-cube, .sp-wuerfel .sp-shadow, .sp-wuerfel .sp-ring, .sp-ball.drop, .sp-pit.rollout .sp-ball { animation: none; } .sp-becher, .sp-finger, .sp-cloth { transition: none; } .sp-wuerfel.offer .sp-ring { opacity: 1; transform: none; } }
 
 /* Werkstatt (solids, the same picture, copying, symmetry): the mouse, the box, the bench and the basket above,
    the boards below. */
