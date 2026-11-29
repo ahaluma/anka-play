@@ -28,7 +28,7 @@ import { RUNS } from "./runs.js";
 import { skillOf, answerOf } from "./questions.js";
 import { mountFigures, figure } from "./figures.js";
 import { fitScene, anweisung, hintOnIdle } from "./fit.js";
-import { SLOTS, numbersFor } from "./zahlen.js";
+import { SLOTS, numbersFor, secondTry } from "./zahlen.js";
 import { tracker, bedtime } from "./meilenstein.js";
 const ZONES = ["gruen", "rot", "shore"];
 const OTHER = { rot: "gruen", gruen: "rot" };
@@ -254,9 +254,12 @@ export async function render(root, route, skin = "picknick") {
       okBtn.setAttribute("aria-label", X.yes);
       return offer(new Map([[okBtn, "ja"], [noBtn, "nein"]]));
     }
-    const shown = numbersFor(truth, options[0], options.at(-1));
-    numBtns.forEach((b, i) => label(b, i < shown.length ? shown[i] : null));
-    return offer(new Map(shown.map((o, i) => [numBtns[i], o])));
+    return pickNumber(numbersFor(truth, options[0], options.at(-1)));
+  };
+  /** The numbers `shown` on the five keys; only those in `keep` stand there and can be tapped. */
+  const pickNumber = (shown, keep = shown) => {
+    numBtns.forEach((b, i) => label(b, i < shown.length && keep.includes(shown[i]) ? shown[i] : null));
+    return offer(new Map(shown.map((o, i) => [numBtns[i], o]).filter(([, o]) => keep.includes(o))));
   };
   /** After a number question the five places are empty again. */
   const clearNumbers = () => numBtns.forEach((b) => label(b, null));
@@ -330,18 +333,11 @@ export async function render(root, route, skin = "picknick") {
     const skill = skillOf(q, at, pad);
     zone[pad].box.classList.add("asked");
     await voice.ask(X.count(pad), true, true);
-    const top = skill === "zaehlen5" ? 5 : 10;
-    const { value, node } = await choose(Array.from({ length: top + 1 }, (_, i) => i), k);
-    idle();
-    if (value === k) {
-      sound.right();
-      count(skill, true);
+    const found = await numberWithTry(skill, k, skill === "zaehlen5" ? 5 : 10);
+    if (found) {
       showSign(pad);
       await praise();
     } else {
-      sound.wrong();
-      shake(node);
-      count(skill, false);
       await oops();
       await countAlong(pad);
       showSign(pad);
@@ -350,22 +346,42 @@ export async function render(root, route, skin = "picknick") {
     zone[pad].box.classList.remove("asked");
   }
 
-  /** A number question: the buttons 0 to top. Returns whether it was right; on a miss the owl says "Falsch."
-   *  and the caller reveals. */
+  /**
+   * A number on the keys 0 to top; counts the first answer for the skill. After a miss a second try (29.11., as
+   * in scene.js): only the right number and the nearest other stay; it does not count for the skill. Returns
+   * whether the number was found.
+   */
+  async function numberWithTry(skill, truth, top) {
+    const shown = numbersFor(truth, 0, top);
+    const first = await pickNumber(shown);
+    idle();
+    let right = first.value === truth;
+    count(skill, right);
+    if (right) {
+      sound.right();
+      return true;
+    }
+    sound.wrong();
+    shake(first.node);
+    const two = secondTry(shown, truth, first.value);
+    if (two.length < 2) return false;
+    await voice.tell(X.again);
+    const next = await pickNumber(shown, two);
+    idle();
+    right = next.value === truth;
+    if (right) sound.right();
+    else (sound.wrong(), shake(next.node));
+    return right;
+  }
+
+  /** A number question: the keys 0 to top, with a second try after a miss. Returns whether the number was
+   *  found; if not, the owl says the right one and the caller shows it. */
   async function askNumber(text, skill, truth, top) {
     await voice.ask(text, true, true);
-    const { value, node } = await choose(Array.from({ length: top + 1 }, (_, i) => i), truth);
-    idle();
-    const right = value === truth;
-    if (right) sound.right();
-    else {
-      sound.wrong();
-      shake(node);
-    }
-    count(skill, right);
-    await (right ? praise() : oops(w(truth)));
+    const found = await numberWithTry(skill, truth, top);
+    await (found ? praise() : oops(w(truth)));
     clearNumbers();
-    return right;
+    return found;
   }
   const topFor = (n) => (n <= 5 ? 5 : 10);
 

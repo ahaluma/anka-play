@@ -30,6 +30,8 @@ export default {
   effort: ["Geschafft! Gut drangeblieben.", "Super, du hast nicht aufgegeben!"],
   wrong: "Noch nicht.",
   wrongIs: (w) => `Noch nicht. Richtig ist ${w}.`,
+  // Nach einem Fehler ein zweiter Versuch mit nur zwei Möglichkeiten; er zählt nicht für den Lernstand (29.11.).
+  again: "Noch nicht. Versuch es noch mal!",
   wrongLook: "Noch nicht. Schau mal, hier.",
   // Der Weg des Kindes (weg.js): Blütenblätter und Schätze auf der Karte, der Tipp der Eule (29.11.).
   // Die tägliche Spielzeit (engine/spielzeit.js): Die Eule verabschiedet sich am Ende einer Runde (29.11.).
