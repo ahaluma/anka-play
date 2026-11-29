@@ -420,8 +420,14 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const round = (rec, world, right) => {
     check(world.send({ type: "wuerfeln", augen: Spiel.augen(rec, rnd) }), "spielplatz: the child cannot roll");
     const p = Spiel.plan(rec, world.state, rnd, now);
-    check(p.steps.length >= 1 && p.steps.length <= 3 && ["wuerfel", "wuerfelSagt"].includes(p.steps[0].id), `spielplatz: ${p.steps.map((s) => s.id)} in a round`);
+    const asked = p.steps.filter((s) => !s.plain);
+    check(asked.length >= 1 && asked.length <= 3 && ["wuerfel", "wuerfelSagt", "rein"].includes(p.steps[0].id), `spielplatz: ${p.steps.map((s) => s.id)} in a round`);
     for (const st of p.steps) {
+      if (st.plain) {
+        // The die is put away without a question (the GameRun did not ask it this round).
+        for (const e of st.events) check(world.send(e), `spielplatz: the world refused ${e.type}`);
+        continue;
+      }
       check(S.isOpen(rec, st.skill, now), `spielplatz: ${st.skill} asked before it was open`);
       for (const e of st.events) check(world.send(e), `spielplatz: the world refused ${e.type}`);
       const s = world.state;
