@@ -50,7 +50,7 @@ export const FORMEN = ["kreis", "dreieck", "quadrat", "rechteck"];
 /** The things the stream brings for the seesaw, and how heavy each is (only the order matters). */
 export const GEWICHT = { kuerbis: 5, stein: 3, apfel: 2, kiesel: 1 };
 export const DINGE = Object.keys(GEWICHT);
-/** The skills of the stream, in the order the parents' table shows them. */
+/** The skills of the stream, in the order the parents' page shows them. */
 export const SKILLS = ["formen", "formen2", "bauen", "laenger", "ordnen3", "hoeher", "wasser", "schwerer"];
 export const DAMM = 6;
 /** The pictures the owl draws in the sand, and the shapes they are built of (each shape once). */

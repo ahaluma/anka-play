@@ -9,4 +9,4 @@ export const CONTACT = {
 };
 
 // Date of this version of the privacy policy (YYYY-MM-DD).
-export const UPDATED = "2026-11-27";
+export const UPDATED = "2026-11-29";

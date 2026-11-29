@@ -20,6 +20,7 @@ const screens = {
   bach: () => import("../offen/bach.js"),
   spielplatz: () => import("../offen/spielplatz.js"),
   memory: () => import("../memory/memory.js"),
+  eltern: () => import("../eltern/eltern.js"),
 };
 
 let cleanup = null;

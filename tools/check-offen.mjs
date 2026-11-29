@@ -37,6 +37,7 @@ import * as Spiel from "../public/offen/spielplatz-welt.js";
 import * as Werk from "../public/offen/werkstatt-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
+import E from "../public/eltern/lang/de.js";
 
 const RUN = RUNS.teich;
 
@@ -238,7 +239,7 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   check(seen.size === PLACES.length, "a place that cannot be reached from the pond");
   const { default: T } = await import("../public/offen/lang/de.js");
   for (const p of PLACES) check(T.places[p.id], `no name for ${p.id}`);
-  for (const k of S.SKILLS) check(T.parents.skills[k.id], `no parents' name for ${k.id}`);
+  for (const k of S.SKILLS) check(E.skills[k.id], `no parents' name for ${k.id}`);
 }
 
 // The apple tree and the burrow, played by a child who is sicher at the pond.
@@ -293,7 +294,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const rnd = seeded(19);
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
-  check(Bach.SKILLS.every((k) => Tal.SKILLS_AT.bach.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bach")) && T.parents.skills[k]), "bach: its skills are not all listed in skills.js and the texts");
+  check(Bach.SKILLS.every((k) => Tal.SKILLS_AT.bach.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bach")) && E.skills[k]), "bach: its skills are not all listed in skills.js and the texts");
   for (const b of Object.keys(Bach.BILDER)) check(T.bach.malt[b], `bach: no text for the picture ${b}`);
   for (const k of ["wash", "laenger", "schwerer", "ordnen", "hoeher", "wasser", "tower", "glass", "bau"]) check(T.bach[k], `bach: no text ${k}`);
   for (const f of Bach.FORMEN) check(T.bach.form[f] && T.bach.noch[f] && T.bach.names[f], `bach: no words for ${f}`);
@@ -361,7 +362,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const rnd = seeded(23);
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
-  check(Haus.SKILLS.every((k) => Tal.SKILLS_AT.hasenhaus.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("hasenhaus")) && T.parents.skills[k]), "hasenhaus: its skills are not all listed in skills.js and the texts");
+  check(Haus.SKILLS.every((k) => Tal.SKILLS_AT.hasenhaus.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("hasenhaus")) && E.skills[k]), "hasenhaus: its skills are not all listed in skills.js and the texts");
   for (const k of ["sonne", "weiter", "jetzt", "danach", "gestern", "morgen", "wetter", "uhr", "stunde", "welcheUhr"]) check(T.hasenhaus[k], `hasenhaus: no text ${k}`);
   for (const t of Object.values(Haus.TUN)) check(T.hasenhaus.um[t], `hasenhaus: no clock sentence for ${t}`);
   for (const d of Haus.TAGE) check(T.hasenhaus.tage[d], `hasenhaus: no name for ${d}`);
@@ -417,7 +418,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const rnd = seeded(29);
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
-  check(Spiel.SKILLS.every((k) => Tal.SKILLS_AT.spielplatz.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("spielplatz")) && T.parents.skills[k]), "spielplatz: its skills are not all listed in skills.js and the texts");
+  check(Spiel.SKILLS.every((k) => Tal.SKILLS_AT.spielplatz.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("spielplatz")) && E.skills[k]), "spielplatz: its skills are not all listed in skills.js and the texts");
   for (const k of ["wuerfel", "schnell", "punkte", "punkteZu", "fingerAn", "finger", "schaetzen", "eher", "sind", "eimerAn", "eimer"]) check(T.spielplatz[k], `spielplatz: no text ${k}`);
   for (let n = 4; n <= 40; n++) {
     const z = Spiel.paar(n, rnd);
@@ -469,7 +470,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const rnd = seeded(31);
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
-  check(Werk.SKILLS.every((k) => Tal.SKILLS_AT.werkstatt.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("werkstatt")) && T.parents.skills[k]), "werkstatt: its skills are not all listed in skills.js and the texts");
+  check(Werk.SKILLS.every((k) => Tal.SKILLS_AT.werkstatt.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("werkstatt")) && E.skills[k]), "werkstatt: its skills are not all listed in skills.js and the texts");
   for (const k of ["kiste", "kippen", "malt", "nach", "gleich", "falter", "haelfte"]) check(T.werkstatt[k], `werkstatt: no text ${k}`);
   for (const d of Werk.DINGE) check(T.werkstatt.namen[d] && T.werkstatt.dinge[d], `werkstatt: no words for ${d}`);
   const w0 = Werk.create();
@@ -523,7 +524,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const { default: T } = await import("../public/offen/lang/de.js");
   const now = Date.now();
   for (const q of Wald.QUESTIONS) check(["ding", "nest", "drin", "klang", "nach"].includes(q.form), `waldrand: ${q.id} has no form`);
-  check(Wald.SKILLS.every((k) => Tal.SKILLS_AT.waldrand.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("waldrand")) && T.parents.skills[k]), "waldrand: its skills are not all listed in skills.js and the texts");
+  check(Wald.SKILLS.every((k) => Tal.SKILLS_AT.waldrand.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("waldrand")) && E.skills[k]), "waldrand: its skills are not all listed in skills.js and the texts");
   for (const k of ["korb", "next", "dann", "luecke", "wind", "vogel", "kuckuck", "passt", "hoer", "jetzt", "nachHoer", "nach"]) check(T.waldrand[k], `waldrand: no text ${k}`);
   for (const d of Wald.KLAENGE) check(T.waldrand.klaenge[d], `waldrand: no word for ${d}`);
   const w0 = Wald.create();
@@ -590,7 +591,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const rnd = seeded(17);
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
-  check(Huegel.SKILLS.every((k) => Tal.SKILLS_AT.huegel.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("huegel")) && T.parents.skills[k]), "huegel: its skills are not all listed in skills.js and the texts");
+  check(Huegel.SKILLS.every((k) => Tal.SKILLS_AT.huegel.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("huegel")) && E.skills[k]), "huegel: its skills are not all listed in skills.js and the texts");
   for (const k of ["sit", "huepft", "wind", "schau", "spiegel", "weg"]) check(T.huegel[k], `huegel: no text ${k}`);
   for (const p of Huegel.PLAETZE) check(T.huegel.at[p] && T.huegel.to[p], `huegel: no words for ${p}`);
   const w0 = Huegel.create();
@@ -724,7 +725,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Garten.QUESTIONS.every((q) => Garten.SKILLS.includes(q.skill)), "garten: a question counts for a skill of another place");
-  check(Garten.SKILLS.every((k) => Tal.SKILLS_AT.garten.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("garten")) && T.parents.skills[k]), "garten: its skills are not all listed in skills.js and the texts");
+  check(Garten.SKILLS.every((k) => Tal.SKILLS_AT.garten.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("garten")) && E.skills[k]), "garten: its skills are not all listed in skills.js and the texts");
   // The world refuses what cannot happen.
   const w0 = Garten.create();
   check(w0.state.n === 4, "garten: the garden is not 4 × 4");
@@ -818,7 +819,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Huette.QUESTIONS.every((q) => Huette.SKILLS.includes(q.skill)), "huette: a question counts for a skill of another place");
-  check(Huette.SKILLS.every((k) => Tal.SKILLS_AT.huette.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("huette")) && T.parents.skills[k]), "huette: its skills are not all listed in skills.js and the texts");
+  check(Huette.SKILLS.every((k) => Tal.SKILLS_AT.huette.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("huette")) && E.skills[k]), "huette: its skills are not all listed in skills.js and the texts");
   // The world refuses what cannot happen.
   const w0 = Huette.create();
   check(!w0.send({ type: "ziehen", farbe: "rot" }), "huette: a marble came out of the empty glass");

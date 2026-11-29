@@ -46,7 +46,7 @@
 import { isOpen, often, stand } from "./skills.js";
 
 export const THINGS = ["pilz", "blatt", "beere", "zapfen"];
-/** The skills of the edge of the wood, in the order the parents' table shows them. */
+/** The skills of the edge of the wood, in the order the parents' page shows them. */
 export const SKILLS = ["muster2", "muster3", "rhythmus", "sortieren", "regel"];
 /** The two sounds of the owl's rhythm. */
 export const KLAENGE = ["klatsch", "stampf"];

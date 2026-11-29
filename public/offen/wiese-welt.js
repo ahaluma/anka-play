@@ -41,7 +41,7 @@ export const COLOURS = ["gelb", "blau", "rot", "lila", "orange"];
 /** What the hedgehogs carry on their backs, so the child can tell them apart. */
 export const DINGE = ["apfel", "pilz", "blatt", "beere", "zapfen"];
 export const STORIES = { blume: ["samen", "keim", "bluete"], raupe: ["raupe", "puppe", "falter"] };
-/** The skills of the meadow, in the order the parents' table shows them. */
+/** The skills of the meadow, in the order the parents' page shows them. */
 export const SKILLS = ["stein", "reihe10", "reihe20", "weiter", "erster", "vorher"];
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));

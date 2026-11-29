@@ -21,7 +21,6 @@ export default {
   home: {
     whoPlays: "Who is playing?",
     guest: "Guest",
-    add: "Add a child",
     name: "Name",
     age: "Age",
     years: (n) => `${n} years`,
@@ -35,10 +34,9 @@ export default {
     memory: "Memory",
     memoryNote: "Numbers, shapes and sums: find the pairs",
     soon: "Soon",
-    privacy: "Everything stays on this device. No ads, no tracking.",
-    privacyLink: "Privacy",
     parents: "Parents",
-    parentsLabel: "For parents: progress, settings, backup",
+    parentsLabel: "For parents (press and hold)",
+    parentsHold: "For parents: press and hold to open.",
   },
 
   maps: {

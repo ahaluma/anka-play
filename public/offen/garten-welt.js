@@ -41,7 +41,7 @@ export const N = 4;
 export const DIRS = { hoch: [0, -1], runter: [0, 1], links: [-1, 0], rechts: [1, 0] };
 export const DIR_IDS = Object.keys(DIRS);
 const BACK = { hoch: "runter", runter: "hoch", links: "rechts", rechts: "links" };
-/** The skills of the garden, in the order the parents' table shows them. */
+/** The skills of the garden, in the order the parents' page shows them. */
 export const SKILLS = ["pfeil", "pfeilweg"];
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));

@@ -19,7 +19,7 @@ const FARBEN = ["rot", "gelb", "blau", "gruen"];
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.spielplatz;
-  const S = setup(root, { place: "spielplatz", X, title: Y.title, skills: Welt.SKILLS });
+  const S = setup(root, { place: "spielplatz", X, title: Y.title });
   const { rec, scene, below, askNumber, askTap, askStimmt, cards, onward } = S;
 
   // Above: the owl's hands and the big die with its cup. Below: the ball pit and the buckets.

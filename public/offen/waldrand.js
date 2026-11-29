@@ -17,7 +17,7 @@ import { setup } from "./scene.js";
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.waldrand;
-  const S = setup(root, { place: "waldrand", X, title: Y.title, skills: Welt.SKILLS });
+  const S = setup(root, { place: "waldrand", X, title: Y.title });
   const { rec, count, scene, below, askTap, cards, onward } = S;
 
   const top = el("div", "wald-top");

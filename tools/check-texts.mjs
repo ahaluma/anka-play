@@ -1,4 +1,5 @@
-// The texts of the newer places (offen/lang) and of the memory world (memory/lang) in every language:
+// The texts of the newer places (offen/lang), of the memory world (memory/lang) and of the parents' page
+// (eltern/lang) in every language:
 //   - each language has every text German has, of the same kind (sentence, list, group);
 //   - every sentence, called the way the screens call it (number words, colours, pads, days, hours), gives
 //     text with no German word in it, no "undefined", and in Nepali no Latin digits.
@@ -52,7 +53,6 @@ const calls = (W, T) => ({
   "hasenhaus.wochentag": Object.values(T.hasenhaus.tage).map((t) => [t]),
   "hasenhaus.stunde": [[7], [12]], "hasenhaus.welcheUhr": [[8]],
   "hasenhaus.um.fruehstueck": [[7]], "hasenhaus.um.spielen": [[10]], "hasenhaus.um.baden": [[6]], "hasenhaus.um.schlafen": [[8]],
-  "parents.of": [["18", "20"]],
 });
 
 // Words that give German away in another language.
@@ -79,11 +79,24 @@ function walk(de, other, path, l, T, sample) {
   }
 }
 
-for (const dir of ["offen", "memory"]) {
+// The parents' page passes numbers already in the language's digits (num), and a child's name.
+const digits = (l, n) => (LANGS[l].digits ? String(n).replace(/[0-9]/g, (d) => LANGS[l].digits[d]) : String(n));
+const parentCalls = (l) => {
+  const d = (n) => digits(l, n);
+  const name = l === "ne" ? "सीता" : "Mia";
+  return {
+    removeConfirm: [[name]], resetConfirm: [[name]], progressOf: [[name]], settingsTitle: [[name]], readAloudLabel: [[name]],
+    years: [[d(5)]], summary: [[d(134), d(12), d(58)]], placeSure: [[d(3), d(15)]], lastOf: [[d(18), d(20)]],
+    total: [[d(40), d(5)]], memoryLevel: [[d(3), d(9)]],
+  };
+};
+
+const SAMPLES = { offen: (l, T) => calls(words[l], T), memory: () => ({}), eltern: (l) => parentCalls(l) };
+for (const dir of Object.keys(SAMPLES)) {
   const de = (await import(`../public/${dir}/lang/de.js`)).default;
   for (const l of Object.keys(LANGS)) {
     const T = (await import(`../public/${dir}/lang/${l}.js`)).default;
-    walk(de, T, "", l, T, dir === "offen" ? calls(words[l], T) : {});
+    walk(de, T, "", l, T, SAMPLES[dir](l, T));
   }
 }
 
@@ -91,4 +104,4 @@ if (failed) {
   console.error(`${failed} text check(s) failed`);
   process.exit(1);
 }
-console.log(`ok: offen and memory texts complete in ${Object.keys(LANGS).join(", ")}`);
+console.log(`ok: offen, memory and eltern texts complete in ${Object.keys(LANGS).join(", ")}`);

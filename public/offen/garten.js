@@ -16,7 +16,7 @@ import { setup } from "./scene.js";
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.garten;
-  const S = setup(root, { place: "garten", X, title: Y.title, skills: Welt.SKILLS });
+  const S = setup(root, { place: "garten", X, title: Y.title });
   const { rec, scene, below, askTap } = S;
 
   const zettel = el("div", "gt-zettel");

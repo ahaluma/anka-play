@@ -15,7 +15,7 @@ import { setup } from "./scene.js";
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.werkstatt;
-  const S = setup(root, { place: "werkstatt", X, title: Y.title, skills: Welt.SKILLS });
+  const S = setup(root, { place: "werkstatt", X, title: Y.title });
   const { rec, count, scene, below, askTap, cards, done, onward } = S;
 
   // Above: the mouse, the box, the workbench and the basket. Below: the boards.

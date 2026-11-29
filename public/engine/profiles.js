@@ -1,5 +1,6 @@
-// The children on this device: name, age, their owl. Nothing leaves the phone. Each place keeps its own
-// record per child (the pond: key "offen:<id>"). Without any child, a guest plays.
+// The children on this device: name, age, their owl. Nothing leaves the phone. The places of the Tal share one
+// record per child (key "offen:<id>"), the memory world keeps its levels (key "memory:<id>"). Without any child,
+// a guest plays. The parents add, change and delete children on their page (eltern/eltern.js).
 //
 // Stored under "anka:profiles":
 //   { v: 1, current: "k1", kids: [{ id, name, age, ageSince: "2026-11-27", hat: "orange", created, readAloud?, typeAnswers? }] }
@@ -110,12 +111,21 @@ export function remove(id) {
   p.kids = p.kids.filter((k) => k.id !== id);
   if (p.current === id) p.current = null;
   write(p);
-  store.remove(`learner:${id}`);
+  forget(id);
 }
 
-/** Does every sentence read itself aloud for this child, on a map of this band? Who plays decides: the preschool
- *  maps (the Tal) read everything aloud, the school maps (Fluss, Feld, Berg) only on a tap on 🔊. The parents can
- *  switch it on everywhere (or, from earlier, off everywhere). Without a band (Home): by age. A guest: yes. */
+/** The keys of everything a child has played (the guest: id null). */
+export const recordKeys = (id) => RECORDS.map((r) => `${r}:${id ?? "guest"}`);
+const RECORDS = ["offen", "memory"];
+
+/** Delete what a child has played; the child stays and starts again. */
+export function forget(id) {
+  for (const key of recordKeys(id)) store.remove(key);
+}
+
+/** Does every sentence read itself aloud for this child, on a map of this band? The places of the Tal (band
+ *  "vorschule") read everything aloud. The parents can switch it off for a child (or, from earlier, on
+ *  everywhere). Without a band (Home): by age. A guest: yes. */
 export function readAloud(kid, band) {
   if (typeof kid?.readAloud === "boolean") return kid.readAloud;
   if (band) return band === "vorschule";

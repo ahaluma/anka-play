@@ -7,7 +7,7 @@ and Nepali.
 their burrow on the shore: how many hopped in?), the apple tree (picking, sharing among hares, the rest), the
 meadow, the garden, the hut and more. An owl asks what the child is ready for, a simulated world is behind each
 place, and every place has portals to exactly two others, each with a small picture of where it leads.
-The old game (maps, stations, Berg, Eltern area) is kept in the git history at commit `5bad194`.
+The old game (maps, stations, Berg, the old Eltern area) is kept in the git history at commit `5bad194`.
 
 ## Try it
 
@@ -18,8 +18,12 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 ## What is where
 
 - `public/index.html`, `public/app.css`: the one page. Routes after `#`, see `engine/router.js`.
-- `public/engine/ui/home.js`: Home: who plays (each child chooses an owl with a hat, `ui/owl.js`), the language,
-  the door to the pond.
+- `public/engine/ui/home.js`: Home, the child's start: who plays (each child taps their owl with a hat, `ui/owl.js`),
+  the doors to the pond and the memory world, and one small button at the bottom that opens the parents' page when
+  held down.
+- `public/eltern/`: the parents' page (`#/eltern`), the one place for grown-ups: what each child can, place by place
+  (`report.js`), reading aloud and deleting progress per child, adding and changing children, the language, how a
+  child learns here, backup to a file (`engine/backup.js`) and privacy. The places show nothing for parents.
 - `public/engine/`: what every place shares: who plays (`profiles.js`), languages (`i18n.js`, texts in
   `public/lang/`), the saved data on this device (`store.js`), and the screen parts in `ui/` (top bar, voice,
   sounds, buttons).
@@ -44,7 +48,7 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`
     its world: solids come out of the box and roll off the tipped bench, the mouse paints patterns and half
     butterflies the child copies or completes;
-  - `tal.js` lists the skills of each newer place.
+  - `tal.js` lists the skills of each place, in the order the parents' page shows them.
 - `public/memory/`: the memory world, its own door on Home: three tables in a ring (numbers and dots, shapes,
   sums and their results from plus up to divided). `deck.js` the boards and levels, `memory.js` the screen.
 - `public/datenschutz/`: the privacy policy.
@@ -55,7 +59,8 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 ```sh
 node tools/check-offen.mjs     # simulated children at all places, the owl's choices, the portals, the texts
 node tools/check-memory.mjs    # the memory boards: one partner per card, right sums, levels
-node tools/check-texts.mjs     # every text of the places and the memory world in English and Nepali too, no German left
+node tools/check-eltern.mjs    # the parents' page: every skill under a place, the report, memory levels, the backup
+node tools/check-texts.mjs     # every text of the places, the memory world and the parents' page in English and Nepali too, no German left
 node tools/check-offline.mjs   # sw.js lists every file (after a change: --write)
 ```
 

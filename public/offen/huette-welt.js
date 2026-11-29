@@ -34,7 +34,7 @@
 import { isOpen, often } from "./skills.js";
 
 export const FARBEN = ["rot", "blau", "gelb"];
-/** The skills of the hut, in the order the parents' table shows them. */
+/** The skills of the hut, in the order the parents' page shows them. */
 export const SKILLS = ["moeglich", "gewiss", "eher", "saeulen"];
 export const MAX = 7; // marbles in the glass at most
 export const MAX_FARBE = 5; // of one colour at most (the column on the board stays short)
