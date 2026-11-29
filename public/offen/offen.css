@@ -175,6 +175,8 @@ button.apfel-apple { cursor: pointer; }
 /* ==== The newer places (offen/tal.js and offen/<place>.js). ==== */
 :root { --o-stone: #b9b4aa; --o-sky: #d9ecf2; --o-grass: #dcebc4; --o-wood: #a07a52; --o-bird-blau: #4d86d6; --o-bird-gelb: #e8c23a; --o-bird-rot: #d9604f; --o-bird-gruen: #5aa260; }
 .offen-scene .choosable { cursor: pointer; }
+/* The second try after a miss (scene.js askTap): what can no longer be chosen fades. */
+.offen-scene .out, .tal-card.out { opacity: 0.35; filter: grayscale(0.6); transition: opacity 0.3s; }
 .offen-scene .answer, .tal-card.answer { box-shadow: 0 0 0 5px var(--ok); border-radius: 12px; }
 .offen-scene .away { animation: go-away 0.5s ease-in forwards; }
 .offen-scene.offer, .offen-scene .offer { cursor: pointer; }

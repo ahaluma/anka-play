@@ -37,6 +37,7 @@ import * as Spiel from "../public/offen/spielplatz-welt.js";
 import * as Werk from "../public/offen/werkstatt-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
+import { numbersFor, secondTry } from "../public/offen/zahlen.js";
 import E from "../public/eltern/lang/de.js";
 
 const RUN = RUNS.teich;
@@ -920,6 +921,25 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
     if (a.at(0) >= 5 && a.at(2) >= 20) check(rate(a, 2) < rate(a, 0), `huette: ${k} does not come rarer once sicher`);
     if (a.at(2) >= 20) check(a.at(3) > 0, `huette: ${k} never comes back once sicher`);
   }
+}
+
+// The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other
+// that was not tapped; the right one is the bigger about half of the time.
+{
+  let bigger = 0, n = 0;
+  for (let i = 0; i < 4000; i++) {
+    const truth = Math.floor(Math.random() * 11);
+    const shown = numbersFor(truth, 0, 10);
+    const picked = shown.filter((x) => x !== truth)[Math.floor(Math.random() * (shown.length - 1))];
+    const two = secondTry(shown, truth, picked);
+    check(two.length === 2 && two.includes(truth) && !two.includes(picked), `second try for ${truth} after ${picked}: ${two}`);
+    const other = two.find((x) => x !== truth);
+    check(shown.every((x) => x === truth || x === picked || Math.abs(x - truth) >= Math.abs(other - truth)), `second try for ${truth}: ${other} is not the nearest`);
+    check(two.join() === shown.filter((x) => two.includes(x)).join(), "second try: the numbers keep their keys");
+    if (truth > 0 && truth < 10) (n++, (bigger += truth > other ? 1 : 0));
+  }
+  check(Math.abs(bigger / n - 0.5) < 0.1, `second try: the right one is the bigger in ${Math.round((100 * bigger) / n)} %`);
+  check(secondTry([0, 1], 1, 0).length === 1, "second try with two numbers: nothing left to choose");
 }
 
 if (failed) process.exit(1);
