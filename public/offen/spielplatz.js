@@ -158,13 +158,13 @@ export async function render(root) {
     }
   }
 
-  /** The free action: tap the die. Said each round (once per new start). */
+  /** The free action: tap the die. Said each round (once per new start). The die takes the tap even while the
+   *  owl still says it (29.11., as the hut's machine: a tap that does nothing reads as a broken die). */
   function roll(event, quick) {
     die.classList.add("offer");
     const asked = voice.ask(quick ? Y.schnell : Y.wuerfel, true, true);
     return new Promise((resolve) => {
       const f = async () => {
-        if (document.body.classList.contains("listening")) return;
         die.removeEventListener("click", f);
         die.classList.remove("offer");
         await act(event);
