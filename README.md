@@ -12,11 +12,13 @@ The old game (maps, stations, Berg, the old Eltern area) is kept in the git hist
 
 ## The main goal
 
-**As little play time as possible until every skill is mastered** (decided 29.11.). AnkaPlay is not made to keep a
-child playing: engagement is only there to carry the child to the end, and then the child may leave. Every design
-choice is judged by this: fewer questions and fewer minutes until all is gemeistert is better; anything that only
-adds play time goes. A change that affects the way to mastery says how many questions and minutes it costs or saves
-(the simulated child of the checks).
+**As little play time as possible until every skill is mastered, for children who stay until the end** (decided
+29.11.). A child who gives up learns nothing more, so staying is part of the goal: every child needs enough success
+to go on (about 3 of 4 answers right). AnkaPlay is not made to keep a child playing: engagement is only there to
+carry the child to the end, and then the child may leave. Every design choice is judged by this: fewer questions
+and fewer minutes until all is gemeistert is better, as long as the success per round does not drop; anything that
+only adds play time goes. A change that affects the way to mastery says how many questions and minutes it costs or
+saves, and what it does to the right answers per round for weaker children (the simulated child of the checks).
 
 ## Try it
 
