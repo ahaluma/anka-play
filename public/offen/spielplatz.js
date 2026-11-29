@@ -1,30 +1,37 @@
-// The playground of the open Tal (#/spielplatz): amounts at a glance. The world is simulated in
-// spielplatz-welt.js; this screen only draws it and plays its events. A round: "Tipp auf den Würfel!" The child
-// rolls; "Wie viele Punkte hat der Würfel?" (later the cup covers it at once: "Schau schnell hin!"). The owl shows
-// fingers for a moment: "Wie viele Finger waren es?" The balls of every roll jump into the ball pit: "Sind im
-// Bällebad eher 5 oder eher 20 Bälle?" The owl fills buckets, the same into each, a cloth over one: "Wie viele
-// Bälle sind unter dem Tuch?"
+// The playground of the open Tal (#/spielplatz): a race to the slide, the child against the owl. The world is
+// simulated in spielplatz-welt.js; this screen only draws it and plays its events. A round is one race: the child
+// rolls ("Tipp auf den Würfel!"), its figure hops along the numbered fields, then the owl rolls (or shows her roll
+// with her fingers) and hops. Between the hops the owl asks what the race makes possible: the dots of the die, the
+// field the child lands on, who rolled more, how many fields lie between the two, how far the slide still is.
 
-import { textsIn } from "../engine/i18n.js";
+import { textsIn, num } from "../engine/i18n.js";
 import { el, button, wait } from "../engine/ui/parts.js";
 import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
+import { owl } from "../engine/ui/owl.js";
 import * as Welt from "./spielplatz-welt.js";
 import { setup, w } from "./scene.js";
+import { figure } from "./figures.js";
 
 /** Where the pips of a die face sit, in a 3 × 3 grid. */
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 /** The other five faces of the die and their pips (seen only while it tumbles). */
 const SIDES = [["back", 6], ["left", 4], ["bottom", 5], ["top", 2], ["right", 3]];
-const FARBEN = ["rot", "gelb", "blau", "gruen"];
+
+/** A small flat die face showing n. */
+function miniDie(n) {
+  const f = el("span", "sp-mini");
+  for (let i = 0; i < 9; i++) f.append(el("span", `sp-pip${PIPS[n]?.includes(i) ? " on" : ""}`));
+  return f;
+}
 
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.spielplatz;
   const S = setup(root, { place: "spielplatz", X, title: Y.title });
-  const { rec, scene, below, askNumber, askTap, askStimmt, cards, onward } = S;
+  const { rec, scene, below, askNumber, askTap, askStimmt, yesNo, cards, onward } = S;
 
-  // Above: the owl's hands and the big die with its cup. Below: the ball pit and the buckets.
+  // Above: the owl's hands and the big die with its cup. Below: the path of numbered fields to the slide.
   const top = el("div", "sp-top");
   const haende = el("div", "sp-haende");
   const hands = [0, 1].map(() => {
@@ -51,27 +58,55 @@ export async function render(root) {
   hop.append(cube);
   const cup = el("span", "sp-becher");
   die.append(el("span", "sp-ring"), el("span", "sp-shadow"), hop, cup);
-  top.append(haende, die);
-  const pit = el("div", "sp-pit");
-  const eimerRow = el("div", "sp-eimer-row");
-  scene.append(top, pit, eimerRow);
+  // Whose turn it is: the child's figure or the owl beside the die.
+  const turn = el("div", "sp-turn");
+  top.append(haende, turn, die);
+  const weg = el("div", "sp-weg");
+  scene.append(top, weg);
+
+  const kid = el("span", "sp-fig sp-kid");
+  kid.append(figure("kind"));
+  const eule = el("span", "sp-fig sp-eule");
+  eule.append(owl(null, "sp-owl"));
+  const turnKid = figure("kind", "sp-turn-kid");
+  const turnOwl = owl(null, "sp-turn-owl");
+  turn.append(turnKid, turnOwl);
 
   const world = Welt.create();
-  let farbe = 0;
-  const ball = () => el("span", `sp-ball b-${FARBEN[farbe++ % FARBEN.length]}`);
-  /** The pit shows as many balls as the world has; new ones drop in one after the other. */
-  async function fillPit(slow = true) {
-    const n = world.state.baelle;
-    while (pit.children.length > n) pit.lastChild.remove();
-    while (pit.children.length < n) {
-      const b = ball();
-      b.classList.add("drop");
-      pit.append(b);
-      if (slow) {
-        sound.tap();
-        await wait(140);
-      }
+  /** The fields of the path: 0 is the start, ziel + 1 the slide. */
+  let fields = [];
+  function drawPath() {
+    const { ziel } = world.state;
+    weg.replaceChildren();
+    weg.classList.toggle("lang", ziel > 10);
+    const startRow = el("div", "sp-startrow");
+    const start = el("span", "sp-feld sp-start", Y.start);
+    startRow.append(start);
+    const grid = el("div", "sp-felder");
+    fields = [start];
+    for (let i = 1; i <= ziel; i++) {
+      const f = el("span", "sp-feld");
+      f.dataset.item = String(i);
+      f.append(el("b", "sp-num", num(i)));
+      grid.append(f);
+      fields.push(f);
     }
+    const endRow = el("div", "sp-endrow");
+    const rutsche = el("span", "sp-rutsche");
+    rutsche.setAttribute("aria-label", Y.rutsche);
+    rutsche.append(el("span", "sp-leiter"), el("span", "sp-bahn"));
+    endRow.append(rutsche);
+    fields.push(rutsche);
+    weg.append(startRow, grid, endRow);
+    place();
+  }
+  /** Each figure stands on its field; two on one field stand side by side. */
+  function place() {
+    const s = world.state;
+    fields[s.kind].append(kid);
+    fields[s.eule].append(eule);
+    fields.forEach((f) => f.classList.toggle("zwei", f.contains(kid) && f.contains(eule)));
+    turn.dataset.dran = s.dran;
   }
   const drawDie = () => {
     const wurf = world.state.wurf;
@@ -79,8 +114,7 @@ export async function render(root) {
     const on = wurf ? PIPS[wurf.augen] : [];
     [...face.children].forEach((p, i) => p.classList.toggle("on", on.includes(i)));
   };
-  const drawHands = () => {
-    const f = world.state.finger;
+  const drawHands = (f = world.state.finger) => {
     const n = f && !f.zu ? f.n : 0;
     haende.classList.toggle("shown", !!f);
     hands.forEach((h, k) => {
@@ -89,26 +123,31 @@ export async function render(root) {
       h.classList.toggle("fist", !!f?.zu);
     });
   };
-  const drawEimer = () => {
-    const e = world.state.eimer;
-    eimerRow.replaceChildren(
-      ...(e
-        ? Array.from({ length: e.k }, (_, i) => {
-            const b = el("span", `sp-eimer${e.tuch === i ? " tuch" : ""}`);
-            const inner = el("span", "sp-inner");
-            for (let j = 0; j < e.je; j++) inner.append(ball());
-            b.append(inner, el("span", "sp-cloth"));
-            return b;
-          })
-        : []),
-    );
-  };
   drawHands();
+
+  /** The figure hops field by field from `from` to `to`. */
+  async function hopAlong(node, from, to) {
+    for (let i = from + 1; i <= to; i++) {
+      fields[i].append(node);
+      node.classList.remove("hopping");
+      void node.offsetWidth;
+      node.classList.add("hopping");
+      sound.tap();
+      await wait(300);
+    }
+    node.classList.remove("hopping");
+  }
 
   /** Send one event to the world and show it. Every change on the screen comes through here. */
   async function act(e) {
+    const before = world.state;
     if (!world.send(e)) throw new Error(`spielplatz: the event ${e.type} cannot happen`);
-    if (e.type === "wuerfeln") {
+    const s = world.state;
+    if (e.type === "start") {
+      drawDie();
+      drawHands();
+      drawPath();
+    } else if (e.type === "wuerfeln") {
       die.classList.add("roll");
       sound.tap();
       await wait(700);
@@ -119,50 +158,48 @@ export async function render(root) {
       await wait(900); // a short look, then the cup
       drawDie();
       await wait(500);
-    } else if (e.type === "rein") {
-      die.classList.remove("covered");
-      await wait(500);
+    } else if (e.type === "auf") {
       drawDie();
-      await fillPit();
-      await wait(300);
+      await wait(500);
     } else if (e.type === "zeigen") {
       drawHands();
       await wait(1300); // a short look
     } else if (e.type === "zu") {
       drawHands();
       await wait(400);
-    } else if (e.type === "fingerRein") {
-      drawHands();
-      await fillPit();
-      await wait(300);
-    } else if (e.type === "fuellen") {
-      await fillPit(false);
-      drawEimer();
-      sound.tap();
-      await wait(800);
-    } else if (e.type === "tuch") {
-      drawEimer();
-      await wait(600);
-    } else if (e.type === "leeren") {
-      eimerRow.querySelectorAll(".sp-eimer").forEach((b) => b.classList.add("away"));
-      await wait(450);
-      drawEimer();
-      await fillPit(false);
-    } else if (e.type === "abend") {
-      if (!world.state.baelle && pit.children.length) {
-        pit.classList.add("rollout");
-        await wait(700);
-        pit.classList.remove("rollout");
+    } else if (e.type === "ziehen") {
+      const wer = before.dran;
+      if (before.wurf?.zu) {
+        die.classList.remove("covered");
+        await wait(400);
       }
-      await fillPit(false);
+      if (before.finger) {
+        // The hands open again, so the child sees how far the owl hops.
+        drawHands({ ...before.finger, zu: false });
+        await wait(500);
+      }
+      if (s.stehen === wer) await voice.tell(wer === "kind" ? Y.zuviel : Y.zuvielEule);
+      else await hopAlong(wer === "kind" ? kid : eule, before[wer], s[wer]);
+      await wait(250);
+      drawDie();
+      drawHands();
+      place();
+    } else if (e.type === "rutschen") {
+      const node = s.sieger === "kind" ? kid : eule;
+      fields.at(-1).append(node);
+      node.classList.add("slide");
+      sound.right();
+      await wait(1100);
+      node.classList.remove("slide");
+      await voice.tell(s.sieger === "kind" ? Y.gewonnen : Y.verloren);
     }
   }
 
-  /** The free action: tap the die. Said each round (once per new start). The die takes the tap even while the
-   *  owl still says it (29.11., as the hut's machine: a tap that does nothing reads as a broken die). */
-  function roll(event, quick) {
+  /** The child's roll: tap the die. The die takes the tap even while the owl still says it (29.11., as the hut's
+   *  machine: a tap that does nothing reads as a broken die). */
+  function roll(event, text) {
     die.classList.add("offer");
-    const asked = voice.ask(quick ? Y.schnell : Y.wuerfel, true, true);
+    const asked = voice.ask(text, true, true);
     return new Promise((resolve) => {
       const f = async () => {
         die.removeEventListener("click", f);
@@ -175,37 +212,79 @@ export async function render(root) {
     });
   }
 
+  const whoCards = () => {
+    const { letzte } = world.state;
+    return cards(
+      ["kind", "eule"],
+      (wer) => {
+        const box = el("span", "sp-wer");
+        box.append(wer === "kind" ? figure("kind", "sp-wer-fig") : owl(null, "sp-wer-fig"), miniDie(letzte[wer]));
+        return box;
+      },
+      (wer) => (wer === "kind" ? Y.du : Y.eule),
+    );
+  };
+
   async function ask(st) {
+    const s = world.state;
     if (st.id === "wuerfelSagt") return askStimmt(Y.sagt(String(st.p.sagt)), st.skill, st.answer === "ja");
     if (st.id === "wuerfel") return askNumber(st.p.zu ? Y.punkteZu : Y.punkte, st.skill, st.answer, 6, 1);
-    if (st.id === "finger") return askNumber(Y.finger, st.skill, st.answer, st.answer > 5 ? 10 : 5, 1);
-    if (st.id === "eimer") return askNumber(Y.eimer, st.skill, st.answer, 5, 1);
+    if (st.id === "finger") return askNumber(Y.finger, st.skill, st.answer, 6, 1);
+    if (st.id === "brauchst") return askNumber(Y.brauchst(String(s.kind)), st.skill, st.answer, 6, 1);
+    if (st.id === "abstand") return askNumber(st.p.vorn === "kind" ? Y.vorEule : Y.vorDir, st.skill, st.answer, 10, 1);
+    if (st.id === "eulesagt") return askStimmt(Y.eulesagt(String(st.p.sagt)), st.skill, st.answer === "ja");
+    if (st.id === "gleich") {
+      const nodes = whoCards();
+      nodes.forEach((n) => n.classList.add("sp-zeigen")); // only to look at
+      const right = await askTap(Y.gleich, st.skill, yesNo(), (b) => (b.dataset.item === "ja") === (st.answer === "ja"));
+      below.replaceChildren();
+      return right;
+    }
+    if (st.id === "mehr" || st.id === "weniger") {
+      const right = await askTap(st.id === "mehr" ? Y.mehr : Y.weniger, st.skill, whoCards(), (n) => n.dataset.item === st.answer);
+      below.replaceChildren();
+      return right;
+    }
+    if (st.id === "wohin") {
+      const can = fields.slice(s.kind + 1, s.ziel + 1);
+      const right = await askTap(Y.wohin, st.skill, can, (n) => Number(n.dataset.item) === st.answer);
+      return right;
+    }
+    // schaetzen: two distances to choose from.
     const [a, b] = st.p.zahlen;
-    const nodes = cards(st.p.zahlen, (z) => el("b", "sp-zahl", String(z)), (z) => Y.eher(String(z)));
+    const nodes = cards(st.p.zahlen, (z) => el("b", "sp-zahl", num(z)), (z) => Y.etwa(String(z)));
     const right = await askTap(Y.schaetzen(String(a), String(b)), st.skill, nodes, (n) => Number(n.dataset.item) === st.answer);
     below.replaceChildren();
-    await voice.tell(Y.sind(w(world.state.baelle)));
+    const d = s.ziel - s.kind;
+    await voice.tell(Y.sind(d, w(d)));
     return right;
   }
 
-  async function round() {
+  let first = true;
+  async function race() {
     voice.newTask();
-    // The round is planned before the roll, on a copy of the world with the roll in it, so the words before the
-    // roll fit: "… schau schnell hin!" only when the cup will cover the die and it is asked.
-    const event = { type: "wuerfeln", augen: Welt.augen(rec) };
-    const ahead = world.fork();
-    ahead.send(event);
-    const p = Welt.plan(rec, ahead.state);
-    await roll(event, p.steps.some((st) => st.id === "wuerfel" && st.p.zu));
-    voice.newTask();
-    for (const st of p.steps) {
+    await act({ type: "start", ziel: Welt.zielFor(rec) });
+    const p = Welt.plan(rec, world.state);
+    // "… schau schnell hin!" only when the cup will cover the die this turn.
+    const quick = (i) => {
+      const nextRoll = p.steps.findIndex((st, j) => j > i && st.id === "rollen");
+      const upto = nextRoll < 0 ? p.steps.length : nextRoll;
+      return p.steps.slice(i + 1, upto).some((st) => st.id === "wuerfel" && st.p.zu);
+    };
+    for (let i = 0; i < p.steps.length; i++) {
+      const st = p.steps[i];
       voice.newTask();
+      if (st.tap) {
+        await roll(st.events[0], first ? (quick(i) ? Y.schnell : Y.wuerfel) : quick(i) ? Y.dranSchnell : Y.dran);
+        first = false;
+        continue;
+      }
       if (st.plain) {
+        if (st.id === "eule") await voice.tell(Y.euleDran);
         for (const e of st.events) await act(e);
         continue;
       }
       if (st.id === "finger") await voice.tell(Y.fingerAn);
-      if (st.id === "eimer") await voice.tell(Y.eimerAn);
       for (const e of st.events) await act(e);
       await ask(st);
       for (const e of st.after) await act(e);
@@ -214,10 +293,10 @@ export async function render(root) {
     voice.newTask();
     for (const e of p.end) await act(e);
     await onward();
-    return round();
+    return race();
   }
 
-  round().catch(() => {});
+  race().catch(() => {});
   return () => {
     voice.clear();
     document.querySelectorAll(".offen-fly").forEach((g) => g.remove());

@@ -71,8 +71,11 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     each day's weather; its GameRun is the day (`RUN`: noon, evening, night, then the week), planned by the one
     owl (`gamerun.js`, which plays a position's `pass` events, here the sun wandering on, also when no question
     came there);
-  - the playground (amounts at a glance): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
-    child rolls, the owl shows fingers, the balls of every roll stay in the pit for estimating;
+  - the playground (a race to the slide, 29.11.): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
+    child and the owl take turns on a path of 10 numbered fields (20 once counting to 10 is sicher); each roll
+    makes the next questions (the dots of the die, the owl's roll shown with her fingers, the field the child lands
+    on, who rolled more, how many fields lie between, how far the slide still is, the friends of ten near the end);
+    the slide needs the exact number; the game decides the rolls so the race stays close and the child wins most;
   - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`
     its world: solids come out of the box and roll down the ramp (or stay at the top), the mouse paints patterns and half
     butterflies the child copies or completes, then folds the paper to check;
