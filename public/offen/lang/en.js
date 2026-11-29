@@ -49,7 +49,7 @@ export default {
   masked: (pad) => `How many were on the ${PAD[pad]} lily pad?`,
 
   places: {
-    home: "Home", teich: "Pond", apfelbaum: "Apple tree", wiese: "Meadow", waldrand: "Edge of the wood",
+    home: "Home", teich: "Pond", apfelbaum: "Apple tree", wiese: "Meadow", waldrand: "Woods",
     huegel: "Hill", garten: "Garden", huette: "Hut", bach: "Stream", hasenhaus: "Hare's house", spielplatz: "Playground", werkstatt: "Workshop",
   },
   portals: "Ways to other places",
@@ -107,7 +107,7 @@ export default {
   },
 
   waldrand: {
-    title: "Edge of the wood",
+    title: "Woods",
     korb: "Tap the basket! Then the chain grows.",
     korbName: "Basket",
     next: "What goes on the chain next?",
