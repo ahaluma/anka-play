@@ -224,14 +224,20 @@ export async function render(root) {
 
   /** "Leg die Bilder so hin, wie es passiert ist!": three pictures tapped in order. One answer for the skill. */
   async function order(st, frames) {
+    // One row of cards, no second row (one screen, 29.11.): a card tapped in the right order gets its number, and at
+    // the end the cards lie in that order.
     const nodes = cards(Welt.shuffled(Math.random, frames), (f) => figure(f), (f) => Y.pics[f]);
-    const line = el("div", "wiese-line");
-    below.prepend(line);
+    const row = nodes[0].parentNode;
+    const place = (b, i) => {
+      b.dataset.n = num(i + 1);
+      b.classList.add("placed");
+    };
     await voice.ask(Y.ordnen, true, true);
     let right = true;
+    let done = 0;
     for (let i = 0; i < 3; i++) {
       const node = await new Promise((resolve) => {
-        const left = nodes.filter((b) => b.parentNode !== line);
+        const left = nodes.filter((b) => !b.classList.contains("placed"));
         const offs = left.map((b) => {
           const f = () => {
             if (document.body.classList.contains("listening")) return;
@@ -252,24 +258,25 @@ export async function render(root) {
         break;
       }
       sound.tap();
-      line.append(node);
+      place(node, i);
+      done++;
     }
     if (right) sound.right();
     else sound.wrong();
     count(st.skill, right);
     await voice.tell(right ? X.right : X.wrong);
     if (!right) {
-      // The owl lays them in order.
-      for (const f of frames) {
-        const b = nodes.find((x) => x.dataset.item === f);
-        if (b.parentNode !== line) {
-          line.append(b);
-          sound.tap();
-          await wait(450);
-        }
+      // The owl numbers the rest in order.
+      for (let i = done; i < frames.length; i++) {
+        place(nodes.find((x) => x.dataset.item === frames[i]), i);
+        sound.tap();
+        await wait(450);
       }
-      await wait(700);
     }
+    // The cards lie down in the order it happened.
+    await wait(300);
+    for (const f of frames) row.append(nodes.find((x) => x.dataset.item === f));
+    await wait(900);
     below.replaceChildren();
     return right;
   }

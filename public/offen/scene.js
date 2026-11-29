@@ -19,7 +19,7 @@ import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
 import * as S from "./skills.js";
 import { mountFigures, figure } from "./figures.js";
-import { fitScene } from "./fit.js";
+import { fitScene, anweisung } from "./fit.js";
 import { SLOTS, numbersFor } from "./zahlen.js";
 
 export const w = (n) => helpers.w(n);
@@ -43,7 +43,7 @@ export function setup(root, { place, X, title }) {
   starBox.append(figure("star"), starNum);
   starBox.setAttribute("aria-label", X.stars);
   root.append(topbar({ back: { href: href.home(), label: T.labels.home, kid: true }, middle: el("h1", "title", title), extra: [starBox] }));
-  const question = el("p", "question card keep"); // its place stays while it is empty (offen.css)
+  const question = el("p", "question keep");
   question.hidden = true;
   const caption = el("p", "caption");
   caption.setAttribute("aria-live", "polite");
@@ -53,9 +53,7 @@ export function setup(root, { place, X, title }) {
   const slot = el("div", `offen-slot slot-${place}`);
   if (!NO_SLOT.has(place)) below.append(slot);
   board.append(scene, below);
-  // What is said lies over the top of the scene, so it takes no row of its own (one screen, no scrolling).
-  board.prepend(caption);
-  root.append(question, board);
+  root.append(anweisung(question, caption), board);
   voice.mount({ caption, question });
 
   function flyStar(total) {
@@ -116,7 +114,7 @@ export function setup(root, { place, X, title }) {
   const keys = el("div", `answers offen-keys${numKeys.length ? " with-numbers" : ""}`);
   keys.append(...numKeys, noKey, okKey, nextKey);
   below.append(keys);
-  fitScene(scene, keys);
+  fitScene(scene, below);
   const allKeys = [...numKeys, noKey, okKey, nextKey];
   const idle = () => allKeys.forEach((b) => (b.disabled = true));
   idle();
