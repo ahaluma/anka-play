@@ -549,7 +549,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   for (const d of Wald.KLAENGE) check(T.waldrand.klaenge[d], `waldrand: no word for ${d}`);
   const w0 = Wald.create();
   check(!w0.send({ type: "abholen" }), "waldrand: no garland, no bird");
-  check(w0.send({ type: "anfangen", muster: ["pilz", "blatt"] }) && w0.send({ type: "haengen", ding: "pilz" }) && w0.send({ type: "nest", zeichen: "pilz" }) && !w0.send({ type: "nest", zeichen: "pilz" }), "waldrand: one nest per kind");
+  check(w0.send({ type: "anfangen", muster: ["rot", "blau"] }) && w0.send({ type: "haengen", ding: "rot" }) && w0.send({ type: "nest", zeichen: "rot" }) && !w0.send({ type: "nest", zeichen: "rot" }), "waldrand: one nest per kind");
   /** One round, played as the screen plays it; `right` says how the child answers. Returns the plan. */
   const round = (rec, world, right, asked = {}) => {
     const p = Wald.plan(rec, world.state, rnd, now);
@@ -693,9 +693,8 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       if (st.id === "vor") check(st.answer === st.p.at - 1 && s.falter.some((f) => f.deckt && f.stein === st.answer), "wiese: the hidden number is not the one before");
       if (st.id === "zwischen") check(st.answer === st.p.a + 1 && st.answer === st.p.b - 1, "wiese: the hidden number is not between");
       if (st.form === "number") check(st.answer >= 1 && st.answer <= s.gelegt && (st.answer > 10) === (st.skill === "reihe20") || st.skill === "stein", `wiese: ${st.answer} for ${st.skill}`);
-      if (st.form === "igel") check(s.reihe.includes(st.answer), "wiese: the hedgehog asked for is not in the line");
+      if (st.form === "igel") check(s.reihe.includes(st.answer), "wiese: the child asked for is not in the line");
       if (st.id === "reihe-wievielte") check(s.reihe.at(st.answer - 1) === st.p.ding, "wiese: the place in the line is wrong");
-      if (st.form === "pic") check(Wiese.STORIES[s.geschichte.art].includes(st.answer), "wiese: the picture is not part of the story");
       for (const e of st.after) check(world.send(e), `wiese: the event ${e.type} after ${st.id} cannot happen`);
       if (st.id.startsWith("schnecke")) check(world.state.schnecke === st.answer, "wiese: the snail did not arrive where the answer said");
       S.answer(rec, st.skill, right(st), now);
@@ -744,7 +743,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const rnd = seeded(13);
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
-  check(Garten.QUESTIONS.every((q) => Garten.SKILLS.includes(q.skill)), "garten: a question counts for a skill of another place");
+  check([...Garten.QUESTIONS, ...Garten.STORY].every((q) => Garten.SKILLS.includes(q.skill)), "garten: a question counts for a skill of another place");
   check(Garten.SKILLS.every((k) => Tal.SKILLS_AT.garten.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("garten")) && E.skills[k]), "garten: its skills are not all listed in skills.js and the texts");
   // The world refuses what cannot happen.
   const w0 = Garten.create();
@@ -756,6 +755,8 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   check(!w0.send({ type: "fressen" }), "garten: the mole ate a carrot he is not at");
   check(w0.send({ type: "graben", dir: "rechts" }) && w0.send({ type: "fressen" }) && !w0.state.karotte, "garten: the mole could not eat the carrot he reached");
   check(w0.send({ type: "zettel", pfeile: ["links", "links", "runter"] }) && w0.send({ type: "ablaufen" }) && Garten.key(w0.state.maul) === "0,1", "garten: a bump at the edge is not a step");
+  check(w0.send({ type: "weglegen" }) && w0.send({ type: "saeen", x: 0, y: 2 }) && w0.send({ type: "graben", dir: "runter" }) && !w0.send({ type: "fressen" }), "garten: the mole ate a seed");
+  check(w0.send({ type: "spriessen" }) && w0.send({ type: "spriessen" }) && !w0.send({ type: "spriessen" }) && w0.send({ type: "fressen" }), "garten: the carrot does not grow in three steps");
 
   const firstSeen = {};
   /** One loop the way the screen plays it: a carrot, steering there by the shortest way, then the guesses. */
@@ -765,7 +766,17 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
     const d = Garten.dist(c, world.state.maul);
     const early = !rec.skills.pfeil?.wasSure && (rec.skills.pfeil ? rec.skills.pfeil.right + rec.skills.pfeil.wrong : 0) < 10;
     check(d >= 1 && d <= (early ? 2 : 5), `garten: the carrot grows ${d} beds from the mole`);
-    check(world.send(c), "garten: the carrot cannot grow");
+    const grows = Garten.story(rec, world.state, c, rnd, now);
+    if (grows) {
+      // The carrot grows where the child sees it: seed, sprout, carrot, and a question about before and after.
+      check(S.isOpen(rec, "vorher", now), "garten: vorher asked before it was open");
+      for (const e of grows.events) check(world.send(e), `garten: the event ${e.type} before ${grows.id} cannot happen`);
+      check(JSON.stringify(Garten.byId[grows.id].answer(world.state)) === JSON.stringify(grows.answer), `garten: ${grows.id} answer not read from the world`);
+      if (grows.form === "pic") check(Garten.STUFEN.indexOf(grows.answer) === world.state.stufe - 1 + (grows.id === "danach" ? 1 : -1), `garten: ${grows.id} is not the step before or after`);
+      for (const e of grows.after) check(world.send(e), `garten: the event ${e.type} after ${grows.id} cannot happen`);
+      check(world.state.stufe === 3, "garten: the carrot did not grow up");
+      S.answer(rec, grows.skill, right(grows), now);
+    } else check(world.send(c), "garten: the carrot cannot grow");
     for (const st of Garten.first(rec, world.state, rnd, now)) {
       const goal = Garten.key(world.state.karotte);
       check(S.isOpen(rec, st.skill, now), `garten: ${st.skill} asked before it was open`);
@@ -778,7 +789,8 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       }
       S.answer(rec, st.skill, right(st), now);
     }
-    if (!world.state.karotte) return [];
+    const told = grows ? [grows] : [];
+    if (!world.state.karotte) return told;
     const steps0 = Garten.dist(world.state.maul, world.state.karotte);
     while (Garten.key(world.state.maul) !== Garten.key(world.state.karotte)) {
       const m = world.state.maul;
@@ -800,11 +812,11 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       check(Garten.key(world.state.maul) === st.answer, "garten: the mole did not come out where the answer said");
       S.answer(rec, st.skill, right(st), now);
     }
-    return steps;
+    return [...told, ...steps];
   };
   for (let e = 0; e < 200; e++) {
     const fresh = S.valid(null);
-    check(loop(fresh, Garten.create()).every((st) => st.skill === "pfeil"), "garten: a new child gets a way of arrows");
+    check(loop(fresh, Garten.create()).every((st) => st.skill !== "pfeilweg"), "garten: a new child gets a way of arrows");
   }
   const rec = S.valid(null);
   const world = Garten.create();

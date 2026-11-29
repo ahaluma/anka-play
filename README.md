@@ -3,9 +3,9 @@
 Small maths and thinking games for children from 3 to 12 („अङ्क“ / *anka* = number), in German, English
 and Nepali.
 
-**Status: Neubau.** AnkaPlay is being rebuilt from the ground up, step by step. The pond („Teich“: frogs on two lily pads, and
-their burrow on the shore: how many hopped in?), the apple tree (picking, sharing among hares, the rest), the
-meadow, the garden, the hut and more. An owl asks what the child is ready for, a simulated world is behind each
+**Status: Neubau.** AnkaPlay is being rebuilt from the ground up, step by step. The picnic („Picknick“, the pond until 29.11.: biscuits
+on two plates that are ten-frames, a bowl and a biscuit tin: how many went into the tin?), the apple tree (picking, sharing among hares, the rest), the
+hopscotch, the garden, the hut and more. An owl asks what the child is ready for, a simulated world is behind each
 place. The map on Home (an open meadow) leads to every place; the house at the top left of a place leads back.
 Each place fits on one screen without scrolling, and every button has a fixed place (`offen/fit.js`, `offen/scene.js`).
 The old game (maps, stations, Berg, the old Eltern area) is kept in the git history at commit `5bad194`.
@@ -44,17 +44,23 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   sounds, buttons).
 - `public/offen/`: the places. `places.js` the places in the order of the map's trail, `portals.js` the small pictures of the places (and the memory tables' portals), `karte.js` the map, `fit.js` one screen without scrolling,
   `skills.js` what a child can (shared by all places), `figures.js` the drawn figures.
-  - the pond: `teich.js` the screen, `world.js` the simulated frogs, `questions.js` the question catalogue,
+  - the picnic (id `teich`, the pond until 29.11.; everyday things for the same run: plates, biscuits, a bowl, a tin,
+    a napkin; the frogs stay in the code as a skin): `teich.js` the screen, `world.js` the simulated world, `questions.js` the question catalogue,
     `owl.js` which question comes next, `runs.js`;
   - `gamerun.js` the one owl of every place: plans a run from a place's GameRun (positions as data) and its
     Fragenkatalog with the same rules everywhere; a place only says how a question offers itself (the pond and the
     meadow so far);
   - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world and plan, in the shared frame `scene.js`;
-  - the meadow (with the sky folded in): `wiese.js` the screen, `wiese-welt.js` its world, question catalogue
-    and run (every question right after the event that makes its state);
-  - the edge of the wood (with the nests folded in): `waldrand.js` the screen, `waldrand-welt.js` its world:
-    a chain the child hangs, birds that take it into the nests, the cuckoo, the owl's clapping rhythms;
-  - the hut (chance and data: marbles out of a glass, a column picture of them): `huette.js` the screen,
+  - the hopscotch (id `wiese`, the meadow until 29.11.): `wiese.js` the screen, `wiese-welt.js` its world, question
+    catalogue and run: chalk fields with numbers, a ball lands on a field, a leaf hides a number, the owl hops on
+    and back, children line up on the fields (every question right after the event that makes its state);
+  - the garden: `garten.js` the screen, `garten-welt.js` its world: the child steers a mole to a carrot with
+    arrows and guesses where a plan of arrows leads him; now and then the carrot grows where the child sees it
+    (seed, sprout, carrot) with "what was before, what comes next" (from the meadow since 29.11.);
+  - the beads (id `waldrand`, the edge of the wood until 29.11.): `waldrand.js` the screen, `waldrand-welt.js` its
+    world: a bead necklace the child threads, the owl takes the beads off into bowls, a bead that rolls into the
+    wrong bowl, and the necklace's own pattern as a rhythm to clap and stamp;
+  - the hut (chance and data: balls out of a ball machine with a crank, a column picture of them): `huette.js` the screen,
     `huette-welt.js` its world, question catalogue and loop;
   - the stream: `bach.js` the screen, `bach-welt.js` its world: stones the child washes ashore, built into a
     dam, a bridge of the longer stick, a fence of sticks in order, a seesaw that tips;

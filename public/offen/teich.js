@@ -3,6 +3,12 @@
 // skills need (skills.js). The frogs live in a simulated world (world.js): every move is an event sent to it,
 // the screen draws its state, and the questions of the catalogue (questions.js) read their answers from it. One star for every right answer. The current Tal stays as it is beside it.
 //
+// Since 29.11. this place is the picnic (#/teich and #/picknick; the frogs stay in the code as the skin "teich", not
+// reached from the game), asked for as a simpler everyday setting for the same run: two plates instead of two lily pads, biscuits instead of frogs, the bowl instead of the shore, the
+// biscuit tin instead of the burrow, a napkin instead of the masks. Each plate is a ten-frame (two rows of five
+// places), so five and ten are seen at a glance. One more is a biscuit the owl puts on, one fewer one she eats (the
+// world's dazu and weg): the total changes, as in daily life. Same progress, same questions, same catalogue.
+//
 // Moving a frog: drag it, or tap it and then tap where it should go. While the voice reads a question, the
 // board takes no taps (body.listening, engine/ui/voice.js).
 
@@ -29,8 +35,11 @@ const OTHER = { rot: "gruen", gruen: "rot" };
 const w = (n) => helpers.w(n);
 const W = (n) => helpers.big(helpers.w(n));
 
-export async function render(root) {
-  const X = await textsIn(new URL("./lang/", import.meta.url));
+export async function render(root, route, skin = "picknick") {
+  const P = skin === "picknick";
+  const X0 = await textsIn(new URL("./lang/", import.meta.url));
+  const X = P ? { ...X0, ...X0.picknick } : X0;
+  const thing = P ? "keks" : "frog";
   const key = `offen:${state.kid?.id ?? "guest"}`;
   const rec = S.valid(store.get(key, null));
   const save = () => store.set(key, rec);
@@ -47,7 +56,7 @@ export async function render(root) {
   question.hidden = true;
   const caption = el("p", "caption");
   caption.setAttribute("aria-live", "polite");
-  const board = el("div", "board offen");
+  const board = el("div", P ? "board offen picknick" : "board offen");
   const pond = el("div", "offen-pond card");
   const water = el("div", "offen-water");
   const shoreBox = el("div", "offen-shore");
@@ -65,7 +74,7 @@ export async function render(root) {
   const signs = {};
   for (const z of ZONES) {
     const box = el("div", `offen-zone z-${z}`);
-    if (z !== "shore") box.append(figure("pad", "offen-pad"), figure("lotus", "offen-lotus"));
+    if (z !== "shore") box.append(...(P ? [figure("teller", "offen-pad")] : [figure("pad", "offen-pad"), figure("lotus", "offen-lotus")]));
     box.dataset.zone = z;
     box.setAttribute("aria-label", X.pads[z]);
     const frogs = el("div", "offen-frogs");
@@ -82,6 +91,10 @@ export async function render(root) {
   bau.setAttribute("aria-label", X.pads.bau);
   const hole = el("div", "offen-hole");
   bau.append(hole);
+  // The picnic's tin has a lid; it opens only when the biscuits inside are to be seen.
+  if (P) bau.append(el("div", "picknick-lid"));
+  /** The biscuits or frogs of a zone, without the empty places of the ten-frame. */
+  const kids = (z) => [...zone[z].frogs.querySelectorAll(".offen-frog")];
   shoreBox.append(bau);
 
   let mode = "wait"; // wait | place | share | pick (tap a pad to answer) | hidden
@@ -100,7 +113,7 @@ export async function render(root) {
       if (masked?.pad === z && masked.on) {
         // Invisible: one mask floats over the pad, never one per frog, so nothing gives the number away.
         const m = el("span", "offen-masked");
-        m.append(figure("mask"));
+        m.append(figure(P ? "serviette" : "mask"));
         frogs.append(m);
         continue;
       }
@@ -111,8 +124,8 @@ export async function render(root) {
       for (let i = 0; i < at[z]; i++) {
         const movable = (mode === "place" || (mode === "share" && z !== "shore"));
         const f = movable ? button("offen-frog", X.frog) : el("span", "offen-frog");
-        f.append(figure("frog"));
-        if (masked?.pad === z) f.append(figure("mask", "on-frog"));
+        f.append(figure(thing));
+        if (masked?.pad === z && !P) f.append(figure("mask", "on-frog"));
         if (movable) {
           f.dataset.zone = z;
           if (selected === z && i === at[z] - 1) f.classList.add("lifted");
@@ -120,14 +133,17 @@ export async function render(root) {
         }
         frogs.append(f);
       }
+      // The ten-frame of a plate: the empty places stay faintly visible.
+      if (P && z !== "shore") for (let i = at[z]; i < 10; i++) frogs.append(el("span", "offen-slot"));
     }
     // The burrow: only its entrance is seen; the frogs inside look out only to be counted.
     hole.replaceChildren();
     hole.classList.toggle("many", (at.bau ?? 0) > 10);
+    bau.classList.toggle("open", peek);
     if (peek)
       for (let i = 0; i < (at.bau ?? 0); i++) {
         const f = el("span", "offen-frog peek");
-        f.append(figure("frog"));
+        f.append(figure(thing));
         hole.append(f);
       }
   };
@@ -151,7 +167,7 @@ export async function render(root) {
       const moveTo = (ev) => {
         if (!ghost && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 10) {
           ghost = el("span", "offen-ghost");
-          ghost.append(figure("frog"));
+          ghost.append(figure(thing));
           document.body.append(ghost);
           f.classList.add("away");
         }
@@ -303,7 +319,7 @@ export async function render(root) {
 
   /** The owl counts along: every frog of the pad lights up with its number. */
   async function countAlong(pad) {
-    const frogs = [...zone[pad].frogs.children];
+    const frogs = kids(pad);
     for (let i = 0; i < frogs.length; i++) {
       frogs[i].classList.add("counted");
       frogs[i].dataset.n = num(i + 1);
@@ -382,7 +398,7 @@ export async function render(root) {
   }
 
   async function countAll() {
-    const frogs = [...zone.gruen.frogs.children, ...zone.rot.frogs.children];
+    const frogs = [...kids("gruen"), ...kids("rot")];
     for (let i = 0; i < frogs.length; i++) {
       frogs[i].classList.add("counted");
       frogs[i].dataset.n = num(i + 1);
@@ -401,17 +417,17 @@ export async function render(root) {
     await wait(300);
     // One frog hops from one pad over to the other: it leaves the first and pops up on the second. Both together
     // stay the same (28.11.).
-    const [from, to] = more ? [OTHER[pad], pad] : [pad, OTHER[pad]];
-    const leaving = zone[from].frogs.children;
-    leaving[leaving.length - 1]?.classList.add("leave");
+    // At the picnic the owl brings a biscuit or eats one: the total changes.
+    const [from, to] = P ? (more ? [null, pad] : [pad, null]) : more ? [OTHER[pad], pad] : [pad, OTHER[pad]];
+    if (from) kids(from).at(-1)?.classList.add("leave");
+    if (P && !more) sound.crunch();
     await wait(500);
-    for (const e of q.events(at, pad)) world.send(e);
+    for (const e of P ? [{ type: more ? "dazu" : "weg", pad }] : q.events(at, pad)) world.send(e);
     signs[pad].textContent = "?";
     signs[pad].classList.remove("known");
     sound.tap();
     draw();
-    const arrived = zone[to].frogs.children;
-    arrived[arrived.length - 1]?.classList.add("pop");
+    if (to) kids(to).at(-1)?.classList.add("pop");
     await wait(500);
     const k = answerOf(q, at, pad);
     if (!(await askNumber(X.now(pad), skillOf(q, at, pad), k, q.choices(at, pad)))) {
@@ -546,6 +562,7 @@ export async function render(root) {
   /** Now and then (about every fifth time, only right after "Wo sind mehr?") the pad with more frogs wins: applause, confetti in the pond's
    *  colours, "Yeaaah! Rot hat gewonnen!". A joke of the scene, not praise for the child, and no star. */
   async function cheer() {
+    if (P) return; // a joke of the frogs; plates do not win
     if (at.rot === at.gruen || Math.random() >= 0.2) return;
     const pad = at.rot > at.gruen ? "rot" : "gruen";
     zone[pad].box.classList.add("won");
@@ -562,6 +579,26 @@ export async function render(root) {
     zone[pad].box.classList.add("asked");
     await voice.tell(X.look(pad));
     await wait(1500);
+    if (P) {
+      // The picnic: a big paper napkin is laid over the whole plate. The biscuits stay underneath, only hidden,
+      // and the same biscuits are there again when it is lifted off (asked 29.11.).
+      const tuch = el("span", "picknick-tuch");
+      tuch.append(figure("tuch"));
+      zone[pad].frogs.setAttribute("aria-hidden", "true");
+      zone[pad].box.append(tuch);
+      sound.tap();
+      await wait(700);
+      zone[pad].box.classList.remove("asked");
+      const right = await askNumber(X.masked(pad), skillOf(q, at, pad), k, q.choices(at, pad));
+      tuch.classList.add("lift");
+      sound.tap();
+      await wait(650);
+      tuch.remove();
+      zone[pad].frogs.removeAttribute("aria-hidden");
+      if (!right) await countAlong(pad);
+      showSign(pad);
+      return;
+    }
     masked = { pad, on: false };
     sound.tap();
     draw();
@@ -593,7 +630,7 @@ export async function render(root) {
     // Announced before, so the child watches that pad (28.11.).
     await voice.tell(p.both ? X.intoBauAll(p.k, w(p.k), p.pad) : X.intoBau(p.pad, p.k, w(p.k)));
     await wait(300);
-    const frogs = [...zone[p.pad].frogs.children].slice(-p.n);
+    const frogs = kids(p.pad).slice(-p.n);
     frogs.forEach((f) => f.classList.add("leave"));
     await wait(500);
     for (const e of q.events(at, p)) world.send(e);
@@ -603,6 +640,7 @@ export async function render(root) {
     }
     sound.tap();
     draw();
+    if (P) sound.lid();
     bau.classList.remove("pop");
     void bau.offsetWidth;
     bau.classList.add("pop");
@@ -663,8 +701,7 @@ export async function render(root) {
         hop("shore", OTHER[pad]);
         sound.tap();
         draw();
-        const frogs = zone[OTHER[pad]].frogs.children;
-        frogs[frogs.length - 1]?.classList.add("pop");
+        kids(OTHER[pad]).at(-1)?.classList.add("pop");
         await wait(350);
       }
       mode = "place";
@@ -722,6 +759,7 @@ export async function render(root) {
     idle();
     peek = false;
     masked = null;
+    root.querySelectorAll(".picknick-tuch").forEach((t) => t.remove());
     selected = null;
     world.send({ type: "platsch" });
     for (const p of ["rot", "gruen"]) {

@@ -9,6 +9,8 @@
 const PAD = { rot: "roten", gruen: "grünen" }; // auf der roten Seerose
 const TO = { rot: "rote", gruen: "grüne" }; // auf die rote Seerose
 const OTHER = { rot: "gruen", gruen: "rot" };
+const PERLE = { rot: "rote", blau: "blaue", gelb: "gelbe", gruen: "grüne" }; // die rote Perle
+const DEN = { rot: "roten", gruen: "grünen" }; // auf den roten Teller, auf dem roten Teller
 const KUGEL = { rot: "Rote", blau: "Blaue", gelb: "Gelbe" }; // eine rote Kugel
 const sitzen = (k, w) => (k === 1 ? "sitzt einer" : k === 0 ? "sitzt keiner" : `sitzen ${w}`);
 
@@ -41,7 +43,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "am Teich", wiese: "auf der Wiese", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "am Waldrand",
+      teich: "beim Picknick", wiese: "beim Hüpfspiel", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "bei den Perlen",
       huette: "in der Hütte", huegel: "auf dem Hügel", werkstatt: "in der Werkstatt", garten: "im Garten", bach: "am Bach", spielplatz: "auf dem Spielplatz",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
@@ -90,7 +92,7 @@ export default {
 
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
-    home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
+    home: "Zuhause", teich: "Picknick", apfelbaum: "Apfelbaum", wiese: "Hüpfspiel", waldrand: "Perlen",
     huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz", werkstatt: "Werkstatt",
   },
   portals: "Wege zu anderen Orten",
@@ -116,55 +118,55 @@ export default {
     hares: (n) => (n === 3 ? "Jetzt kommen drei Hasen." : "Jetzt kommen zwei Hasen."),
   },
 
+  // Das Hüpfspiel (bis 29.11. die Wiese mit Steinen, Schmetterlingen, Schnecke und Igeln): Kästchen mit Kreide,
+  // ein Ball landet auf einem Feld, ein Blatt versteckt eine Zahl, die Eule hüpft, Kinder stellen sich an.
   wiese: {
-    title: "Wiese",
-    lay: "Tipp auf die Wiese! Dann liegt der Weg.",
-    call: "Tipp auf die Wiese! Dann kommen die Schmetterlinge.",
-    stone: (n) => `Stein ${n}`,
-    snail: "Schnecke",
+    title: "Hüpfspiel",
+    lay: "Tipp auf den Boden! Dann malt die Kreide die Felder.",
+    call: "Tipp auf den Boden! Dann springen die Bälle.",
+    stone: (n) => `Feld ${n}`,
+    snail: "Eule",
     // Wer dazukommt, wird vorher angekündigt (28.11.).
-    kommt: (f) => `Jetzt kommt der ${f} Schmetterling.`,
-    deckt: "Jetzt setzt sich ein Schmetterling auf eine Zahl.",
-    schnecke: "Jetzt kommt die Schnecke.",
-    anstellen: "Jetzt kommen die Igel. Sie laufen zur Blume.",
+    kommt: (f) => `Jetzt kommt der ${f} Ball.`,
+    deckt: "Jetzt fällt ein Blatt auf eine Zahl.",
+    schnecke: "Jetzt kommt die Eule.",
+    anstellen: "Jetzt kommen die Kinder. Sie stellen sich an.",
     farbe: { gelb: "gelbe", blau: "blaue", rot: "rote", lila: "lila", orange: "orange" },
-    wo: (f) => `Auf welchem Stein sitzt der ${f} Schmetterling?`,
-    tipp: (n) => `Der Schmetterling will auf die ${n}. Tipp auf den Stein mit der ${n}!`,
-    nach: (w) => `Der Schmetterling versteckt eine Zahl. Welche Zahl kommt nach ${w}?`,
-    vor: (w) => `Der Schmetterling versteckt eine Zahl. Welche Zahl kommt vor ${w}?`,
-    zwischen: (a, b) => `Welche Zahl versteckt der Schmetterling zwischen ${a} und ${b}?`,
-    weiter: (n, w) => (n === 1 ? "Die Schnecke will einen Stein weiter kriechen. Wo kommt sie an?" : `Die Schnecke will ${w} Steine weiter kriechen. Wo kommt sie an?`),
-    zurueck: (n, w) => (n === 1 ? "Die Schnecke will einen Stein zurück kriechen. Wo kommt sie an?" : `Die Schnecke will ${w} Steine zurück kriechen. Wo kommt sie an?`),
-    rang: ["Tipp auf den ersten Igel!", "Tipp auf den zweiten Igel!", "Tipp auf den dritten Igel!", "Tipp auf den vierten Igel!", "Tipp auf den fünften Igel!"],
-    erster: "Welcher Igel ist der Erste?",
-    letzter: "Welcher Igel ist der Letzte?",
-    wievielte: (d) => `Welchen Platz hat der Igel mit ${d}?`,
-    igel: "Igel",
-    dinge: { apfel: "den Apfel", pilz: "den Pilz", blatt: "das Blatt", beere: "die Beeren", zapfen: "den Zapfen" },
+    wo: (f) => `Auf welchem Feld liegt der ${f} Ball?`,
+    tipp: (n) => `Der Ball soll auf die ${n}. Tipp auf das Feld mit der ${n}!`,
+    nach: (w) => `Ein Blatt versteckt eine Zahl. Welche Zahl kommt nach ${w}?`,
+    vor: (w) => `Ein Blatt versteckt eine Zahl. Welche Zahl kommt vor ${w}?`,
+    zwischen: (a, b) => `Welche Zahl versteckt das Blatt zwischen ${a} und ${b}?`,
+    weiter: (n, w) => (n === 1 ? "Die Eule hüpft ein Feld weiter. Wo kommt sie an?" : `Die Eule hüpft ${w} Felder weiter. Wo kommt sie an?`),
+    zurueck: (n, w) => (n === 1 ? "Die Eule hüpft ein Feld zurück. Wo kommt sie an?" : `Die Eule hüpft ${w} Felder zurück. Wo kommt sie an?`),
+    rang: ["Tipp auf das erste Kind!", "Tipp auf das zweite Kind!", "Tipp auf das dritte Kind!", "Tipp auf das vierte Kind!", "Tipp auf das fünfte Kind!"],
+    erster: "Welches Kind ist das Erste?",
+    letzter: "Welches Kind ist das Letzte?",
+    wievielte: (d) => `Welchen Platz hat das Kind mit ${d}?`,
+    igel: "Kind",
+    dinge: { apfel: "dem Apfel", pilz: "dem Pilz", blatt: "dem Blatt", beere: "den Beeren", zapfen: "dem Zapfen" },
     plaetze: ["Erster", "Zweiter", "Dritter", "Vierter", "Fünfter"],
-    vorher: { blume: "Schau, eine Blume! Was war vorher da?", raupe: "Schau, ein Schmetterling! Was war vorher da?" },
-    danach: { blume: "Aus dem Samen ist ein Keim geworden. Was kommt danach?", raupe: "Die Raupe ist jetzt eine Puppe. Was kommt danach?" },
-    ordnen: "Leg die Bilder so hin, wie es passiert ist!",
-    butterfly: "Schmetterling",
-    pics: { samen: "Samen in der Erde", keim: "Keim", bluete: "Blume", raupe: "Raupe", puppe: "Puppe", falter: "Schmetterling" },
+    butterfly: "Ball",
   },
 
 
   waldrand: {
-    title: "Waldrand",
-    korb: "Tipp auf den Korb! Dann wächst die Kette.",
-    korbName: "Korb",
+    // Die Perlen (bis 29.11. der Waldrand mit Girlande, Vögeln und Nestern): eine Perlenkette, dann kommen die
+    // Perlen in Schalen. Vier Perlen, die sich in Farbe und Form unterscheiden.
+    title: "Perlen",
+    korb: "Tipp auf die Dose! Dann wächst die Kette.",
+    korbName: "Perlendose",
     next: "Was kommt als Nächstes an die Kette?",
     dann: "Und was kommt dann?",
     luecke: "Was fehlt an der Kette?",
     // Whatever comes is announced before (28.11.).
-    wind: "Jetzt kommt der Wind.",
-    vogel: "Jetzt holt ein Vogel etwas von der Kette.",
-    kuckuck: "Jetzt kommt der Kuckuck.",
-    nest: (d) => `In welches Nest gehört ${{ pilz: "der Pilz", blatt: "das Blatt", beere: "die Beere", zapfen: "der Zapfen" }[d]}?`,
-    passt: "Was gehört nicht in das leuchtende Nest?",
-    things: { pilz: "Pilz", blatt: "Blatt", beere: "Beere", zapfen: "Zapfen" },
-    nestName: (d) => `Nest für ${{ pilz: "Pilze", blatt: "Blätter", beere: "Beeren", zapfen: "Zapfen" }[d]}`,
+    wind: "Jetzt fällt eine Perle ab.",
+    vogel: "Jetzt nimmt die Eule eine Perle von der Kette.",
+    kuckuck: "Jetzt rollt eine Perle in eine Schale.",
+    nest: (d) => `In welche Schale gehört die ${PERLE[d]} Perle?`,
+    passt: "Was gehört nicht in die leuchtende Schale?",
+    things: { rot: "Rote Perle", blau: "Blaue Perle", gelb: "Gelbe Perle", gruen: "Grüne Perle" },
+    nestName: (d) => `Schale für ${PERLE[d]} Perlen`,
     hoer: "Hör gut zu! Die Eule klatscht und stampft.",
     jetzt: "Was kommt jetzt: klatschen oder stampfen?",
     nachHoer: "Hör gut zu! Dann mach es nach.",
@@ -202,20 +204,25 @@ export default {
     dir: { hoch: "nach oben", runter: "nach unten", links: "nach links", rechts: "nach rechts" },
     wo: "In welchem Beet kommt der Maulwurf raus?",
     trifft: "Kommt der Maulwurf genau bei der Karotte raus?",
+    // Die Karotte wächst, wo das Kind zusieht (29.11., von der Wiese hierher): Samen, Keim, Karotte.
+    vorher: { keim: "Schau, ein Keim! Was war vorher da?", karotte: "Schau, eine Karotte! Was war vorher da?" },
+    danach: "Aus dem Samen ist ein Keim geworden. Was kommt danach?",
+    ordnen: "Leg die Bilder so hin, wie es passiert ist!",
+    pics: { samen: "Samen in der Erde", keim: "Keim", karotte: "Karotte" },
   },
 
-  // Die Hütte: ein Glas mit Murmeln. Kugeln rollen hinein (das zeigt das Bild), das Kind zieht eine nach der
+  // Die Hütte: ein Kugelautomat. Kugeln rollen hinein (das zeigt das Bild), das Kind zieht eine nach der
   // anderen, jede kommt in den Korb ihrer Farbe und stapelt sich dort zu einer Säule. Gesagt wird nur die Anweisung und die Frage;
-  // die gefragte Farbe zeigt zusätzlich eine Kugel mit Fragezeichen am Glas.
+  // die gefragte Farbe zeigt zusätzlich eine Kugel mit Fragezeichen am Automaten.
   huette: {
     title: "Hütte",
-    draw: "Zieh eine Kugel aus dem Glas!",
-    jar: "Glas",
+    draw: "Dreh am Automaten!",
+    jar: "Kugelautomat",
     board: "Körbe",
     ball: (f) => `${KUGEL[f]} Kugel`,
-    kann: (f) => `Kann jetzt eine ${KUGEL[f].toLowerCase()} Kugel aus dem Glas kommen?`,
-    sicher: (f) => `Kommt jetzt sicher eine ${KUGEL[f].toLowerCase()} Kugel aus dem Glas?`,
-    eher: "Welche Farbe kommt öfter aus dem Glas?",
+    kann: (f) => `Kann jetzt eine ${KUGEL[f].toLowerCase()} Kugel aus dem Automaten kommen?`,
+    sicher: (f) => `Kommt jetzt sicher eine ${KUGEL[f].toLowerCase()} Kugel aus dem Automaten?`,
+    eher: "Welche Farbe kommt öfter aus dem Automaten?",
     meiste: "In welchem Korb liegen die meisten Kugeln?",
     basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
   },
@@ -306,6 +313,35 @@ export default {
     ordnen: "Leg die Stöcke vom kurzen zum langen!",
     stick: "Stock",
     things: { kuerbis: "Kürbis", stein: "Stein", apfel: "Apfel", kiesel: "Kiesel" },
+  },
+
+  // Das Picknick (#/picknick, 29.11.): dieselbe Runde wie am Teich, mit Dingen aus dem Alltag. Zwei Teller statt
+  // zwei Seerosen, Kekse statt Fröschen, die Schüssel statt des Ufers, die Keksdose statt des Baus, eine Serviette
+  // statt der Masken. Einer mehr heißt: Die Eule legt einen Keks dazu; einer weniger: Die Eule isst einen.
+  picknick: {
+    title: "Picknick",
+    pads: { rot: "roter Teller", gruen: "grüner Teller", shore: "Schüssel", bau: "Keksdose" },
+    frog: "Keks",
+    place: "Leg die Kekse auf die Teller.",
+    make: (pad, k, w) => `Leg ${k === 1 ? "einen Keks" : `${w} Kekse`} auf den ${DEN[pad]} Teller!`,
+    rest: (pad) => `Leg die anderen Kekse auf den ${DEN[pad]} Teller!`,
+    shareOut: "Verteil die Kekse gleich auf beide Teller!",
+    shareOutRest: "Verteil die Kekse gleich auf beide Teller! Was übrig ist, bleibt in der Schüssel.",
+    leftIs: "Einer bleibt übrig.",
+    total: "Wie viele Kekse liegen auf beiden Tellern zusammen?",
+    now: (pad) => `Wie viele Kekse liegen jetzt auf dem ${DEN[pad]} Teller?`,
+    each: "Wie viele Kekse liegen auf jedem Teller?",
+    count: (pad) => `Wie viele Kekse liegen auf dem ${DEN[pad]} Teller?`,
+    comes: (pad) => `Jetzt legt die Eule einen Keks auf den ${DEN[pad]} Teller.`,
+    goes: (pad) => `Jetzt isst die Eule einen Keks vom ${DEN[pad]} Teller.`,
+    intoBau: (pad, k, w) => `Auf dem ${DEN[pad]} Teller ${k === 1 ? "liegt einer" : `liegen ${w}`}. Jetzt kommen ein paar in die Dose.`,
+    intoBauAll: (k, w, pad) => `Zusammen sind es ${w} Kekse. Jetzt kommen alle vom ${DEN[pad]} Teller in die Dose.`,
+    imBau: (both, w, pad) => `${both ? `Zusammen waren es ${w}.` : w === "eins" ? `Eben lag einer auf dem ${DEN[pad]} Teller.` : `Eben lagen ${w} auf dem ${DEN[pad]} Teller.`} Wie viele Kekse sind jetzt in der Dose?`,
+    same: "Liegen auf beiden Tellern gleich viele Kekse?",
+    point: (word) => `Tipp auf den Teller mit ${word} Keksen!`,
+    share: "Mach auf beiden Tellern gleich viele Kekse!",
+    look: (pad) => `Schau auf den ${DEN[pad]} Teller!`,
+    masked: (pad) => `Wie viele Kekse lagen auf dem ${DEN[pad]} Teller?`,
   },
 
   next: "Nochmal spielen",

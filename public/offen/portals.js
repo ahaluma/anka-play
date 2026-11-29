@@ -7,25 +7,25 @@ import { placeById } from "./places.js";
 
 /** The small picture of each place, in a 60 × 40 box. */
 const MINI = {
-  // Water with the green and the reddish lily pad.
-  teich: `<ellipse cx="30" cy="24" rx="28" ry="14" class="m-water"/>
-    <path d="M19 24 11.5 20.3A10 6 0 1 1 10.8 21Z" class="m-pad"/>
-    <path d="M42 22 35.6 19A8.5 5 0 1 1 35 19.7Z" class="m-pad-rose"/>`,
+  // The picnic (the pond until 29.11.): a checked blanket with a green and a red plate, a biscuit on each.
+  teich: `<path d="M4 18h52l-4 20H8Z" class="m-blanket"/><path d="M17 18l-2 20M30 18v20M43 18l2 20M6 28h48" class="m-check"/>
+    <ellipse cx="19" cy="26" rx="10" ry="5.5" class="m-pad"/><ellipse cx="41" cy="26" rx="10" ry="5.5" class="m-pad-rose"/>
+    <ellipse cx="19" cy="26" rx="7" ry="3.6" class="m-plate"/><ellipse cx="41" cy="26" rx="7" ry="3.6" class="m-plate"/>
+    <circle cx="19" cy="25.5" r="2.6" class="m-keks"/><circle cx="41" cy="25.5" r="2.6" class="m-keks"/>`,
   // A tree with a round crown and red apples.
   apfelbaum: `<rect x="27" y="22" width="6" height="15" rx="2" class="m-trunk"/>
     <ellipse cx="30" cy="17" rx="17" ry="13" class="m-crown"/>
     <circle cx="22" cy="15" r="2.6" class="m-apple"/><circle cx="34" cy="11" r="2.6" class="m-apple"/>
     <circle cx="37" cy="20" r="2.6" class="m-apple"/><circle cx="27" cy="22" r="2.6" class="m-apple"/>
     <ellipse cx="30" cy="37" rx="22" ry="3" class="m-grass"/>`,
-  // A path of number stones in the grass, a butterfly above.
-  wiese: `<rect x="0" y="22" width="60" height="18" rx="4" class="m-grass"/>
-    <circle cx="10" cy="31" r="5" class="m-stone"/><circle cx="23" cy="31" r="5" class="m-stone"/><circle cx="36" cy="31" r="5" class="m-stone"/><circle cx="49" cy="31" r="5" class="m-stone"/>
-    <ellipse cx="27" cy="11" rx="5" ry="6" class="m-wing"/><ellipse cx="35" cy="11" rx="5" ry="6" class="m-wing"/>`,
-  // Two fir trees with a garland between them (mushroom, leaf, mushroom), a nest below.
-  waldrand: `<path d="M2 30 9 4 16 30Z" class="m-fir"/><path d="M44 30 51 4 58 30Z" class="m-fir"/>
-    <path d="M12 12q18 8 36 0" class="m-branch"/>
-    <path d="M17 19a4 4 0 0 1 8 0Z" class="m-apple"/><ellipse cx="30" cy="18" rx="3.5" ry="2.2" class="m-pad"/><path d="M35 19a4 4 0 0 1 8 0Z" class="m-apple"/>
-    <path d="M20 31a10 7 0 0 0 20 0Z" class="m-nest"/><ellipse cx="30" cy="30" rx="3" ry="3.6" class="m-blue"/>`,
+  // A hopscotch chalked on grey ground, a ball on a field (the meadow's stone path until 29.11.).
+  wiese: `<rect x="0" y="12" width="60" height="28" rx="4" class="m-ground"/>
+    <path d="M4 17h13v13H4ZM17 17h13v13H17ZM30 17h13v13H30ZM43 17h13v13H43Z" class="m-chalk"/>
+    <circle cx="36.5" cy="25" r="4" class="m-ball"/>`,
+  // A bead necklace (red, blue, red, blue) and a bowl below (the edge of the wood until 29.11.).
+  waldrand: `<path d="M4 8q26 26 52 0" class="m-string"/>
+    <circle cx="12" cy="15" r="4.2" class="m-bead-r"/><rect x="19" y="17.5" width="8" height="8" rx="1.5" class="m-bead-b"/><circle cx="33" cy="21" r="4.2" class="m-bead-r"/><rect x="39.5" y="16" width="8" height="8" rx="1.5" class="m-bead-b"/>
+    <path d="M14 30h32l-4 8H18Z" class="m-bowl"/>`,
   // A hill with a bench, a hare on it, and the puddle below.
   huegel: `<path d="M0 30Q30 0 60 30Z" class="m-grass"/>
     <rect x="17" y="17" width="26" height="4" rx="1.5" class="m-trunk"/><rect x="19" y="21" width="3" height="7" class="m-trunk"/><rect x="38" y="21" width="3" height="7" class="m-trunk"/>
@@ -54,10 +54,10 @@ const MINI = {
     <path d="M15.5 37a8 7 0 0 1 0-14a8 7 0 0 1 0 14Z" class="m-hole"/><circle cx="15.5" cy="28" r="3.2" class="m-mole"/>
     <path d="M42 7c0-2 7-2 7 0l-3 10q-.5 1-1 0Z" class="m-apple"/>
     <path d="M24 28h14M33 24l5 4-5 4" class="m-flight"/>`,
-  // The hut: a glass with red, blue and yellow marbles, a short column of marbles beside it.
-  huette: `<rect x="8" y="5" width="26" height="32" rx="6" class="m-glass"/><rect x="10" y="2" width="22" height="5" rx="2" class="m-trunk"/>
-    <circle cx="15" cy="31" r="4" class="m-apple"/><circle cx="24" cy="31" r="4" class="m-blue"/><circle cx="19" cy="24" r="4" class="m-yellow"/>
-    <circle cx="27" cy="23" r="4" class="m-apple"/>
+  // The hut: a ball machine (round globe on a red stand) with red, blue and yellow balls, a short column beside it.
+  huette: `<circle cx="21" cy="17" r="14" class="m-glass"/><rect x="11" y="29" width="20" height="10" rx="2" class="m-stand"/>
+    <circle cx="16" cy="23" r="4" class="m-apple"/><circle cx="25" cy="23" r="4" class="m-blue"/><circle cx="21" cy="16" r="4" class="m-yellow"/>
+    <circle cx="21" cy="34" r="2.5" class="m-knob"/>
     <circle cx="46" cy="33" r="4" class="m-apple"/><circle cx="46" cy="25" r="4" class="m-apple"/><circle cx="55" cy="33" r="4" class="m-blue"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>

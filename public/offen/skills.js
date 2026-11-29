@@ -36,7 +36,7 @@ export const SKILLS = [
   // The seven newer places (tal.js). Inside a place the next skill opens once the one before was sicher; across
   // places nothing locks, so the child can wander freely.
   // The meadow (wiese-welt.js): the number path. Finding a number on it comes first, then what comes before and
-  // after, walking on and back, the path to 20; first, third, last in a row and before and after in a story.
+  // after, walking on and back, the path to 20; first, third, last in a row. (Before and after in a story moved to the garden, 29.11.)
   { id: "stein", strand: "zahlen", after: [], places: ["wiese"] },
   { id: "reihe10", strand: "zahlen", after: ["stein"], places: ["wiese"] },
   { id: "reihe20", strand: "zahlen", after: ["reihe10"], places: ["wiese"] },
@@ -45,7 +45,7 @@ export const SKILLS = [
   { id: "muster3", strand: "ordnen", after: ["muster2"], places: ["waldrand"] },
   { id: "rhythmus", strand: "ordnen", after: ["muster2"], places: ["waldrand"] },
   { id: "erster", strand: "ordnen", after: [], places: ["wiese"] },
-  { id: "vorher", strand: "ordnen", after: ["erster"], places: ["wiese"] },
+  { id: "vorher", strand: "ordnen", after: [], places: ["garten"] },
   { id: "sortieren", strand: "ordnen", after: [], places: ["waldrand"] },
   { id: "regel", strand: "ordnen", after: ["sortieren"], places: ["waldrand"] },
   { id: "vergleichen", strand: "raum", after: [], places: ["huegel"] },

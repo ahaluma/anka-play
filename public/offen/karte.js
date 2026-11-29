@@ -1,7 +1,7 @@
 // The map on Home: one open meadow with every place of the open Tal on it, and the memory table in the middle
 // (asked for 29.11.: "eine offene Wiese und verschiedene Stationen auf der Karte zurück", as the Tal map of the
 // old game was, kept at commit 5bad194). The landscape is drawn once as an <svg>; each place is a round button
-// with the place's small picture (portals.js) and its name, at its spot in the landscape: the pond in the water,
+// with the place's small picture (portals.js) and its name, at its spot in the landscape: the picnic on its blanket (the pond until 29.11.),
 // the stream at the stream, the edge of the wood by the firs, the hill on the hill. A dotted trail joins the
 // places in the order of their portals (places.js), so the map and the portals tell the same way round.
 // The child's owl stands beside the place played last (store "lastPlace", written by engine/main.js).
@@ -33,7 +33,7 @@ export const SPOTS = {
 };
 
 /** The landscape: sky, sun, firs, the hill, the meadow, the stream from the hill down past the garden, the
- *  pond, a few flowers. Quiet colours of the open Tal. */
+ *  picnic blanket, a few flowers. Quiet colours of the open Tal. */
 const LAND = `
   <rect width="${W}" height="${H}" class="k-meadow"/>
   <path d="M0 0H${W}V120Q270 92 180 108T0 116Z" class="k-sky"/>
@@ -44,7 +44,8 @@ const LAND = `
   <g class="k-fir"><path d="M4 140 22 70 40 140Z"/><path d="M90 136 106 60 122 136Z"/><path d="M30 146 44 96 58 146Z"/></g>
   <path d="M360 130C330 190 342 240 330 290S350 380 330 430S300 500 318 ${H}" class="k-stream-edge"/>
   <path d="M360 130C330 190 342 240 330 290S350 380 330 430S300 500 318 ${H}" class="k-stream"/>
-  <ellipse cx="168" cy="472" rx="62" ry="30" class="k-pond"/>
+  <g transform="rotate(-4 168 472)"><rect x="110" y="446" width="116" height="54" rx="6" class="k-blanket"/>
+    <path d="M139 446v54M168 446v54M197 446v54M110 464h116M110 482h116" class="k-check"/></g>
   <g class="k-flower"><circle cx="150" cy="186" r="3.5"/><circle cx="236" cy="216" r="3.5"/><circle cx="128" cy="330" r="3.5"/>
     <circle cx="226" cy="356" r="3.5"/><circle cx="30" cy="452" r="3.5"/><circle cx="196" cy="320" r="3.5"/></g>
   <g class="k-flower k-flower-y"><circle cx="122" cy="236" r="3.5"/><circle cx="246" cy="252" r="3.5"/><circle cx="160" cy="382" r="3.5"/>

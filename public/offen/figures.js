@@ -160,6 +160,20 @@ const SYMBOLS = {
       <circle cx="20" cy="7" r="4.5" class="f-petal"/><circle cx="26" cy="12" r="4.5" class="f-petal"/><circle cx="14" cy="12" r="4.5" class="f-petal"/>
       <circle cx="23" cy="18" r="4.5" class="f-petal"/><circle cx="17" cy="18" r="4.5" class="f-petal"/><circle cx="20" cy="13" r="3.6" class="f-heart"/></symbol>`,
   // A hedgehog walking to the right: spiky back, light face with a nose in front, little legs.
+  // The hopscotch's keepsake: three chalk fields 1, 2, 3 on grey ground, a ball in the last one.
+  huepf: `<symbol id="fig-huepf" viewBox="0 0 40 40"><rect x="2" y="9" width="36" height="22" rx="4" class="f-ground"/>
+      <path d="M5 13h10v14H5ZM15 13h10v14H15ZM25 13h10v14H25Z" class="f-chalk"/>
+      <path d="M10 16v8M18 17q2-2 3.5 0t-3.5 7h4M28 16.5q3-1.5 3.5 1t-2 2.5q3 0 2 3t-3.5 1" class="f-chalk-n"/>
+      <circle cx="31.5" cy="31" r="5" class="f-chalk-ball"/></symbol>`,
+  // A child of the hopscotch queue (29.11.): the shirt colour comes from the <use> (--shirt).
+  kind: `<symbol id="fig-kind" viewBox="0 0 40 40">
+      <path d="M15 38v-7M25 38v-7" class="f-kidleg"/>
+      <path d="M11 32Q11 19 20 19Q29 19 29 32Z" class="f-shirt"/>
+      <circle cx="20" cy="12" r="7" class="f-skin"/>
+      <path d="M13 11Q13 4 20 4Q27 4 27 11Q24 7 20 8Q16 7 13 11Z" class="f-hair"/>
+      <circle cx="17.5" cy="12.5" r="1.1" class="f-ink"/><circle cx="22.5" cy="12.5" r="1.1" class="f-ink"/>
+      <path d="M17.5 15.5q2.5 2 5 0" class="f-smile"/>
+    </symbol>`,
   igel: `<symbol id="fig-igel" viewBox="0 0 40 40">
       <path d="M3 32L4 26L1 22L6 20L4 14L10 14L10 8L16 10L18 4L22 9L27 6L28 12L33 13L31 19L30 32Z" class="f-spikes"/>
       <path d="M25 18Q33 18 39 28Q37 32 30 32L24 32Z" class="f-face"/>
@@ -186,6 +200,21 @@ const SYMBOLS = {
   // A lily pad with its notch, stretched to the size of its place.
   // A simple lotus flower on each lily pad (asked 29.11.): five petals and a yellow heart.
   lotus: `<symbol id="fig-lotus" viewBox="0 0 40 40"><g class="f-lotus"><ellipse cx="20" cy="11" rx="6" ry="10"/><ellipse cx="20" cy="11" rx="6" ry="10" transform="rotate(60 20 22)"/><ellipse cx="20" cy="11" rx="6" ry="10" transform="rotate(-60 20 22)"/><ellipse cx="20" cy="13" rx="5" ry="9" transform="rotate(120 20 22)"/><ellipse cx="20" cy="13" rx="5" ry="9" transform="rotate(-120 20 22)"/></g><circle cx="20" cy="22" r="5" class="f-lotus-heart"/></symbol>`,
+  // The beads (waldrand.js): a red ball, a blue cube, a yellow flower, a green drop, each with its hole.
+  "perle-rot": `<symbol id="fig-perle-rot" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" class="f-bead-rot"/><circle cx="20" cy="20" r="3" class="f-bead-hole"/><ellipse cx="14" cy="14" rx="4" ry="2.6" class="f-shine"/></symbol>`,
+  "perle-blau": `<symbol id="fig-perle-blau" viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="5" class="f-bead-blau"/><circle cx="20" cy="20" r="3" class="f-bead-hole"/></symbol>`,
+  "perle-gelb": `<symbol id="fig-perle-gelb" viewBox="0 0 40 40"><g class="f-bead-gelb"><circle cx="20" cy="9.5" r="7"/><circle cx="30" cy="16.6" r="7"/><circle cx="26.2" cy="28.5" r="7"/><circle cx="13.8" cy="28.5" r="7"/><circle cx="10" cy="16.6" r="7"/><circle cx="20" cy="20" r="8"/></g><circle cx="20" cy="20" r="3" class="f-bead-hole"/></symbol>`,
+  "perle-gruen": `<symbol id="fig-perle-gruen" viewBox="0 0 40 40"><path d="M20 4C27 14 33 20 33 26a13 13 0 0 1-26 0C7 20 13 14 20 4Z" class="f-bead-gruen"/><circle cx="20" cy="25" r="3" class="f-bead-hole"/></symbol>`,
+  // The picnic (teich.js): a biscuit with chocolate chips, a plate (stretched like the lily pad), a napkin.
+  keks: `<symbol id="fig-keks" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="f-keks"/><circle cx="20" cy="20" r="13.5" class="f-keks-edge"/>
+      <circle cx="14" cy="15" r="2.2" class="f-chip"/><circle cx="24" cy="13" r="1.9" class="f-chip"/><circle cx="26" cy="23" r="2.3" class="f-chip"/><circle cx="16" cy="25" r="2" class="f-chip"/><circle cx="20" cy="19" r="1.5" class="f-chip"/></symbol>`,
+  teller: `<symbol id="fig-teller" viewBox="0 0 200 120" preserveAspectRatio="none"><ellipse cx="100" cy="60" rx="97" ry="57"/><ellipse cx="100" cy="60" rx="80" ry="45" class="f-plate-in"/></symbol>`,
+  serviette: `<symbol id="fig-serviette" viewBox="0 0 40 40"><path d="M3 6Q20 3 37 6L36 34Q20 37 4 34Z" class="f-napkin"/>
+      <path d="M4 11Q20 8 36.8 11M4 29Q20 32 36 29M9 6.5 9.5 34.5M31 5.5 30.5 34.5" class="f-napkin-line"/></symbol>`,
+  // A big paper napkin laid over a whole plate (29.11.): the biscuits stay underneath, only hidden.
+  tuch: `<symbol id="fig-tuch" viewBox="0 0 200 120"><path d="M6 14Q30 4 60 10T120 8T194 12L196 104Q170 116 140 110T80 112T4 106Z" class="f-napkin"/>
+      <path d="M8 26Q100 18 194 24M6 94Q100 102 195 92M52 9 50 111M100 8 101 112M148 9 150 111" class="f-napkin-line"/>
+      <path d="M6 14Q30 4 60 10T120 8T194 12" class="f-napkin-edge"/></symbol>`,
   pad: `<symbol id="fig-pad" viewBox="0 0 200 120" preserveAspectRatio="none">
       <path d="M100 60L29.8 21.8A96 56 0 1 1 23.3 26.3Z"/>
     </symbol>`,
@@ -208,8 +237,9 @@ export function figure(name, className = "") {
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", `fig fig-${name} ${className}`.trim());
   svg.setAttribute("aria-hidden", "true");
-  if (name === "pad") svg.setAttribute("preserveAspectRatio", "none");
-  svg.setAttribute("viewBox", name === "pad" ? "0 0 200 120" : "0 0 40 40");
+  const wide = name === "pad" || name === "teller" || name === "tuch";
+  if (wide) svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("viewBox", wide ? "0 0 200 120" : "0 0 40 40");
   const use = document.createElementNS(NS, "use");
   use.setAttribute("href", `#fig-${name}`);
   svg.append(use);
