@@ -184,6 +184,8 @@ const SYMBOLS = {
   // "Nochmal spielen" (asked 29.11.: the key only ever starts a new round): a round arrow, not an arrow onward.
   next: `<symbol id="fig-next" viewBox="0 0 40 40"><path d="M30.5 24A11 11 0 1 1 27.8 12.2" class="f-sign"/><path d="M29.5 5.5v8h-8" class="f-sign"/></symbol>`,
   // A lily pad with its notch, stretched to the size of its place.
+  // A simple lotus flower on each lily pad (asked 29.11.): five petals and a yellow heart.
+  lotus: `<symbol id="fig-lotus" viewBox="0 0 40 40"><g class="f-lotus"><ellipse cx="20" cy="11" rx="6" ry="10"/><ellipse cx="20" cy="11" rx="6" ry="10" transform="rotate(60 20 22)"/><ellipse cx="20" cy="11" rx="6" ry="10" transform="rotate(-60 20 22)"/><ellipse cx="20" cy="13" rx="5" ry="9" transform="rotate(120 20 22)"/><ellipse cx="20" cy="13" rx="5" ry="9" transform="rotate(-120 20 22)"/></g><circle cx="20" cy="22" r="5" class="f-lotus-heart"/></symbol>`,
   pad: `<symbol id="fig-pad" viewBox="0 0 200 120" preserveAspectRatio="none">
       <path d="M100 60L29.8 21.8A96 56 0 1 1 23.3 26.3Z"/>
     </symbol>`,

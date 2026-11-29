@@ -64,7 +64,7 @@ export async function render(root) {
   const signs = {};
   for (const z of ZONES) {
     const box = el("div", `offen-zone z-${z}`);
-    if (z !== "shore") box.append(figure("pad", "offen-pad"));
+    if (z !== "shore") box.append(figure("pad", "offen-pad"), figure("lotus", "offen-lotus"));
     box.dataset.zone = z;
     box.setAttribute("aria-label", X.pads[z]);
     const frogs = el("div", "offen-frogs");
@@ -94,6 +94,8 @@ export async function render(root) {
     for (const z of ZONES) {
       const { box, frogs } = zone[z];
       frogs.replaceChildren();
+      // Up to 20 frogs fit on a pad, the shore and in the burrow: beyond 10 they sit closer and smaller.
+      frogs.classList.toggle("many", at[z] > 10);
       if (masked?.pad === z && masked.on) {
         // Invisible: one mask floats over the pad, never one per frog, so nothing gives the number away.
         const m = el("span", "offen-masked");
@@ -120,6 +122,7 @@ export async function render(root) {
     }
     // The burrow: only its entrance is seen; the frogs inside look out only to be counted.
     hole.replaceChildren();
+    hole.classList.toggle("many", (at.bau ?? 0) > 10);
     if (peek)
       for (let i = 0; i < (at.bau ?? 0); i++) {
         const f = el("span", "offen-frog peek");
