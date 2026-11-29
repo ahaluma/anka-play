@@ -524,8 +524,10 @@ button.apfel-apple { cursor: pointer; }
 .sp-finger:nth-child(2) { left: 12px; } .sp-finger:nth-child(3) { left: 27px; } .sp-finger:nth-child(4) { left: 42px; } .sp-finger:nth-child(5) { left: 57px; }
 .sp-finger.up { height: 56px; box-shadow: inset 0 3px 0 #f7dcc0; }
 .sp-hand.fist .sp-finger { height: 14px; }
-.sp-wuerfel { position: relative; width: 104px; height: 104px; flex: none; padding: 10px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #c9c2b4, inset 0 0 0 2px #e4ddd0; }
-.sp-wuerfel.offer { animation: glitter 1.4s ease-in-out infinite; box-shadow: 0 4px 0 #c9c2b4, 0 0 0 6px rgba(255, 255, 255, 0.7); }
+/* The die reads as a die, not a white square (asked 29.11.): a dark edge, a lit face, a solid side below and right,
+   and a soft shadow on the ground. */
+.sp-wuerfel { --die-depth: 5px 7px 0 #a99f8c, 0 12px 18px rgba(45, 52, 71, 0.35); position: relative; width: 104px; height: 104px; flex: none; padding: 10px; border: 2px solid #8c826f; border-radius: 20px; background: radial-gradient(circle at 30% 25%, #fff 0 45%, #efe9dd 100%); box-shadow: var(--die-depth), inset -3px -4px 0 #e2dacb; }
+.sp-wuerfel.offer { animation: glitter 1.4s ease-in-out infinite; box-shadow: var(--die-depth), inset -3px -4px 0 #e2dacb, 0 0 0 6px rgba(255, 255, 255, 0.7); }
 .sp-wuerfel.roll { animation: jiggle 0.2s linear 3; }
 .sp-face { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; place-items: center; }
 .sp-pip { width: 18px; height: 18px; border-radius: 50%; }
