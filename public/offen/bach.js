@@ -1,6 +1,6 @@
 // The stream of the open Tal (#/bach): shapes and sizes, built into something that stays. The world is simulated
 // in bach-welt.js; this screen only draws it and plays its events. A round: the child taps the water and the
-// stream washes stones ashore, one per tap (nothing to get wrong; "Tipp ins Wasser!" only once a visit). "Leg das
+// stream washes all the round's stones ashore at one tap (nothing to get wrong; "Tipp ins Wasser!" only once a visit). "Leg das
 // Dreieck in die Mauer!": the stone goes into the wall (the dam) in the water. "Jetzt bringt der Bach neue Steine." "Wo ist
 // noch ein Dreieck?" "Jetzt bringt der Bach zwei Stöcke." "Welcher Stock ist länger?": first the shorter one
 // is tried and does not reach the other bank, then the longer one is laid across the water as a bridge. Three sticks, laid from short to long, stand as a fence; two things go onto the seesaw and it tips. In
@@ -272,23 +272,20 @@ export async function render(root) {
     await voice.tell(text ?? (e.sachen.length === 3 ? Y.bringt.stoecke3 : Y.bringt.stoecke2));
   }
 
-  /** The free action: every tap on the water washes the next stone ashore. Said at each round's start (28.11.). */
+  /** The free action: one tap on the water washes all of this round's stones ashore, one after another
+   *  (29.11.: a stone per tap left the child waiting after the first one). Said at each round's start (28.11.). */
   function washAll(say) {
     const list = Welt.steine(rec, Math.random, Date.now());
     water.classList.add("offer");
     const asked = say ? voice.ask(Y.wash, true, true) : Promise.resolve();
     return new Promise((resolve) => {
-      let busy = Promise.resolve();
-      let k = 0;
       const f = () => {
-        if (document.body.classList.contains("listening") || k >= list.length) return;
-        const x = list[k++]; // taken before the animation, so quick taps wash each stone once
-        busy = busy.then(() => act({ type: "bringen", sachen: [x] }));
-        if (k === list.length) {
-          water.removeEventListener("click", f);
-          water.classList.remove("offer");
-          busy.then(() => asked).then(resolve);
-        }
+        if (document.body.classList.contains("listening")) return;
+        water.removeEventListener("click", f);
+        water.classList.remove("offer");
+        act({ type: "bringen", sachen: list })
+          .then(() => asked)
+          .then(resolve);
       };
       water.addEventListener("click", f);
     });
