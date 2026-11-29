@@ -622,6 +622,10 @@ span.offen-frog { cursor: default; }
 /* ---- The map on Home (offen/karte.js): the open meadow, the places on it as round buttons with their small
    picture and name, a dotted trail between them. The picture keeps its shape (360 × 540) at every width. */
 .karte { position: relative; padding: 0; overflow: hidden; aspect-ratio: 360 / 540; }
+/* On a short phone the map is a little lower than its shape, so every place shows without scrolling (review,
+   29.11.: on an iPhone SE the picnic, where a new child starts, was below the screen). The places stand at
+   percentages, so they move with it. */
+@media (max-height: 760px) { .karte { aspect-ratio: auto; height: min(calc((100vw - 32px) * 1.5), max(400px, calc(100svh - 215px))); } }
 .karte-land, .karte-land svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .k-sky { fill: #dcedf3; } .k-sun { fill: #f6d77a; } .k-meadow { fill: #d6e8bf; } .k-hill { fill: #c3dca6; }
 .k-ridge { fill: none; stroke: #c3dca6; stroke-width: 6; }
@@ -857,7 +861,7 @@ span.offen-frog { cursor: default; }
 .picknick-gast.geht { transition: transform 0.4s ease-in, opacity 0.4s; transform: translateX(-30px); opacity: 0; }
 .f-cat { fill: #e8a25a; } .f-whisker { fill: none; stroke: var(--o-ink); stroke-width: 0.9; stroke-linecap: round; }
 .f-bear { fill: #9a6b45; } .f-bear-in { fill: #d9b48c; }
-.board.picknick .z-rot .offen-frogs, .board.picknick .z-gruen .offen-frogs, .board.picknick .z-blau .offen-frogs { --frog: clamp(20px, calc((100cqw - 20px) / 5.4), 50px); --gap: 4px; display: grid; grid-template-columns: repeat(5, var(--frog)); max-width: none; }
+.board.picknick .z-rot .offen-frogs, .board.picknick .z-gruen .offen-frogs, .board.picknick .z-blau .offen-frogs { --frog: clamp(20px, calc((100cqw - 40px) / 5), 50px); --gap: 4px; display: grid; grid-template-columns: repeat(5, var(--frog)); max-width: none; }
 .offen-slot { display: block; width: var(--frog); height: var(--frog); border: 2px dashed rgba(36, 48, 74, 0.2); border-radius: 50%; box-sizing: border-box; }
 .board.picknick .offen-masked { grid-column: 1 / -1; justify-self: center; width: calc(var(--frog) * 5.4); height: calc(var(--frog) * 2.6); animation: none; }
 .board.picknick .offen-zone.z-shore { background: #d9b28a; border-radius: 16px 16px 70px 70px / 16px 16px 40px 40px; }
@@ -883,3 +887,7 @@ span.offen-frog { cursor: default; }
 .wald-beat { position: relative; }
 .wald-beat .badge { position: absolute; top: -7px; right: -7px; display: block; width: 18px; height: 18px; background: none; }
 .wald-beat .badge .fig { width: 18px; height: 18px; }
+/* Review 29.11.: the plates have rounded corners (figures.js teller), so the glow follows them, and a biscuit fills
+   its place of the ten-frame (it was much smaller than the place). */
+.board.picknick .z-rot, .board.picknick .z-gruen, .board.picknick .z-blau { border-radius: 17% / 28%; }
+.board.picknick .offen-frog .fig-keks, .board.picknick .offen-frog.peek .fig-keks { transform: scale(1.22); }

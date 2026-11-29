@@ -1,6 +1,6 @@
 # AnkaPlay
 
-Small maths and thinking games for children from 3 to 12 („अङ्क“ / *anka* = number), in German, English
+Small maths and thinking games for children from 3, in the years before school („अङ्क“ / *anka* = number), in German, English
 and Nepali.
 
 **Status: Neubau.** AnkaPlay is being rebuilt from the ground up, step by step. The picnic („Picknick“, the pond until 29.11.: biscuits
@@ -82,13 +82,15 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - `tal.js` lists the skills of each place, in the order the parents' page shows them.
   - `weg.js` what the child sees of their own way: a petal round a place on the map for every skill learned
     there, a keepsake once all of a place is learned (kept on Home under the map), a sparkle where something new
-    opened, and the owl's tip above the map where to go next (only a suggestion: every place stays open);
+    opened, and the owl's tip above the map where to go next (only a suggestion: every place stays open; once
+    every place is done it leads to where a week's check or a Stichprobe is due);
     `meilenstein.js` what the owl says after an answer (changing praise, "Noch nicht." with the right number) and
     the moment at the end of a round when a skill or a whole place was learned. After a miss on a question with
     three or more choices (numbers, picture cards) the child gets a second try with only two left ("Noch nicht.
     Versuch es noch mal!", `scene.js`, `teich.js`, `zahlen.js` secondTry); only the first answer counts for the
-    skill, so the second try makes rounds feel successful without making a skill look learnt; once the last place is done, every
-    keepsake comes together and the owl lets the child go (the parents' page then offers a certificate to print).
+    skill, so the second try makes rounds feel successful without making a skill look learnt; once every skill is
+    gemeistert (the week's check passed everywhere), every keepsake comes together and the owl lets the child go
+    (the parents' page then offers a certificate to print).
 - Sound: `engine/ui/sound.js` makes every sound with Web Audio (no files). Every place of the open Tal has its own
   short motif (`MOTIFS`: the lid of the biscuit tin, two hops, a cuckoo clock, clinking beads, the crank, a bird,
   knocking, a drop of water, a splash, a bouncing ball), played on arrival and at the end of every round, never
