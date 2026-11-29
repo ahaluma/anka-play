@@ -515,6 +515,10 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const w0 = Werk.create();
   check(w0.send({ type: "auspacken", dinge: ["kugel", "wuerfel"] }) && w0.send({ type: "kippen" }) && w0.state.bank.join() === "wuerfel" && !w0.send({ type: "kippen" }), "werkstatt: the ball rolls, the cube stays");
   check(!w0.send({ type: "falter", cols: 4, rows: 3, felder: "100000000000" }), "werkstatt: a butterfly is symmetric");
+  // The box mixes all three solids from the first round on: every pair comes (29.11.: it only ever brought the ball
+  // and the cube at first).
+  const pairs = new Set(Array.from({ length: 60 }, () => [...Werk.kiste(S.valid(null), rnd)].sort().join("+")));
+  check(pairs.size === 3, `werkstatt: the first boxes bring only ${[...pairs]}`);
   const round = (rec, right) => {
     const world = Werk.create();
     check(world.send({ type: "auspacken", dinge: Werk.kiste(rec, rnd) }), "werkstatt: the box cannot open");
