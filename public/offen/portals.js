@@ -22,11 +22,10 @@ const MINI = {
   wiese: `<rect x="0" y="22" width="60" height="18" rx="4" class="m-grass"/>
     <circle cx="10" cy="31" r="5" class="m-stone"/><circle cx="23" cy="31" r="5" class="m-stone"/><circle cx="36" cy="31" r="5" class="m-stone"/><circle cx="49" cy="31" r="5" class="m-stone"/>
     <ellipse cx="27" cy="11" rx="5" ry="6" class="m-wing"/><ellipse cx="35" cy="11" rx="5" ry="6" class="m-wing"/>`,
-  // Two fir trees with a garland between them (mushroom, leaf, mushroom), a nest below.
-  waldrand: `<path d="M2 30 9 4 16 30Z" class="m-fir"/><path d="M44 30 51 4 58 30Z" class="m-fir"/>
-    <path d="M12 12q18 8 36 0" class="m-branch"/>
-    <path d="M17 19a4 4 0 0 1 8 0Z" class="m-apple"/><ellipse cx="30" cy="18" rx="3.5" ry="2.2" class="m-pad"/><path d="M35 19a4 4 0 0 1 8 0Z" class="m-apple"/>
-    <path d="M20 31a10 7 0 0 0 20 0Z" class="m-nest"/><ellipse cx="30" cy="30" rx="3" ry="3.6" class="m-blue"/>`,
+  // A bead necklace (red, blue, red, blue) and a bowl below (the edge of the wood until 29.11.).
+  waldrand: `<path d="M4 8q26 26 52 0" class="m-string"/>
+    <circle cx="12" cy="15" r="4.2" class="m-bead-r"/><rect x="19" y="17.5" width="8" height="8" rx="1.5" class="m-bead-b"/><circle cx="33" cy="21" r="4.2" class="m-bead-r"/><rect x="39.5" y="16" width="8" height="8" rx="1.5" class="m-bead-b"/>
+    <path d="M14 30h32l-4 8H18Z" class="m-bowl"/>`,
   // A hill with a bench, a hare on it, and the puddle below.
   huegel: `<path d="M0 30Q30 0 60 30Z" class="m-grass"/>
     <rect x="17" y="17" width="26" height="4" rx="1.5" class="m-trunk"/><rect x="19" y="21" width="3" height="7" class="m-trunk"/><rect x="38" y="21" width="3" height="7" class="m-trunk"/>

@@ -16,7 +16,7 @@ export const KEEPSAKES = {
   wiese: "falter",
   hasenhaus: "sonne",
   apfelbaum: "apple",
-  waldrand: "zapfen",
+  waldrand: "perle-gelb", // the beads (the edge of the wood's cone until 29.11.)
   huette: "kugel",
   huegel: "regenbogen",
   werkstatt: "wuerfel",

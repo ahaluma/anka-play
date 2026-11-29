@@ -9,6 +9,7 @@
 const PAD = { rot: "roten", gruen: "grünen" }; // auf der roten Seerose
 const TO = { rot: "rote", gruen: "grüne" }; // auf die rote Seerose
 const OTHER = { rot: "gruen", gruen: "rot" };
+const PERLE = { rot: "rote", blau: "blaue", gelb: "gelbe", gruen: "grüne" }; // die rote Perle
 const DEN = { rot: "roten", gruen: "grünen" }; // auf den roten Teller, auf dem roten Teller
 const KUGEL = { rot: "Rote", blau: "Blaue", gelb: "Gelbe" }; // eine rote Kugel
 const sitzen = (k, w) => (k === 1 ? "sitzt einer" : k === 0 ? "sitzt keiner" : `sitzen ${w}`);
@@ -40,7 +41,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "beim Picknick", wiese: "auf der Wiese", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "am Waldrand",
+      teich: "beim Picknick", wiese: "auf der Wiese", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "bei den Perlen",
       huette: "in der Hütte", huegel: "auf dem Hügel", werkstatt: "in der Werkstatt", garten: "im Garten", bach: "am Bach", spielplatz: "auf dem Spielplatz",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
@@ -89,7 +90,7 @@ export default {
 
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
-    home: "Zuhause", teich: "Picknick", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
+    home: "Zuhause", teich: "Picknick", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Perlen",
     huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz", werkstatt: "Werkstatt",
   },
   portals: "Wege zu anderen Orten",
@@ -150,20 +151,22 @@ export default {
 
 
   waldrand: {
-    title: "Waldrand",
-    korb: "Tipp auf den Korb! Dann wächst die Kette.",
-    korbName: "Korb",
+    // Die Perlen (bis 29.11. der Waldrand mit Girlande, Vögeln und Nestern): eine Perlenkette, dann kommen die
+    // Perlen in Schalen. Vier Perlen, die sich in Farbe und Form unterscheiden.
+    title: "Perlen",
+    korb: "Tipp auf die Dose! Dann wächst die Kette.",
+    korbName: "Perlendose",
     next: "Was kommt als Nächstes an die Kette?",
     dann: "Und was kommt dann?",
     luecke: "Was fehlt an der Kette?",
     // Whatever comes is announced before (28.11.).
-    wind: "Jetzt kommt der Wind.",
-    vogel: "Jetzt holt ein Vogel etwas von der Kette.",
-    kuckuck: "Jetzt kommt der Kuckuck.",
-    nest: (d) => `In welches Nest gehört ${{ pilz: "der Pilz", blatt: "das Blatt", beere: "die Beere", zapfen: "der Zapfen" }[d]}?`,
-    passt: "Was gehört nicht in das leuchtende Nest?",
-    things: { pilz: "Pilz", blatt: "Blatt", beere: "Beere", zapfen: "Zapfen" },
-    nestName: (d) => `Nest für ${{ pilz: "Pilze", blatt: "Blätter", beere: "Beeren", zapfen: "Zapfen" }[d]}`,
+    wind: "Jetzt fällt eine Perle ab.",
+    vogel: "Jetzt nimmt die Eule eine Perle von der Kette.",
+    kuckuck: "Jetzt rollt eine Perle in eine Schale.",
+    nest: (d) => `In welche Schale gehört die ${PERLE[d]} Perle?`,
+    passt: "Was gehört nicht in die leuchtende Schale?",
+    things: { rot: "Rote Perle", blau: "Blaue Perle", gelb: "Gelbe Perle", gruen: "Grüne Perle" },
+    nestName: (d) => `Schale für ${PERLE[d]} Perlen`,
     hoer: "Hör gut zu! Die Eule klatscht und stampft.",
     jetzt: "Was kommt jetzt: klatschen oder stampfen?",
     nachHoer: "Hör gut zu! Dann mach es nach.",

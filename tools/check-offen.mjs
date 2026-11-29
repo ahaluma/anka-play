@@ -548,7 +548,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   for (const d of Wald.KLAENGE) check(T.waldrand.klaenge[d], `waldrand: no word for ${d}`);
   const w0 = Wald.create();
   check(!w0.send({ type: "abholen" }), "waldrand: no garland, no bird");
-  check(w0.send({ type: "anfangen", muster: ["pilz", "blatt"] }) && w0.send({ type: "haengen", ding: "pilz" }) && w0.send({ type: "nest", zeichen: "pilz" }) && !w0.send({ type: "nest", zeichen: "pilz" }), "waldrand: one nest per kind");
+  check(w0.send({ type: "anfangen", muster: ["rot", "blau"] }) && w0.send({ type: "haengen", ding: "rot" }) && w0.send({ type: "nest", zeichen: "rot" }) && !w0.send({ type: "nest", zeichen: "rot" }), "waldrand: one nest per kind");
   /** One round, played as the screen plays it; `right` says how the child answers. Returns the plan. */
   const round = (rec, world, right, asked = {}) => {
     const p = Wald.plan(rec, world.state, rnd, now);

@@ -32,7 +32,7 @@ export default {
     wiese: "A path of number stones: finding numbers, what comes before and after, forward and back; first and last in a row, before and after in a story.",
     hasenhaus: "A day at the hare's house: morning, midday, evening and night, what comes next, the clock with full hours, yesterday and tomorrow, the days of the week.",
     apfelbaum: "Growing apples, picking them and sharing them fairly among hares, also when some are left over.",
-    waldrand: "Continuing chains and clapping rhythms, sorting things into nests and finding the rule behind it.",
+    waldrand: "Continuing bead necklaces and clapping rhythms, sorting beads into bowls and finding the rule behind it.",
     huette: "Marbles from a glass: what can come, what comes for certain, what is more likely; and reading a bar chart.",
     huegel: "Where is it: on, under, next to, in front of, behind, between. And comparing carefully and remembering a picture.",
     werkstatt: "Solids that roll or not, finding exactly matching pictures, copying patterns and finishing half a butterfly.",
