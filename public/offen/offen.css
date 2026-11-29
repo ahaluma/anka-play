@@ -786,3 +786,6 @@ button.apfel-apple { cursor: pointer; }
 .weg-bye-owl { font-size: min(30vw, 130px); }
 .weg-bye-z { position: absolute; right: 4%; top: 2%; font-weight: 900; font-size: 26px; color: var(--sun); letter-spacing: 2px; transform: rotate(-12deg); }
 .weg-bye .weg-gift-go { color: var(--ink); }
+.weg-finale-ring { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 320px; }
+.weg-finale-ring .weg-schatz { width: 52px; border-width: 3px; }
+.weg-finale-owl { flex-basis: 100%; font-size: 90px; text-align: center; order: -1; }

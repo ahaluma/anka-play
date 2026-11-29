@@ -110,6 +110,29 @@ export default {
 
   // Einstellungen pro Kind
   // Die tägliche Spielzeit (engine/spielzeit.js).
+  // Was das Kind neu kann, Ideen für den Alltag, das Ende (29.11.).
+  newTitle: "Diese Woche neu gelernt",
+  newPraise: "Loben Sie Ihr Kind dafür ganz konkret, zum Beispiel: „Du kannst jetzt bis zehn zählen!“ Das wirkt stärker als jeder Stern.",
+  everyday: "Im Alltag",
+  alltag: {
+    teich: "Beim Treppensteigen zählen; Kekse gerecht auf zwei Teller verteilen.",
+    wiese: "Hausnummern lesen: Welche kommt als Nächstes? Wer ist Erster in der Schlange?",
+    hasenhaus: "Beim Abendessen erzählen, was heute Morgen war und was morgen kommt.",
+    apfelbaum: "Obst gerecht teilen: Bekommt jeder gleich viel? Bleibt etwas übrig?",
+    waldrand: "Perlen nach einem Muster auffädeln; zusammen Klatsch-Rhythmen erfinden.",
+    huette: "Socken aus dem Wäschekorb ziehen: Welche Farbe kommt eher?",
+    huegel: "Verstecken mit dem Kuscheltier: Ist es unter, neben oder hinter dem Stuhl?",
+    werkstatt: "Dosen und Bälle rollen lassen; ein einfaches Bild genau nachmalen.",
+    garten: "Einen Weg ansagen: zwei Schritte vor, einmal nach links.",
+    bach: "Beim Aufräumen nach Größe ordnen; zwei Gläser vergleichen: Wo ist mehr Wasser?",
+    spielplatz: "Würfelspiele spielen; Finger zeigen und schnell sagen, wie viele es sind.",
+  },
+  doneTitle: (name) => `${name} hat alles gelernt!`,
+  doneNote:
+    "Ihr Kind hat alle Fähigkeiten von AnkaPlay gelernt. Es darf weiterspielen, wann es mag, die Eule drängt aber nicht mehr zum Üben. Feiern Sie es zusammen und drucken Sie die Urkunde aus. Der nächste Schritt ist das Rechnen in der Schule.",
+  certPrint: "Urkunde drucken",
+  certTitle: "Urkunde",
+  certText: (name, n) => `${name} hat in AnkaPlay alle ${n} Fähigkeiten gelernt: zählen, vergleichen, teilen, Formen, Muster, die Zeit und vieles mehr.`,
   playTitle: "Spielzeit pro Tag",
   playAbout:
     "Ist die Zeit um, verabschiedet sich die Eule am Ende der Runde, nie mitten in einer Frage, und die Karte schläft bis morgen. Ohne Ihre Wahl gilt das Alter: unter 6 Jahren 20 Minuten, ab 6 Jahren 30 Minuten. Zusätzliche Zeit können Sie einmal am Tag geben: 15 Minuten unter 6 Jahren, 30 Minuten ab 6.",

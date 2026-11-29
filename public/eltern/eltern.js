@@ -23,6 +23,8 @@ import { owl } from "../engine/ui/owl.js";
 import * as Skills from "../offen/skills.js";
 import { progress, memoryLevels } from "./report.js";
 import * as spielzeit from "../engine/spielzeit.js";
+import * as Weg from "../offen/weg.js";
+import { figure, mountFigures } from "../offen/figures.js";
 
 const T = await textsIn(new URL("./lang/", import.meta.url));
 const O = await textsIn(new URL("../offen/lang/", import.meta.url));
@@ -90,6 +92,19 @@ export async function render(root, route) {
   const prog = card(T.progressOf(kidName(shown)), "progress");
   prog.append(el("p", "p-summary", T.summary(num(P.stars), num(P.sure), num(P.skills))));
   if (!P.answers) prog.append(el("p", "muted", T.nothingYet));
+  // Everything learned: the end, with a certificate to print.
+  if (Weg.growth(rec).every((g) => g.done)) prog.append(finished(shown, P.skills));
+  // Learned this week: what to praise the child for.
+  const WEEK = 7 * 864e5;
+  const fresh = Object.entries(rec.skills).filter(([, s]) => s.wasSure && s.sureSince && Date.now() - s.sureSince < WEEK).map(([id]) => id);
+  if (fresh.length) {
+    const box = el("div", "p-new");
+    box.append(el("strong", "", T.newTitle));
+    const ul = el("ul", "p-new-list");
+    for (const id of fresh) if (T.skills[id]) ul.append(el("li", "", T.skills[id]));
+    box.append(ul, el("p", "muted small", T.newPraise));
+    prog.append(box);
+  }
   for (const place of P.places) {
     const box = el("details", "place-report" + (place.played ? "" : " not-played"));
     const sum = el("summary");
@@ -101,6 +116,11 @@ export async function render(root, route) {
     meter.append(fill);
     sum.append(meter);
     box.append(sum, el("p", "muted small", T.about[place.id]));
+    if (T.alltag[place.id]) {
+      const idea = el("p", "small p-idea");
+      idea.append(el("strong", "", `${T.everyday}: `), T.alltag[place.id]);
+      box.append(idea);
+    }
     const list = el("ul", "skill-list");
     for (const r of place.skills) {
       const li = el("li", `skill st-${r.stand}`);
@@ -154,6 +174,29 @@ export async function render(root, route) {
   });
   settings.append(reset);
   root.append(settings);
+
+  /** All learned: a note for the parents and a certificate to print (only it is printed, see eltern.css). */
+  function finished(kid, n) {
+    mountFigures();
+    const box = el("div", "p-done");
+    box.append(el("strong", "", T.doneTitle(kidName(kid))), el("p", "small", T.doneNote));
+    const cert = el("div", "p-cert");
+    const ring = el("div", "p-cert-ring");
+    for (const k of Object.values(Weg.KEEPSAKES)) {
+      const s = el("span", "p-cert-schatz");
+      s.append(figure(k));
+      ring.append(s);
+    }
+    cert.append(el("h2", "", T.certTitle), owl(kid?.hat ?? null, "p-cert-owl"), el("p", "p-cert-name", kidName(kid)), el("p", "", T.certText(kidName(kid), num(n))), ring, el("p", "muted", new Date().toLocaleDateString(lang)));
+    const print = button("btn sun", T.certPrint, T.certPrint);
+    print.addEventListener("click", () => {
+      document.body.classList.add("print-cert");
+      window.print();
+      setTimeout(() => document.body.classList.remove("print-cert"), 500);
+    });
+    box.append(cert, print);
+    return box;
+  }
 
   /** The daily play time (engine/spielzeit.js): minutes a day, played today, extra time for today. */
   function playTime(kid) {

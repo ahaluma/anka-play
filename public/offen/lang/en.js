@@ -39,6 +39,7 @@ export default {
     besuch: (at) => `Have you been ${at} yet? Let's go and see!`,
     ueben: (at) => `Come, let's play ${at}!`,
     alles: "You have found all the treasures!",
+    finale: "You have found all the treasures! You know everything the owl knows now. You can always come back.",
     schaetze: "Your treasures",
     learned: ["You can really do this now!", "You have learned it!"],
     placeDone: (at) => `You have learned everything ${at}! Here is a present for you.`,

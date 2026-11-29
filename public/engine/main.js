@@ -53,6 +53,8 @@ async function show() {
   else if (!["home", "eltern"].includes(route.screen)) store.set("lastPlace", route.screen);
   const mine = ++shown;
   voice.clear();
+  // Cards of the child's way (offen/meilenstein.js) belong to the screen that showed them.
+  document.querySelectorAll(".weg-gift, .weg-bloom").forEach((e) => e.remove());
   cleanup?.();
   cleanup = null;
   load();

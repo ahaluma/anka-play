@@ -104,6 +104,28 @@ export default {
     saeulen: "reading a bar chart: which has the most",
   },
 
+  newTitle: "Newly learned this week",
+  newPraise: "Praise your child for it in concrete words, for example: \"You can count to ten now!\" That works better than any star.",
+  everyday: "In everyday life",
+  alltag: {
+    teich: "Count the stairs; share biscuits fairly onto two plates.",
+    wiese: "Read house numbers: which one comes next? Who is first in the queue?",
+    hasenhaus: "At dinner, talk about what happened this morning and what comes tomorrow.",
+    apfelbaum: "Share fruit fairly: does everyone get the same? Is anything left over?",
+    waldrand: "Thread beads in a pattern; make up clapping rhythms together.",
+    huette: "Pull socks out of the laundry basket: which colour is more likely?",
+    huegel: "Hide a cuddly toy: is it under, beside or behind the chair?",
+    werkstatt: "Let tins and balls roll; copy a simple picture exactly.",
+    garten: "Give directions for a walk: two steps forward, one turn to the left.",
+    bach: "Sort things by size when tidying up; compare two glasses: which has more water?",
+    spielplatz: "Play dice games; show fingers and quickly say how many.",
+  },
+  doneTitle: (name) => `${name} has learned everything!`,
+  doneNote:
+    "Your child has learned every skill in AnkaPlay. They may keep playing whenever they like, but the owl no longer pushes practice. Celebrate together and print the certificate. The next step is arithmetic at school.",
+  certPrint: "Print certificate",
+  certTitle: "Certificate",
+  certText: (name, n) => `${name} has learned all ${n} skills in AnkaPlay: counting, comparing, sharing, shapes, patterns, time and much more.`,
   playTitle: "Play time per day",
   playAbout:
     "When the time is up, the owl says goodbye at the end of the round, never in the middle of a question, and the map sleeps until tomorrow. Without your choice the age decides: 20 minutes under 6, 30 minutes from 6. You can give extra time once a day: 15 minutes under 6, 30 minutes from 6.",

@@ -6,7 +6,7 @@
 //   - when a skill becomes sicher for the first time, the end of the round shows it: a flower grows over the
 //     scene and flies to the house (the map, where it now blooms beside the place);
 //   - when that was the last skill of a place, the place gives the child its keepsake (weg.js KEEPSAKES), which
-//     stays on Home;
+//     stays on Home; when it was the last place of all, every keepsake comes together (the end of the Tal);
 //   - when today's play time is up (engine/spielzeit.js), the owl says goodbye at the end of the round and the
 //     child goes back to the map, which sleeps until tomorrow.
 
@@ -46,6 +46,8 @@ export function tracker(rec, X) {
       const places = [...new Set(skills.flatMap((k) => Weg.doneWith(rec, k)))];
       await bloom(scene, X);
       for (const p of places) await gift(p, X);
+      // That was the last place: every keepsake together, and the owl lets the child go.
+      if (places.length && Weg.growth(rec).every((g) => g.done)) await finale(X);
     },
   };
 }
@@ -92,6 +94,27 @@ async function gift(place, X) {
   const tapped = new Promise((resolve) => card.addEventListener("click", resolve, { once: true }));
   await voice.tell(text);
   await Promise.race([tapped, wait(9000)]);
+  card.remove();
+}
+
+/** Everything is learned: all keepsakes in a ring, "Du kannst jetzt alles, was die Eule weiß." */
+async function finale(X) {
+  voice.newTask();
+  sound.applause?.();
+  celebrate(120);
+  const card = button("weg-gift weg-finale", X.weg.weiter);
+  const ring = el("span", "weg-finale-ring");
+  for (const k of Object.values(Weg.KEEPSAKES)) {
+    const s = el("span", "weg-schatz on");
+    s.append(figure(k));
+    ring.append(s);
+  }
+  ring.append(owl(state.kid?.hat ?? null, "weg-finale-owl"));
+  card.append(ring, el("span", "weg-gift-text", X.weg.finale), el("span", "weg-gift-go", X.weg.weiter));
+  document.body.append(card);
+  const tapped = new Promise((resolve) => card.addEventListener("click", resolve, { once: true }));
+  await voice.tell(X.weg.finale);
+  await Promise.race([tapped, wait(15000)]);
   card.remove();
 }
 

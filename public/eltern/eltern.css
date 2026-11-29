@@ -85,3 +85,20 @@
 .p-play { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 6px 0 12px; }
 .p-play .p-row { align-self: stretch; }
 .p-select { font: inherit; font-weight: 700; padding: 6px 8px; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); max-width: 12em; }
+/* Learned this week, ideas for everyday life, the end with its certificate (eltern.js). */
+.p-new { margin: 8px 0 12px; padding: 10px 12px; border-radius: 12px; background: #fff6d6; }
+.p-new-list { margin: 4px 0; padding-left: 20px; }
+.p-idea { margin: 4px 0 8px; }
+.p-done { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 8px 0 12px; padding: 12px; border: 3px solid #c98f12; border-radius: 14px; background: #fff6d6; }
+.p-cert { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px; border: 4px double var(--ink); border-radius: 12px; background: var(--card); text-align: center; }
+.p-cert h2 { font-size: 28px; letter-spacing: 2px; }
+.p-cert-owl { font-size: 64px; }
+.p-cert-name { font-size: 26px; font-weight: 900; margin: 0; }
+.p-cert-ring { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.p-cert-schatz { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 50%; background: var(--sun); }
+.p-cert-schatz svg { width: 80%; height: 80%; }
+@media print {
+  body.print-cert * { visibility: hidden; }
+  body.print-cert .p-cert, body.print-cert .p-cert * { visibility: visible; }
+  body.print-cert .p-cert { position: absolute; left: 0; top: 0; width: 100%; border-width: 6px; }
+}

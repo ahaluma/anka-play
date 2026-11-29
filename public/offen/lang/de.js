@@ -47,6 +47,7 @@ export default {
     besuch: (at) => `Warst du schon ${at}? Komm, wir schauen!`,
     ueben: (at) => `Komm, wir spielen ${at}!`,
     alles: "Du hast alle Schätze gefunden!",
+    finale: "Du hast alle Schätze gefunden! Du kannst jetzt alles, was die Eule weiß. Du darfst immer wiederkommen.",
     schaetze: "Deine Schätze",
     learned: ["Das kannst du jetzt richtig gut!", "Das hast du gelernt!"],
     placeDone: (at) => `Du hast ${at} alles gelernt! Hier ist ein Geschenk für dich.`,
