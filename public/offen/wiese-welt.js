@@ -33,7 +33,8 @@
 //   { type: "wind" }                  the run ends: butterflies fly off, the snail and the hedgehogs go home
 // An event that cannot happen is refused and changes nothing.
 
-import { isOpen, often, stand, asks } from "./skills.js";
+import { isOpen, stand, asks } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 export const MIN_Q = 3;
 export const MAX_Q = 5;
@@ -339,6 +340,7 @@ export const RUN = {
   ],
   min: MIN_Q,
   max: MAX_Q,
+  shuffle: true, // the questions of a position in a new order each run
 };
 
 /** A skill that only works on a long enough path. */
@@ -351,14 +353,6 @@ export const context = (rec, now = Date.now()) => ({
   easy: rec.wrongRow >= 3,
   dran: (id) => ["neu", "uebt", "wackelt"].includes(stand(rec, id, now)),
 });
-
-/** One of `ids`, weighted by how often each should come now. */
-function weighted(rec, ids, rnd, now) {
-  const weights = ids.map((id) => often(rec, id, now) + 0.02);
-  let r = rnd() * weights.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < ids.length; i++) if ((r -= weights.at(i)) < 0) return ids.at(i);
-  return ids.at(-1);
-}
 
 /**
  * Plan one run on the world as it is now. Returns
@@ -380,31 +374,15 @@ export function plan(rec, state = empty(), rnd = Math.random, now = Date.now()) 
   const lay = w.state.laenge - w.state.gelegt;
   for (let i = 0; i < lay; i++) w.send({ type: "legen" });
 
-  const chosen = [];
-  const spare = [];
-  RUN.positions.forEach((pos, at) => {
-    for (const id of shuffled(rnd, pos.questions)) {
-      const q = byId[id];
-      const skills = q.skills.filter((k) => asks(rec, k, now) && pathFits(w.state.laenge, k) && q.fits(ctx, k));
-      if (!skills.length) continue;
-      const skill = weighted(rec, skills, rnd, now);
-      const c = { q, skill, at, need: often(rec, skill, now) + rnd() * 0.2 };
-      if (chosen.filter((x) => x.at === at).length < pos.most && rnd() < often(rec, skill, now) * (q.chance?.(ctx, skill) ?? 1)) chosen.push(c);
-      else spare.push(c);
-    }
-  });
-  // Fill up to min: skills being practised first, then any open one.
-  const room = (c) => chosen.filter((x) => x.at === c.at).length < RUN.positions[c.at].most;
-  while (chosen.length < RUN.min) {
-    const left = spare.filter((c) => !chosen.includes(c) && room(c));
-    if (!left.length) break;
-    const needed = left.filter((c) => ctx.dran(c.skill));
-    const from = needed.length ? needed : left;
-    chosen.push(from[Math.floor(rnd() * from.length)]);
-  }
-  // At most max: keep the most needed.
-  const kept = [...chosen].sort((a, b) => b.need - a.need).slice(0, RUN.max);
-  kept.sort((a, b) => a.at - b.at || chosen.indexOf(a) - chosen.indexOf(b));
+  // The questions of the run: the one owl of every place (gamerun.js). A meadow question can count for several
+  // skills; it offers the one that should come most now (weighted), on a path long enough for it.
+  const offer = (q, s) => {
+    const skills = q.skills.filter((k) => asks(rec, k, now) && pathFits(s.laenge, k) && q.fits(ctx, k));
+    if (!skills.length) return [];
+    const skill = GameRun.weighted(rec, skills, rnd, now);
+    return [{ skill, p: null, chance: q.chance?.(ctx, skill) ?? 1 }];
+  };
+  const kept = GameRun.plan(RUN, { rec, rnd, now, world: w, byId, offer });
 
   const steps = [];
   for (const { q, skill, at } of kept) {

@@ -8,12 +8,12 @@
 // it, about every fourth event when it is sicher, every tenth when it is long sicher. So "Wie viele?" gets rarer
 // by itself. While mehr or weniger is practised, only a clear difference (at least 2: 1 against 4, not 4 against 5).
 
-import { stand, isOpen, isSure, often, asks } from "./skills.js";
+import { isOpen, isSure, often } from "./skills.js";
 import { byId, skillOf } from "./questions.js";
 import * as World from "./world.js";
+import * as GameRun from "./gamerun.js";
 
-const DRAN = ["neu", "uebt", "wackelt"];
-const dran = (rec, id, now) => DRAN.includes(stand(rec, id, now));
+const { dran } = GameRun;
 /** How often "Wie viele?" asks both pads while counting is practised; otherwise one pad and then the total. */
 export const BOTH_PADS = 0.2;
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
@@ -71,77 +71,36 @@ export function placement(rec, rnd = Math.random, now = Date.now()) {
 export const clear = (a, b) => Math.abs(a - b) >= 2;
 export const partnerSkill = (n) => (n === 5 ? "fuenfer" : n === 10 ? "zehner" : null);
 
-/**
- * Plan a GameRun (runs.js) for the scene after placing: per position, questions from the catalogue
- * (questions.js) that fit the scene and whose skill is open, each with the chance of its skill's stand. A
- * position may stay empty. While counting is practised, about every fifth run counts both pads, the others one pad
- * and then the total; once it is sicher, one pad now and then, so "Wie viele?" gets rarer. Then the run is filled up to `min` questions (skills being practised
- * first, any open one next, "Wie viele?" last) and cut at `max`. Later positions see the scene as the earlier
- * questions leave it: the owl plays the run ahead on a copy of the world (world.js), sending each question's
- * events (a frog hops on, the pads are made fair).
- * Returns [{ q, p }]: the catalogue question and what was chosen for it (a pad).
- */
 /** What a question's `fits` may ask about the child: is a skill open, is it being practised, is it a hard moment. */
 export const context = (rec, now = Date.now()) => ({ open: (id) => isOpen(rec, id, now), dran: (id) => dran(rec, id, now), easy: rec.wrongRow >= 3 });
 
+/**
+ * Plan a GameRun (runs.js) at the pond, with the one owl of every place (gamerun.js). How a pond question offers
+ * itself: the catalogue's `fits` and `params`, and two that follow the scene of the run so far:
+ *   - "Wie viele?": while counting is practised about every fifth run both pads, otherwise one pad (and then the
+ *     total); never the pad whose frogs were just guessed behind the masks; only a pad whose counting is in the
+ *     Fragenkatalog; filled up with last of all;
+ *   - "Zusammen": always right after one pad was counted, when that counting is in the catalogue.
+ * While mehr or weniger is practised, only a clear difference (the catalogue's `fits`).
+ * Returns [{ q, p }]: the catalogue question and what was chosen for it (a pad).
+ */
 export function plan(run, rec, scene, rnd = Math.random, now = Date.now()) {
   const ctx = context(rec, now);
-  const want = (id) => id && isOpen(rec, id, now) && rnd() < often(rec, id, now);
-  const chosen = []; // { q, p, at } at = index of the position
-  const spare = []; // fitting questions not chosen, to fill up with
-  let oneCounted = false; // "Wie viele?" asked about one pad only
-  const w = World.create(scene);
-  run.positions.forEach((pos, at) => {
-    const s = { ...w.state };
-    const fitting = pos.questions.map((id) => byId[id]).filter((q) => q.fits(s, ctx));
-    const here = [];
-    for (const q of fitting) {
-      if (here.length >= pos.most) break;
-      if (q.id === "wie-viele") {
-        const skill = countSkill(Math.max(s.rot, s.gruen));
-        if (!want(skill)) {
-          if (asks(rec, skill, now))
-            spare.push({ q, p: s.rot >= s.gruen ? "rot" : "gruen", at, last: true });
-          continue;
-        }
-        // A pad whose frogs were just guessed behind the masks is known: count the other one.
-        const known = chosen.find((c) => c.q.id === "maske")?.p;
-        // While counting is practised: about every fifth time both pads, otherwise one pad and then the total.
-        const two = dran(rec, skill, now) && rnd() < BOTH_PADS;
-        // Only a pad whose counting is still in the Fragenkatalog (counting five may be gemeistert, ten not yet).
-        const pads = (two ? ["rot", "gruen"] : [rnd() < 0.5 ? "rot" : "gruen"]).filter((x) => x !== known && asks(rec, countSkill(s[x]), now));
-        for (const p of pads) here.push({ q, p, at });
-        if (pads.length === 1) oneCounted = true;
-        continue;
-      }
-      // One pad was counted: ask the total too, when its counting skill is open.
-      if (q.id === "zusammen" && oneCounted && asks(rec, skillOf(q, s, null), now)) {
-        here.push({ q, p: null, at });
-        continue;
-      }
-      const p = q.params ? q.params(s, rnd, ctx) : null;
-      const skill = skillOf(q, s, p);
-      if (!asks(rec, skill, now)) continue; // only questions in the child's Fragenkatalog
-      if (want(skill) && rnd() < (q.chance ?? 1)) here.push({ q, p, at });
-      else spare.push({ q, p, at, skill });
+  const offer = (q, s, chosen) => {
+    if (!q.fits(s, ctx)) return [];
+    if (q.id === "wie-viele") {
+      const known = chosen.find((c) => c.q.id === "maske")?.p;
+      const two = dran(rec, countSkill(Math.max(s.rot, s.gruen)), now) && rnd() < BOTH_PADS;
+      const pads = (two ? ["rot", "gruen"] : [rnd() < 0.5 ? "rot" : "gruen"]).filter((x) => x !== known);
+      return pads.map((p) => ({ p, skill: countSkill(s[p]), last: true }));
     }
-    // One more or one fewer, not both. Comparing may ask all three in a row.
-    if (pos.id === "veraendern") here.splice(1);
-    for (const c of here) {
-      chosen.push(c);
-      for (const e of c.q.events?.(w.state, c.p) ?? []) w.send(e);
+    if (q.id === "zusammen") {
+      const counted = chosen.filter((c) => c.q.id === "wie-viele");
+      return [{ p: null, skill: skillOf(q, s, null), always: counted.length === 1 }];
     }
-  });
-  // Fill up to min: skills being practised first, then any open one, "Wie viele?" last.
-  const free = (c) => !chosen.some((x) => x.q === c.q && x.p === c.p) && !(run.positions[c.at].id === "veraendern" && chosen.some((x) => x.at === c.at));
-  while (chosen.length < run.min) {
-    const left = spare.filter(free);
-    if (!left.length) break;
-    const needed = left.filter((c) => !c.last && c.skill && dran(rec, c.skill, now));
-    const others = left.filter((c) => !c.last);
-    const from = needed.length ? needed : others.length ? others : left;
-    chosen.push(from[Math.floor(rnd() * from.length)]);
-  }
-  chosen.sort((x, y) => x.at - y.at);
-  return chosen.slice(0, run.max).map(({ q, p }) => ({ q, p }));
+    const p = q.params ? q.params(s, rnd, ctx) : null;
+    return [{ p, skill: skillOf(q, s, p), chance: q.chance ?? 1 }];
+  };
+  const steps = GameRun.plan(run, { rec, rnd, now, world: World.create(scene), byId, offer, events: (q, s, p) => q.events?.(s, p) ?? [] });
+  return steps.map(({ q, p }) => ({ q, p }));
 }
