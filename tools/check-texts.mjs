@@ -2,7 +2,10 @@
 // (eltern/lang) in every language:
 //   - each language has every text German has, of the same kind (sentence, list, group);
 //   - every sentence, called the way the screens call it (number words, colours, pads, days, hours), gives
-//     text with no German word in it, no "undefined", and in Nepali no Latin digits.
+//     text with no German word in it, no "undefined", and in Nepali no Latin digits;
+//   - clear language for the child (offen, 29.11., the plan "Orte nach Fragenkatalog und GameRun"): at most one
+//     question per text, at most 14 words per sentence, no word that needs a picture to be understood ("eher",
+//     "der wievielte"), no "Zeig!" after a question, and "Wie viele" / "How many" always names what is counted.
 // Run: node tools/check-texts.mjs
 import { LANGS } from "../public/engine/i18n.js";
 
@@ -62,7 +65,18 @@ const calls = (W, T) => ({
 // Words that give German away in another language.
 const GERMAN = /[äöüßÄÖÜ]|\b(der|die|das|den|dem|ein|eine|einen|und|ist|sind|auf|wie|viele|Frosch|Frösche|Hase|Hasen|Seerose|Tipp|Jetzt|Eule|Uhr|rote|roten|grüne|gelbe|blaue|Igel|Schmetterling|Stein|Kugel|Korb|Montag|Sonntag|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf)\b/;
 
-function walk(de, other, path, l, T, sample) {
+// Clear language: words that are vague without a picture, and "how many" without what is counted.
+const VAGUE = { de: /\beher\b|wievielte|Zeig!|Was ist .* anders/i, en: /more likely|Show me|What is different/i, ne: /देखाऊ|प्रायः/ };
+const BARE = { de: /Wie viele [a-zäöü]/, en: /How many (are|were|is|does|do|did|have|has)\b/ };
+const WORDS = 14;
+function clear(s, l, p) {
+  if ((s.match(/\?/g) ?? []).length > 1) fail(`${l}: ${p} asks more than one question: "${s}"`);
+  if (VAGUE[l]?.test(s)) fail(`${l}: ${p} has a vague word: "${s}"`);
+  if (BARE[l]?.test(s)) fail(`${l}: ${p} asks how many without naming what: "${s}"`);
+  for (const sentence of s.split(/[.!?।]/)) if (sentence.trim().split(/\s+/).length > WORDS) fail(`${l}: ${p} has a sentence of more than ${WORDS} words: "${sentence.trim()}"`);
+}
+
+function walk(de, other, path, l, T, sample, dir) {
   for (const [k, v] of Object.entries(de)) {
     const p = path ? `${path}.${k}` : k;
     const o = other?.[k];
@@ -78,8 +92,9 @@ function walk(de, other, path, l, T, sample) {
       else if (/undefined|NaN|\[object/.test(s)) fail(`${l}: ${p} gives "${s}"`);
       else if (l !== "de" && GERMAN.test(s)) fail(`${l}: ${p} has German in it: "${s}"`);
       else if (l === "ne" && /[0-9A-Za-z]/.test(s.replace(/AnkaPlay/g, ""))) fail(`${l}: ${p} has Latin letters or digits: "${s}"`);
+      if (dir === "offen" && typeof s === "string") clear(s, l, p);
     }
-    if (v && typeof v === "object" && !Array.isArray(v) && o && typeof o === "object") walk(v, o, p, l, T, sample);
+    if (v && typeof v === "object" && !Array.isArray(v) && o && typeof o === "object") walk(v, o, p, l, T, sample, dir);
   }
 }
 
@@ -102,7 +117,7 @@ for (const dir of Object.keys(SAMPLES)) {
   const de = (await import(`../public/${dir}/lang/de.js`)).default;
   for (const l of Object.keys(LANGS)) {
     const T = (await import(`../public/${dir}/lang/${l}.js`)).default;
-    walk(de, T, "", l, T, SAMPLES[dir](l, T));
+    walk(de, T, "", l, T, SAMPLES[dir](l, T), dir);
   }
 }
 
