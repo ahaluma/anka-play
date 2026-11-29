@@ -134,8 +134,8 @@ const SYMBOLS = {
   regenbogen: `<symbol id="fig-regenbogen" viewBox="0 0 40 40"><path d="M4 32a16 16 0 0 1 32 0" class="f-rb1"/><path d="M8.5 32a11.5 11.5 0 0 1 23 0" class="f-rb2"/><path d="M13 32a7 7 0 0 1 14 0" class="f-rb3"/></symbol>`,
   // ---- The workshop (werkstatt.js): the solids.
   kugel: `<symbol id="fig-kugel" viewBox="0 0 40 40"><circle cx="20" cy="21" r="15" class="f-solid"/><ellipse cx="15" cy="15" rx="5" ry="3.5" class="f-shine"/></symbol>`,
-  wuerfel: `<symbol id="fig-wuerfel" viewBox="0 0 40 40"><path d="M6 14 20 7 34 14 20 21Z" class="f-solid top"/><path d="M6 14v15l14 7V21Z" class="f-solid"/><path d="M34 14v15l-14 7V21Z" class="f-solid side"/></symbol>`,
-  rolle: `<symbol id="fig-rolle" viewBox="0 0 40 40"><path d="M10 10h20v20H10Z" class="f-solid"/><ellipse cx="10" cy="20" rx="5" ry="10" class="f-solid side"/><ellipse cx="30" cy="20" rx="5" ry="10" class="f-solid top"/></symbol>`,
+  wuerfel: `<symbol id="fig-wuerfel" viewBox="0 0 40 40"><path d="M6 14 20 7 34 14 20 21Z" class="f-solid wf top"/><path d="M6 14v15l14 7V21Z" class="f-solid wf"/><path d="M34 14v15l-14 7V21Z" class="f-solid wf side"/></symbol>`,
+  rolle: `<symbol id="fig-rolle" viewBox="0 0 40 40"><path d="M10 10h20v20H10Z" class="f-solid ro"/><ellipse cx="10" cy="20" rx="5" ry="10" class="f-solid ro side"/><ellipse cx="30" cy="20" rx="5" ry="10" class="f-solid ro top"/></symbol>`,
   // ---- The hare's house (hasenhaus.js): the weather and what the hare does through the day.
   sonne: `<symbol id="fig-sonne" viewBox="0 0 40 40"><path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4 4M28 28l4 4M8 32l4-4M28 12l4-4" class="f-ray"/>
       <circle cx="20" cy="20" r="8.5" class="f-sun"/></symbol>`,

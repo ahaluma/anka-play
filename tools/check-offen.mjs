@@ -468,7 +468,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Werk.SKILLS.every((k) => Tal.SKILLS_AT.werkstatt.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("werkstatt")) && E.skills[k]), "werkstatt: its skills are not all listed in skills.js and the texts");
-  for (const k of ["kiste", "kippen", "malt", "nach", "gleich", "falter", "haelfte"]) check(T.werkstatt[k], `werkstatt: no text ${k}`);
+  for (const k of ["kiste", "rampe", "kippen", "malt", "nach", "gleich", "falter", "haelfte", "falten"]) check(T.werkstatt[k], `werkstatt: no text ${k}`);
   for (const d of Werk.DINGE) check(T.werkstatt.namen[d] && T.werkstatt.dinge[d], `werkstatt: no words for ${d}`);
   const w0 = Werk.create();
   check(w0.send({ type: "auspacken", dinge: ["kugel", "wuerfel"] }) && w0.send({ type: "kippen" }) && w0.state.bank.join() === "wuerfel" && !w0.send({ type: "kippen" }), "werkstatt: the ball rolls, the cube stays");

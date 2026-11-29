@@ -37,7 +37,7 @@ export default {
     waldrand: "Perlenketten und Klatsch-Rhythmen fortsetzen, Perlen in Schalen sortieren und die Regel dahinter finden.",
     huette: "Kugeln aus einem Kugelautomaten: was kommen kann, was sicher kommt, was eher kommt; dazu ein Säulenbild lesen.",
     huegel: "Wo ist es: auf, unter, neben, vor, hinter, zwischen. Dazu genau vergleichen und sich ein Bild merken.",
-    werkstatt: "Körper, die rollen oder nicht, genau gleiche Bilder finden, Muster nachmalen und den halben Schmetterling ergänzen.",
+    werkstatt: "Körper, die eine Rampe hinunterrollen oder nicht, genau gleiche Bilder finden, Muster nachmalen und den halben Schmetterling ergänzen, dann zum Prüfen falten.",
     garten: "Dem Maulwurf mit Pfeilen den Weg zeigen: Richtungen und erste Pläne, ein früher Schritt zum Programmieren. Dazu wächst eine Karotte: vorher und nachher.",
     bach: "Formen erkennen und daraus bauen; länger, höher, schwerer, mehr Wasser; drei Dinge der Größe nach ordnen.",
     spielplatz: "Mengen auf einen Blick: Würfel- und Fingerbilder, schätzen, ob es wenige oder viele sind, gleich viele in jedem Eimer.",

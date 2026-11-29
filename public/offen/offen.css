@@ -565,25 +565,27 @@ span.offen-frog { cursor: default; }
 /* Werkstatt (solids, the same picture, copying, symmetry): the mouse, the box, the bench and the basket above,
    the boards below. */
 .f-solid { fill: #e8736f; stroke: rgba(0, 0, 0, 0.2); stroke-width: 1; } .f-solid.top { fill: #f29a8f; } .f-solid.side { fill: #c8504c; }
-.fig-wuerfel .f-solid { fill: #5b8fd9; } .fig-wuerfel .f-solid.top { fill: #86acea; } .fig-wuerfel .f-solid.side { fill: #3f72bf; }
-.fig-rolle .f-solid { fill: #f2c94c; } .fig-rolle .f-solid.top { fill: #f7dc84; } .fig-rolle .f-solid.side { fill: #d9ad2c; }
+/* Inside a <use> the outer .fig-* class does not reach the symbol, so the colours go by a class of their own. */
+.f-solid.wf { fill: #5b8fd9; } .f-solid.wf.top { fill: #86acea; } .f-solid.wf.side { fill: #3f72bf; }
+.f-solid.ro { fill: #f2c94c; } .f-solid.ro.top { fill: #f7dc84; } .f-solid.ro.side { fill: #d9ad2c; }
 .f-shine { fill: rgba(255, 255, 255, 0.55); }
 .scene-werkstatt { background: linear-gradient(#efe4cf 0 46%, #e2d2b3 46%); }
 .scene-werkstatt { overflow: clip; }
 .ws-top { position: relative; display: flex; align-items: flex-end; gap: 6px; min-height: 130px; padding: 12px 10px 8px; }
-.ws-maus { display: block; width: 44px; height: 44px; flex: none; }
+.ws-maus { display: block; width: 40px; height: 40px; flex: none; }
 .ws-maus .fig { width: 100%; height: 100%; }
-.ws-kiste { position: relative; width: 52px; height: 46px; flex: none; padding: 0; border: 0; border-radius: 4px; background: #b58d62; box-shadow: inset 0 -6px 0 #8a6644; }
+.ws-kiste { position: relative; width: 46px; height: 42px; flex: none; padding: 0; border: 0; border-radius: 4px; background: #b58d62; box-shadow: inset 0 -6px 0 #8a6644; }
 .ws-kiste.offer { animation: jiggle 0.6s ease-in-out infinite; }
 .ws-lid { position: absolute; left: -4px; right: -4px; top: -10px; height: 12px; border-radius: 3px; background: #a07a50; transition: transform 0.4s; transform-origin: left bottom; }
 .ws-kiste.open .ws-lid { transform: rotate(-60deg); }
-.ws-bank { display: flex; flex: 1; min-width: 0; align-items: flex-end; justify-content: center; gap: 6px; min-height: 70px; padding-bottom: 8px; border-bottom: 10px solid #8a6644; transition: transform 0.6s; transform-origin: left bottom; }
-.ws-bank.tip { transform: rotate(8deg); }
-.ws-ding { flex: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; border-radius: 12px; }
+.ws-bank { position: relative; display: flex; flex: 1; min-width: 0; align-items: flex-end; justify-content: center; gap: 4px; min-height: 56px; margin-bottom: 34px; padding-bottom: 4px; border-bottom: 10px solid #8a6644; }
+.ws-bank::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -44px; height: 34px; border-left: 8px solid #8a6644; border-right: 8px solid #8a6644; }
+/* The ramp: a wedge from the bench top down to the floor, the basket at its foot (29.11., before the bench tipped). */
+.ws-rampe { flex: none; width: 58px; height: 44px; margin-left: -6px; background: #a07a50; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.ws-ding { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; border-radius: 12px; }
 .ws-ding .fig { width: 100%; height: 100%; }
 .ws-ding.roll-in { animation: pop 0.5s ease-out both; }
-.ws-ding.rolls { transition: transform 0.9s ease-in; transform: translateX(160px) rotate(360deg); }
-.ws-korb { flex: none; display: flex; flex-wrap: wrap; align-content: flex-end; width: 50px; min-height: 40px; padding: 2px; border-radius: 4px 4px 14px 14px; background: #c9a66b; }
+.ws-korb { flex: none; display: flex; flex-wrap: wrap; align-content: flex-end; width: 46px; min-height: 30px; padding: 2px; border-radius: 4px 4px 14px 14px; background: #c9a66b; }
 .ws-korb .fig { width: 22px; height: 22px; }
 .ws-boards { display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 180px; padding: 12px 10px 16px; }
 .ws-brett { position: relative; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 3px; width: min(42vw, 150px); padding: 5px; border-radius: 8px; background: #fffaf0; box-shadow: 0 0 0 2px #b58d62; }
@@ -596,8 +598,14 @@ span.offen-frog { cursor: default; }
 .ws-brett.painting button.ws-feld:not(.links) { cursor: pointer; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12); }
 .ws-brett.falter .ws-feld.on { background: #7f6fd1; }
 .ws-koerper { position: absolute; left: 50%; top: 4px; bottom: 4px; width: 8px; margin-left: -4px; border-radius: 4px; background: #4a3f35; pointer-events: none; }
+/* The fold: the left half of the butterfly paper turns over onto the right half (29.11.). */
+.ws-brett.falter { perspective: 900px; }
+.ws-fold { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; display: grid; grid-template-columns: repeat(var(--cols), 1fr); align-content: start; gap: 3px; padding: 5px 1.5px 5px 5px; border-radius: 8px 0 0 8px; background: rgba(255, 250, 240, 0.35); transform-origin: right center; transition: transform 0.9s ease-in-out; z-index: 2; pointer-events: none; }
+.ws-fold.folded { transform: rotateY(180deg); }
+.ws-fold .ws-feld { background: transparent; }
+.ws-fold .ws-feld.on { background: rgba(127, 111, 209, 0.55); box-shadow: 0 0 0 2px rgba(74, 63, 53, 0.35); }
 .ws-brett.mini { width: 100%; padding: 3px; gap: 2px; box-shadow: none; }
-@media (prefers-reduced-motion: reduce) { .ws-kiste.offer, .ws-ding.roll-in, .ws-feld.paint { animation: none; } .ws-lid, .ws-bank, .ws-ding.rolls { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ws-kiste.offer, .ws-ding.roll-in, .ws-feld.paint { animation: none; } .ws-lid, .ws-fold { transition: none; } }
 
 /* ---- The map on Home (offen/karte.js): the open meadow, the places on it as round buttons with their small
    picture and name, a dotted trail between them. The picture keeps its shape (360 × 540) at every width. */

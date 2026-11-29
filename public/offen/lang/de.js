@@ -209,18 +209,20 @@ export default {
   werkstatt: {
     title: "Werkstatt",
     kisteLabel: "Kiste",
+    rampe: "Rampe",
     feld: "Feld",
     bildLabel: "Bild",
     // Die Anweisung kommt bei jeder Runde einmal (28.11.).
     kiste: "Tipp auf die Kiste!",
     namen: { kugel: "Tipp auf die Kugel!", wuerfel: "Tipp auf den Würfel!", rolle: "Tipp auf die Rolle!" },
     dinge: { kugel: "Kugel", wuerfel: "Würfel", rolle: "Rolle" },
-    kippen: "Gleich kippt die Maus das Brett. Was bleibt liegen?",
+    kippen: "Gleich stellt die Maus alles auf die Rampe. Was bleibt oben liegen?",
     malt: "Die Maus malt ein Muster.",
     nach: "Mal das gleiche Muster! Dann tipp auf den Haken.",
     gleich: "Welches Bild ist genau gleich wie das Muster?",
     falter: "Die Maus malt einen halben Schmetterling.",
     haelfte: "Mal die andere Hälfte! Dann tipp auf den Haken.",
+    falten: "Die Maus faltet das Papier.",
   },
 
   spielplatz: {

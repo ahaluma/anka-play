@@ -34,7 +34,7 @@ export default {
     waldrand: "Continuing bead necklaces and clapping rhythms, sorting beads into bowls and finding the rule behind it.",
     huette: "Balls from a ball machine: what can come, what comes for certain, what is more likely; and reading a bar chart.",
     huegel: "Where is it: on, under, next to, in front of, behind, between. And comparing carefully and remembering a picture.",
-    werkstatt: "Solids that roll or not, finding exactly matching pictures, copying patterns and finishing half a butterfly.",
+    werkstatt: "Solids that roll down a ramp or not, finding exactly matching pictures, copying patterns and finishing half a butterfly, then folding it to check.",
     garten: "Showing the mole the way with arrows: directions and first plans, an early step towards programming. And a carrot grows: before and after.",
     bach: "Recognising shapes and building with them; longer, taller, heavier, more water; putting three things in order of size.",
     spielplatz: "Amounts at a glance: dice and finger patterns, estimating whether there are a few or many, the same number in each bucket.",
