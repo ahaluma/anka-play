@@ -7,5 +7,5 @@ export default {
   open: "Finde die Paare.",
   down: "Dreh zwei Karten um. Finde die Paare.",
   solved: "Alle Paare gefunden!",
-  next: "Weiter",
+  next: "Nochmal spielen",
 };

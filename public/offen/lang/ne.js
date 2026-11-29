@@ -253,6 +253,6 @@ export default {
     things: { kuerbis: "फर्सी", stein: "ढुङ्गा", apfel: "स्याउ", kiesel: "गिट्टी" },
   },
 
-  next: "अघि बढ",
+  next: "फेरि खेलौँ",
 
 };
