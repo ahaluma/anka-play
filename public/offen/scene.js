@@ -21,7 +21,7 @@ import * as S from "./skills.js";
 import { mountFigures, figure } from "./figures.js";
 import { fitScene, anweisung, hintOnIdle } from "./fit.js";
 import { SLOTS, numbersFor } from "./zahlen.js";
-import { tracker } from "./meilenstein.js";
+import { tracker, bedtime } from "./meilenstein.js";
 
 export const w = (n) => helpers.w(n);
 export const W = (n) => helpers.big(helpers.w(n));
@@ -257,9 +257,13 @@ export function setup(root, { place, X, title }) {
     await roundEnd();
     await press([nextKey]);
   };
-  /** The end of a round: what was learned in it is shown (a flower, a keepsake). Places that go on by themselves
-   *  without the ↻ key (garden, hut) call it between their rounds. */
-  const roundEnd = () => track.play(scene);
+  /** The end of a round: what was learned in it is shown (a flower, a keepsake), and when today's play time is
+   *  up the owl says goodbye (then it never resolves: the child is on the way Home). Places that go on by
+   *  themselves without the ↻ key (garden, hut) call it between their rounds. */
+  const roundEnd = async () => {
+    await track.play(scene);
+    if (await bedtime(X)) await new Promise(() => {});
+  };
 
   /** The owl counts along: each node lights up with its number. */
   async function countAlong(nodes, pause = 500) {

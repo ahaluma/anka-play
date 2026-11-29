@@ -109,6 +109,18 @@ export default {
   },
 
   // Einstellungen pro Kind
+  // Die tägliche Spielzeit (engine/spielzeit.js).
+  playTitle: "Spielzeit pro Tag",
+  playAbout:
+    "Ist die Zeit um, verabschiedet sich die Eule am Ende der Runde, nie mitten in einer Frage, und die Karte schläft bis morgen. Ohne Ihre Wahl gilt das Alter: unter 6 Jahren 20 Minuten, ab 6 Jahren 30 Minuten. Zusätzliche Zeit können Sie einmal am Tag geben: 15 Minuten unter 6 Jahren, 30 Minuten ab 6.",
+  playLabel: (name) => `Spielzeit pro Tag für ${name}`,
+  playByAge: (m) => `${m} Min. (Alter)`,
+  playMin: (m) => `${m} Min.`,
+  playFree: "Ohne Grenze",
+  playToday: (played, total) => `Heute gespielt: ${played} von ${total} Minuten.`,
+  playTodayFree: (played) => `Heute gespielt: ${played} Minuten.`,
+  playExtra: (m) => `+${m} Minuten für heute`,
+  playExtraDone: (m) => `Heute ${m} Minuten dazu gegeben`,
   settingsTitle: (name) => `Einstellungen für ${name}`,
   readAloudTitle: "Vorlesen",
   readAloudOn: "Die Eule liest jede Frage vor. Das brauchen Kinder, die noch nicht lesen.",

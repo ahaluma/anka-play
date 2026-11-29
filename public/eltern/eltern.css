@@ -81,3 +81,7 @@
 .p-buttons .btn { flex: 1 1 200px; }
 .status { min-height: 1.3em; font-weight: 700; color: var(--ok); }
 .privacy-link { color: var(--blue); font-weight: 700; }
+/* The daily play time (eltern.js playTime). */
+.p-play { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 6px 0 12px; }
+.p-play .p-row { align-self: stretch; }
+.p-select { font: inherit; font-weight: 700; padding: 6px 8px; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); max-width: 12em; }

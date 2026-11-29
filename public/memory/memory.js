@@ -10,6 +10,7 @@ import { href } from "../engine/router.js";
 import { el, button, shake, wait } from "../engine/ui/parts.js";
 import { topbar } from "../engine/ui/topbar.js";
 import { sound, celebrate } from "../engine/ui/sound.js";
+import { bedtime } from "../offen/meilenstein.js";
 import { mountFigures, figure } from "../offen/figures.js";
 import { portals } from "../offen/portals.js";
 import * as D from "./deck.js";
@@ -127,6 +128,8 @@ export async function render(root, route) {
     levels[table] = D.nextLevel(table, levels[table], pairs, misses);
     store.set(key, levels);
     await wait(900);
+    // Today's play time is up: the owl says goodbye (offen/meilenstein.js).
+    if (await bedtime(await textsIn(new URL("../offen/lang/", import.meta.url)))) return;
     const next = button("btn go offen-next", X.next);
     next.append(figure("next", "btn-sign"));
     below.replaceChildren(next);

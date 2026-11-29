@@ -93,7 +93,8 @@ function petals(total, learned) {
 /**
  * The map. names: the places' names (offen/lang places, plus memory). owlOf(): the owl of the child playing.
  * way (weg.js, optional): growth, the places with their learned skills (petals round the disc, a keepsake once a
- * place is done, a sparkle where something new opened), and tip, the place the owl suggests (it glows).
+ * place is done, a sparkle where something new opened), tip, the place the owl suggests (it glows), and asleep:
+ * today's play time is up, the places cannot be opened.
  */
 export function karte(names, label, owlOf, way = null) {
   const grown = Object.fromEntries((way?.growth ?? []).map((g) => [g.id, g]));
@@ -123,7 +124,13 @@ export function karte(names, label, owlOf, way = null) {
       k.append(figure(KEEPSAKES[id]));
       disc.append(k);
     } else if (g?.fresh) disc.append(el("span", "spot-sparkle", "✨"));
-    if (way?.tip?.place === id) a.classList.add("tip");
+    if (way?.tip?.place === id && !way.asleep) a.classList.add("tip");
+    // Today's play time is up (engine/spielzeit.js): the places sleep until tomorrow.
+    if (way?.asleep) {
+      a.classList.add("asleep");
+      a.setAttribute("aria-disabled", "true");
+      a.addEventListener("click", (e) => e.preventDefault());
+    }
     a.append(disc, el("span", "spot-name", names[id]));
     a.addEventListener("click", () => sound.tap());
     if (id === (SPOTS[last] ? last : "teich")) a.append(owlOf("spot-owl"));

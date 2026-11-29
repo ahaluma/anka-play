@@ -26,6 +26,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 - `public/eltern/`: the parents' page (`#/eltern`), the one place for grown-ups: what each child can, place by place
   (`report.js`), reading aloud and deleting progress per child, adding and changing children, the language, how a
   child learns here, backup to a file (`engine/backup.js`) and privacy. The places show nothing for parents.
+- `public/engine/spielzeit.js`: the daily play time the parents set (by age without a choice: 20 minutes under 6,
+  30 from 6; extra time once a day: 15 or 30 minutes). When it is up the owl says goodbye at the end of the round
+  and the map sleeps until tomorrow.
 - `public/engine/`: what every place shares: who plays (`profiles.js`), languages (`i18n.js`, texts in
   `public/lang/`), the saved data on this device (`store.js`), and the screen parts in `ui/` (top bar, voice,
   sounds, buttons).

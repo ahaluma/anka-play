@@ -30,6 +30,13 @@ export default {
   wrongIs: (w) => `Noch nicht. Richtig ist ${w}.`,
   wrongLook: "Noch nicht. Schau mal, hier.",
   // Der Weg des Kindes (weg.js): Blütenblätter und Schätze auf der Karte, der Tipp der Eule (29.11.).
+  // Die tägliche Spielzeit (engine/spielzeit.js): Die Eule verabschiedet sich am Ende einer Runde (29.11.).
+  zeit: {
+    bye: "Das war schön heute! Die Eule ist jetzt müde. Morgen spielen wir weiter.",
+    home: "Nach Hause",
+    sleeping: "Die Eule schläft. Morgen spielen wir weiter!",
+    morning: "Schön, dass du wieder da bist!",
+  },
   weg: {
     at: {
       teich: "am Teich", wiese: "auf der Wiese", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "am Waldrand",

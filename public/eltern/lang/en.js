@@ -104,6 +104,17 @@ export default {
     saeulen: "reading a bar chart: which has the most",
   },
 
+  playTitle: "Play time per day",
+  playAbout:
+    "When the time is up, the owl says goodbye at the end of the round, never in the middle of a question, and the map sleeps until tomorrow. Without your choice the age decides: 20 minutes under 6, 30 minutes from 6. You can give extra time once a day: 15 minutes under 6, 30 minutes from 6.",
+  playLabel: (name) => `Play time per day for ${name}`,
+  playByAge: (m) => `${m} min (age)`,
+  playMin: (m) => `${m} min`,
+  playFree: "No limit",
+  playToday: (played, total) => `Played today: ${played} of ${total} minutes.`,
+  playTodayFree: (played) => `Played today: ${played} minutes.`,
+  playExtra: (m) => `+${m} minutes for today`,
+  playExtraDone: (m) => `${m} extra minutes given today`,
   settingsTitle: (name) => `Settings for ${name}`,
   readAloudTitle: "Read aloud",
   readAloudOn: "The owl reads every question aloud. Children who cannot read yet need this.",

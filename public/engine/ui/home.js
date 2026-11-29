@@ -18,6 +18,8 @@ import { valid } from "../../offen/skills.js";
 import * as Weg from "../../offen/weg.js";
 import { figure, mountFigures } from "../../offen/figures.js";
 import { speak } from "./voice.js";
+import * as spielzeit from "../spielzeit.js";
+import { today } from "../profiles.js";
 
 /** How long the parents' button is held down before the page opens. */
 export const HOLD_MS = 1500;
@@ -48,18 +50,23 @@ export async function render(root) {
     const rec = valid(store.get(`offen:${state.kid?.id ?? "guest"}`, null));
     const growth = Weg.growth(rec);
     const tip = Weg.tip(rec, store.get("lastPlace", null));
-    mapBox.replaceChildren(karte({ ...X.places, memory: T.home.memory }, T.home.whereTo, (cls) => owl(state.kid?.hat ?? null, cls), { growth, tip }));
-    drawTip(tip, growth);
+    const asleep = spielzeit.isUp(state.kid);
+    mapBox.replaceChildren(karte({ ...X.places, memory: T.home.memory }, T.home.whereTo, (cls) => owl(state.kid?.hat ?? null, cls), { growth, tip, asleep }));
+    drawTip(asleep ? null : tip, growth, asleep, rec.stars > 0);
     drawTreasures(growth);
   };
 
   /** The owl's tip above the map: a tap on it goes there. Said aloud once per tip, when the voice reads. */
-  function drawTip(tip, growth) {
+  function drawTip(tip, growth, asleep, playedBefore) {
     tipBox.replaceChildren();
-    const text = tip ? X.weg[tip.why](X.weg.at[tip.place]) : growth.every((g) => g.done) ? X.weg.alles : "";
+    let text = asleep ? X.zeit.sleeping : tip ? X.weg[tip.why](X.weg.at[tip.place]) : growth.every((g) => g.done) ? X.weg.alles : "";
+    // The first time on Home on a new day, after playing before: the owl is glad the child is back.
+    const day = `weg:day:${state.kid?.id ?? "guest"}`;
+    if (!asleep && playedBefore && store.get(day, null) !== today()) text = `${X.zeit.morning} ${text}`;
+    if (playedBefore) store.set(day, today());
     tipBox.hidden = !text;
     if (!text) return;
-    const box = tip ? link("weg-tip-in", `#/${tip.place}`) : el("div", "weg-tip-in");
+    const box = tip ? link("weg-tip-in", `#/${tip.place}`) : el("div", "weg-tip-in" + (asleep ? " asleep" : ""));
     box.append(owl(state.kid?.hat ?? null, "weg-tip-owl"), el("span", "weg-tip-text", text));
     if (tip) box.addEventListener("click", () => sound.tap());
     tipBox.append(box);

@@ -23,7 +23,7 @@ import { skillOf, answerOf } from "./questions.js";
 import { mountFigures, figure } from "./figures.js";
 import { fitScene, anweisung, hintOnIdle } from "./fit.js";
 import { SLOTS, numbersFor } from "./zahlen.js";
-import { tracker } from "./meilenstein.js";
+import { tracker, bedtime } from "./meilenstein.js";
 const ZONES = ["gruen", "rot", "shore"];
 const OTHER = { rot: "gruen", gruen: "rot" };
 const w = (n) => helpers.w(n);
@@ -770,6 +770,7 @@ export async function render(root) {
     await wait(900);
     if (rec.stars && rec.stars % 10 === 0) celebrate(40);
     await track.play(pond);
+    if (await bedtime(X)) return;
     offer(new Map([[nextBtn, "next"]])).then(() => event());
   }
 

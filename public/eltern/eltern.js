@@ -22,6 +22,7 @@ import { voice } from "../engine/ui/voice.js";
 import { owl } from "../engine/ui/owl.js";
 import * as Skills from "../offen/skills.js";
 import { progress, memoryLevels } from "./report.js";
+import * as spielzeit from "../engine/spielzeit.js";
 
 const T = await textsIn(new URL("./lang/", import.meta.url));
 const O = await textsIn(new URL("../offen/lang/", import.meta.url));
@@ -144,6 +145,7 @@ export async function render(root, route) {
       })),
     );
   } else settings.append(el("p", "muted", T.guestSettings));
+  settings.append(playTime(shown));
   const reset = button("btn small danger", T.reset, T.reset);
   reset.addEventListener("click", () => {
     if (!confirm(T.resetConfirm(kidName(shown)))) return;
@@ -152,6 +154,43 @@ export async function render(root, route) {
   });
   settings.append(reset);
   root.append(settings);
+
+  /** The daily play time (engine/spielzeit.js): minutes a day, played today, extra time for today. */
+  function playTime(kid) {
+    const box = el("div", "p-play");
+    const pick = el("select", "p-select");
+    pick.setAttribute("aria-label", T.playLabel(kidName(kid)));
+    const option = (value, text) => {
+      const o = el("option", "", text);
+      o.value = value;
+      pick.append(o);
+    };
+    option("age", T.playByAge(num(spielzeit.byAge(kid))));
+    for (const m of spielzeit.CHOICES) option(String(m), m ? T.playMin(num(m)) : T.playFree);
+    pick.value = spielzeit.chosen(kid) ? String(spielzeit.minutes(kid)) : "age";
+    const today = el("span", "muted small");
+    const extra = button("btn small sun", "");
+    const show = () => {
+      const played = num(Math.floor(spielzeit.played(kid) / 60000));
+      const m = spielzeit.minutes(kid);
+      today.textContent = m ? T.playToday(played, num(m + spielzeit.extraToday(kid))) : T.playTodayFree(played);
+      const given = spielzeit.extraToday(kid);
+      extra.textContent = given ? T.playExtraDone(num(given)) : T.playExtra(num(spielzeit.extraStep(kid)));
+      extra.disabled = !!given || !m;
+      extra.hidden = !m;
+    };
+    pick.addEventListener("change", () => {
+      spielzeit.setMinutes(kid, pick.value === "age" ? null : Number(pick.value));
+      show();
+    });
+    extra.addEventListener("click", () => {
+      spielzeit.giveExtra(kid);
+      show();
+    });
+    show();
+    box.append(settingRow(T.playTitle, today, pick), extra, el("p", "muted small", T.playAbout));
+    return box;
+  }
 
   function settingRow(title, hint, control) {
     const row = el("div", "p-row");

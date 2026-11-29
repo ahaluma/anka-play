@@ -23,6 +23,12 @@ export default {
   wrong: "Not yet.",
   wrongIs: (w) => `Not yet. It is ${w}.`,
   wrongLook: "Not yet. Look, here.",
+  zeit: {
+    bye: "That was lovely today! The owl is tired now. Let's play again tomorrow.",
+    home: "Go home",
+    sleeping: "The owl is asleep. Let's play again tomorrow!",
+    morning: "How nice that you are back!",
+  },
   weg: {
     at: {
       teich: "at the pond", wiese: "on the meadow", hasenhaus: "at the hare's house", apfelbaum: "at the apple tree", waldrand: "in the woods",

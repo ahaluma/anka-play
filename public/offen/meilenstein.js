@@ -6,13 +6,19 @@
 //   - when a skill becomes sicher for the first time, the end of the round shows it: a flower grows over the
 //     scene and flies to the house (the map, where it now blooms beside the place);
 //   - when that was the last skill of a place, the place gives the child its keepsake (weg.js KEEPSAKES), which
-//     stays on Home.
+//     stays on Home;
+//   - when today's play time is up (engine/spielzeit.js), the owl says goodbye at the end of the round and the
+//     child goes back to the map, which sleeps until tomorrow.
 
 import { el, button, wait } from "../engine/ui/parts.js";
 import { sound, celebrate } from "../engine/ui/sound.js";
 import { voice } from "../engine/ui/voice.js";
 import { figure } from "./figures.js";
 import * as Weg from "./weg.js";
+import { state } from "../engine/app.js";
+import * as spielzeit from "../engine/spielzeit.js";
+import { owl } from "../engine/ui/owl.js";
+import { href, go } from "../engine/router.js";
 
 export const pick = (list) => (Array.isArray(list) ? list[Math.floor(Math.random() * list.length)] : list);
 
@@ -87,4 +93,22 @@ async function gift(place, X) {
   await voice.tell(text);
   await Promise.race([tapped, wait(9000)]);
   card.remove();
+}
+
+/** At the end of a round: when today's play time is up, the owl says goodbye and the child goes Home. Returns
+ *  whether it did. `X`: the texts of offen/lang. */
+export async function bedtime(X) {
+  if (!spielzeit.isUp(state.kid)) return false;
+  voice.newTask();
+  const card = button("weg-gift weg-bye", X.zeit.home);
+  const disc = el("span", "weg-gift-disc weg-bye-disc");
+  disc.append(owl(state.kid?.hat ?? null, "weg-bye-owl"), el("span", "weg-bye-z", "z z z"));
+  card.append(disc, el("span", "weg-gift-text", X.zeit.bye), el("span", "weg-gift-go", X.zeit.home));
+  document.body.append(card);
+  const tapped = new Promise((resolve) => card.addEventListener("click", resolve, { once: true }));
+  await voice.tell(X.zeit.bye);
+  await Promise.race([tapped, wait(9000)]);
+  card.remove();
+  go(href.home());
+  return true;
 }
