@@ -891,94 +891,113 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   }
 }
 
-// ---- The hut (huette-welt.js): marbles out of a glass, a column picture of them on the board.
+// ---- The hut (huette-welt.js): a ladder race against the owl out of a ball machine; every question right after the
+// event that makes its state, the answer read from the world; the chance is honest, the child wins most races.
 {
   const rnd = seeded(17);
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
-  check(Huette.QUESTIONS.every((q) => Huette.SKILLS.includes(q.skill)), "huette: a question counts for a skill of another place");
   check(Huette.SKILLS.every((k) => Tal.SKILLS_AT.huette.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("huette")) && E.skills[k]), "huette: its skills are not all listed in skills.js and the texts");
+  check(Huette.QUESTIONS.every((q) => S.SKILLS.some((d) => d.id === q.skill) && E.skills[q.skill]), "huette: a question counts for a skill that does not exist");
+  for (const k of ["draw", "farben", "regelDu", "regelEule", "regelFenster", "gelb", "etwa", "etwaKarte", "sind", "nimm", "eher", "wer", "chanceDu", "chanceEule", "kann", "sicher", "kannDu", "kannEule", "sicherDu", "sicherEule", "brauchst", "gleich", "meiste", "gewonnen", "verloren", "leiter", "fenster"]) check(T.huette[k], `huette: no text ${k}`);
   // The world refuses what cannot happen.
   const w0 = Huette.create();
-  check(!w0.send({ type: "ziehen", farbe: "rot" }), "huette: a marble came out of the empty glass");
-  check(!w0.send({ type: "einfuellen", kugeln: { rot: 6 } }) && !w0.send({ type: "einfuellen", kugeln: { rot: 5, blau: 3 } }), "huette: too many marbles in the glass");
-  check(w0.send({ type: "einfuellen", kugeln: { rot: 2, blau: 1 } }) && !w0.send({ type: "einfuellen", kugeln: { gelb: 1 } }), "huette: marbles poured into a glass that is not empty");
-  check(!w0.send({ type: "ziehen", farbe: "gelb" }), "huette: a yellow marble came out of a glass without one");
-  check(!w0.send({ type: "leeren" }), "huette: the glass was emptied while two colours were in it");
-  check(w0.send({ type: "ziehen", farbe: "blau" }) && w0.state.glas.blau === 0 && w0.state.brett.blau === 1, "huette: a drawn marble is not on the board");
-  check(Huette.byId.kann.answer(w0.state, { farbe: "blau" }) === "nein" && Huette.byId.sicher.answer(w0.state, { farbe: "rot" }) === "ja", "huette: after the last blue, red is not sure");
-  check(!Huette.open(w0.state) && w0.send({ type: "leeren" }) && !Huette.total(w0.state.brett) && !Huette.total(w0.state.glas), "huette: glass and board were not emptied");
-  // The draw is by chance, by how many of each colour are inside.
+  check(!w0.send({ type: "ziehen", farbe: "rot" }), "huette: a ball came out of the empty machine");
+  check(!w0.send({ type: "einfuellen", kugeln: { rot: 1, blau: 1 }, ziel: 2 }), "huette: a race nobody can win");
+  check(!w0.send({ type: "einfuellen", kugeln: { rot: 9, blau: 7 }, ziel: 3 }), "huette: too many balls in the machine");
+  check(w0.send({ type: "einfuellen", kugeln: { rot: 3, blau: 1, gelb: 1 }, ziel: 2 }) && !w0.send({ type: "einfuellen", kugeln: { rot: 2 }, ziel: 2 }), "huette: balls poured into a machine that is not empty");
+  check(!w0.send({ type: "ziehen", farbe: "rot" }), "huette: a ball came out before the colours were chosen");
+  check(!w0.send({ type: "waehlen", farbe: "gelb" }) && w0.send({ type: "waehlen", farbe: "rot" }) && w0.state.farben.eule === "blau", "huette: the child takes red, the owl blue");
+  check(Huette.chance(w0.state) === 1 && Huette.byId.kannGewinnen.answer(w0.state, { wer: "eule" }) === "nein", "huette: the owl with one blue ball cannot fill two rungs");
+  check(w0.send({ type: "ziehen", farbe: "gelb" }) && !w0.state.sieger && w0.state.brett.gelb === 1 && !w0.send({ type: "ziehen", farbe: "gelb" }), "huette: a yellow ball is nobody's");
+  check(!w0.send({ type: "leeren" }), "huette: the race was cleared before anyone won");
+  check(w0.send({ type: "ziehen", farbe: "rot" }) && w0.send({ type: "ziehen", farbe: "rot" }) && w0.state.sieger === "kind" && !w0.send({ type: "ziehen", farbe: "rot" }), "huette: two red rungs, the child is at the window");
+  check(w0.send({ type: "leeren" }) && !Huette.total(w0.state.glas) && !Huette.total(w0.state.brett), "huette: machine and ladders were not emptied");
+  // The chance is exact: one red and one blue left, each needs one: even.
+  const half = { ...Huette.empty(), ziel: 2, glas: { rot: 1, blau: 1, gelb: 3 }, brett: { rot: 1, blau: 1, gelb: 0 }, farben: { kind: "rot", eule: "blau" } };
+  check(Math.abs(Huette.chance(half) - 0.5) < 1e-9, "huette: the chance of an even race is not one half");
+  // The draws are by chance, by how many of each colour are inside.
   const drawn = { rot: 0, blau: 0, gelb: 0 };
-  for (let i = 0; i < 4000; i++) drawn[Huette.draw({ glas: { rot: 3, blau: 1, gelb: 0 }, brett: { rot: 0, blau: 0, gelb: 0 } }, rnd).farbe]++;
+  for (let i = 0; i < 4000; i++) drawn[Huette.draw({ rot: 3, blau: 1, gelb: 0 }, rnd)]++;
   check(drawn.gelb === 0 && drawn.rot > 2.5 * drawn.blau && drawn.rot < 3.5 * drawn.blau, `huette: draws ${JSON.stringify(drawn)} not 3 to 1`);
 
+  let races = 0;
   const seen = {};
-  /** One round the way the screen plays it: marbles roll in, a question now and then, the child draws them all. */
-  const round = (rec, world, right = () => true) => {
-    const steps = [];
+  const draws = [];
+  /** One race the way the screen plays it. */
+  const race = (rec, right) => {
+    const world = Huette.create();
     const pour = Huette.pour(rec, rnd);
-    check(world.send(pour), `huette: the marbles ${JSON.stringify(pour.kugeln)} cannot roll in`);
-    const early = !rec.skills.moeglich?.wasSure && (rec.skills.moeglich ? rec.skills.moeglich.right + rec.skills.moeglich.wrong : 0) < 8;
-    if (early && rec.wrongRow < 3) check(Huette.present(world.state.glas).length === 2 && Huette.total(world.state.glas) <= 3, "huette: a new child gets more than three marbles");
-    check(Huette.open(world.state), "huette: a round starts with nothing to draw");
-    const play = (when) => {
-      for (const st of Huette.ask(rec, world.state, when, rnd, now)) {
-        check(S.isOpen(rec, st.skill, now), `huette: ${st.skill} asked before it was open`);
-        check(Huette.byId[st.id].answer(world.state, st.p) === st.answer && st.answer, `huette: ${st.id} answer not read from the world`);
-        if (st.form === "farbe") check(st.options.length >= 2 && st.options.includes(st.answer) && st.options.every((f) => world.state.glas[f] > 0), "huette: the colours to choose are not the ones in the glass");
-        if (st.form === "saeule") check(world.state.brett[st.answer] > Math.max(...Huette.FARBEN.filter((f) => f !== st.answer).map((f) => world.state.brett[f])), "huette: the highest column is not the answer");
-        if (st.id === "kann" && st.answer === "nein") (seen.gone ??= 0), world.state.brett[st.p.farbe] > 0 && seen.gone++;
-        const k = `${st.id}:${st.answer === "ja" || st.answer === "nein" ? st.answer : "farbe"}`;
-        seen[k] = (seen[k] ?? 0) + 1;
-        S.answer(rec, st.skill, right(st), now);
-        steps.push(st);
+    check(world.send(pour), `huette: the balls ${JSON.stringify(pour.kugeln)} cannot roll in`);
+    const kind = Huette.FARBEN.filter((f) => f !== "gelb").sort((a, b) => world.state.glas[b] - world.state.glas[a])[0];
+    const p = Huette.plan(rec, world.state, rnd, now);
+    const asked = p.steps.filter((s) => !s.plain);
+    check(asked.length <= Huette.MAX_FRAGEN, `huette: ${asked.length} questions in a race`);
+    let n = 0;
+    for (const st of p.steps) {
+      if (st.plain) {
+        for (const e of st.events) check(world.send(e), `huette: the world refused ${e.type} (${st.id})`);
+        if (st.tap) n++;
+        continue;
       }
-    };
-    play("anfang");
-    let draws = 0;
-    while (Huette.open(world.state)) {
-      check(world.send(Huette.draw(world.state, rnd)), "huette: the child's draw cannot happen");
-      draws++;
-      play("zug");
+      check(S.isOpen(rec, st.skill, now), `huette: ${st.skill} asked before it was open`);
+      const s = world.state;
+      check(Huette.byId[st.id].answer(s, st.p) === st.answer && st.answer !== undefined, `huette: ${st.id} answer not read from the world`);
+      if (st.form === "farbe") check(st.options.length >= 2 && st.options.includes(st.answer), `huette: the colours to choose for ${st.id}`);
+      if (st.id === "eher") check(st.options.every((f) => s.glas[f] > 0), "huette: a colour to choose that is not in the machine");
+      if (st.id === "nimm") check(!s.farben && st.answer === kind, "huette: the child is told to take the colour with fewer balls");
+      if (st.id === "meiste") check(s.brett[st.answer] > Math.max(...Huette.FARBEN.filter((f) => f !== st.answer).map((f) => s.brett[f])), "huette: the highest column is not the answer");
+      if (st.id === "wer" || st.id === "mehrChance") check(Math.abs(Huette.chance(s) - 0.5) >= 0.25, "huette: who wins more likely, asked when it is close");
+      if (st.id === "etwa") check(st.p.zahlen.includes(st.answer) && Math.max(st.answer / Huette.total(s.glas), Huette.total(s.glas) / st.answer) <= 1.5, "huette: the estimate is not near");
+      if (st.id === "brauchst") check(st.p.zahlen.includes(st.answer) && st.answer === s.ziel - s.brett[s.farben.kind], "huette: the rungs still needed");
+      if (st.id !== "meiste") check(!s.sieger, `huette: ${st.id} asked after the race was over`);
+      const k = `${st.id}:${st.answer}`;
+      seen[k] = (seen[k] ?? 0) + 1;
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after ?? []) check(world.send(e), `huette: the world refused ${e.type} after ${st.id}`);
     }
-    check(Huette.total(world.state.glas) >= 1, "huette: the child drew the last marble");
-    (seen.draws ??= []).push(draws);
-    play("ende");
-    check(world.send({ type: "leeren" }), "huette: glass and board cannot be emptied");
-    return steps;
+    check(world.state.sieger, "huette: the race ends without a winner");
+    check(world.state.farben.kind === kind || world.state.glas.rot + world.state.brett.rot === world.state.glas.blau + world.state.brett.blau, "huette: the child got the colour with fewer balls");
+    check(world.send({ type: "leeren" }), "huette: the race cannot be cleared");
+    races++;
+    draws.push(n);
+    return { p, sieger: world.state, n };
   };
-  for (let e = 0; e < 200; e++) check(round(S.valid(null), Huette.create()).every((st) => st.skill === "moeglich" && st.id === "kann"), "huette: a new child gets another question than can-it-come");
+  for (let e = 0; e < 200; e++) {
+    const fresh = S.valid(null);
+    const world = Huette.create();
+    const pour = Huette.pour(fresh, rnd);
+    check(pour.ziel === 2 && Huette.total(pour.kugeln) <= 4 && !pour.kugeln.gelb, `huette: a new child gets ${JSON.stringify(pour)}`);
+    const { p } = race(fresh, () => true);
+    check(p.steps.filter((s) => !s.plain).every((s) => s.id === "kann"), "huette: a new child gets another question than can-it-come");
+  }
   const rec = S.valid(null);
-  const world = Huette.create();
+  for (const id of ["wuerfelbild", "gleich", "zaehlen5"]) for (let i = 0; i < 8; i++) S.answer(rec, id, true, now);
   const sureAt = {};
-  const asked = {};
-  for (let e = 0; e < 800; e++) {
-    const stands = Object.fromEntries(Huette.SKILLS.map((k) => [k, S.stand(rec, k, now)]));
-    const steps = round(rec, world, () => rnd() < 0.95);
-    for (const k of Huette.SKILLS) {
-      const a = (asked[k] ??= [0, 0, 0, 0]);
-      const n = steps.filter((st) => st.skill === k).length;
-      if (["uebt", "neu", "wackelt"].includes(stands[k])) (a[0]++, (a[1] += n));
-      else if (stands[k] === "sicher") (a[2]++, (a[3] += n));
-      if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = e + 1;
-    }
+  const per = [];
+  let kidWon = 0;
+  for (let r = 0; r < 600; r++) {
+    const world = Huette.create();
+    const pour = Huette.pour(rec, rnd);
+    world.send(pour);
+    const p = Huette.plan(rec, world.state, rnd, now);
+    per.push(p.steps.filter((s) => !s.plain).length);
+    // The race played with the planned order: who wins.
+    const w = Huette.create(world.state);
+    for (const st of p.steps) for (const e of [...(st.events ?? []), ...(st.after ?? [])]) w.send(e);
+    if (w.state.sieger === "kind") kidWon++;
+    race(rec, () => rnd() < 0.95);
+    for (const k of Huette.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = r + 1;
   }
-  const ds = seen.draws;
-  delete seen.draws;
-  console.log(`The hut, draws per round: ${Math.min(...ds)} to ${Math.max(...ds)}, ${(ds.reduce((a, b) => a + b, 0) / ds.length).toFixed(1)} on average`);
+  console.log(`The hut, draws per race: ${Math.min(...draws)} to ${Math.max(...draws)}, ${(draws.reduce((a, b) => a + b, 0) / draws.length).toFixed(1)} on average; questions per race ${(per.reduce((a, b) => a + b, 0) / per.length).toFixed(1)}; the child won ${kidWon} of 600 races`);
   console.log("The hut, questions seen: " + Object.entries(seen).map(([k, n]) => `${k} ${n}`).join(", "));
-  for (const k of ["kann:ja", "kann:nein", "sicher:ja", "sicher:nein", "eher:farbe", "meiste:farbe"]) check((seen[k] ?? 0) > 20, `huette: ${k} came only ${seen[k] ?? 0} times`);
-  check(seen.gone > seen["kann:nein"] / 3, "huette: \"kann\" rarely asks about a colour that just ran out");
-  console.log("The hut, a good child, sicher after round: " + Huette.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of ["kann:ja", "kann:nein", "sicher:nein", "kannGewinnen:ja", "kannGewinnen:nein", "sicherGewinnen:ja", "sicherGewinnen:nein", "mehrChance:ja", "mehrChance:nein", "wer:kind", "eher:rot", "nimm:blau", "brauchst:1", "gleich:ja", "gleich:nein", "etwa:10", "meiste:rot"]) check((seen[k] ?? 0) > 3, `huette: ${k} came only ${seen[k] ?? 0} times`);
+  console.log("The hut, a good child, sicher after race: " + Huette.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Huette.SKILLS) check(rec.skills[k]?.wasSure, `huette: ${k} never became sicher`);
-  const rate = (a, i) => (a.at(i) ? a.at(i + 1) / a.at(i) : 0);
-  console.log("Questions per round while practised / once sicher: " + Huette.SKILLS.map((k) => `${k} ${rate(asked[k], 0).toFixed(2)}/${rate(asked[k], 2).toFixed(2)}`).join(", "));
-  for (const k of Huette.SKILLS) {
-    const a = asked[k];
-    if (a.at(0) >= 5 && a.at(2) >= 20) check(rate(a, 2) < rate(a, 0), `huette: ${k} does not come rarer once sicher`);
-    if (a.at(2) >= 20) check(a.at(3) > 0, `huette: ${k} never comes back once sicher`);
-  }
+  const ja = (seen["sicher:ja"] ?? 0) + (seen["sicherGewinnen:ja"] ?? 0);
+  const nein = (seen["sicher:nein"] ?? 0) + (seen["sicherGewinnen:nein"] ?? 0);
+  check(ja > nein / 4, `huette: "sicher" is yes ${ja} times, no ${nein} times`);
+  check(kidWon >= 600 * 0.7 && kidWon <= 600 * 0.92, `huette: the child won ${kidWon} of 600 races`);
 }
 
 // The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other

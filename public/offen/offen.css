@@ -420,7 +420,7 @@ span.offen-frog { cursor: default; }
 
 /* Hütte (offen/huette.js): a ball machine on the left, the board with a column per colour on the right, on a
    wooden table. Small enough that the answers stay in sight on a small phone with the address bar showing. */
-.scene-huette { background: linear-gradient(#f3e5cb 0 74%, #c99d68 74% 78%, #b88b57 78%); --hb: clamp(22px, 7vw, 28px); }
+.scene-huette { background: linear-gradient(#f3e5cb 0 80%, #c99d68 80% 83%, #b88b57 83%); --hb: clamp(24px, 8.4vw, 34px); }
 .hu-row { display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 6vw, 34px); padding: 18px 10px 14px; }
 .hu-glasbox { position: relative; }
 /* The ball machine (29.11., was a glass): a round see-through globe on a red stand, a crank on the stand and a
@@ -469,13 +469,42 @@ body.listening .board .hu-glas.offer { pointer-events: auto; }
 .hu-col .hu-ball { flex: none; }
 .hu-col.c-rot { --rim: #e0483f; } .hu-col.c-blau { --rim: #2f6fd6; } .hu-col.c-gelb { --rim: #f2c230; }
 .hu-col.choosable { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95); }
+/* The ladder race (29.11.): two ladders up to the windows of the hut, a red one and a blue one. Each drawn ball is a
+   rung on the ladder of its colour; the child and the owl stand on their top rung. Pale rings are the rungs to come. */
+.hu-brett { gap: 8px; }
+.hu-leiter { position: relative; display: flex; flex-direction: column; align-items: center; width: calc(var(--hb) + 16px); padding: 0; border: 0; border-radius: 6px; cursor: default; background: linear-gradient(90deg, #8a5a2b 0 4px, transparent 4px calc(100% - 4px), #8a5a2b calc(100% - 4px)); }
+.hu-spot { position: relative; display: grid; place-items: center; width: 100%; }
+.hu-boden { height: calc(var(--hb) * 1.2); }
+.hu-sprosse { height: calc(var(--hb) + 4px); }
+.hu-sprosse::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: #a4733e; }
+.hu-sprosse::after { content: ""; position: absolute; top: 50%; left: 50%; width: calc(var(--hb) - 4px); height: calc(var(--hb) - 4px); margin: calc(var(--hb) / -2 + 2px) 0 0 calc(var(--hb) / -2 + 2px); border-radius: 50%; border: 2px dashed var(--rim); opacity: 0.55; }
+.hu-sprosse:has(.hu-ball)::after { display: none; }
+.hu-sprosse .hu-ball { z-index: 1; }
+.hu-leiter.c-rot { --rim: #e0483f; } .hu-leiter.c-blau { --rim: #2f6fd6; }
+.hu-leiter.choosable { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95); }
+/* The window of the hut at the top of each ladder: whoever gets in first wins. */
+.hu-fenster { position: relative; width: calc(var(--hb) + 22px); height: calc(var(--hb) * 1.35); border: 4px solid #8a5a2b; border-radius: 6px 6px 3px 3px; background: linear-gradient(90deg, transparent calc(50% - 1.5px), #8a5a2b calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)), linear-gradient(transparent calc(50% - 1.5px), #8a5a2b calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)), #bfe3f2; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.08); }
+.hu-fig { position: absolute; left: 50%; bottom: 0; z-index: 2; width: calc(var(--hb) * 1.35); height: calc(var(--hb) * 1.35); margin-left: calc(var(--hb) * -0.675); pointer-events: none; }
+.hu-sprosse .hu-fig { bottom: 62%; }
+.hu-fenster .hu-fig { bottom: 2px; }
+.hu-fig > svg, .hu-fig > .mascot { display: block; width: 100%; height: 100%; }
+.hu-fig.comes { animation: lands 0.4s ease-out both; }
+.hu-fig.climbs { animation: hu-climb 0.35s ease-out; }
+.hu-fig.wins { animation: hu-wins 0.6s ease-in-out 2; }
+.hu-fig.gefragt { filter: drop-shadow(0 0 5px var(--o-star)) drop-shadow(0 0 2px #fff); }
+@keyframes hu-climb { from { transform: translateY(calc(var(--hb) * 0.6)); } }
+@keyframes hu-wins { 50% { transform: translateY(-8px) scale(1.12); } }
+.hu-col.c-gelb { height: calc(var(--hb) * 3 + 26px); }
+.hu-pile.voll .hu-ball { width: calc(var(--hb) * 0.62); height: calc(var(--hb) * 0.62); }
+.hu-zahl { font-size: 2rem; font-weight: 800; }
+.tal-card .hu-wer-fig, .mascot.hu-wer-fig { display: block; width: 52px; height: 52px; }
+.mascot.hu-wer-fig svg { display: block; width: 100%; height: 100%; }
 .hu-picks { display: flex; justify-content: center; gap: 14px; }
 .hu-pick { min-width: 64px; padding: 8px 14px; }
 .hu-pick .hu-ball { --hb: 34px; }
-.app:has(.scene-huette) > .caption { min-height: 1.4em; }
 .m-glass { fill: #d6ecf5; stroke: #fff; stroke-width: 1.5; }
 .m-stand { fill: #d8433a; } .m-knob { fill: #e6e9ef; stroke: #8b93a3; stroke-width: 1; }
-@media (prefers-reduced-motion: reduce) { .hu-glas.offer, .hu-ball.in, .hu-ball.lands { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hu-glas.offer, .hu-ball.in, .hu-ball.lands, .hu-fig.comes, .hu-fig.climbs, .hu-fig.wins { animation: none; } }
 
 /* Hasenhaus (time): the sky with the sun and the moon, the house with the hare, the week row. */
 .f-sun { fill: #f6c445; } .f-ray { fill: none; stroke: #f0a830; stroke-width: 2.6; stroke-linecap: round; }
@@ -721,7 +750,7 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .board.offen .gt-zettel { flex-wrap: nowrap; height: 48px; min-height: 0; overflow: hidden; }
 .board.offen .gt-tile { flex: 0 1 auto; min-width: 12px; }
 /* The caption has room for two lines from the start. */
-.app:has(.board.offen):not(:has(.scene-garten, .scene-huette)) > .caption { min-height: 2.7em; }
+.app:has(.board.offen):not(:has(.scene-garten)) > .caption { min-height: 2.7em; }
 /* The meadow's scene is a path of stones or a row of hedgehogs: room for the taller one from the start. */
 .board.offen .scene-wiese { min-height: 272px; }
 @media (max-height: 820px) { .slot-garten { --slot: 112px; } }

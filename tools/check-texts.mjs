@@ -56,6 +56,8 @@ const calls = (W, T) => ({
   "huegel.setz": Object.values(T.huegel.animals).flatMap((a) => Object.values(T.huegel.to).map((t) => [a[1], t])),
   "huette.ball": [["rot"], ["blau"], ["gelb"]], "huette.basket": [["rot"], ["blau"], ["gelb"]],
   "huette.kann": [["rot"], ["blau"], ["gelb"]], "huette.sicher": [["rot"], ["blau"], ["gelb"]],
+  "huette.leiter": [["rot"], ["blau"]], "huette.farben": [["rot", "blau"], ["blau", "rot"]], "huette.regelDu": [["rot"], ["blau"]], "huette.regelEule": [["rot"], ["blau"]],
+  "huette.etwa": [["2", "10"]], "huette.etwaKarte": [["10"]], "huette.sind": [[12, W[12]], [7, W[7]]],
   "spielplatz.sagt": [["1"], ["5"]],
   "spielplatz.schaetzen": [["2", "10"]], "spielplatz.etwa": [["10"]],
   "spielplatz.sind": [[7, W[7]], [1, W[1]]], "spielplatz.brauchst": [["8"]], "spielplatz.eulesagt": [["6"]],
