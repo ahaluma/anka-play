@@ -36,7 +36,7 @@ export default {
     hasenhaus: "Ein Tag beim Hasen: Morgen, Mittag, Abend und Nacht, was als Nächstes kommt, die Uhr mit vollen Stunden, gestern und morgen, die Wochentage.",
     apfelbaum: "Äpfel wachsen lassen, pflücken und unter Hasen gerecht teilen, auch wenn etwas übrig bleibt.",
     waldrand: "Perlenketten und Klatsch-Rhythmen fortsetzen, Perlen in Schalen sortieren und die Regel dahinter finden.",
-    huette: "Kugeln aus einem Glas: was kommen kann, was sicher kommt, was eher kommt; dazu ein Säulenbild lesen.",
+    huette: "Kugeln aus einem Kugelautomaten: was kommen kann, was sicher kommt, was eher kommt; dazu ein Säulenbild lesen.",
     huegel: "Wo ist es: auf, unter, neben, vor, hinter, zwischen. Dazu genau vergleichen und sich ein Bild merken.",
     werkstatt: "Körper, die rollen oder nicht, genau gleiche Bilder finden, Muster nachmalen und den halben Schmetterling ergänzen.",
     garten: "Dem Maulwurf mit Pfeilen den Weg zeigen: Richtungen und erste Pläne, ein früher Schritt zum Programmieren.",

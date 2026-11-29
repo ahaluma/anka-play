@@ -1,9 +1,9 @@
 // The hut of the open Tal (#/huette): chance and data, as a loop. The world is simulated in huette-welt.js; this
-// screen only draws it and plays its events. Marbles roll into a glass (seen, not said), "Zieh eine Kugel aus dem
-// Glas!", the child taps the glass and one comes out by chance; it goes into the basket of its colour and piles up
+// screen only draws it and plays its events. Marbles roll into a ball machine (seen, not said), "Dreh am Automaten!",
+// the child taps the machine and one comes out by chance; it goes into the basket of its colour and piles up
 // there as a column (free, cannot be wrong). After a draw, often one question: can this colour come, does it come for sure,
-// which colour comes more likely, in which basket lie the most. The next draw shows what the glass
-// does. Once one colour is left the round ends (maybe one last question), glass and baskets empty, new marbles.
+// which colour comes more likely, in which basket lie the most. The next draw shows what the machine
+// does. Once one colour is left the round ends (maybe one last question), machine and baskets empty, new marbles.
 
 import { textsIn } from "../engine/i18n.js";
 import { el, button, wait, shake } from "../engine/ui/parts.js";
@@ -19,10 +19,18 @@ export async function render(root) {
   const { rec, scene, below, askTap } = S;
 
   const row = el("div", "hu-row");
+  // A ball machine (29.11., was a glass): every ball is seen in the round globe, but the child cannot choose. Tap
+  // it, the crank turns, one ball rolls out of the chute. The class stays hu-glas, the world still says glas.
   const glas = button("hu-glas", Y.jar);
+  const globe = el("span", "hu-globe");
   const pile = el("span", "hu-pile");
-  const frage = el("span", "hu-frage"); // the asked colour: a marble with a question mark beside the glass
-  glas.append(pile);
+  const base = el("span", "hu-base");
+  const kurbel = el("span", "hu-kurbel");
+  const schacht = el("span", "hu-schacht");
+  const frage = el("span", "hu-frage"); // the asked colour: a ball with a question mark beside the machine
+  globe.append(pile);
+  base.append(kurbel, schacht);
+  glas.append(globe, base);
   const brett = el("div", "hu-brett");
   brett.setAttribute("aria-label", Y.board);
   const cols = {};
@@ -57,14 +65,22 @@ export async function render(root) {
       }
       await wait(400);
     } else if (e.type === "ziehen") {
-      glas.classList.add("shake");
+      // The crank turns, the balls jiggle, one leaves the globe and rolls out of the chute, then into its basket.
+      kurbel.classList.add("turn");
+      globe.classList.add("shake");
       sound.tap();
-      await wait(380);
-      glas.classList.remove("shake");
+      await wait(420);
+      kurbel.classList.remove("turn");
+      globe.classList.remove("shake");
       const out = [...pile.children].filter((b) => b.classList.contains(`b-${e.farbe}`)).at(-1);
       out?.classList.add("out");
-      await wait(330);
+      await wait(250);
       out?.remove();
+      const rolling = ball(e.farbe, "rolls");
+      schacht.append(rolling);
+      sound.tap();
+      await wait(450);
+      rolling.remove();
       cols[e.farbe].append(ball(e.farbe, "lands"));
       sound.tap();
       await wait(450);
@@ -76,8 +92,8 @@ export async function render(root) {
     return true;
   }
 
-  /** The child's draw: tap the glass. Free, cannot be wrong. "Zieh eine Kugel aus dem Glas!" only at the first
-   *  draw of a round; after that the nodding glass says it (28.11.: the same sentence every time is monotonous). */
+  /** The child's draw: tap the machine. Free, cannot be wrong. "Dreh am Automaten!" only at the first
+   *  draw of a round; after that the nodding machine says it (28.11.: the same sentence every time is monotonous). */
   function pull(say) {
     glas.classList.add("offer");
     if (say) voice.ask(Y.draw, true, true);
@@ -104,7 +120,7 @@ export async function render(root) {
       frage.classList.remove("on");
       frage.replaceChildren();
     } else if (st.form === "farbe") {
-      // A marble of each colour in the glass, no words.
+      // A marble of each colour in the machine, no words.
       const box = el("div", "answers hu-picks");
       const nodes = st.options.map((f) => {
         const b = button("btn hu-pick", Y.ball(f));
@@ -124,7 +140,7 @@ export async function render(root) {
     voice.newTask();
     await act(Welt.pour(rec));
     for (const st of Welt.ask(rec, world.state, "anfang")) await question(st);
-    // Draw while two colours or more are in the glass; with one colour left nothing is left to chance.
+    // Draw while two colours or more are in the machine; with one colour left nothing is left to chance.
     for (let first = true; Welt.open(world.state); first = false) {
       await pull(first);
       await wait(250);

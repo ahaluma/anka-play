@@ -183,13 +183,13 @@ export default {
 
   huette: {
     title: "Hut",
-    draw: "Take a marble out of the jar!",
-    jar: "Jar",
+    draw: "Turn the ball machine!",
+    jar: "Ball machine",
     board: "Baskets",
     ball: (f) => `${big(MARBLE[f])} marble`,
-    kann: (f) => `Can a ${MARBLE[f]} marble come out of the jar now?`,
-    sicher: (f) => `Will a ${MARBLE[f]} marble come out of the jar for sure now?`,
-    eher: "Which colour comes out of the jar more often?",
+    kann: (f) => `Can a ${MARBLE[f]} marble come out of the machine now?`,
+    sicher: (f) => `Will a ${MARBLE[f]} marble come out of the machine for sure now?`,
+    eher: "Which colour comes out of the machine more often?",
     meiste: "Which basket has the most marbles in it?",
     basket: (f) => `${big(MARBLE[f])} basket`,
   },
