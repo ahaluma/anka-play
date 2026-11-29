@@ -1,5 +1,6 @@
-// The apple tree of the open Tal (#/apfelbaum). The child taps the bare crown and apples grow, one per tap, until
-// the tree is full: nothing to get wrong ("Tipp auf den Baum …" said once a visit; after that the crown bobs).
+// The apple tree of the open Tal (#/apfelbaum). In the first round of a visit the child taps the bare crown and
+// apples grow, one per tap, until the tree is full: nothing to get wrong; in later rounds they grow by themselves
+// (29.11.: no play time that does not help learning).
 // "Wie viele Äpfel hängen auf dem Baum?" comes first, every round while counting is practised, then about every
 // third round. Then the child picks as many as the owl says (or the wind shakes them down, announced first), then:
 // "Wie viele hängen noch?" One more falls in the wind: "Wie viele sind jetzt im Korb?" Once sharing fairly is
@@ -58,6 +59,7 @@ export async function render(root) {
   // Pale apple buds show how many still grow, so the child sees that tapping goes on and when it is done.
   let onGrow = null;
   let growTo = 0;
+  let firstRound = true;
   crown.addEventListener("click", () => {
     if (mode !== "grow" || document.body.classList.contains("listening")) return;
     onGrow?.();
@@ -129,24 +131,38 @@ export async function render(root) {
     // to do (asked for 28.11.: the bobbing alone did not carry it).
     send({ type: "leer" });
     growTo = p.n;
-    mode = "grow";
-    draw();
-    // Said at each bare tree, once (28.11.: once per new start, not per tap).
-    const asked = voice.ask(Y.grow, true, true);
-    await new Promise((resolve) => {
-      onGrow = () => {
-        if (world.state.tree >= p.n || !send({ type: "wachs" })) return;
+    if (firstRound) {
+      // The first round of a visit: the child taps, the apples grow (nothing to get wrong).
+      mode = "grow";
+      draw();
+      // Said at each bare tree, once (28.11.: once per new start, not per tap).
+      const asked = voice.ask(Y.grow, true, true);
+      await new Promise((resolve) => {
+        onGrow = () => {
+          if (world.state.tree >= p.n || !send({ type: "wachs" })) return;
+          sound.tap();
+          draw();
+          crown.querySelectorAll(".on-tree")[world.state.tree - 1]?.classList.add("pop");
+          if (world.state.tree >= p.n) asked.then(resolve);
+        };
+      });
+    } else {
+      // Later rounds: the apples grow by themselves, quickly (the main goal: no play time that does not help
+      // learning, 29.11.).
+      mode = "wait";
+      while (world.state.tree < p.n && send({ type: "wachs" })) {
         sound.tap();
         draw();
         crown.querySelectorAll(".on-tree")[world.state.tree - 1]?.classList.add("pop");
-        if (world.state.tree >= p.n) asked.then(resolve);
-      };
-    });
+        await wait(180);
+      }
+    }
+    firstRound = false;
     onGrow = null;
     voice.newTask();
     mode = "wait";
     draw();
-    await wait(800);
+    await wait(400);
 
     // The first question: "Wie viele Äpfel hängen auf dem Baum?" Every round while counting is practised,
     // then about every third round (apfel.js plan).
