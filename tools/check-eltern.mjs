@@ -50,7 +50,7 @@ check(E.about.memory, "the memory world has no sentence for parents");
   const at = (id) => r.places.find((p) => p.id === id);
   check(at("teich").played && at("teich").sure === 1, "the pond does not show zaehlen5 sicher");
   check(at("garten").played && at("garten").sure === 0, "the garden does not show its wrong answer");
-  check(!at("wiese").played, "the meadow shows something played");
+  check(!at("huette").played, "the hut shows something played");
   check(r.sure === 1 && r.answers === 21 && r.stars === 20, `totals wrong: ${JSON.stringify({ sure: r.sure, answers: r.answers, stars: r.stars })}`);
   const line = at("teich").skills.find((s) => s.id === "zaehlen5");
   check(line.right === 20 && line.lastRight === 20 && line.lastN === 20 && line.stand === "sicher", "the line of zaehlen5 is wrong");

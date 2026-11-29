@@ -140,7 +140,6 @@ span.offen-frog { cursor: default; }
 .counted { position: relative; }
 .counted::after { content: attr(data-n); position: absolute; top: -6px; right: -4px; min-width: 18px; padding: 0 3px; border-radius: 9px; background: var(--o-star); color: var(--o-ink); font-size: 12px; font-weight: 900; text-align: center; }
 
-
 .m-card { fill: #fff; stroke: var(--o-ink); stroke-width: 1.5; }
 .m-num { font: 900 17px system-ui, sans-serif; text-anchor: middle; fill: var(--o-ink); }
 .m-sum { font: 900 11px system-ui, sans-serif; text-anchor: middle; fill: var(--o-ink); }
@@ -183,205 +182,18 @@ span.offen-frog { cursor: default; }
 .m-flight { fill: none; stroke: var(--o-ink); stroke-width: 1.8; stroke-linecap: round; } .m-branch { stroke: var(--o-trunk); stroke-width: 3; stroke-linecap: round; }
 .m-nest { fill: #b08758; } .m-yellow { fill: #e8c23a; } .m-stalk { stroke: #5f9a5a; stroke-width: 2; } .m-faint { opacity: 0.45; }
 
-/* Wiese, the hopscotch since 29.11. (offen/wiese.js): chalk fields on the grey ground of a playground, numbered,
-   one row of five after the other. A ball lies in the corner of a field, a leaf covers a whole number, the owl
-   hops from field to field, the children of the queue stand on the fields, the first on field 1. */
-.scene-wiese { position: relative; background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.06) 0 2px, transparent 3px) 0 0 / 22px 22px, linear-gradient(#a9adb4, #9a9ea6); }
-.wiese-path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 18px 14px 16px; }
-.wiese-path.long { gap: 5px; }
-.wiese-stone { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 3px solid rgba(255, 255, 255, 0.92); border-radius: 4px; background: rgba(255, 255, 255, 0.05); color: #fff; font: 800 26px "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
-.wiese-path.long .wiese-stone { font-size: 20px; border-width: 2px; }
-.wiese-stone.bud { color: transparent; border-color: rgba(255, 255, 255, 0.28); border-style: dashed; box-shadow: none; }
-.wiese-stone.pop { animation: chalk 0.35s ease-out both; }
-@keyframes chalk { from { border-color: transparent; color: transparent; } }
-.wiese-stone.choosable { background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 3px var(--o-star); }
-/* A ball in the lower right corner of its field; the number stays readable. */
-/* The ball lies on the middle of the field and covers its number (29.11.). */
-.wiese-ball { position: absolute; inset: 13%; z-index: 1; display: block; width: 74%; height: 74%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.6) 0 18%, transparent 20%), var(--wing); box-shadow: inset -2px -3px 0 rgba(0, 0, 0, 0.18), 0 2px 2px rgba(0, 0, 0, 0.25); pointer-events: none; }
-.wiese-ball.lands { animation: ball-lands 0.6s ease-out both; }
-@keyframes ball-lands { 0% { transform: translateY(-220%) scale(0.7); } 55% { transform: translateY(0); } 75% { transform: translateY(-35%); } 100% { transform: none; } }
-.wiese-stone:has(.wiese-ball) { box-shadow: 0 0 0 3px var(--o-star); }
-/* A leaf on the number hides it whole. */
-.wiese-leaf { position: absolute; inset: 2%; display: block; pointer-events: none; }
-.wiese-leaf .fig { width: 100%; height: 100%; }
-.wiese-leaf.falls { animation: leaf-falls 0.65s ease-out both; }
-@keyframes leaf-falls { 0% { transform: translate(-30%, -160%) rotate(-40deg); opacity: 0; } 40% { transform: translate(20%, -70%) rotate(20deg); opacity: 1; } 100% { transform: none; } }
-.wiese-ball.away, .wiese-leaf.away, .wiese-owl.away, .wiese-kind.away, .wiese-fahne.away { animation: go-away 0.5s ease-in forwards; }
-/* The ball that wants to land: it bounces above the fields. */
-.wiese-ball.wiese-seeker { position: absolute; z-index: 2; top: 4px; right: auto; bottom: auto; left: 50%; width: 34px; height: 34px; margin-left: -17px; animation: seek 0.7s ease-in-out infinite alternate; }
-@keyframes seek { to { transform: translateY(10px); } }
-.wiese-ball.wiese-visit { position: absolute; z-index: 2; right: auto; bottom: auto; width: 34px; height: 34px; }
-.wiese-ball.wiese-visit.bounce { animation: bounce-away 1.4s ease-out forwards; }
-/* The flag at the front of the line, on top of field 1, waving forward. */
-.wiese-fahne { position: absolute; left: -6px; bottom: 96%; width: 34px; height: 50px; pointer-events: none; animation: pop 0.4s ease-out both; }
-.wiese-fahne .fig { width: 100%; height: 100%; }
+/* Figure colours of the six places that left the map on 29.11. (hopscotch, beads, hill, stream, hare's house,
+   workshop): their figures stay in figures.js for the places their skills move to. */
 .f-pole { stroke: #6b5440; stroke-width: 3; stroke-linecap: round; fill: none; } .f-pennant { fill: #e8736f; }
-@keyframes bounce-away { 0% { transform: scale(0.5); } 25% { transform: translateY(-40px); } 50% { transform: translateY(0); } 70% { transform: translateY(-18px); opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
-/* The owl hops: one jump per field. */
-.wiese-owl { position: absolute; right: 6%; bottom: 4%; z-index: 1; display: block; width: 62%; height: 62%; pointer-events: none; }
-.wiese-owl svg { width: 100%; height: 100%; }
-.wiese-owl.hops { animation: hop 0.45s ease-out; }
-@keyframes hop { 40% { transform: translateY(-45%) scale(1.05, 0.95); } 80% { transform: translateY(0) scale(1.1, 0.9); } }
-.wiese-stone:has(.wiese-owl) { box-shadow: 0 0 0 3px var(--o-star); }
-/* A child of the queue on a field: shirt colour by what it carries, the thing held up beside the head. */
-.wiese-kind { position: absolute; left: 22%; bottom: 2%; z-index: 1; display: block; width: 62%; height: 62%; border-radius: 10px; animation: walk-in 0.5s ease-out both; }
-.wiese-kind > .fig { width: 100%; height: 100%; }
-.wiese-kind .wiese-ding { position: absolute; top: 2%; right: -30%; width: 46%; height: 46%; }
-.wiese-kind .wiese-ding .fig { width: 100%; height: 100%; }
-.wiese-kind.choosable { cursor: pointer; }
-.wiese-stone:has(.wiese-kind.choosable) { background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 3px var(--o-star); }
-/* With someone standing on it, the number moves to the field's top left corner, so it stays readable. */
-.wiese-stone:has(.wiese-kind), .wiese-stone:has(.wiese-owl) { place-items: start; padding: 1px 4px; font-size: 17px; }
-.wiese-path.long .wiese-stone:has(.wiese-kind), .wiese-path.long .wiese-stone:has(.wiese-owl) { font-size: 14px; }
 .s-apfel { --shirt: #e0604f; } .s-pilz { --shirt: #5b8fe0; } .s-blatt { --shirt: #4caf6a; } .s-beere { --shirt: #9a6fd0; } .s-zapfen { --shirt: #ee8a2c; }
 .f-shirt { fill: var(--shirt, #5b8fe0); } .f-skin { fill: #f2c9a0; } .f-hair { fill: #6b4a2e; }
 .f-ground { fill: #9a9ea6; } .f-chalk { fill: none; stroke: #fff; stroke-width: 1.6; } .f-chalk-n { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; } .f-chalk-ball { fill: #e0604f; }
 .m-ground { fill: #a3a7ae; } .m-chalk { fill: none; stroke: #fff; stroke-width: 1.4; } .m-ball { fill: #e0604f; }
 .f-smile { fill: none; stroke: var(--o-ink); stroke-width: 1.2; stroke-linecap: round; } .f-kidleg { fill: none; stroke: #4a5568; stroke-width: 3; stroke-linecap: round; }
-@keyframes walk-in { from { transform: translateX(-40px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .wiese-kind, .wiese-fahne, .wiese-owl.hops, .wiese-ball.lands, .wiese-leaf.falls, .wiese-seeker, .wiese-visit { animation: none; } }
-.wiese-word { font: 800 17px system-ui, sans-serif; }
-.wiese-line { display: flex; justify-content: center; gap: 8px; min-height: 92px; }
-.wiese-line .tal-card { pointer-events: none; }
-@keyframes visit { 0% { transform: scale(0.4); opacity: 0; } 30% { transform: translateY(-10px) scale(1); opacity: 1; } 100% { transform: translate(40px, -120px) rotate(20deg); opacity: 0; } }
 .c-gelb { --wing: #f2cc3d; --wing2: #f7e08a; } .c-blau { --wing: #5b8fe0; --wing2: #9dbcf0; } .c-rot { --wing: #e0604f; --wing2: #f0a094; }
 .c-lila { --wing: #9a6fd0; --wing2: #c6aee8; } .c-orange { --wing: #ee8a2c; --wing2: #f6c27f; }
 .f-spikes { fill: #7a5a3e; } .f-face { fill: #e8c9a0; } .f-legs { fill: none; stroke: #5a4030; stroke-width: 2.4; stroke-linecap: round; }
 .f-worm { fill: #8cc152; } .f-pupa { fill: #b7a36a; } .f-twig { fill: none; stroke: var(--o-wood); stroke-width: 3; stroke-linecap: round; }
-
-/* Waldrand (offen/waldrand.js), with the nests: two fir trees with the garland string between them, the basket and
-   the air where a bird carries a thing, the nests below. All of it fits a small phone in one screen. */
-.scene-waldrand { background: linear-gradient(var(--o-sky) 0 34%, #cfe3b5 34%); }
-.wald-top { display: flex; align-items: flex-start; gap: 2px; padding: 10px 6px 0; }
-.wald-tree { flex: 0 0 26px; height: 78px; background: #5f9a5a; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.wald-string { --t: clamp(28px, 8.6vw, 40px); flex: 1; display: flex; justify-content: center; align-items: flex-start; gap: 1px; min-height: calc(var(--t) + 14px); margin-top: 10px; padding-top: 4px; border-top: 3px solid var(--o-trunk); border-radius: 0 0 40% 40% / 0 0 14px 14px; }
-.wald-thing { display: grid; place-items: center; width: var(--t, 36px); height: var(--t, 36px); padding: 0; border: 0; border-radius: 10px; background: none; }
-.wald-thing .fig { width: 100%; height: 100%; }
-.wald-thing.gap { border: 3px dashed var(--o-ink); }
-.wald-middle { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 4px 12px; }
-.wald-korb { flex: 0 0 74px; height: 50px; padding: 0; border: 0; border-radius: 6px 6px 26px 26px; background: repeating-linear-gradient(90deg, #b08758 0 9px, #9a7244 9px 12px); box-shadow: inset 0 6px 0 #8f6a40; }
-.wald-korb.offer { animation: nudge 1.4s ease-in-out infinite; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .wald-korb.offer { animation: none; } }
-.wald-air { flex: 1; display: flex; justify-content: center; }
-.wald-takt { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; }
-.wald-beat { display: grid; place-items: center; width: clamp(30px, 8.4vw, 38px); height: clamp(30px, 8.4vw, 38px); border-radius: 50%; background: rgba(255, 255, 255, 0.7); }
-.wald-beat .fig { width: 84%; height: 84%; }
-.wald-beat.gap { border: 3px dashed var(--o-ink); background: none; }
-.wald-beat.pop { animation: pop 0.35s ease-out both; }
-.wald-takt.zu .wald-beat { visibility: hidden; }
-.wald-takt.kind .wald-beat { background: #fff3c4; }
-.wald-klang { display: grid; place-items: center; width: 100%; aspect-ratio: 1; max-width: 96px; margin: 0 auto; }
-.wald-klang .fig { width: 100%; height: 100%; }
-.wald-bird { position: relative; display: block; width: 58px; height: 58px; }
-.wald-bird.kuckuck { --bird: #8c8577; }
-.wald-bird .carried { --t: 30px; position: absolute; right: -14px; bottom: -8px; }
-.wald-nests { display: flex; justify-content: space-around; align-items: flex-end; gap: 6px; padding: 8px 6px 14px; }
-.wald-nest { --t: clamp(22px, 6.6vw, 28px); position: relative; display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 120px; min-height: 104px; padding: 4px 2px 28px; border: 0; background: none; border-radius: 16px; }
-.wald-nest.asked { box-shadow: 0 0 0 4px var(--o-star); }
-.wald-in { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1px; min-height: 46px; }
-.wald-bowl { width: 100%; height: 30px; border-radius: 0 0 60px 60px; background: #b08758; box-shadow: inset 0 6px 0 #8f6a40; }
-.wald-sign { position: absolute; bottom: -2px; display: grid; place-items: center; width: 34px; height: 34px; padding: 3px; border-radius: 8px; background: #fff8e6; box-shadow: 0 0 0 2px var(--o-trunk); }
-
-/* Hügel (offen/huegel.js), with the puddle: the edge where the animals wait, the hill with a bench, a stone and six
-   places, the puddle below with the hill upside down in it, and a cloud that can cover it all. */
-.scene-huegel { position: relative; background: linear-gradient(var(--o-sky) 0 14%, var(--o-grass) 14%); }
-.hg-edge { display: flex; justify-content: center; gap: 6px; min-height: 52px; padding: 6px 8px 0; }
-.hg-edge .hg-animal { position: relative; margin: 0; }
-.hg-animal.gone { visibility: hidden; }
-.hg-puddle { position: relative; height: 136px; margin: 14px 14px 12px; overflow: hidden; border-radius: 50% / 40%; background: #bcdcea; }
-.hg-hill.mirror { position: absolute; left: 0; right: 0; top: 0; margin: 0 -8px; transform: translateY(136px) scaleY(-0.6); transform-origin: top; opacity: 0.6; }
-.hg-hill.mirror .hg-animal { transition: none; }
-.hg-puddle.ripple .hg-hill.mirror { animation: wobble-m 0.7s ease-in-out; }
-@keyframes wobble-m { 25% { transform: translateY(136px) scaleY(-0.55) skewX(6deg); } 60% { transform: translateY(136px) scaleY(-0.6) skewX(-5deg); } }
-.hg-cloud { position: absolute; left: -120%; top: 16%; width: 116%; height: 74%; border-radius: 120px; background: #f3f5f7; box-shadow: 0 0 0 3px rgba(36, 48, 74, 0.08); pointer-events: none; z-index: 6; transition: left 0.9s ease-in-out; }
-.hg-cloud::before, .hg-cloud::after { content: ""; position: absolute; border-radius: 50%; background: #f3f5f7; }
-.hg-cloud::before { left: 14%; top: -16%; width: 38%; height: 50%; }
-.hg-cloud::after { left: 46%; top: -24%; width: 44%; height: 60%; }
-.scene-huegel.cloudy .hg-cloud { left: -8%; }
-@media (prefers-reduced-motion: reduce) { .hg-cloud { transition: none; } .hg-puddle.ripple .hg-hill.mirror { animation: none; } }
-.hg-hill { position: relative; height: 232px; margin: 0 6px; }
-.hg-stone { position: absolute; left: 1%; bottom: 60px; width: 21%; height: 80px; z-index: 2; pointer-events: none; }
-.hg-stone .fig { width: 100%; height: 100%; }
-.hg-bench { position: absolute; left: 42%; bottom: 70px; width: 32%; height: 70px; z-index: 2; pointer-events: none; }
-.hg-seat { position: absolute; top: 0; left: 0; right: 0; height: 14px; border-radius: 4px; background: var(--o-wood); }
-.hg-leg { position: absolute; top: 12px; bottom: 0; width: 10px; background: #8a6644; } .hg-leg.l { left: 8%; } .hg-leg.r { right: 8%; }
-.hg-spot, .hg-animal { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 50%; background: none; }
-.hg-spot { z-index: 1; }
-.hg-hill.offer .hg-spot, .hg-spot.choosable { background: rgba(255, 255, 255, 0.45); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9); }
-.hg-hill:not(.offer) .hg-spot:not(.choosable) { pointer-events: none; }
-.hg-animal { z-index: 3; transition: left 0.6s, top 0.6s; }
-.hg-animal .fig { width: 100%; height: 100%; }
-.at-auf { left: 58%; top: calc(100% - 166px); }
-.at-hinter { left: 11.5%; top: calc(100% - 112px); }
-.hg-animal.at-hinter { z-index: 1; width: 48px; height: 48px; margin: -24px 0 0 -24px; }
-.at-unter { left: 58%; top: calc(100% - 92px); }
-.hg-animal.at-unter { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
-.at-vor { left: 58%; top: calc(100% - 36px); z-index: 4; }
-.at-neben { left: 89%; top: calc(100% - 96px); }
-.at-zwischen { left: 32%; top: calc(100% - 96px); }
-.hg-animal.hop { animation: nudge 0.6s ease-out; }
-.hg-animal.a-vogel { --bird: var(--o-bird-blau); }
-.hg-animal.asked { box-shadow: 0 0 0 4px var(--o-star); }
-
-/* Bach: the stream on top, the bank below. */
-.scene-bach { background: var(--o-grass); }
-/* The water with the grass of the other bank above it: a bridge must reach from the sand up to the grass. */
-.bach-water { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 112px; padding: 18px 10px 0; background: linear-gradient(var(--o-grass) 0 18px, #7fa35a 18px 20px, #bcdcea 20px, #9fcbe0); cursor: default; }
-.bach-water.offer { cursor: pointer; animation: glitter 1.6s ease-in-out infinite; }
-@keyframes glitter { 50% { filter: brightness(1.12) saturate(1.2); } }
-.bach-damm { display: flex; flex-wrap: wrap-reverse; justify-content: flex-end; align-content: flex-start; gap: 2px; width: 108px; pointer-events: none; }
-.bach-dstone { display: block; width: 34px; height: 34px; border-radius: 8px; }
-.bach-dstone .fig { width: 100%; height: 100%; }
-.bach-dstone.hint { box-shadow: 0 0 0 3px var(--o-star); background: rgba(255, 255, 255, 0.5); }
-.bach-dstone.wash, .bach-bruecke.wash { animation: wash 0.5s ease-out; }
-.bach-bruecke { position: absolute; z-index: 2; left: 28%; bottom: -8px; display: none; width: 22px; height: 120px; border-radius: 9px; background: var(--o-wood); box-shadow: inset -4px 0 0 #7f5d3c; pointer-events: none; transform-origin: 50% 100%; }
-.bach-bruecke.probe { left: 14%; animation: probe 0.8s ease-out backwards; transition: transform 0.6s ease-in, opacity 0.4s; }
-@keyframes probe { from { transform: scaleY(0); } }
-.bach-bruecke.probe.sinks { transform: translateY(6px) rotate(-14deg); }
-.bach-bruecke.probe.back { opacity: 0; }
-.bach-bruecke.away { transition: transform 0.5s ease-in, opacity 0.5s; transform: translateX(80px) rotate(30deg); opacity: 0; }
-.bach-bruecke.on { display: block; }
-.bach-bank { display: flex; flex-direction: column; gap: 10px; min-height: 190px; padding: 12px 10px; background: #e9dcc0; }
-.bach-pile { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; min-height: 64px; }
-.bach-stone, .bach-ding { display: block; width: clamp(54px, 16vw, 70px); height: clamp(54px, 16vw, 70px); padding: 0; border: 0; background: none; border-radius: 12px; }
-.bach-stone .fig, .bach-ding .fig { width: 100%; height: 100%; }
-.bach-ding.d-kuerbis { width: clamp(64px, 19vw, 82px); height: clamp(64px, 19vw, 82px); }
-.bach-ding.d-kiesel, .bach-ding.d-apfel { width: clamp(46px, 13vw, 58px); height: clamp(46px, 13vw, 58px); }
-.bach-stone.wash, .bach-ding.wash, .bach-stick.wash { animation: wash 0.5s ease-out; }
-@keyframes wash { from { transform: translateY(-80px); opacity: 0; } }
-.bach-sticks, .bach-line { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; }
-.bach-line { min-height: 20px; padding-top: 10px; border-top: 2px dashed rgba(0, 0, 0, 0.2); }
-.bach-stick { width: calc(var(--len) * 10%); min-width: 40px; height: 26px; padding: 4px 0; border: 0; background: none; border-radius: 8px; }
-.bach-wood { display: block; width: 100%; height: 100%; border-radius: 9px; background: var(--o-wood); box-shadow: inset 0 -4px 0 #7f5d3c; }
-.bach-yard { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; min-height: 96px; padding: 6px 14px 10px; }
-.bach-zaun { display: flex; align-items: flex-end; gap: 8px; min-width: 60px; }
-.bach-post-z { display: block; width: 14px; height: calc(var(--len) * 8px); border-radius: 6px 6px 2px 2px; background: var(--o-wood); box-shadow: inset -3px 0 0 #7f5d3c; }
-.bach-wippe { position: relative; width: min(42%, 170px); height: 90px; }
-.bach-pile { align-items: flex-end; }
-.bach-bild { position: relative; align-self: center; width: 140px; height: 140px; flex: none; }
-.bach-bild[hidden] { display: none; }
-.bach-bild.draw { animation: wash 0.6s ease-out; }
-.bach-slot { position: absolute; display: block; }
-.bach-slot .fig { width: 100%; height: 100%; }
-.bach-slot:not(.full) .fig { opacity: 0.3; } /* a pale shadow in the sand: the symbol's own fill cannot be restyled through <use> */
-.bach-tower { display: flex; flex-direction: column-reverse; align-items: center; padding: 4px; border: 0; background: none; border-radius: 12px; }
-.bach-pebble { display: block; width: 46px; height: 18px; margin-top: -2px; border-radius: 50%; background: var(--o-stone); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.12); }
-.bach-yturm { display: flex; flex-direction: column-reverse; align-items: center; min-width: 30px; }
-.bach-yturm .bach-pebble { width: 30px; height: 12px; }
-.bach-yturm.wash { animation: wash 0.5s ease-out; }
-.bach-glas { position: relative; width: 48px; height: 78px; padding: 0; border: 3px solid rgba(255, 255, 255, 0.95); border-top-width: 0; border-radius: 0 0 10px 10px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
-.bach-fill { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--fill) * 19%); background: #6fb3d6; }
-.bach-glas.pour { transform: rotate(-70deg) translate(-10px, -20px); transition: transform 0.5s ease-in; }
-.bach-blume { position: relative; display: block; width: 28px; height: calc(14px + var(--grow, 0) * 5px); transition: height 0.8s ease-out; }
-.bach-stalk { position: absolute; left: 12px; bottom: 0; top: 10px; width: 4px; border-radius: 2px; background: #5f9e4f; }
-.bach-bloom { position: absolute; left: 3px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #f6c445 30%, #e8736f 32%); }
-.bach-post { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; margin-left: -16px; border: 16px solid transparent; border-bottom: 30px solid #7f6a55; border-top: 0; }
-.bach-beam { position: absolute; left: 0; right: 0; bottom: 28px; height: 8px; border-radius: 4px; background: #7f6a55; transition: transform 0.8s ease-in-out; }
-.bach-wippe.down-links .bach-beam { transform: rotate(-12deg); } .bach-wippe.down-rechts .bach-beam { transform: rotate(12deg); }
-.bach-seat { position: absolute; bottom: 6px; width: 50px; height: 50px; }
-.bach-seat.links { left: 0; } .bach-seat.rechts { right: 0; }
-.bach-seat .fig { width: 100%; height: 100%; }
-@media (prefers-reduced-motion: reduce) { .bach-water.offer, .bach-stone.wash, .bach-ding.wash, .bach-stick.wash, .bach-dstone.wash, .bach-bruecke.wash, .bach-bruecke.probe { animation: none; } .bach-beam { transition: none; } }
 
 /* Garten (offen/garten.js): a plan of arrows on a strip of paper above, the 4 × 4 beds below, the arrow buttons under
    the scene. */
@@ -506,68 +318,13 @@ body.listening .board .hu-glas.offer { pointer-events: auto; }
 .m-stand { fill: #d8433a; } .m-knob { fill: #e6e9ef; stroke: #8b93a3; stroke-width: 1; }
 @media (prefers-reduced-motion: reduce) { .hu-glas.offer, .hu-ball.in, .hu-ball.lands, .hu-fig.comes, .hu-fig.climbs, .hu-fig.wins { animation: none; } }
 
-/* Hasenhaus (time): the sky with the sun and the moon, the house with the hare, the week row. */
+/* Figures of the day (sun, moon, what the hare does), from the hare's house. */
 .f-sun { fill: #f6c445; } .f-ray { fill: none; stroke: #f0a830; stroke-width: 2.6; stroke-linecap: round; }
 .f-hand { fill: #f2c49b; stroke: #b9805a; stroke-width: 1.6; } .f-ground { fill: none; stroke: #8a6644; stroke-width: 3; stroke-linecap: round; }
 .f-ball { fill: #e8736f; } .f-ballline { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
 .f-bubble { fill: #dbeef8; stroke: #9cc7de; stroke-width: 1.2; } .f-tub { fill: #f4f6f9; stroke: #9aa6b5; stroke-width: 1.6; }
 .f-bedframe { fill: none; stroke: #8a6644; stroke-width: 3; stroke-linecap: round; } .f-blanket { fill: #7fa7d8; } .f-pillow { fill: #fff; stroke: #c9d2de; stroke-width: 1; }
 .f-moon { fill: #f2d04c; }
-.scene-hasenhaus { background: var(--o-grass); }
-.hs-sky { position: relative; height: 170px; overflow: hidden; transition: background 0.9s; }
-.hs-sky.z-dawn { background: linear-gradient(#2f3a63, #6b6d9a); }
-.hs-sky.z-morgen { background: linear-gradient(#9fd0ee, #f6d6a8); }
-.hs-sky.z-mittag { background: linear-gradient(#7fc0ea, #bfe2f5); }
-.hs-sky.z-abend { background: linear-gradient(#7c6fae, #f2a46b); }
-.hs-sky.z-nacht { background: linear-gradient(#1d2547, #34406e); }
-.hs-sun { position: absolute; left: 6%; top: 88%; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #f9d45c 55%, rgba(249, 212, 92, 0.35) 57%); transition: left 0.9s ease-in-out, top 0.9s ease-in-out; }
-.hs-sun.offer { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55); animation: glitter 1.4s ease-in-out infinite; }
-/* The sun takes the tap while the owl still says it (hasenhaus.js sunrise). */
-body.listening .board .hs-sun.offer { pointer-events: auto; }
-.hs-sky:not(.z-dawn) .hs-sun:not(.offer) { pointer-events: none; }
-.z-morgen .hs-sun { left: 16%; top: 62%; } .z-mittag .hs-sun { left: 50%; top: 24%; } .z-abend .hs-sun { left: 84%; top: 62%; background: radial-gradient(circle, #f08a4b 55%, rgba(240, 138, 75, 0.35) 57%); }
-.z-nacht .hs-sun { left: 96%; top: 120%; }
-.hs-moon { position: absolute; left: 22%; top: 24%; width: 40px; height: 40px; border-radius: 50%; box-shadow: 10px -6px 0 0 #f2e6a8; opacity: 0; transition: opacity 0.9s; pointer-events: none; }
-.z-nacht .hs-moon { opacity: 1; }
-.hs-stars { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s; pointer-events: none; background: radial-gradient(circle at 60% 30%, #fff 1.5px, transparent 2px), radial-gradient(circle at 75% 55%, #fff 1.5px, transparent 2px), radial-gradient(circle at 40% 60%, #fff 1.2px, transparent 2px), radial-gradient(circle at 88% 20%, #fff 1.5px, transparent 2px); }
-.z-nacht .hs-stars, .z-dawn .hs-stars { opacity: 1; }
-.hs-ground { display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 130px; padding: 0 12px 10px; }
-.hs-house { position: relative; display: block; width: 116px; height: 110px; flex: none; }
-.hs-roof { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 58px solid transparent; border-bottom: 44px solid #c8604f; border-top: 0; }
-.hs-wall { position: absolute; left: 12px; right: 12px; top: 44px; bottom: 0; background: #f1e3c4; border-radius: 0 0 4px 4px; }
-.hs-window { position: absolute; left: 24px; top: 56px; width: 24px; height: 22px; border-radius: 3px; background: #9fd0ee; box-shadow: inset 0 0 0 3px #8a6644; }
-.hs-door { position: absolute; right: 24px; bottom: 0; width: 26px; height: 42px; border-radius: 12px 12px 0 0; background: #8a6644; }
-.hs-hare { display: block; width: 66px; height: 66px; flex: none; transition: transform 0.5s; }
-.hs-hare .fig { width: 100%; height: 100%; }
-.hs-hare.asleep { transform: rotate(-80deg) translateX(-14px); }
-.hs-prop { display: block; width: 46px; height: 46px; flex: none; }
-.hs-prop .fig { width: 100%; height: 100%; }
-.hs-prop.pop { animation: pop 0.5s ease-out both; }
-.hs-uhr { display: block; flex: none; }
-.hs-uhr.gross { width: 78px; height: 78px; align-self: center; }
-.hs-uhr.klein { width: 100%; max-width: 92px; margin: 0 auto; aspect-ratio: 1; }
-.hs-uhr svg { display: block; width: 100%; height: 100%; }
-.hs-uhr .hs-rand { fill: #fffaf0; stroke: #8a6644; stroke-width: 5; }
-.hs-uhr text { font: 700 13px system-ui, sans-serif; fill: #3b3127; text-anchor: middle; dominant-baseline: central; }
-.hs-zeiger { transform-origin: 50px 50px; transform-box: view-box; transition: transform 0.9s ease-in-out; }
-.hs-zeiger line { stroke-linecap: round; }
-.hs-zeiger.h line { stroke: #c8504c; stroke-width: 7; }
-.hs-zeiger.m line { stroke: #3b3127; stroke-width: 4; }
-.hs-uhr .hs-mitte { fill: #3b3127; }
-.hs-uhr.leer .hs-zeiger.h { opacity: 0; }
-.hs-stunde { display: block; padding: 10px 0; font-size: 1.5rem; }
-.hs-woche { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding: 10px 8px 14px; background: #e9dcc0; }
-.hs-tag { aspect-ratio: 1; min-width: 0; padding: 3px; border: 2px solid rgba(0, 0, 0, 0.12); border-radius: 10px; background: rgba(255, 255, 255, 0.55); }
-.hs-tag .fig { width: 100%; height: 100%; }
-.hs-tag.vorbei { background: rgba(255, 255, 255, 0.85); }
-.hs-tag.heute { border-color: var(--o-star); box-shadow: 0 0 0 3px var(--o-star); background: #fff; }
-.hs-tag.pop { animation: pop 0.6s ease-out both; }
-.hs-mini { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; }
-.hs-mini .hs-sun { width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none; }
-.hs-mini .hs-moon { width: 20px; height: 20px; box-shadow: 5px -3px 0 0 #f2e6a8; }
-.hs-mini.z-morgen { background: linear-gradient(#9fd0ee, #f6d6a8); } .hs-mini.z-mittag { background: linear-gradient(#7fc0ea, #bfe2f5); }
-.hs-mini.z-abend { background: linear-gradient(#7c6fae, #f2a46b); } .hs-mini.z-nacht { background: linear-gradient(#1d2547, #34406e); }
-@media (prefers-reduced-motion: reduce) { .hs-sun, .hs-sky, .hs-moon, .hs-hare, .hs-zeiger { transition: none; } .hs-sun.offer, .hs-prop.pop, .hs-tag.pop { animation: none; } }
 
 /* Spielplatz (the race to the slide): the owl's hands, whose turn it is and the die above, the path below. */
 .scene-spielplatz { background: linear-gradient(var(--o-sky) 0 40%, #e9dcc0 40%); }
@@ -667,50 +424,12 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .sp-zahl { display: block; font-size: 2rem; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .sp-wuerfel .sp-hop, .sp-wuerfel .sp-cube, .sp-wuerfel .sp-shadow, .sp-wuerfel .sp-ring, .sp-fig.hopping, .sp-fig.slide { animation: none; } .sp-becher, .sp-finger { transition: none; } .sp-wuerfel.offer .sp-ring { opacity: 1; transform: none; } }
 
-/* Werkstatt (solids, the same picture, copying, symmetry): the mouse, the box, the bench and the basket above,
-   the boards below. */
+/* The solids (ball, cube, roll), from the workshop. */
 .f-solid { fill: #e8736f; stroke: rgba(0, 0, 0, 0.2); stroke-width: 1; } .f-solid.top { fill: #f29a8f; } .f-solid.side { fill: #c8504c; }
 /* Inside a <use> the outer .fig-* class does not reach the symbol, so the colours go by a class of their own. */
 .f-solid.wf { fill: #5b8fd9; } .f-solid.wf.top { fill: #86acea; } .f-solid.wf.side { fill: #3f72bf; }
 .f-solid.ro { fill: #f2c94c; } .f-solid.ro.top { fill: #f7dc84; } .f-solid.ro.side { fill: #d9ad2c; }
 .f-shine { fill: rgba(255, 255, 255, 0.55); }
-.scene-werkstatt { background: linear-gradient(#efe4cf 0 46%, #e2d2b3 46%); }
-.scene-werkstatt { overflow: clip; }
-.ws-top { position: relative; display: flex; align-items: flex-end; gap: 6px; min-height: 130px; padding: 12px 10px 8px; }
-.ws-maus { display: block; width: 40px; height: 40px; flex: none; }
-.ws-maus .fig { width: 100%; height: 100%; }
-.ws-kiste { position: relative; width: 46px; height: 42px; flex: none; padding: 0; border: 0; border-radius: 4px; background: #b58d62; box-shadow: inset 0 -6px 0 #8a6644; }
-.ws-kiste.offer { animation: jiggle 0.6s ease-in-out infinite; }
-.ws-lid { position: absolute; left: -4px; right: -4px; top: -10px; height: 12px; border-radius: 3px; background: #a07a50; transition: transform 0.4s; transform-origin: left bottom; }
-.ws-kiste.open .ws-lid { transform: rotate(-60deg); }
-.ws-bank { position: relative; display: flex; flex: 1; min-width: 0; align-items: flex-end; justify-content: center; gap: 4px; min-height: 56px; margin-bottom: 34px; padding-bottom: 4px; border-bottom: 10px solid #8a6644; }
-.ws-bank::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -44px; height: 34px; border-left: 8px solid #8a6644; border-right: 8px solid #8a6644; }
-/* The ramp: a wedge from the bench top down to the floor, the basket at its foot (29.11., before the bench tipped). */
-.ws-rampe { flex: none; width: 58px; height: 44px; margin-left: -6px; background: #a07a50; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-.ws-ding { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; border-radius: 12px; }
-.ws-ding .fig { width: 100%; height: 100%; }
-.ws-ding.roll-in { animation: pop 0.5s ease-out both; }
-.ws-korb { flex: none; display: flex; flex-wrap: wrap; align-content: flex-end; width: 46px; min-height: 30px; padding: 2px; border-radius: 4px 4px 14px 14px; background: #c9a66b; }
-.ws-korb .fig { width: 22px; height: 22px; }
-.ws-boards { display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 180px; padding: 12px 10px 16px; }
-.ws-brett { position: relative; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 3px; width: min(42vw, 150px); padding: 5px; border-radius: 8px; background: #fffaf0; box-shadow: 0 0 0 2px #b58d62; }
-.ws-brett.idle { visibility: hidden; }
-.ws-brett.falter { width: min(80vw, 280px); }
-.ws-feld { display: block; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 4px; background: #eadfc8; }
-.ws-feld.on { background: #e8736f; }
-.ws-feld.paint { animation: pop 0.4s ease-out both; }
-.ws-feld.fix { box-shadow: 0 0 0 3px var(--o-star); }
-.ws-brett.painting button.ws-feld:not(.links) { cursor: pointer; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12); }
-.ws-brett.falter .ws-feld.on { background: #7f6fd1; }
-.ws-koerper { position: absolute; left: 50%; top: 4px; bottom: 4px; width: 8px; margin-left: -4px; border-radius: 4px; background: #4a3f35; pointer-events: none; }
-/* The fold: the left half of the butterfly paper turns over onto the right half (29.11.). */
-.ws-brett.falter { perspective: 900px; }
-.ws-fold { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; display: grid; grid-template-columns: repeat(var(--cols), 1fr); align-content: start; gap: 3px; padding: 5px 1.5px 5px 5px; border-radius: 8px 0 0 8px; background: rgba(255, 250, 240, 0.35); transform-origin: right center; transition: transform 0.9s ease-in-out; z-index: 2; pointer-events: none; }
-.ws-fold.folded { transform: rotateY(180deg); }
-.ws-fold .ws-feld { background: transparent; }
-.ws-fold .ws-feld.on { background: rgba(127, 111, 209, 0.55); box-shadow: 0 0 0 2px rgba(74, 63, 53, 0.35); }
-.ws-brett.mini { width: 100%; padding: 3px; gap: 2px; box-shadow: none; }
-@media (prefers-reduced-motion: reduce) { .ws-kiste.offer, .ws-ding.roll-in, .ws-feld.paint { animation: none; } .ws-lid, .ws-fold { transition: none; } }
 
 /* ---- The map on Home (offen/karte.js): the open meadow, the places on it as round buttons with their small
    picture and name, a dotted trail between them. The picture keeps its shape (360 × 540) at every width. */
@@ -745,14 +464,11 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .offen-slot { display: flex; flex-direction: column; justify-content: center; gap: 8px; height: var(--slot, 88px); }
 .offen-slot > * { width: 100%; }
 .slot-garten { --slot: 172px; }
-.slot-werkstatt { --slot: 112px; }
 /* The garden's trail of arrows stays one row: with many arrows they get narrower instead of a new row. */
 .board.offen .gt-zettel { flex-wrap: nowrap; height: 48px; min-height: 0; overflow: hidden; }
 .board.offen .gt-tile { flex: 0 1 auto; min-width: 12px; }
 /* The caption has room for two lines from the start. */
 .app:has(.board.offen):not(:has(.scene-garten)) > .caption { min-height: 2.7em; }
-/* The meadow's scene is a path of stones or a row of hedgehogs: room for the taller one from the start. */
-.board.offen .scene-wiese { min-height: 272px; }
 @media (max-height: 820px) { .slot-garten { --slot: 112px; } }
 .offen-slot .gt-pad { width: auto; align-self: center; }
 .offen-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -775,15 +491,11 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .teich-keys .btn { height: 48px; }
 .offen-slot .tal-card { min-height: 76px; padding: 6px; }
 .offen-slot .tal-card .fig { width: 52px; height: 52px; }
-.slot-wiese .wiese-line { min-height: 80px; }
-.slot-werkstatt { --slot: 100px; }
-/* Small phones (iPhone SE): flatter cards, so the meadow fits too. */
+/* Small phones (iPhone SE): flatter cards. */
 @media (max-height: 600px) {
   .offen-slot { --slot: 76px; }
   .offen-slot .tal-card { min-height: 64px; padding: 4px; }
   .offen-slot .tal-card .fig { width: 44px; height: 44px; }
-  .slot-wiese .wiese-line { min-height: 64px; }
-  .slot-werkstatt { --slot: 92px; }
   .offen-keys .btn, .teich-keys .btn { min-height: 44px; }
   .teich-keys .btn { height: 44px; }
 }
@@ -964,22 +676,9 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .offen-bau.open .picknick-lid { transform: translateY(-85%); opacity: 0.35; }
 @media (prefers-reduced-motion: reduce) { .picknick-lid { transition: none; } }
 
-/* The beads (waldrand.js, the edge of the wood until 29.11.): a necklace on a string with a knot at each end, a
-   bead box to tap, bowls with a bead on the front. */
+/* The beads, from the beads place. */
 .f-bead-rot { fill: #e0574a; } .f-bead-blau { fill: #3f74c9; } .f-bead-gelb { fill: #f2c230; } .f-bead-gruen { fill: #3fa35c; }
 .f-bead-hole { fill: rgba(36, 48, 74, 0.55); }
-.wald-knot { flex: 0 0 14px; height: 14px; margin-top: 6px; border-radius: 50%; background: var(--o-ink); }
-.wald-top { align-items: center; padding-top: 12px; }
-.wald-knot { margin-top: 0; }
-.wald-top .wald-string { align-items: center; margin-top: 0; padding: 2px 0; border: 0; border-radius: 0; background: linear-gradient(var(--o-ink), var(--o-ink)) center / 100% 2px no-repeat; }
-.wald-korb { background: #f3e2c2; border-radius: 10px; box-shadow: inset 0 -8px 0 #e0c79c, 0 0 0 3px #d4b27e;
-  background-image: radial-gradient(circle at 22% 40%, #e0574a 0 6px, transparent 7px), radial-gradient(circle at 50% 30%, #3f74c9 0 6px, transparent 7px), radial-gradient(circle at 76% 45%, #f2c230 0 6px, transparent 7px), radial-gradient(circle at 40% 66%, #3fa35c 0 6px, transparent 7px); }
-.wald-bowl { background: #9fc3dd; box-shadow: inset 0 6px 0 #7fa8c6; }
-.wald-bird { width: 44px; height: 44px; }
-.wald-bird .carried { --t: 40px; position: static; }
-.wald-beat { position: relative; }
-.wald-beat .badge { position: absolute; top: -7px; right: -7px; display: block; width: 18px; height: 18px; background: none; }
-.wald-beat .badge .fig { width: 18px; height: 18px; }
 /* Review 29.11.: the plates have rounded corners (figures.js teller), so the glow follows them, and a biscuit fills
    its place of the ten-frame (it was much smaller than the place). */
 .board.picknick .z-rot, .board.picknick .z-gruen, .board.picknick .z-blau { border-radius: 17% / 28%; }

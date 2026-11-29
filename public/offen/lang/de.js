@@ -44,8 +44,8 @@ export default {
   },
   weg: {
     at: {
-      teich: "beim Picknick", wiese: "beim Hüpfspiel", hasenhaus: "im Hasenhaus", waldrand: "bei den Perlen",
-      huette: "in der Hütte", huegel: "auf dem Hügel", werkstatt: "in der Werkstatt", garten: "im Garten", bach: "am Bach", spielplatz: "auf dem Spielplatz",
+      teich: "beim Picknick",
+      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
     neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
@@ -93,84 +93,14 @@ export default {
 
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
-    home: "Zuhause", teich: "Picknick", wiese: "Hüpfspiel", waldrand: "Perlen",
-    huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz", werkstatt: "Werkstatt",
+    home: "Zuhause", teich: "Picknick",
+    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz",
   },
   portals: "Wege zu anderen Orten",
 
-  // Das Hüpfspiel (bis 29.11. die Wiese mit Steinen, Schmetterlingen, Schnecke und Igeln): Kästchen mit Kreide,
-  // ein Ball landet auf einem Feld, ein Blatt versteckt eine Zahl, die Eule hüpft, Kinder stellen sich an.
-  wiese: {
-    title: "Hüpfspiel",
-    lay: "Tipp auf den Boden! Dann malt die Kreide die Felder.",
-    call: "Tipp auf den Boden! Dann springen die Bälle.",
-    stone: (n) => `Feld ${n}`,
-    snail: "Eule",
-    // Wer dazukommt, wird vorher angekündigt (28.11.).
-    kommt: (f) => `Jetzt kommt der ${f} Ball.`,
-    deckt: "Jetzt fällt ein Blatt auf eine Zahl.",
-    schnecke: "Jetzt kommt die Eule.",
-    anstellen: "Jetzt kommen die Kinder. Sie stellen sich an der Fahne an.",
-    farbe: { gelb: "gelbe", blau: "blaue", rot: "rote", lila: "lila", orange: "orange" },
-    wo: (f) => `Auf welchem Feld liegt der ${f} Ball?`,
-    tipp: (n) => `Der Ball soll auf die ${n}. Tipp auf das Feld mit der ${n}!`,
-    nach: (w) => `Ein Blatt versteckt eine Zahl. Welche Zahl kommt nach ${w}?`,
-    vor: (w) => `Ein Blatt versteckt eine Zahl. Welche Zahl kommt vor ${w}?`,
-    zwischen: (a, b) => `Welche Zahl versteckt das Blatt zwischen ${a} und ${b}?`,
-    weiter: (n, w) => (n === 1 ? "Die Eule hüpft ein Feld weiter. Wo kommt sie an?" : `Die Eule hüpft ${w} Felder weiter. Wo kommt sie an?`),
-    zurueck: (n, w) => (n === 1 ? "Die Eule hüpft ein Feld zurück. Wo kommt sie an?" : `Die Eule hüpft ${w} Felder zurück. Wo kommt sie an?`),
-    rang: ["Tipp auf das erste Kind!", "Tipp auf das zweite Kind!", "Tipp auf das dritte Kind!", "Tipp auf das vierte Kind!", "Tipp auf das fünfte Kind!"],
-    erster: "Welches Kind ist das Erste?",
-    letzter: "Welches Kind ist das Letzte?",
-    wievielte: (d) => `Welchen Platz hat das Kind mit ${d}?`,
-    igel: "Kind",
-    dinge: { apfel: "dem Apfel", pilz: "dem Pilz", blatt: "dem Blatt", beere: "den Beeren", zapfen: "dem Zapfen" },
-    plaetze: ["Erster", "Zweiter", "Dritter", "Vierter", "Fünfter"],
-    butterfly: "Ball",
-  },
 
 
-  waldrand: {
-    // Die Perlen (bis 29.11. der Waldrand mit Girlande, Vögeln und Nestern): eine Perlenkette, dann kommen die
-    // Perlen in Schalen. Vier Perlen, die sich in Farbe und Form unterscheiden.
-    title: "Perlen",
-    korb: "Tipp auf die Dose! Dann wächst die Kette.",
-    korbName: "Perlendose",
-    next: "Was kommt als Nächstes an die Kette?",
-    dann: "Und was kommt dann?",
-    luecke: "Was fehlt an der Kette?",
-    // Whatever comes is announced before (28.11.).
-    wind: "Jetzt fällt eine Perle ab.",
-    vogel: "Jetzt nimmt die Eule eine Perle von der Kette.",
-    kuckuck: "Jetzt rollt eine Perle in eine Schale.",
-    nest: (d) => `In welche Schale gehört die ${PERLE[d]} Perle?`,
-    passt: "Was gehört nicht in die leuchtende Schale?",
-    things: { rot: "Rote Perle", blau: "Blaue Perle", gelb: "Gelbe Perle", gruen: "Grüne Perle" },
-    nestName: (d) => `Schale für ${PERLE[d]} Perlen`,
-    hoer: "Hör gut zu! Die Eule klatscht und stampft.",
-    jetzt: "Was kommt jetzt: klatschen oder stampfen?",
-    nachHoer: "Hör gut zu! Dann mach es nach.",
-    nach: "Jetzt du! Klatsch und stampf wie die Eule.",
-    klaenge: { klatsch: "klatschen", stampf: "stampfen" },
-  },
 
-  huegel: {
-    title: "Hügel",
-    sit: "Tipp auf einen Platz! Dann setzt sich ein Tier dorthin.",
-    animals: { hase: ["der Hase", "den Hasen"], frosch: ["der Frosch", "den Frosch"], maus: ["die Maus", "die Maus"], vogel: ["der Vogel", "den Vogel"] },
-    // wo es sitzt (Dativ) und wohin es soll (Akkusativ)
-    at: { auf: "auf der Bank", unter: "unter der Bank", neben: "neben der Bank", vor: "vor der Bank", hinter: "hinter dem Stein", zwischen: "zwischen der Bank und dem Stein" },
-    to: { auf: "auf die Bank", unter: "unter die Bank", neben: "neben die Bank", vor: "vor die Bank", hinter: "hinter den Stein", zwischen: "zwischen die Bank und den Stein" },
-    wer: (at) => `Wer sitzt jetzt ${at}?`,
-    setz: (animal, to) => `Setz ${animal} ${to}!`,
-    spot: "Platz",
-    // Whatever comes is announced before, without giving the answer away (28.11.).
-    huepft: "Jetzt hüpft ein Tier auf einen anderen Platz.",
-    wind: "Jetzt weht der Wind über die Pfütze.",
-    schau: "Schau gut hin! Gleich kommt eine Wolke.",
-    spiegel: "Tipp im Spiegelbild auf das Tier, das anders ist!",
-    weg: "Wer ist weggelaufen?",
-  },
 
   // Der Garten: eine Schleife. Eine Karotte wächst, das Kind lenkt den Maulwurf hin, dann ein- oder zweimal raten,
   // wo er nach den Pfeilen auf dem Zettel rauskommt. Die Pfeile sagen die Richtung; gesagt wird nur, was das Bild
@@ -233,24 +163,6 @@ export default {
     neu: "Nach jeder Drehung kommen neue Kugeln in den Automaten.",
   },
 
-  werkstatt: {
-    title: "Werkstatt",
-    kisteLabel: "Kiste",
-    rampe: "Rampe",
-    feld: "Feld",
-    bildLabel: "Bild",
-    // Die Anweisung kommt bei jeder Runde einmal (28.11.).
-    kiste: "Tipp auf die Kiste!",
-    namen: { kugel: "Tipp auf die Kugel!", wuerfel: "Tipp auf den Würfel!", rolle: "Tipp auf die Rolle!" },
-    dinge: { kugel: "Kugel", wuerfel: "Würfel", rolle: "Rolle" },
-    kippen: "Gleich stellt die Maus alles auf die Rampe. Was bleibt oben liegen?",
-    malt: "Die Maus malt ein Muster.",
-    nach: "Mal das gleiche Muster! Dann tipp auf den Haken.",
-    gleich: "Welches Bild ist genau gleich wie das Muster?",
-    falter: "Die Maus malt einen halben Schmetterling.",
-    haelfte: "Mal die andere Hälfte! Dann tipp auf den Haken.",
-    falten: "Die Maus faltet das Papier.",
-  },
 
   spielplatz: {
     title: "Spielplatz",
@@ -285,62 +197,7 @@ export default {
     verloren: "Die Eule ist zuerst an der Rutsche. Nächstes Mal vielleicht du!",
   },
 
-  hasenhaus: {
-    title: "Hasenhaus",
-    sunLabel: "Sonne",
-    // Die Anweisung kommt bei jedem neuen Tag einmal (28.11.).
-    sonne: "Tipp auf die Sonne! Dann geht sie auf.",
-    neu: (tag) => `Ein neuer Tag. Heute ist ${tag}.`,
-    weiter: "Jetzt wandert die Sonne weiter.",
-    jetzt: "Ist es jetzt Morgen, Mittag, Abend oder Nacht?",
-    sagt: { morgen: "Jetzt ist Morgen.", mittag: "Jetzt ist Mittag.", abend: "Jetzt ist Abend.", nacht: "Jetzt ist Nacht." },
-    danach: "Was macht der Hase als Nächstes?",
-    heute: (tag) => `Heute ist ${tag}.`,
-    // "morgen" (der nächste Tag) klingt wie "Morgen" (die Tageszeit) im selben Ort: der Satz sagt, welcher gemeint ist.
-    gestern: "Tipp auf gestern, den Tag vor heute!",
-    morgen: "Tipp auf morgen, den Tag nach heute!",
-    wetter: "Wie war das Wetter gestern?",
-    wochentag: (tag) => `Tipp auf den ${tag}!`,
-    tage: { montag: "Montag", dienstag: "Dienstag", mittwoch: "Mittwoch", donnerstag: "Donnerstag", freitag: "Freitag", samstag: "Samstag", sonntag: "Sonntag" },
-    zeiten: { morgen: "Morgen", mittag: "Mittag", abend: "Abend", nacht: "Nacht" },
-    tun: { fruehstueck: "frühstücken", spielen: "spielen", baden: "baden", schlafen: "schlafen" },
-    wetterName: { sonne: "Sonne", wolke: "Wolken", regen: "Regen" },
-    uhrLabel: "Uhr",
-    uhr: "Schau auf die Uhr! Wie spät ist es?",
-    stunde: (h) => `${h} Uhr`,
-    um: {
-      fruehstueck: (h) => `Um ${h} Uhr frühstückt der Hase.`,
-      spielen: (h) => `Um ${h} Uhr spielt der Hase.`,
-      baden: (h) => `Um ${h} Uhr badet der Hase.`,
-      schlafen: (h) => `Um ${h} Uhr schläft der Hase.`,
-    },
-    welcheUhr: (h) => `Welche Uhr zeigt ${h} Uhr?`,
-  },
 
-  bach: {
-    title: "Bach",
-    wash: "Tipp ins Wasser! Dann bringt der Bach Steine.",
-    mauer: "Die Eule baut die übrigen Steine in die Mauer.",
-    water: "Wasser",
-    form: { kreis: "Leg den runden Stein in die Mauer!", dreieck: "Leg das Dreieck in die Mauer!", quadrat: "Leg das Quadrat in die Mauer!", rechteck: "Leg das Rechteck in die Mauer!" },
-    noch: { kreis: "Wo ist noch ein runder Stein?", dreieck: "Wo ist noch ein Dreieck?", quadrat: "Wo ist noch ein Quadrat?", rechteck: "Wo ist noch ein Rechteck?" },
-    names: { kreis: "runder Stein", dreieck: "Dreieck", quadrat: "Quadrat", rechteck: "Rechteck" },
-    // Was der Bach bringt, wird vorher angekündigt.
-    bringt: { steine: "Jetzt bringt der Bach neue Steine.", stoecke2: "Jetzt bringt der Bach zwei Stöcke.", stoecke3: "Jetzt bringt der Bach drei Stöcke.", dinge: "Jetzt bringt der Bach etwas.", tuerme: "Jetzt bringt der Bach Kiesel für zwei Türme.", glaeser: "Jetzt kommt Wasser in zwei Gläser." },
-    malt: { haus: "Die Eule malt ein Haus in den Sand.", baum: "Die Eule malt einen Baum in den Sand.", boot: "Die Eule malt ein Boot in den Sand.", eis: "Die Eule malt ein Eis in den Sand." },
-    bau: "Bau es mit den Steinen!",
-    hoeher: "Welcher Turm ist höher?",
-    wasser: "In welchem Glas ist mehr Wasser?",
-    tower: "Turm",
-    glass: "Glas",
-    laenger: "Welcher Stock ist länger?",
-    kurz: "Der kürzere Stock reicht nicht bis ans andere Ufer.",
-    lang: "Der längere reicht hinüber. Jetzt ist er eine Brücke.",
-    schwerer: "Was ist schwerer?",
-    ordnen: "Leg die Stöcke vom kurzen zum langen!",
-    stick: "Stock",
-    things: { kuerbis: "Kürbis", stein: "Stein", apfel: "Apfel", kiesel: "Kiesel" },
-  },
 
   // Das Picknick (#/picknick, 29.11.): dieselbe Runde wie am Teich, mit Dingen aus dem Alltag. Zwei Teller statt
   // zwei Seerosen, Kekse statt Fröschen, die Schüssel statt des Ufers, die Keksdose statt des Baus, eine Serviette

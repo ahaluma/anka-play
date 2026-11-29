@@ -48,8 +48,9 @@ import { asks } from "./skills.js";
 import * as GameRun from "./gamerun.js";
 
 /** The skills of the playground, in the order the parents' page shows them. (The ball pit and the buckets went
- *  with the race, 29.11.: "gruppen", the same number in each bucket, is what the picnic's sharing practises.) */
-export const SKILLS = ["wuerfelbild", "fingerbild"];
+ *  with the race, 29.11.: "gruppen", the same number in each bucket, is what the picnic's sharing practises.)
+ *  Walking on and back on the number path is the playground's since the hopscotch left the map, 29.11. */
+export const SKILLS = ["wuerfelbild", "fingerbild", "weiter"];
 export const OTHER = { kind: "eule", eule: "kind" };
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));

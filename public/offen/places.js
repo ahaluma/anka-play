@@ -4,25 +4,13 @@
 // tools/check-offen.mjs checks both rules.
 
 export const PLACES = [
-  // The ring follows the old paths of the Tal, so related places stand side by side (decided 28.11.):
-  // Teich, Wiese, Hasenhaus, Waldrand, Hütte, Hügel, Werkstatt, Garten, Bach, Spielplatz, and back to the pond. The sky became
-  // part of the meadow (#/himmel leads there), the burrow part of the pond (#/bau leads there), the nests part of
-  // the edge of the wood (#/nester leads there), the puddle part of the hill (#/pfuetze leads there). The garden (ways and directions) stands beside the hill (where is it). The hut (chance and
-  // data: marbles out of a glass, a column picture of them) stands beside the edge of the wood (sorting, with the nests).
-  { id: "teich", links: ["spielplatz", "wiese"] },
-  { id: "wiese", links: ["teich", "hasenhaus"] },
-  // The hare's house (time: the day and the week) stands beside the meadow (first and then).
-  { id: "hasenhaus", links: ["wiese", "waldrand"] },
-  // The apple tree stood between the hare's house and the beads until 29.11.; its sharing went to the picnic.
-  { id: "waldrand", links: ["hasenhaus", "huette"] },
-  { id: "huette", links: ["waldrand", "huegel"] },
-  { id: "huegel", links: ["huette", "werkstatt"] },
-  // The workshop (solids, the same picture, copying, symmetry) stands beside the hill (looking closely).
-  { id: "werkstatt", links: ["huegel", "garten"] },
-  { id: "garten", links: ["werkstatt", "bach"] },
-  { id: "bach", links: ["garten", "spielplatz"] },
-  // The playground (amounts at a glance) stands beside the pond (counting).
-  { id: "spielplatz", links: ["bach", "teich"] },
+  // Four places since 29.11. (decided: every maths skill meant for preschool children at one of them; the hopscotch,
+  // the beads, the hill, the stream, the hare's house and the workshop left the map, their skills move into these
+  // four). The ring goes round the memory table in the middle of the map.
+  { id: "teich", links: ["garten", "spielplatz"] },
+  { id: "spielplatz", links: ["teich", "huette"] },
+  { id: "huette", links: ["spielplatz", "garten"] },
+  { id: "garten", links: ["huette", "teich"] },
 ];
 
 /** The memory world (memory/): four tables in a ring, the same rule. */

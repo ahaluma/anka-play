@@ -33,48 +33,17 @@ export const SKILLS = [
   // Sharing among two or three plates, then what is left over in the bowl (the apple tree's until 29.11.).
   { id: "teilen", strand: "zahlen", after: ["verteilen"] },
   { id: "rest", strand: "zahlen", after: ["teilen"] },
-  // The seven newer places (tal.js). Inside a place the next skill opens once the one before was sicher; across
+  // The other places (tal.js). Inside a place the next skill opens once the one before was sicher; across
   // places nothing locks, so the child can wander freely.
-  // The meadow (wiese-welt.js): the number path. Finding a number on it comes first, then what comes before and
-  // after, walking on and back, the path to 20; first, third, last in a row. (Before and after in a story moved to the garden, 29.11.)
-  { id: "stein", strand: "zahlen", after: [], places: ["wiese"] },
-  { id: "reihe10", strand: "zahlen", after: ["stein"], places: ["wiese"] },
-  { id: "reihe20", strand: "zahlen", after: ["reihe10"], places: ["wiese"] },
-  { id: "weiter", strand: "zahlen", after: ["reihe10"], places: ["wiese"] },
-  { id: "muster2", strand: "ordnen", after: [], places: ["waldrand"] },
-  { id: "muster3", strand: "ordnen", after: ["muster2"], places: ["waldrand"] },
-  { id: "rhythmus", strand: "ordnen", after: ["muster2"], places: ["waldrand"] },
-  { id: "erster", strand: "ordnen", after: [], places: ["wiese"] },
+  // Before and after in a story: the carrot that grows in the garden (from the meadow, 29.11.).
   { id: "vorher", strand: "ordnen", after: [], places: ["garten"] },
-  { id: "sortieren", strand: "ordnen", after: [], places: ["waldrand"] },
-  { id: "regel", strand: "ordnen", after: ["sortieren"], places: ["waldrand"] },
-  { id: "vergleichen", strand: "raum", after: [], places: ["huegel"] },
-  { id: "bildmerken", strand: "raum", after: ["vergleichen"], places: ["huegel"] },
-  { id: "lage1", strand: "raum", after: [], places: ["huegel"] },
-  { id: "lage2", strand: "raum", after: ["lage1"], places: ["huegel"] },
-  { id: "formen", strand: "raum", after: [], places: ["bach"] },
-  { id: "formen2", strand: "raum", after: ["formen"], places: ["bach"] },
-  { id: "bauen", strand: "raum", after: ["formen"], places: ["bach"] },
-  { id: "laenger", strand: "groessen", after: [], places: ["bach"] },
-  { id: "hoeher", strand: "groessen", after: ["laenger"], places: ["bach"] },
-  { id: "wasser", strand: "groessen", after: ["laenger"], places: ["bach"] },
-  { id: "schwerer", strand: "groessen", after: ["laenger"], places: ["bach"] },
-  { id: "ordnen3", strand: "groessen", after: ["laenger"], places: ["bach"] },
-  // The hare's house (hasenhaus-welt.js): time. Morning, noon, evening, night first; what comes next in the
-  // hare's day and yesterday and tomorrow on the week row once that is sicher; the names of the days after that.
-  { id: "tageszeit", strand: "zeit", after: [], places: ["hasenhaus"] },
-  { id: "ablauf", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
-  { id: "uhr", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
-  { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["hasenhaus"] },
-  { id: "woche", strand: "zeit", after: ["gestern"], places: ["hasenhaus"] },
-  // The workshop (werkstatt-welt.js): solids; the same picture; copying a pattern; the other half of a butterfly.
-  { id: "koerper", strand: "raum", after: [], places: ["werkstatt"] },
-  { id: "genau", strand: "raum", after: [], places: ["werkstatt"] },
-  { id: "nachmalen", strand: "raum", after: ["genau"], places: ["werkstatt"] },
-  { id: "symmetrie", strand: "raum", after: ["nachmalen"], places: ["werkstatt"] },
+  // Six places left the map on 29.11. (the hopscotch, the beads, the hill, the stream, the hare's house, the
+  // workshop); their skills that are meant for preschool children move into the four places, each with its own id
+  // as before, so a child's progress carries over. Walking on and back on the number path stays at the playground.
+  { id: "weiter", strand: "zahlen", after: [], places: ["spielplatz"] },
   // The playground (spielplatz-welt.js): a race to the slide against the owl. Dice patterns first; fingers beside
   // it. (The race also asks counting, more and fewer, the number path and the friends of ten, which are the skills
-  // of the pond and the hopscotch.) Estimating left on 29.11.: while the child can see and count, it makes no
+  // of the pond.) Estimating left on 29.11.: while the child can see and count, it makes no
   // sense; it comes back with a game of its own.
   { id: "wuerfelbild", strand: "zahlen", after: [], places: ["spielplatz"] },
   { id: "fingerbild", strand: "zahlen", after: [], places: ["spielplatz"] },
@@ -122,10 +91,6 @@ export const RELEARN = 6;
 export const LEVELS = [
   ["zaehlen5", "zaehlen10"],
   ["zerlegen5", "zerlegen10"],
-  ["reihe10", "reihe20"],
-  ["muster2", "muster3"],
-  ["lage1", "lage2"],
-  ["formen", "formen2"],
   ["pfeil", "pfeilweg"],
   ["verteilen", "umverteilen"],
   ["teilen", "rest"],
