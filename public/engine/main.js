@@ -54,7 +54,7 @@ async function show() {
   const mine = ++shown;
   voice.clear();
   // Cards of the child's way (offen/meilenstein.js) belong to the screen that showed them.
-  document.querySelectorAll(".weg-gift, .weg-bloom").forEach((e) => e.remove());
+  document.querySelectorAll(".weg-gift, .weg-bloom, .weg-round").forEach((e) => e.remove());
   cleanup?.();
   cleanup = null;
   load();

@@ -789,3 +789,5 @@ button.apfel-apple { cursor: pointer; }
 .weg-finale-ring { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 320px; }
 .weg-finale-ring .weg-schatz { width: 52px; border-width: 3px; }
 .weg-finale-owl { flex-basis: 100%; font-size: 90px; text-align: center; order: -1; }
+.weg-round { position: fixed; z-index: 60; display: flex; align-items: center; gap: 6px; padding: 8px 16px; border: 3px solid var(--ink); border-radius: 999px; background: var(--card); box-shadow: 0 4px 0 var(--ink); font-size: 30px; transform: translate(-50%, -50%); pointer-events: none; animation: pop 0.4s ease-out; }
+.weg-round svg { width: 34px; height: 34px; }

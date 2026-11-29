@@ -1,6 +1,7 @@
 // What the owl says after an answer, and the moments when something was learned (asked for 29.11.). Shared by the
 // pond (teich.js) and every place in the shared frame (scene.js).
 //
+//   - every round ends the same way at every place: the stars it earned pop up (+3);
 //   - praise changes, so it does not wear off; after two or more misses in a row a right answer praises keeping
 //     at it; a miss is "Noch nicht.", with the right number named where there is one;
 //   - when a skill becomes sicher for the first time, the end of the round shows it: a flower grows over the
@@ -11,6 +12,7 @@
 //     child goes back to the map, which sleeps until tomorrow.
 
 import { el, button, wait } from "../engine/ui/parts.js";
+import { num } from "../engine/i18n.js";
 import { sound, celebrate } from "../engine/ui/sound.js";
 import { voice } from "../engine/ui/voice.js";
 import { figure } from "./figures.js";
@@ -26,12 +28,14 @@ export const pick = (list) => (Array.isArray(list) ? list[Math.floor(Math.random
 export function tracker(rec, X) {
   const due = [];
   let missesBefore = 0;
+  let earned = 0; // stars of this round
   return {
     /** Call around S.answer: `answer` is that call. */
     count(skill, right, answer) {
       const was = !!rec.skills[skill]?.wasSure;
       missesBefore = rec.wrongRow;
       answer();
+      if (right) earned++;
       if (!was && rec.skills[skill]?.wasSure && !due.includes(skill)) due.push(skill);
     },
     /** The sentence after an answer. `word`: the right number as a word, when a number was asked. */
@@ -41,7 +45,9 @@ export function tracker(rec, X) {
     },
     /** At the end of a round: show what was learned in it. */
     async play(scene) {
-      if (!due.length) return;
+      const stars = earned;
+      earned = 0;
+      if (!due.length) return roundStars(scene, stars);
       const skills = due.splice(0);
       const places = [...new Set(skills.flatMap((k) => Weg.doneWith(rec, k)))];
       await bloom(scene, X);
@@ -50,6 +56,21 @@ export function tracker(rec, X) {
       if (places.length && Weg.growth(rec).every((g) => g.done)) await finale(X);
     },
   };
+}
+
+/** The same short end of a round at every place: the stars it earned pop up over the scene. */
+async function roundStars(scene, n) {
+  if (!n) return;
+  const r = scene.getBoundingClientRect();
+  const b = el("span", "weg-round");
+  b.append(figure("star"), el("b", "", `+${num(n)}`));
+  b.setAttribute("aria-hidden", "true");
+  b.style.left = `${r.left + r.width / 2}px`;
+  b.style.top = `${r.top + r.height / 2}px`;
+  document.body.append(b);
+  sound.tap();
+  await wait(1300);
+  b.remove();
 }
 
 /** A flower grows over the scene, then flies to the house in the top bar. */
