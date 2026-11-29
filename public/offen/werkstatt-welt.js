@@ -33,7 +33,7 @@
 //   { type: "spiegeln" }            the mouse puts the right half right
 //   { type: "abend" }               the bench, the basket and the boards are cleared
 
-import { isOpen, often, asks } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 export const DINGE = ["kugel", "wuerfel", "rolle"];
 /** What rolls when the bench tips. */
@@ -204,53 +204,64 @@ export const QUESTIONS = [
 ];
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
-const want = (rec, id, rnd, now) => isOpen(rec, id, now) && rnd() < often(rec, id, now);
-
 /** What comes out of the box: a ball and a cube at first, then two or three of the three. */
 export function kiste(rec, rnd = Math.random) {
   if (answers(rec, "koerper") < 4) return shuffled(rnd, ["kugel", "wuerfel"]);
   return shuffled(rnd, DINGE).slice(0, rnd() < 0.5 ? 2 : 3);
 }
 
+// The GameRun of the workshop (review, 29.11.: planned by the one owl of every place, gamerun.js): a solid first
+// (its name, or what stays up on the ramp), then one board (copying, the same picture, or the butterfly), then,
+// after copying, which picture is the same as the copied board. The owl takes a question with the chance of its
+// skill's stand and fills a round up only with skills being practised; a round with nothing else asks one.
+export const RUN = {
+  positions: [
+    { id: "koerper", questions: ["name", "kippen"], most: 1 },
+    { id: "tafel", questions: ["nachmalen", "bild", "falter"], most: 1 },
+    { id: "gleich", questions: ["bild"], most: 1 },
+  ],
+  min: 1,
+  max: 3,
+  shuffle: true,
+};
+
 /**
- * One round, after the box was opened (the screen sends "auspacken" first). Returns { steps, end }. A solid
- * first; then one board question at most (copying, the same picture, the butterfly). Very easy at first: only
- * "Tipp auf die Kugel!"
+ * One round, after the box was opened (the screen sends "auspacken" first). Returns { steps, end }. Very easy at
+ * first: only "Tipp auf die Kugel!"
  */
 export function plan(rec, state, rnd = Math.random, now = Date.now()) {
+  const early = answers(rec, "koerper") < 4;
+  const memo = new Map();
+  const params = (q, s, at) => {
+    const k = `${q.id}@${at}:${JSON.stringify(s)}`;
+    if (!memo.has(k)) memo.set(k, q.params(s, rnd, rec));
+    return memo.get(k);
+  };
+  const offer = (q, s, chosen, at) => {
+    if (early) return q.id === "name" ? [{ skill: q.skill, p: params(q, s, at), always: true }].filter((c) => c.p) : [];
+    // The same picture after copying: only right after the board was copied.
+    if (RUN.positions[at].id === "gleich" && !chosen.some((c) => c.q.id === "nachmalen")) return [];
+    const p = params(q, s, at);
+    return p ? [{ skill: q.skill, p }] : [];
+  };
+  const events = (q, s, p) => {
+    const f = create(s);
+    const ev = q.events(f.state, p);
+    ev.forEach((e) => f.send(e));
+    return [...ev, ...q.after(f.state, p, q.answer(f.state, p))];
+  };
+  const chosen = GameRun.plan(RUN, { rec, rnd, now, world: create(state), byId, offer, events });
   const w = create(state);
   const steps = [];
-  const add = (id) => {
-    const q = byId[id];
-    if (!asks(rec, q.skill, now)) return false; // only questions in the child's Fragenkatalog
-    const p = q.params(w.state, rnd, rec);
-    if (!p) return false;
-    const events = q.events(w.state, p);
+  for (const { q, skill, p } of chosen) {
+    const ev = q.events(w.state, p);
     const ahead = w.fork();
-    if (!events.every((e) => ahead.send(e))) return false;
+    if (!ev.every((e) => ahead.send(e))) continue;
     const answer = q.answer(ahead.state, p);
     const after = q.after(ahead.state, p, answer);
-    if (!after.every((e) => ahead.send(e))) return false;
-    for (const e of [...events, ...after]) w.send(e);
-    steps.push({ id, skill: q.skill, form: q.form, p, events, answer, after });
-    return true;
-  };
-  const early = answers(rec, "koerper") < 4;
-  if (early) {
-    add("name");
-    return { steps, end: [{ type: "abend" }] };
+    if (!after.every((e) => ahead.send(e))) continue;
+    for (const e of [...ev, ...after]) w.send(e);
+    steps.push({ id: q.id, skill, form: q.form, p, events: ev, answer, after });
   }
-  // The solids: the name, or what stays when the bench tips (both, while the solids are practised).
-  if (want(rec, "koerper", rnd, now) || rnd() < 0.5) add(rnd() < 0.5 ? "name" : "kippen") || add("name");
-  // One board: copying, then (sometimes) which picture is the same as the copied board; or the butterfly.
-  const boards = shuffled(rnd, [
-    ["nachmalen", "nachmalen"],
-    ["bild", "genau"],
-    ["falter", "symmetrie"],
-  ]).filter(([, k]) => want(rec, k, rnd, now));
-  for (const [id] of boards) if (add(id)) break;
-  if (steps.some((s) => s.id === "nachmalen") && want(rec, "genau", rnd, now)) add("bild");
-  if (!steps.length) add("name") || add("bild");
-  if (steps.length === 1 && steps[0].id !== "bild" && isOpen(rec, "genau", now)) add("bild");
   return { steps, end: [{ type: "abend" }] };
 }

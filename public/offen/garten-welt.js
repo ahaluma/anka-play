@@ -43,6 +43,7 @@
 //   { type: "weglegen" }            the plan is put away
 
 import { isOpen, often, asks } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 export const N = 4;
 export const DIRS = { hoch: [0, -1], runter: [0, 1], links: [-1, 0], rechts: [1, 0] };
@@ -252,27 +253,42 @@ export function story(rec, state, c, rnd = Math.random, now = Date.now()) {
   return { id: q.id, skill: q.skill, form: q.form, p, events, answer, after };
 }
 
-/** One of the open arrow skills, drawn by how often each should come now (practised often, sicher rarely). */
-function drawSkill(rec, ctx, rnd, now) {
-  const open = (ctx.easy ? ["pfeil"] : ["pfeil", "pfeilweg"]).filter((k) => asks(rec, k, now)); // in the Fragenkatalog
-  if (!open.length) return null;
-  const weights = open.map((k) => often(rec, k, now) + 0.05);
-  let r = rnd() * weights.reduce((a, b) => a + b, 0);
-  return open.find((k, j) => (r -= weights[j]) < 0) ?? open.at(-1);
-}
-
-/** Plan one question on the world w and play it ahead there. Returns the step, or null when it does not fit. */
-function ahead(q, w, rnd, ctx) {
-  const p = q.params(w.state, rnd, ctx);
-  if (!p) return null;
-  const fork = w.fork();
-  const events = q.events(fork.state, p);
-  if (!events.every((e) => fork.send(e))) return null;
-  const answer = q.answer(fork.state);
-  const after = q.after(fork.state);
-  if (!after.every((e) => fork.send(e))) return null;
-  w.state = fork.state;
-  return { id: q.id, skill: q.skill, form: q.form, p, events, answer, after };
+/** Plan the guesses of one moment with the one owl of every place (gamerun.js, review 29.11.): `run` gives the
+ *  positions (each a guess, played one after the other on the world), the owl takes a guess with the chance of its
+ *  skill's stand and fills up only with skills being practised. Returns the steps, each played ahead on `w`. */
+function guessRun(rec, state, run, rnd, now) {
+  const ctx = context(rec);
+  const memo = new Map();
+  const params = (q, s, at) => {
+    const k = `${q.id}@${at}:${JSON.stringify(s)}`;
+    if (!memo.has(k)) memo.set(k, q.params(s, rnd, ctx));
+    return memo.get(k);
+  };
+  const offer = (q, s, chosen, at) => {
+    if (ctx.easy && q.skill !== "pfeil") return [];
+    const p = params(q, s, at);
+    return p ? [{ skill: q.skill, p, chance: run.positions[at].chance ?? 1 }] : [];
+  };
+  const events = (q, s, p) => {
+    const f = create(s);
+    const ev = q.events(f.state, p);
+    ev.forEach((e) => f.send(e));
+    return [...ev, ...q.after(f.state)];
+  };
+  const chosen = GameRun.plan(run, { rec, rnd, now, world: create(state), byId, offer, events });
+  const w = create(state);
+  const steps = [];
+  for (const { q, p } of chosen) {
+    const fork = w.fork();
+    const ev = q.events(fork.state, p);
+    if (!ev.every((e) => fork.send(e))) continue;
+    const answer = q.answer(fork.state);
+    const after = q.after(fork.state);
+    if (!after.every((e) => fork.send(e))) continue;
+    w.state = fork.state;
+    steps.push({ id: q.id, skill: q.skill, form: q.form, p, events: ev, answer, after });
+  }
+  return steps;
 }
 
 /**
@@ -285,33 +301,17 @@ export function first(rec, state, rnd = Math.random, now = Date.now()) {
   const ctx = context(rec);
   // At the very start the carrot is one or two steps away: steer first, no plan that leads the mole off.
   if (!ctx.sure("pfeil") && ctx.answers("pfeil") < 10) return [];
-  if (rnd() >= 0.5) return [];
-  const w = create(state);
-  const skill = drawSkill(rec, ctx, rnd, now);
-  if (!skill) return [];
-  const ids = skill === "pfeil" ? ["ein-pfeil"] : rnd() < 0.6 ? ["trifft", "weg-wo"] : ["weg-wo"];
-  for (const id of ids) {
-    const st = ahead(byId[id], w, rnd, ctx);
-    if (st) return [st];
-  }
-  return [];
+  const run = { positions: [{ id: "gleich", questions: ["trifft", "ein-pfeil", "weg-wo"], most: 1, chance: 0.5 }], min: 0, max: 1, shuffle: true };
+  return guessRun(rec, state, run, rnd, now);
 }
 
 /**
  * The guesses after the mole has eaten the carrot: one or two "In welchem Beet kommt der Maulwurf raus?", each on
- * the world the one before left; a way of arrows once one arrow was sicher. Returns [{ id, skill, form, p, events,
- * answer, after }].
+ * the world the one before left; a way of arrows once one arrow was sicher. Filled up to one only with a skill
+ * being practised, or with one other guess when none came. Returns [{ id, skill, form, p, events, answer, after }].
  */
 export function guesses(rec, state, rnd = Math.random, now = Date.now()) {
-  const ctx = context(rec);
-  const w = create(state);
-  const n = rnd() < 0.5 ? 2 : 1;
-  const steps = [];
-  for (let i = 0; i < n; i++) {
-    const skill = drawSkill(rec, ctx, rnd, now);
-    if (!skill) break;
-    const st = ahead(skill === "pfeil" ? byId["ein-pfeil"] : byId["weg-wo"], w, rnd, ctx);
-    if (st) steps.push(st);
-  }
-  return steps;
+  const pos = (id, chance) => ({ id, questions: ["ein-pfeil", "weg-wo"], most: 1, chance });
+  const run = { positions: [pos("eins", 1), pos("zwei", 0.5)], min: 1, max: 2, shuffle: true };
+  return guessRun(rec, state, run, rnd, now);
 }
