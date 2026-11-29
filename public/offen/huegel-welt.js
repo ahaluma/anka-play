@@ -33,7 +33,8 @@
 //   { type: "zurueck" }               it comes back to its place
 //   { type: "abend" }                 the animals go to sleep
 
-import { isOpen, often, stand, asks } from "./skills.js";
+import { asks } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 export const LAGE1 = ["auf", "unter", "neben"];
 export const LAGE2 = ["vor", "hinter", "zwischen"];
@@ -54,7 +55,6 @@ export function shuffled(rnd, list) {
   return a;
 }
 const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
-const DRAN = ["neu", "uebt", "wackelt"];
 
 export const empty = () => ({ tiere: [], spiegel: null, wolke: false, weg: null });
 /** The animal on a place, or undefined. */
@@ -170,11 +170,22 @@ export const QUESTIONS = [
 ];
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
-const dran = (rec, id, now) => DRAN.includes(stand(rec, id, now));
-const want = (rec, id, rnd, now) => isOpen(rec, id, now) && rnd() < often(rec, id, now);
 
 /** How many animals come: two at first, three once the child has answered a few, four once "auf, unter, neben" is sicher. */
 export const anzahl = (rec) => (rec.skills.lage1?.wasSure ? 4 : answers(rec, "lage1") >= 6 ? 3 : 2);
+
+// The GameRun of the hill (plan step 7, 29.11.): where (one or two), then the mirror, then the cloud. The one owl
+// of every place (gamerun.js) picks the questions; a round is filled up only with skills being practised.
+export const RUN = {
+  positions: [
+    { id: "wo", questions: ["wer", "setz"], most: 1 },
+    { id: "wo2", questions: ["wer", "setz"], most: 1 },
+    { id: "spiegel", questions: ["spiegel"], most: 1 },
+    { id: "wolke", questions: ["weg"], most: 1 },
+  ],
+  min: 2,
+  max: 4,
+};
 
 /**
  * One round. Returns { arten, steps: [{ id, skill, form, p, events, answer, after }], end }. The child places
@@ -186,38 +197,48 @@ export function arten(rec, rnd = Math.random) {
 }
 
 export function plan(rec, state, rnd = Math.random, now = Date.now()) {
+  const early = answers(rec, "lage1") < 6;
+  const memo = new Map();
+  const once = (key, f) => (memo.has(key) ? memo.get(key) : (memo.set(key, f()), memo.get(key)));
+  const offer = (q, s, chosen, at) => {
+    if (q.id === "wer" || q.id === "setz") {
+      if (at === 1 && early) return []; // a new child: one "Wer sitzt …?" only
+      // Per step either "Setz …!" (40 %, once the child knows "Wer sitzt …?" a little) or "Wer sitzt …?".
+      if (q.id !== once(`way@${at}`, () => (!early && rnd() < 0.4 ? "setz" : "wer"))) return [];
+      // The words: practised ones more often (gamerun.js weighted); when no free place fits them, the other words.
+      const lagen = ["lage1", "lage2"].filter((k) => asks(rec, k, now));
+      if (!lagen.length) return [];
+      const first = once(`lage@${at}`, () => GameRun.weighted(rec, lagen, rnd, now));
+      for (const skill of [first, ...lagen.filter((k) => k !== first)]) {
+        const p = once(`${q.id}@${at}:${skill}:${JSON.stringify(s.tiere)}`, () => q.params(s, rnd, skill));
+        if (p) return [{ skill, p, always: at === 0 && early, chance: at === 1 ? 0.5 : 1 }];
+      }
+      return [];
+    }
+    const p = once(`${q.id}@${at}:${JSON.stringify(s.tiere)}`, () => q.params(s, rnd));
+    return p ? [{ skill: q.skill(s, p), p }] : [];
+  };
+  /** The events of a question and what happens after it, so the owl plans on the hill as it will be. */
+  const events = (q, s, p) => {
+    const f = create(s);
+    const ev = q.events(s, p);
+    ev.forEach((e) => f.send(e));
+    return [...ev, ...q.after(f.state, p)];
+  };
+  const chosen = GameRun.plan(RUN, { rec, rnd, now, world: create(state), byId, offer, events });
+  // The round on the real hill, in the order of the positions.
   const w = create(state);
   const steps = [];
-  const add = (id, skill) => {
-    const q = byId[id];
-    const p = q.params(w.state, rnd, skill);
-    if (!p) return false;
-    const events = q.events(w.state, p);
+  for (const c of chosen) {
+    const q = c.q;
     const ahead = w.fork();
-    if (!events.every((e) => ahead.send(e))) return false;
-    for (const e of events) w.send(e);
-    const answer = q.answer(w.state, p);
-    const after = q.after(w.state, p);
-    for (const e of after) w.send(e);
-    steps.push({ id, skill: q.skill(w.state, p), form: q.form, p, events, answer, after });
-    return true;
-  };
-  const early = answers(rec, "lage1") < 6;
-  // Where: one or two, the practised words first. "Setz …!" once the child knows "Wer sitzt …?" a little.
-  const lagen = ["lage1", "lage2"].filter((k) => asks(rec, k, now)); // in the Fragenkatalog
-  const order = lagen.filter((k) => dran(rec, k, now)).concat(lagen.filter((k) => !dran(rec, k, now)));
-  const wo = early ? 1 : between(rnd, 1, 2);
-  for (let i = 0; i < wo; i++) {
-    const wanted = order.filter((k) => want(rec, k, rnd, now));
-    // The first one always comes; when no free place fits the practised words, the other words.
-    const tries = i === 0 ? [...wanted, ...order.filter((k) => !wanted.includes(k))] : wanted;
-    const id = !early && rnd() < 0.4 ? "setz" : "wer";
-    tries.some((skill) => add(id, skill));
+    const ev = q.events(w.state, c.p);
+    if (!ev.every((e) => ahead.send(e))) continue;
+    const answer = q.answer(ahead.state, c.p);
+    const after = q.after(ahead.state, c.p);
+    if (!after.every((e) => ahead.send(e))) continue;
+    for (const e of [...ev, ...after]) w.send(e);
+    steps.push({ id: q.id, skill: c.skill, form: q.form, p: c.p, events: ev, answer, after });
   }
-  if (want(rec, "vergleichen", rnd, now)) add("spiegel");
-  if (want(rec, "bildmerken", rnd, now)) add("weg");
-  // Too few this time (all sicher, or no free place for the words): one more "Wer sitzt …?" with any open words.
-  for (const skill of order) if (steps.length < 2 && !add("wer", skill)) add("setz", skill);
-  if (!steps.length && asks(rec, "vergleichen", now)) add("spiegel");
   return { steps, end: [{ type: "abend" }] };
 }
