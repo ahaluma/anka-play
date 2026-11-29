@@ -128,7 +128,7 @@ span.offen-frog { cursor: default; }
 .portal-mini svg, .mini svg { display: block; width: 100%; height: auto; }
 .portal-name { font-weight: 900; font-size: clamp(10px, 3.2vw, 13px); line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .m-wall { fill: #f4ecdc; stroke: var(--o-ink); stroke-width: 1.2; } .m-roof { fill: #d9604f; }
-.m-water { fill: var(--o-water); } .m-pad { fill: var(--o-pad); } .m-pad-rose { fill: var(--o-pad-rose); }
+.m-water { fill: var(--o-water); } .m-blanket { fill: #f7ead8; } .m-check { fill: none; stroke: rgba(214, 92, 76, 0.45); stroke-width: 2.2; } .m-plate { fill: #fbfaf6; } .m-keks { fill: #e3b066; } .m-pad { fill: var(--o-pad); } .m-pad-rose { fill: var(--o-pad-rose); }
 .m-trunk { fill: var(--o-trunk); } .m-crown { fill: var(--o-crown); } .m-apple { fill: var(--o-apple); } .m-grass { fill: #cfe3b5; }
 .m-hill { fill: var(--o-hill); } .m-hole { fill: var(--o-hole); } .m-ear { fill: var(--o-fur); }
 @media (prefers-reduced-motion: reduce) { .portal-light { animation: none; } }
@@ -605,7 +605,7 @@ button.apfel-apple { cursor: pointer; }
 .k-fir path { fill: #7fae7c; }
 .k-stream-edge { fill: none; stroke: #b4d6df; stroke-width: 26; stroke-linecap: round; }
 .k-stream { fill: none; stroke: var(--o-water); stroke-width: 20; stroke-linecap: round; }
-.k-pond { fill: var(--o-water); stroke: #b4d6df; stroke-width: 4; }
+.k-blanket { fill: #f7ead8; stroke: #e6cfb2; stroke-width: 3; } .k-check { fill: none; stroke: rgba(214, 92, 76, 0.3); stroke-width: 9; }
 .k-flower circle { fill: #f2b8c6; } .k-flower-y circle { fill: #f6d77a; }
 .k-grass path { fill: none; stroke: #a9c98e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .k-trail { fill: none; stroke: #f4ecdc; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 11; }
@@ -795,3 +795,27 @@ button.apfel-apple { cursor: pointer; }
 .weg-finale-owl { flex-basis: 100%; font-size: 90px; text-align: center; order: -1; }
 .weg-round { position: fixed; z-index: 60; display: flex; align-items: center; gap: 6px; padding: 8px 16px; border: 3px solid var(--ink); border-radius: 999px; background: var(--card); box-shadow: 0 4px 0 var(--ink); font-size: 30px; transform: translate(-50%, -50%); pointer-events: none; animation: pop 0.4s ease-out; }
 .weg-round svg { width: 34px; height: 34px; }
+
+/* The picnic (offen/teich.js, the pond until 29.11.): a checked blanket with two plates, the grass
+   below with the bowl and the biscuit tin. Each plate is a ten-frame: two rows of five places, filled in order. */
+.board.picknick .offen-water { background-color: #f7ead8; background-image: linear-gradient(90deg, rgba(214, 92, 76, 0.16) 50%, transparent 50%), linear-gradient(rgba(214, 92, 76, 0.16) 50%, transparent 50%); background-size: 44px 44px; }
+.board.picknick .offen-shore { background: #d6e7bf; }
+/* The plate's rim takes the colour of its zone (set on the <use>, inherited into the symbol). */
+.board.picknick .z-rot .offen-pad use { fill: #e08f80; }
+.board.picknick .z-gruen .offen-pad use { fill: #7fb878; }
+.f-plate-in { fill: #fbfaf6; }
+.f-keks { fill: #e3b066; }
+.f-keks-edge { fill: none; stroke: #c99248; stroke-width: 1.4; }
+.f-chip { fill: #6b4a2f; }
+.f-napkin { fill: #fbf6ec; }
+.f-napkin-line { fill: none; stroke: #d65c4c; stroke-width: 2.2; }
+.board.picknick .z-rot, .board.picknick .z-gruen { container-type: inline-size; }
+.board.picknick .z-rot .offen-frogs, .board.picknick .z-gruen .offen-frogs { --frog: clamp(20px, calc((100cqw - 20px) / 5.4), 50px); --gap: 4px; display: grid; grid-template-columns: repeat(5, var(--frog)); max-width: none; }
+.offen-slot { display: block; width: var(--frog); height: var(--frog); border: 2px dashed rgba(36, 48, 74, 0.2); border-radius: 50%; box-sizing: border-box; }
+.board.picknick .offen-masked { grid-column: 1 / -1; justify-self: center; width: calc(var(--frog) * 5.4); height: calc(var(--frog) * 2.6); animation: none; }
+.board.picknick .offen-zone.z-shore { background: #d9b28a; border-radius: 16px 16px 70px 70px / 16px 16px 40px 40px; }
+.board.picknick .offen-bau { overflow: hidden; border-radius: 16px; background: #6f92b8; }
+.board.picknick .offen-hole { border-radius: 10px 10px 0 0; background: #4f7097; }
+.picknick-lid { position: absolute; inset: 0; z-index: 2; border-radius: 16px; background: radial-gradient(circle at 50% 50%, #9dbbd9 0 14px, transparent 15px), #84a7cb; box-shadow: inset 0 -6px 0 rgba(36, 48, 74, 0.18); transition: transform 0.35s ease, opacity 0.35s ease; }
+.offen-bau.open .picknick-lid { transform: translateY(-85%); opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) { .picknick-lid { transition: none; } }

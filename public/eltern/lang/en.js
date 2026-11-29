@@ -28,7 +28,7 @@ export default {
   memoryLevel: (level, of) => `level ${level} of ${of}`,
 
   about: {
-    teich: "Frogs hop between two lily pads and into their burrow: counting, comparing, one more and one fewer, sharing equally, splitting numbers.",
+    teich: "Biscuits on two plates, in a bowl and in a tin: counting, comparing, one more and one fewer, sharing equally, splitting numbers.",
     wiese: "A path of number stones: finding numbers, what comes before and after, forward and back; first and last in a row, before and after in a story.",
     hasenhaus: "A day at the hare's house: morning, midday, evening and night, what comes next, the clock with full hours, yesterday and tomorrow, the days of the week.",
     apfelbaum: "Growing apples, picking them and sharing them fairly among hares, also when some are left over.",

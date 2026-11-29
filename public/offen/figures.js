@@ -186,6 +186,12 @@ const SYMBOLS = {
   // A lily pad with its notch, stretched to the size of its place.
   // A simple lotus flower on each lily pad (asked 29.11.): five petals and a yellow heart.
   lotus: `<symbol id="fig-lotus" viewBox="0 0 40 40"><g class="f-lotus"><ellipse cx="20" cy="11" rx="6" ry="10"/><ellipse cx="20" cy="11" rx="6" ry="10" transform="rotate(60 20 22)"/><ellipse cx="20" cy="11" rx="6" ry="10" transform="rotate(-60 20 22)"/><ellipse cx="20" cy="13" rx="5" ry="9" transform="rotate(120 20 22)"/><ellipse cx="20" cy="13" rx="5" ry="9" transform="rotate(-120 20 22)"/></g><circle cx="20" cy="22" r="5" class="f-lotus-heart"/></symbol>`,
+  // The picnic (teich.js): a biscuit with chocolate chips, a plate (stretched like the lily pad), a napkin.
+  keks: `<symbol id="fig-keks" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="f-keks"/><circle cx="20" cy="20" r="13.5" class="f-keks-edge"/>
+      <circle cx="14" cy="15" r="2.2" class="f-chip"/><circle cx="24" cy="13" r="1.9" class="f-chip"/><circle cx="26" cy="23" r="2.3" class="f-chip"/><circle cx="16" cy="25" r="2" class="f-chip"/><circle cx="20" cy="19" r="1.5" class="f-chip"/></symbol>`,
+  teller: `<symbol id="fig-teller" viewBox="0 0 200 120" preserveAspectRatio="none"><ellipse cx="100" cy="60" rx="97" ry="57"/><ellipse cx="100" cy="60" rx="80" ry="45" class="f-plate-in"/></symbol>`,
+  serviette: `<symbol id="fig-serviette" viewBox="0 0 40 40"><path d="M3 6Q20 3 37 6L36 34Q20 37 4 34Z" class="f-napkin"/>
+      <path d="M4 11Q20 8 36.8 11M4 29Q20 32 36 29M9 6.5 9.5 34.5M31 5.5 30.5 34.5" class="f-napkin-line"/></symbol>`,
   pad: `<symbol id="fig-pad" viewBox="0 0 200 120" preserveAspectRatio="none">
       <path d="M100 60L29.8 21.8A96 56 0 1 1 23.3 26.3Z"/>
     </symbol>`,
@@ -208,8 +214,9 @@ export function figure(name, className = "") {
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", `fig fig-${name} ${className}`.trim());
   svg.setAttribute("aria-hidden", "true");
-  if (name === "pad") svg.setAttribute("preserveAspectRatio", "none");
-  svg.setAttribute("viewBox", name === "pad" ? "0 0 200 120" : "0 0 40 40");
+  const wide = name === "pad" || name === "teller";
+  if (wide) svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("viewBox", wide ? "0 0 200 120" : "0 0 40 40");
   const use = document.createElementNS(NS, "use");
   use.setAttribute("href", `#fig-${name}`);
   svg.append(use);

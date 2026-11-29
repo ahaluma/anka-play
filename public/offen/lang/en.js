@@ -31,7 +31,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "at the pond", wiese: "on the meadow", hasenhaus: "at the hare's house", apfelbaum: "at the apple tree", waldrand: "in the woods",
+      teich: "at the picnic", wiese: "on the meadow", hasenhaus: "at the hare's house", apfelbaum: "at the apple tree", waldrand: "in the woods",
       huette: "in the hut", huegel: "on the hill", werkstatt: "in the workshop", garten: "in the garden", bach: "at the stream", spielplatz: "at the playground",
     },
     start: (at) => `Come, let's start ${at}!`,
@@ -75,7 +75,7 @@ export default {
   masked: (pad) => `How many frogs were on the ${PAD[pad]} lily pad?`,
 
   places: {
-    home: "Home", teich: "Pond", apfelbaum: "Apple tree", wiese: "Meadow", waldrand: "Woods",
+    home: "Home", teich: "Picnic", apfelbaum: "Apple tree", wiese: "Meadow", waldrand: "Woods",
     huegel: "Hill", garten: "Garden", huette: "Hut", bach: "Stream", hasenhaus: "Hare's house", spielplatz: "Playground", werkstatt: "Workshop",
   },
   portals: "Ways to other places",
@@ -275,6 +275,33 @@ export default {
     ordnen: "Put the sticks in order from short to long!",
     stick: "Stick",
     things: { kuerbis: "Pumpkin", stein: "Stone", apfel: "Apple", kiesel: "Pebble" },
+  },
+
+  // The picnic (#/picknick): the pond's run with everyday things. See de.js.
+  picknick: {
+    title: "Picnic",
+    pads: { rot: "red plate", gruen: "green plate", shore: "bowl", bau: "biscuit tin" },
+    frog: "Biscuit",
+    place: "Put the biscuits on the plates.",
+    make: (pad, k, w) => `Put ${k === 1 ? "one biscuit" : `${w} biscuits`} on the ${PAD[pad]} plate!`,
+    rest: (pad) => `Put the other biscuits on the ${PAD[pad]} plate!`,
+    shareOut: "Put the same number of biscuits on each plate!",
+    shareOutRest: "Put the same number of biscuits on each plate! Any left over stay in the bowl.",
+    leftIs: "One is left over.",
+    total: "How many biscuits are on both plates together?",
+    now: (pad) => `How many biscuits are on the ${PAD[pad]} plate now?`,
+    each: "How many biscuits are on each plate?",
+    count: (pad) => `How many biscuits are on the ${PAD[pad]} plate?`,
+    comes: (pad) => `Now the owl puts one biscuit on the ${PAD[pad]} plate.`,
+    goes: (pad) => `Now the owl eats one biscuit from the ${PAD[pad]} plate.`,
+    intoBau: (pad, k, w) => `${k === 1 ? "One biscuit is" : `${big(w)} biscuits are`} on the ${PAD[pad]} plate. Now some go into the tin.`,
+    intoBauAll: (k, w, pad) => `There are ${w} biscuits altogether. Now all the biscuits on the ${PAD[pad]} plate go into the tin.`,
+    imBau: (both, w, pad) => `${both ? `Altogether there were ${w}.` : `Just now ${was(w)} on the ${PAD[pad]} plate.`} How many biscuits are in the tin now?`,
+    same: "Are there the same number of biscuits on both plates?",
+    point: (word) => (word === "mehr" ? "Tap the plate with more biscuits!" : "Tap the plate with fewer biscuits!"),
+    share: "Put the same number of biscuits on both plates!",
+    look: (pad) => `Look at the ${PAD[pad]} plate!`,
+    masked: (pad) => `How many biscuits were on the ${PAD[pad]} plate?`,
   },
 
   next: "Play again",

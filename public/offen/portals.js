@@ -7,10 +7,11 @@ import { placeById } from "./places.js";
 
 /** The small picture of each place, in a 60 × 40 box. */
 const MINI = {
-  // Water with the green and the reddish lily pad.
-  teich: `<ellipse cx="30" cy="24" rx="28" ry="14" class="m-water"/>
-    <path d="M19 24 11.5 20.3A10 6 0 1 1 10.8 21Z" class="m-pad"/>
-    <path d="M42 22 35.6 19A8.5 5 0 1 1 35 19.7Z" class="m-pad-rose"/>`,
+  // The picnic (the pond until 29.11.): a checked blanket with a green and a red plate, a biscuit on each.
+  teich: `<path d="M4 18h52l-4 20H8Z" class="m-blanket"/><path d="M17 18l-2 20M30 18v20M43 18l2 20M6 28h48" class="m-check"/>
+    <ellipse cx="19" cy="26" rx="10" ry="5.5" class="m-pad"/><ellipse cx="41" cy="26" rx="10" ry="5.5" class="m-pad-rose"/>
+    <ellipse cx="19" cy="26" rx="7" ry="3.6" class="m-plate"/><ellipse cx="41" cy="26" rx="7" ry="3.6" class="m-plate"/>
+    <circle cx="19" cy="25.5" r="2.6" class="m-keks"/><circle cx="41" cy="25.5" r="2.6" class="m-keks"/>`,
   // A tree with a round crown and red apples.
   apfelbaum: `<rect x="27" y="22" width="6" height="15" rx="2" class="m-trunk"/>
     <ellipse cx="30" cy="17" rx="17" ry="13" class="m-crown"/>
