@@ -204,10 +204,11 @@ export const QUESTIONS = [
 ];
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
-/** What comes out of the box: a ball and a cube at first, then two or three of the three. */
+/** What comes out of the box: two of the three solids at first, then two or three; each pair as often as the
+ *  others (29.11.: before, the first rounds only ever brought the ball and the cube). */
 export function kiste(rec, rnd = Math.random) {
-  if (answers(rec, "koerper") < 4) return shuffled(rnd, ["kugel", "wuerfel"]);
-  return shuffled(rnd, DINGE).slice(0, rnd() < 0.5 ? 2 : 3);
+  const n = answers(rec, "koerper") < 4 || rnd() < 0.5 ? 2 : 3;
+  return shuffled(rnd, DINGE).slice(0, n);
 }
 
 // The GameRun of the workshop (review, 29.11.: planned by the one owl of every place, gamerun.js): a solid first
