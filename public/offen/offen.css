@@ -79,6 +79,21 @@ span.offen-frog { cursor: default; }
 .offen-pond.bye .offen-frog { animation: go-away 0.8s ease-in forwards; }
 .offen-below { min-height: 72px; display: flex; justify-content: center; }
 .offen-below .strip { grid-template-columns: repeat(6, 1fr); }
+/* The pond: every answer has its fixed place (offen/teich.js), only active or faded: two rows of seven. */
+.teich-keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.teich-keys .btn { min-height: 54px; padding: 0; }
+.teich-keys .num-btn { gap: 3px; font-size: clamp(18px, 5.6vw, 24px); }
+.teich-keys .num-dots { grid-template-columns: repeat(5, 4px); gap: 1.5px; }
+.teich-keys .num-dots i { width: 4px; height: 4px; }
+.teich-keys .btn-sign { width: 26px; height: 26px; }
+.offen-below .btn:disabled { opacity: 0.25; box-shadow: 0 2px 0 var(--ink); }
+/* The question box keeps its place while it is empty, so the pond does not jump. */
+.question.keep { min-height: calc(2 * 1.35em + 26px); display: flex; align-items: center; justify-content: center; }
+.question.keep[hidden] { display: flex !important; visibility: hidden; }
+/* The shore has room for two rows of frogs from the start, and the burrow's frogs look out over its mound, so
+   the pond keeps its height whether 1 or 10 frogs wait on the shore. */
+.board.offen .offen-zone.z-shore { height: calc(2 * clamp(26px, 8.2vw, 48px) + 16px); min-height: 0; }
+.board.offen .offen-hole { height: 40px; min-height: 0; overflow: visible; }
 .offen-done, .offen-next { min-width: 160px; font-size: 24px; }
 
 /* The star of a right answer: it grows over the pond, then flies to the stars in the top bar. */
