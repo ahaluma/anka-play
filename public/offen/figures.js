@@ -160,6 +160,16 @@ const SYMBOLS = {
       <circle cx="20" cy="7" r="4.5" class="f-petal"/><circle cx="26" cy="12" r="4.5" class="f-petal"/><circle cx="14" cy="12" r="4.5" class="f-petal"/>
       <circle cx="23" cy="18" r="4.5" class="f-petal"/><circle cx="17" cy="18" r="4.5" class="f-petal"/><circle cx="20" cy="13" r="3.6" class="f-heart"/></symbol>`,
   // A hedgehog walking to the right: spiky back, light face with a nose in front, little legs.
+  // Two guests of the picnic (29.11.): a cat and a bear, faces like the hare's and the mouse's.
+  katze: `<symbol id="fig-katze" viewBox="0 0 40 40"><path d="M7 20L8 5L17 13ZM33 20L32 5L23 13Z" class="f-cat"/>
+      <path d="M10 18L10.5 10L15 14ZM30 18L29.5 10L25 14Z" class="f-ear"/>
+      <ellipse cx="20" cy="25" rx="14" ry="12" class="f-cat"/>
+      <circle cx="14.5" cy="23" r="2" class="f-ink"/><circle cx="25.5" cy="23" r="2" class="f-ink"/>
+      <path d="M18.5 27.5h3l-1.5 1.8Z" class="f-nose"/><path d="M8 28l7 .5M8 31l7-1M32 28l-7 .5M32 31l-7-1" class="f-whisker"/></symbol>`,
+  baer: `<symbol id="fig-baer" viewBox="0 0 40 40"><circle cx="9" cy="11" r="6" class="f-bear"/><circle cx="31" cy="11" r="6" class="f-bear"/>
+      <circle cx="9" cy="11" r="3" class="f-bear-in"/><circle cx="31" cy="11" r="3" class="f-bear-in"/>
+      <circle cx="20" cy="24" r="14" class="f-bear"/><ellipse cx="20" cy="29" rx="7" ry="5.5" class="f-bear-in"/>
+      <circle cx="15" cy="21" r="2" class="f-ink"/><circle cx="25" cy="21" r="2" class="f-ink"/><ellipse cx="20" cy="27" rx="2.6" ry="2" class="f-ink"/></symbol>`,
   // The hopscotch's keepsake: three chalk fields 1, 2, 3 on grey ground, a ball in the last one.
   huepf: `<symbol id="fig-huepf" viewBox="0 0 40 40"><rect x="2" y="9" width="36" height="22" rx="4" class="f-ground"/>
       <path d="M5 13h10v14H5ZM15 13h10v14H15ZM25 13h10v14H25Z" class="f-chalk"/>

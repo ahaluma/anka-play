@@ -4,7 +4,7 @@
 //     then (2 to 6 weeks, spread out, 29.11.), only at the highest gemeistert level; right there: out until the
 //     next one, the levels below too; wrong: back in the catalogue (wackelt), sicher again after 6 right in a row,
 //     and the level below is checked next;
-//   - no GameRun asks a question of a gemeistert skill: the pond (placement and run), the meadow, the apple tree,
+//   - no GameRun asks a question of a gemeistert skill: the pond (placement and run), the hopscotch,
 //     and every other place's plan; a pond whose skills are all gemeistert starts freely and asks nothing.
 // Run: node tools/check-katalog.mjs
 import * as S from "../public/offen/skills.js";
@@ -13,7 +13,6 @@ import * as World from "../public/offen/world.js";
 import { RUNS } from "../public/offen/runs.js";
 import { skillOf } from "../public/offen/questions.js";
 import { SKILLS_AT } from "../public/offen/tal.js";
-import * as A from "../public/offen/apfel.js";
 import * as Wiese from "../public/offen/wiese-welt.js";
 
 let failed = 0;
@@ -105,6 +104,10 @@ const master = (rec, id) => {
       if (name === "all") check(p.kind === "free", `all gemeistert: the pond starts freely (${p.kind})`);
       if (p.kind === "make") check(S.asks(rec, "legen", now), "make while legen is gemeistert");
       if (p.kind === "share" || p.kind === "rest") check(S.asks(rec, "verteilen", now), "share while verteilen is gemeistert");
+      if (p.kind === "teilen") {
+        check(S.asks(rec, "teilen", now), "teilen while it is gemeistert");
+        continue;
+      }
       const world = World.create();
       world.send({ type: "kommen", n: p.n });
       const a = Math.floor(rnd() * (p.n + 1));
@@ -115,7 +118,36 @@ const master = (rec, id) => {
     }
 }
 
-// The meadow and the apple tree.
+// Every skill of the picnic can still come when it is the only one left (no deadlock, 29.11.: the apple tree's
+// rest could not come once sharing was gemeistert). All others gemeistert, this one not: within 300 events it is
+// asked at least once, in the placement or in the run.
+{
+  const now = T0 + 8 * DAY;
+  const rnd = seeded(17);
+  for (const id of SKILLS_AT.teich) {
+    const rec = S.valid(null);
+    for (const k of SKILLS_AT.teich) if (k !== id) master(rec, k);
+    let seen = 0;
+    for (let e = 0; e < 300 && !seen; e++) {
+      const p = Owl.placement(rec, rnd, now);
+      if (p.kind === "make" && id === "legen") seen++;
+      if ((p.kind === "share" || p.kind === "rest") && id === "verteilen") seen++;
+      if (p.kind === "teilen") {
+        if (id === "teilen" && !p.byOwl) seen++;
+        if (id === "rest" && p.rest > 0) seen++;
+        continue;
+      }
+      const world = World.create();
+      world.send({ type: "kommen", n: p.n });
+      const a = Math.floor(rnd() * (p.n + 1));
+      for (let i = 0; i < p.n; i++) world.send({ type: "huepf", from: "shore", to: i < a ? "rot" : "gruen" });
+      for (const { q, p: pp } of Owl.plan(RUNS.teich, rec, world.state, rnd, now)) if (skillOf(q, world.state, pp) === id) seen++;
+    }
+    check(seen > 0, `the picnic never asks ${id} when it is the only skill left`);
+  }
+}
+
+// The hopscotch (the meadow).
 {
   const now = T0 + 8 * DAY;
   const rnd = seeded(5);
@@ -125,13 +157,6 @@ const master = (rec, id) => {
   for (let r = 0; r < 200; r++) {
     const p = Wiese.plan(rec, state, rnd, now);
     for (const st of p.steps) check(S.asks(rec, st.skill, now), `the meadow asked ${st.id} (${st.skill}) while gemeistert`);
-  }
-  const tree = S.valid(null);
-  for (const id of ["legen", "zaehlen5", "zaehlen10", "dazu", "teilen", "rest", "verteilen", "gleich", "mehr"]) master(tree, id);
-  for (let r = 0; r < 300; r++) {
-    const p = A.plan(tree, rnd, now);
-    check(p.fall, "legen gemeistert: the apples fall by themselves, no picking asked");
-    check(A.questions(p) === 0, `everything gemeistert at the apple tree: no questions (${A.questions(p)})`);
   }
 }
 
@@ -155,4 +180,4 @@ for (const [file, place] of [["bach", "bach"], ["hasenhaus", "hasenhaus"], ["hue
 }
 
 if (failed) process.exit(1);
-console.log("ok: gemeisterte Skills leave the Fragenkatalog: the rule, the Stichproben, the pond, the meadow, the apple tree, the other places");
+console.log("ok: gemeisterte Skills leave the Fragenkatalog: the rule, the Stichproben, the pond, the hopscotch, the other places");

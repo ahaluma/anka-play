@@ -5,16 +5,16 @@
 
 export const PLACES = [
   // The ring follows the old paths of the Tal, so related places stand side by side (decided 28.11.):
-  // Teich, Wiese, Hasenhaus, Apfelbaum, Waldrand, Hütte, Hügel, Werkstatt, Garten, Bach, Spielplatz, and back to the pond. The sky became
+  // Teich, Wiese, Hasenhaus, Waldrand, Hütte, Hügel, Werkstatt, Garten, Bach, Spielplatz, and back to the pond. The sky became
   // part of the meadow (#/himmel leads there), the burrow part of the pond (#/bau leads there), the nests part of
   // the edge of the wood (#/nester leads there), the puddle part of the hill (#/pfuetze leads there). The garden (ways and directions) stands beside the hill (where is it). The hut (chance and
   // data: marbles out of a glass, a column picture of them) stands beside the edge of the wood (sorting, with the nests).
   { id: "teich", links: ["spielplatz", "wiese"] },
   { id: "wiese", links: ["teich", "hasenhaus"] },
   // The hare's house (time: the day and the week) stands beside the meadow (first and then).
-  { id: "hasenhaus", links: ["wiese", "apfelbaum"] },
-  { id: "apfelbaum", links: ["hasenhaus", "waldrand"] },
-  { id: "waldrand", links: ["apfelbaum", "huette"] },
+  { id: "hasenhaus", links: ["wiese", "waldrand"] },
+  // The apple tree stood between the hare's house and the beads until 29.11.; its sharing went to the picnic.
+  { id: "waldrand", links: ["hasenhaus", "huette"] },
   { id: "huette", links: ["waldrand", "huegel"] },
   { id: "huegel", links: ["huette", "werkstatt"] },
   // The workshop (solids, the same picture, copying, symmetry) stands beside the hill (looking closely).

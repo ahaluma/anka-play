@@ -27,7 +27,8 @@
 //   { type: "weiter", stunde }  the sun wanders on: noon, evening, night
 // The stunde must fit the new time of day; without one the clock shows the middle hour of it.
 
-import { isOpen, often, stand, asks } from "./skills.js";
+import { asks } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 export const ZEITEN = ["morgen", "mittag", "abend", "nacht"];
 /** What the hare does at each time of day. */
@@ -219,10 +220,27 @@ function wahl(rnd, h) {
 
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
-const want = (rec, id, rnd, now) => isOpen(rec, id, now) && rnd() < often(rec, id, now);
-
 /** The weather of the next day: often the same as today, so a different yesterday is worth asking about. */
 export const wetter = (state, rnd = Math.random) => (state.tag >= 0 && rnd() < 0.3 ? state.wetter[state.tag] : pick(rnd, WETTER));
+
+// The GameRun of the hare's house (plan step 6, 29.11.): the day itself. Three positions for the three steps of
+// the sun (to noon, to the evening, into the night), each with at most one question; then the night, with at most
+// one question about the week. The one owl of every place (gamerun.js) picks them; a position without a question
+// is a plain step where the sun only wanders on.
+const SUN = { questions: ["uhrbild", "uhr", "danach", "jetztSagt", "jetzt"], most: 1 };
+export const RUN = {
+  positions: [
+    { id: "mittag", ...SUN },
+    { id: "abend", ...SUN },
+    { id: "nacht", ...SUN },
+    { id: "woche", questions: ["gestern", "wetter", "wochentag"], most: 1 },
+  ],
+  min: 1,
+  max: 4,
+  shuffle: true,
+};
+/** How often a question comes when its skill is due, on top of its skill's chance (as before the GameRun). */
+const CHANCE = { uhrbild: 0.5, uhr: 0.5, danach: 0.5 };
 
 /**
  * One day after sunrise (the screen sends "tag" and "auf" first). Returns { steps, end: [] }: each step
@@ -230,52 +248,67 @@ export const wetter = (state, rnd = Math.random) => (state.tag >= 0 && rnd() < 0
  * sun only wanders on. Very easy at first: one "Ist es jetzt …?" and the day goes on.
  */
 export function plan(rec, state, rnd = Math.random, now = Date.now()) {
-  const w = create(state);
-  const steps = [];
-  const add = (id) => {
-    const q = byId[id];
-    if (!asks(rec, q.skill, now)) return false; // only questions in the child's Fragenkatalog
-    const p = q.params(w.state, rnd, rec);
-    if (!p) return false;
-    const events = q.events(w.state, p);
-    const ahead = w.fork();
-    if (!events.every((e) => ahead.send(e))) return false;
-    const answer = q.answer(ahead.state, p);
-    const after = q.after(ahead.state, p, answer);
-    if (!after.every((e) => ahead.send(e))) return false;
-    for (const e of [...events, ...after]) w.send(e);
-    steps.push({ id, skill: q.skill, form: q.form, p, events, answer, after });
-    return true;
-  };
-  const plain = () => {
-    const e = { type: "weiter", stunde: stunde(w.state.zeit + 1, rnd) };
-    w.send(e);
-    steps.push({ id: "weiter", plain: true, events: [e] });
-  };
   const early = answers(rec, "tageszeit") < 4;
-  const asked = () => steps.filter((s) => !s.plain).length;
-  // The three steps of the sun, each with at most one question.
-  const first = early ? 0 : between(rnd, 0, 2); // where the one question of a new child comes, or the first one
-  for (let k = 0; k < 3; k++) {
-    if (early) {
-      if (k === first) add("jetzt");
-      else plain();
-      continue;
+  const first = Math.floor(rnd() * 3); // where the one question of a new child comes
+  const params = new Map(); // the params of a question at a position, the same in the plan and on the screen
+  const ways = new Map();
+  /** Per step either `other` (with chance p) or `id`, decided once. */
+  const way = (at, id, p, other) => {
+    const key = `${id}@${at}`;
+    if (!ways.has(key)) ways.set(key, rnd() < p ? other : id);
+    return ways.get(key);
+  };
+  const offer = (q, s, chosen, at) => {
+    if (at < 3 && early) return q.id === "jetzt" && at === first ? [{ skill: q.skill, p: get(q, s, at), always: true }].filter((c) => c.p) : [];
+    if (at === 3 && early) return [];
+    // One way to ask a skill per step, as before: the clock or the clock cards, "Ist es jetzt …?" or the owl's claim.
+    if ((q.id === "uhrbild" || q.id === "uhr") && q.id !== way(at, "uhr", answers(rec, "uhr") >= 4 ? 0.5 : 0, "uhrbild")) return [];
+    if ((q.id === "jetztSagt" || q.id === "jetzt") && q.id !== way(at, "jetzt", answers(rec, "tageszeit") >= 6 ? 0.3 : 0, "jetztSagt")) return [];
+    if ((q.id === "jetzt" || q.id === "jetztSagt") && chosen.filter((c) => c.q.id === "jetzt" || c.q.id === "jetztSagt").length >= 2) return []; // twice a day at most
+    const p = get(q, s, at);
+    return p ? [{ skill: q.skill, p, chance: CHANCE[q.id] ?? 1 }] : [];
+  };
+  const get = (q, s, at) => {
+    const key = `${q.id}@${at}`;
+    if (!params.has(key)) params.set(key, q.params(s, rnd, rec));
+    return params.get(key);
+  };
+  const world = create(state);
+  const chosen = GameRun.plan(RUN, {
+    rec,
+    rnd,
+    now,
+    world,
+    byId,
+    offer,
+    events: (q, s, p) => q.events(s, p),
+    // After a sun position the sun has wandered on, with or without a question there.
+    pass: (at, s) => (at < 3 && s.zeit < at + 1 ? [{ type: "weiter", stunde: stunde(at + 1, rnd) }] : []),
+  });
+  // The day on the real copy: each position's question, or a plain step of the sun.
+  const steps = [];
+  const w = create(state);
+  for (let at = 0; at < RUN.positions.length; at++) {
+    const c = chosen.find((x) => x.at === at);
+    const q = c && byId[c.q.id];
+    const ok = q && asks(rec, q.skill, now) && q.params(w.state, () => 0.5, rec) !== null;
+    if (ok) {
+      const events = q.events(w.state, c.p);
+      const ahead = w.fork();
+      if (events.every((e) => ahead.send(e))) {
+        const answer = q.answer(ahead.state, c.p);
+        const after = q.after(ahead.state, c.p, answer);
+        if (after.every((e) => ahead.send(e))) {
+          for (const e of [...events, ...after]) w.send(e);
+          steps.push({ id: q.id, skill: q.skill, form: q.form, p: c.p, events, answer, after });
+        }
+      }
     }
-    if (asked() < 3 && want(rec, "uhr", rnd, now) && rnd() < 0.5 && add(answers(rec, "uhr") >= 4 && rnd() < 0.5 ? "uhrbild" : "uhr")) continue;
-    if (asked() < 3 && want(rec, "ablauf", rnd, now) && rnd() < 0.5 && add("danach")) continue;
-    const jetzt = steps.filter((s) => s.id === "jetzt" || s.id === "jetztSagt").length; // twice a day at most, so it stays fresh
-    if (asked() < 3 && jetzt < 2 && (want(rec, "tageszeit", rnd, now) || (k === first && !asked())) && ((rnd() < 0.3 && add("jetztSagt")) || add("jetzt"))) continue;
-    plain();
-  }
-  // At night, the week: one question about it at most.
-  if (!early) {
-    const week = shuffled(rnd, [
-      ["gestern", "gestern"],
-      ["wetter", "gestern"],
-      ["wochentag", "woche"],
-    ]).filter(([, k]) => want(rec, k, rnd, now));
-    for (const [id] of week) if (add(id)) break;
+    if (at < 3 && w.state.zeit < at + 1) {
+      const e = { type: "weiter", stunde: stunde(at + 1, rnd) };
+      w.send(e);
+      steps.push({ id: "weiter", plain: true, events: [e] });
+    }
   }
   return { steps, end: [] };
 }
