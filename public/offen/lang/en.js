@@ -23,6 +23,7 @@ export default {
   effort: ["You did it! You kept going.", "Great, you didn't give up!"],
   wrong: "Not yet.",
   wrongIs: (w) => `Not yet. It is ${w}.`,
+  again: "Not yet. Try once more!",
   wrongLook: "Not yet. Look, here.",
   zeit: {
     bye: "That was lovely today! The owl is tired now. Let's play again tomorrow.",

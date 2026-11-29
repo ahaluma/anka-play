@@ -82,7 +82,10 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     there, a keepsake once all of a place is learned (kept on Home under the map), a sparkle where something new
     opened, and the owl's tip above the map where to go next (only a suggestion: every place stays open);
     `meilenstein.js` what the owl says after an answer (changing praise, "Noch nicht." with the right number) and
-    the moment at the end of a round when a skill or a whole place was learned; once the last place is done, every
+    the moment at the end of a round when a skill or a whole place was learned. After a miss on a question with
+    three or more choices (numbers, picture cards) the child gets a second try with only two left ("Noch nicht.
+    Versuch es noch mal!", `scene.js`, `teich.js`, `zahlen.js` secondTry); only the first answer counts for the
+    skill, so the second try makes rounds feel successful without making a skill look learnt; once the last place is done, every
     keepsake comes together and the owl lets the child go (the parents' page then offers a certificate to print).
 - `public/memory/`: the memory world, its own door on Home: three tables in a ring (numbers and dots, shapes,
   sums and their results from plus up to divided). `deck.js` the boards and levels, `memory.js` the screen.

@@ -20,7 +20,7 @@ import { sound } from "../engine/ui/sound.js";
 import * as S from "./skills.js";
 import { mountFigures, figure } from "./figures.js";
 import { fitScene, anweisung, hintOnIdle } from "./fit.js";
-import { SLOTS, numbersFor } from "./zahlen.js";
+import { SLOTS, numbersFor, secondTry } from "./zahlen.js";
 import { tracker, bedtime } from "./meilenstein.js";
 
 export const w = (n) => helpers.w(n);
@@ -146,36 +146,47 @@ export function setup(root, { place, X, title }) {
   };
 
   /** The five number keys show numbers from..top around `truth` (zahlen.js); resolves with the one tapped. */
-  const choose = async (top, from, plain, truth) => {
-    const shown = numbersFor(truth, from, top);
-    numKeys.forEach((b, i) => label(b, i < shown.length ? shown[i] : null, plain));
-    const b = await press(numKeys.slice(0, shown.length));
+  const choose = async (shown, plain, keep = shown) => {
+    numKeys.forEach((b, i) => label(b, i < shown.length && keep.includes(shown[i]) ? shown[i] : null, plain));
+    const b = await press(numKeys.filter((_, i) => keep.includes(shown[i])));
     return { value: shown[numKeys.indexOf(b)], node: b };
   };
 
-  /** Ask a number; counts the answer for the skill. Returns whether it was right. */
+  /**
+   * Ask a number; counts the first answer for the skill. After a miss a second try (29.11.): only two keys stay,
+   * the right number and the nearest other; it does not count for the skill (skills.js sees only the first
+   * answer), but a child who finds it hears the praise. Returns whether the number was found, so the caller
+   * only shows it (counts along) when it was not.
+   */
   async function askNumber(text, skill, truth, top = topFor(truth), from = 0, plain = false) {
     await voice.ask(text, true, true);
-    const { value, node } = await choose(top, from, plain, truth);
-    const right = value === truth;
-    if (right) sound.right();
-    else {
-      sound.wrong();
-      shake(node);
-    }
+    const shown = numbersFor(truth, from, top);
+    const first = await choose(shown, plain);
+    let right = first.value === truth;
     count(skill, right);
-    await voice.tell(said(right, w(truth)));
+    if (right) {
+      sound.right();
+      await voice.tell(said(true));
+    } else {
+      sound.wrong();
+      shake(first.node);
+      const two = secondTry(shown, truth, first.value);
+      if (two.length > 1) {
+        await voice.tell(X.again);
+        const next = await choose(shown, plain, two);
+        right = next.value === truth;
+        if (right) sound.right();
+        else (sound.wrong(), shake(next.node));
+      }
+      await voice.tell(right ? said(true) : said(false, w(truth)));
+    }
     numKeys.forEach((b) => label(b, null));
     return right;
   }
 
-  /**
-   * Ask by tapping: one of `nodes` (things in the scene, or picture cards below it) is the answer. Counts the
-   * first tap for the skill. On a miss the right one lights up for a moment. Returns whether it was right.
-   */
-  async function askTap(text, skill, nodes, isRight) {
-    await voice.ask(text, true, true);
-    const node = await new Promise((resolve) => {
+  /** Waits for a tap on one of `nodes`; resolves with it. */
+  const tapOne = (nodes) =>
+    new Promise((resolve) => {
       const offs = nodes.map((n) => {
         const f = (e) => {
           e.stopPropagation();
@@ -193,22 +204,49 @@ export function setup(root, { place, X, title }) {
         };
       });
     });
-    const right = isRight(node);
-    if (right) sound.right();
-    else {
-      sound.wrong();
-      shake(node);
-    }
+
+  /**
+   * Ask by tapping: one of `nodes` (things in the scene, or picture cards below it) is the answer. Counts the
+   * first tap for the skill. After a miss among three or more, a second try (29.11.): only the right one and one
+   * other can still be tapped; it does not count for the skill. If that misses too, the right one lights up for a
+   * moment. Returns whether the right one was found.
+   */
+  async function askTap(text, skill, nodes, isRight) {
+    await voice.ask(text, true, true);
+    const node = await tapOne(nodes);
+    let right = isRight(node);
     count(skill, right);
-    if (right) await voice.tell(said(true));
-    else {
-      // "Noch nicht. Schau mal, hier.": the right one lights up while the owl says it.
-      const show = nodes.filter((n) => isRight(n));
-      show.forEach((n) => n.classList.add("answer"));
-      await Promise.all([voice.tell(show.length ? X.wrongLook : X.wrong), wait(1100)]);
-      show.forEach((n) => n.classList.remove("answer"));
+    if (right) {
+      sound.right();
+      await voice.tell(said(true));
+      return true;
     }
-    return right;
+    sound.wrong();
+    shake(node);
+    const others = nodes.filter((n) => n !== node && !isRight(n));
+    const show = nodes.filter((n) => isRight(n));
+    if (show.length && others.length) {
+      const other = others[Math.floor(Math.random() * others.length)];
+      const two = nodes.filter((n) => isRight(n) || n === other);
+      const out = nodes.filter((n) => !two.includes(n));
+      out.forEach((n) => n.classList.add("out"));
+      await voice.tell(X.again);
+      const next = await tapOne(two);
+      out.forEach((n) => n.classList.remove("out"));
+      right = isRight(next);
+      if (right) {
+        sound.right();
+        await voice.tell(said(true));
+        return true;
+      }
+      sound.wrong();
+      shake(next);
+    }
+    // "Noch nicht. Schau mal, hier.": the right one lights up while the owl says it.
+    show.forEach((n) => n.classList.add("answer"));
+    await Promise.all([voice.tell(show.length ? X.wrongLook : X.wrong), wait(1100)]);
+    show.forEach((n) => n.classList.remove("answer"));
+    return false;
   }
 
   /** Picture cards below the scene to choose from (askTap); `make(item)` draws one card's picture. */
