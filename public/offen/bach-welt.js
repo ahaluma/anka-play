@@ -44,7 +44,7 @@
 //   { type: "abend" }               the stream takes what lies loose and the picture in the sand; the seesaw is
 //                                   emptied
 
-import { isOpen, often, stand } from "./skills.js";
+import { isOpen, often, stand, asks } from "./skills.js";
 
 export const FORMEN = ["kreis", "dreieck", "quadrat", "rechteck"];
 /** The things the stream brings for the seesaw, and how heavy each is (only the order matters). */
@@ -281,7 +281,7 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   const steps = [];
   const add = (id) => {
     const q = byId[id];
-    if (!isOpen(rec, q.skill, now)) return false;
+    if (!asks(rec, q.skill, now)) return false; // only questions in the child's Fragenkatalog
     const p = q.params(w.state, rnd, rec);
     if (!p) return false;
     const events = q.events(w.state, p);

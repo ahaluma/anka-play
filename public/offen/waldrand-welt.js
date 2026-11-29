@@ -43,7 +43,7 @@
 //   { type: "schlag", ding }        the owl claps or stamps: one beat (the next of the rhythm, or the child's)
 //   { type: "still" }               the rhythm is over
 
-import { isOpen, often, stand } from "./skills.js";
+import { isOpen, often, stand, asks } from "./skills.js";
 
 export const THINGS = ["pilz", "blatt", "beere", "zapfen"];
 /** The skills of the edge of the wood, in the order the parents' page shows them. */
@@ -253,6 +253,8 @@ export function plan(rec, state = empty(), rnd = Math.random, now = Date.now()) 
     const events = q.events(w.state, p);
     const ahead = w.fork();
     if (!events.every((e) => ahead.send(e))) return false;
+    // Only questions in the child's Fragenkatalog.
+    if (!asks(rec, skillOf(q, ahead.state, p), now)) return false;
     for (const e of events) w.send(e);
     const answer = q.answer(w.state, p);
     const skill = skillOf(q, w.state, p);

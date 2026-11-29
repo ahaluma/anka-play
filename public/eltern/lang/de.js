@@ -25,7 +25,7 @@ export default {
   placeNotPlayed: "noch nicht gespielt",
   lastOf: (right, n) => `zuletzt ${right} von ${n} richtig`,
   total: (right, wrong) => `insgesamt ${right} richtig, ${wrong} falsch`,
-  stands: { zu: "noch nicht dran", neu: "neu", uebt: "übt", sicher: "sicher", lange: "lange sicher", wackelt: "wackelt" },
+  stands: { zu: "noch nicht dran", neu: "neu", uebt: "übt", sicher: "sicher", lange: "lange sicher", gemeistert: "gemeistert", wackelt: "wackelt" },
   memoryTitle: "Memory",
   memoryLevel: (level, of) => `Stufe ${level} von ${of}`,
 
@@ -162,7 +162,7 @@ export default {
   how: [
     "Jeder Ort ist eine kleine Welt. Ihr Kind tut dort etwas: Frösche hüpfen lassen, Äpfel pflücken, Steine waschen. Danach fragt die Eule nach dem, was gerade geschehen ist.",
     "Jede Frage zählt für eine kleine Fähigkeit. Was Ihr Kind gerade übt, fragt die Eule oft. Was sicher sitzt, kommt nur ab und zu wieder, damit es nicht vergessen wird.",
-    "Sicher ist eine Fähigkeit nach mindestens 20 Antworten, wenn 18 der letzten 20 richtig waren, oder schon nach 8 Antworten, wenn alle davon richtig waren: So langweilt sich ein Kind nicht bei dem, was es schon kann. Nach einer Woche heißt sie „lange sicher“. Wackelt sie wieder, übt die Eule sie wie eine neue.",
+    "Sicher ist eine Fähigkeit nach mindestens 20 Antworten, wenn 18 der letzten 20 richtig waren, oder schon nach 8 Antworten, wenn alle davon richtig waren: So langweilt sich ein Kind nicht bei dem, was es schon kann. Nach einer Woche heißt sie „lange sicher“; sind dann die nächsten zwei Antworten richtig, ist sie „gemeistert“ und kommt nicht mehr dran. Nur nach vier Wochen fragt die Eule sie einmal zur Auffrischung. Wackelt eine Fähigkeit wieder, übt die Eule sie wie eine neue.",
     "Manche Fähigkeiten öffnen sich erst, wenn eine andere sicher ist. Zwischen den Orten ist nichts gesperrt: Jeder Ort hat Wege zu zwei anderen, und was Ihr Kind an einem Ort lernt, zählt an jedem anderen.",
     "Für jede richtige Antwort gibt es einen Stern. Es gibt keine Zeitvorgabe, keinen Wettbewerb und kein Verlieren. Die Spiele zeigen Bilder statt Wörter, damit Ihr Kind allein spielen kann. Am Anfang hilft es, wenn Sie daneben sitzen.",
   ],

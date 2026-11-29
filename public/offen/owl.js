@@ -8,7 +8,7 @@
 // it, about every fourth event when it is sicher, every tenth when it is long sicher. So "Wie viele?" gets rarer
 // by itself. While mehr or weniger is practised, only a clear difference (at least 2: 1 against 4, not 4 against 5).
 
-import { stand, isOpen, isSure, often } from "./skills.js";
+import { stand, isOpen, isSure, often, asks } from "./skills.js";
 import { byId, skillOf } from "./questions.js";
 import * as World from "./world.js";
 
@@ -100,26 +100,28 @@ export function plan(run, rec, scene, rnd = Math.random, now = Date.now()) {
       if (q.id === "wie-viele") {
         const skill = countSkill(Math.max(s.rot, s.gruen));
         if (!want(skill)) {
-          spare.push({ q, p: s.rot >= s.gruen ? "rot" : "gruen", at, last: true });
+          if (asks(rec, skill, now))
+            spare.push({ q, p: s.rot >= s.gruen ? "rot" : "gruen", at, last: true });
           continue;
         }
         // A pad whose frogs were just guessed behind the masks is known: count the other one.
         const known = chosen.find((c) => c.q.id === "maske")?.p;
         // While counting is practised: about every fifth time both pads, otherwise one pad and then the total.
         const two = dran(rec, skill, now) && rnd() < BOTH_PADS;
-        const pads = (two ? ["rot", "gruen"] : [rnd() < 0.5 ? "rot" : "gruen"]).filter((x) => x !== known);
+        // Only a pad whose counting is still in the Fragenkatalog (counting five may be gemeistert, ten not yet).
+        const pads = (two ? ["rot", "gruen"] : [rnd() < 0.5 ? "rot" : "gruen"]).filter((x) => x !== known && asks(rec, countSkill(s[x]), now));
         for (const p of pads) here.push({ q, p, at });
         if (pads.length === 1) oneCounted = true;
         continue;
       }
       // One pad was counted: ask the total too, when its counting skill is open.
-      if (q.id === "zusammen" && oneCounted && isOpen(rec, skillOf(q, s, null), now)) {
+      if (q.id === "zusammen" && oneCounted && asks(rec, skillOf(q, s, null), now)) {
         here.push({ q, p: null, at });
         continue;
       }
       const p = q.params ? q.params(s, rnd, ctx) : null;
       const skill = skillOf(q, s, p);
-      if (!isOpen(rec, skill, now)) continue;
+      if (!asks(rec, skill, now)) continue; // only questions in the child's Fragenkatalog
       if (want(skill) && rnd() < (q.chance ?? 1)) here.push({ q, p, at });
       else spare.push({ q, p, at, skill });
     }

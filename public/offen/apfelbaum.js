@@ -12,6 +12,7 @@ import { el, button, wait } from "../engine/ui/parts.js";
 import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
 import * as A from "./apfel.js";
+import { asks } from "./skills.js";
 import { figure } from "./figures.js";
 import { setup, w } from "./scene.js";
 
@@ -250,7 +251,8 @@ export async function render(root) {
         const r = world.state.basket;
         if (!(await askNumber(Y.rest, "rest", r, Math.max(3, r)))) await countAlong([...basket.querySelectorAll(".apfel-apple")]);
         basket.classList.remove("asked");
-      } else {
+      } else if (asks(rec, A.countSkill(world.state.hares[0]))) {
+        // "Wie viele hat jeder?" only while that counting is in the child's Fragenkatalog.
         const each = world.state.hares[0];
         hares.classList.add("asked");
         if (!(await askNumber(Y.each, A.countSkill(each), each))) await countAlong([...hares.firstChild.querySelectorAll(".apfel-apple")]);

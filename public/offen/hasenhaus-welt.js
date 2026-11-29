@@ -27,7 +27,7 @@
 //   { type: "weiter", stunde }  the sun wanders on: noon, evening, night
 // The stunde must fit the new time of day; without one the clock shows the middle hour of it.
 
-import { isOpen, often, stand } from "./skills.js";
+import { isOpen, often, stand, asks } from "./skills.js";
 
 export const ZEITEN = ["morgen", "mittag", "abend", "nacht"];
 /** What the hare does at each time of day. */
@@ -234,7 +234,7 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   const steps = [];
   const add = (id) => {
     const q = byId[id];
-    if (!isOpen(rec, q.skill, now)) return false;
+    if (!asks(rec, q.skill, now)) return false; // only questions in the child's Fragenkatalog
     const p = q.params(w.state, rnd, rec);
     if (!p) return false;
     const events = q.events(w.state, p);

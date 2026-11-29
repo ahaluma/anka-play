@@ -100,9 +100,18 @@ export const SURE = 18; // of the last 20: sicher (90 %)
  *  after a week (lange) catches anything shaky. */
 export const FAST = 8;
 export const LONG_DAYS = 7; // sicher for this many days: lange sicher
+/** Gemeistert (29.11., "Ausnehmen mit Auffrischung"): a skill that was sicher for a week (lange) and then got the
+ *  next CHECK answers right has passed the week's check. Its questions leave the Fragenkatalog for this child: no
+ *  GameRun asks them, and no run is filled up with them. After REFRESH_DAYS one single question comes back (the
+ *  Auffrischung): right, and the skill stays out for another REFRESH_DAYS; wrong, and it is back in the catalogue
+ *  and practised again (wackelt). A forgotten skill is sicher again after RELEARN answers right in a row. */
+export const CHECK = 2;
+export const REFRESH_DAYS = 28;
+export const RELEARN = 6;
 
-/** How often the owl practises a skill of this stand, per chance (the concept's table). */
-export const HOW_OFTEN = { neu: 0.9, uebt: 0.9, wackelt: 0.9, sicher: 0.25, lange: 0.1, zu: 0 };
+/** How often the owl practises a skill of this stand, per chance (the concept's table). A gemeistert skill: never,
+ *  but once when its Auffrischung is due (often()). */
+export const HOW_OFTEN = { neu: 0.9, uebt: 0.9, wackelt: 0.9, sicher: 0.25, lange: 0.25, gemeistert: 0, zu: 0 };
 
 const DAY = 864e5;
 
@@ -123,15 +132,37 @@ export function answer(rec, id, right, now = Date.now()) {
   if (s.last.length > WINDOW) s.last.splice(0, s.last.length - WINDOW);
   if (right) rec.stars++;
   rec.wrongRow = right ? 0 : rec.wrongRow + 1;
+  if (s.mastered) {
+    // The Auffrischung of a gemeistert skill: right, out for another while; wrong, back into the catalogue.
+    if (right) s.mastered = now;
+    else forgot(s);
+    return rec;
+  }
   const st = stand(rec, id, now);
   if (st === "sicher" || st === "lange") {
     s.wasSure = true;
     s.sureSince ??= now;
-  } else if (st === "wackelt") s.sureSince = null;
+    // The week's check: after a week sicher, the next CHECK answers right make it gemeistert.
+    if (st === "lange") {
+      s.check = right ? (s.check ?? 0) + 1 : 0;
+      if (s.check >= CHECK) s.mastered = now;
+    }
+  } else if (st === "wackelt") {
+    s.sureSince = null;
+    s.check = 0;
+  }
   return rec;
 }
 
 const rightOfLast = (s) => s.last.reduce((a, b) => a + b, 0);
+
+/** A gemeistert skill answered wrong at its Auffrischung: practised again from a short window. */
+function forgot(s) {
+  s.mastered = null;
+  s.sureSince = null;
+  s.check = 0;
+  s.last = [0];
+}
 
 /**
  * The stand of a skill:
@@ -139,7 +170,8 @@ const rightOfLast = (s) => s.last.reduce((a, b) => a + b, 0);
  *   neu      open, no answer yet
  *   uebt     fewer than 20 answers, or under 90 % of the last 20
  *   sicher   at least 20 answers and 18 of the last 20 right, or the first 8 all right (FAST)
- *   lange    sicher for a week or more
+ *   lange    sicher for a week or more: the week's check is running
+ *   gemeistert  the week's check passed: out of the Fragenkatalog until its Auffrischung
  *   wackelt  was sicher, now under 18 of the last 20: practised again like a new one
  */
 export function stand(rec, id, now = Date.now()) {
@@ -148,19 +180,38 @@ export function stand(rec, id, now = Date.now()) {
   const n = s ? s.right + s.wrong : 0;
   if (!n && def?.after.some((id) => !rec.skills[id]?.wasSure)) return "zu"; // opens once the ones before were sicher
   if (!n) return "neu";
+  if (s.mastered) return "gemeistert";
   const r = rightOfLast(s);
   const fast = n >= FAST && n < MIN && s.wrong <= (s.wasSure ? WINDOW - SURE : 0);
-  if ((n >= MIN && r >= SURE) || fast) return s.sureSince && now - s.sureSince >= LONG_DAYS * DAY ? "lange" : "sicher";
+  // Forgotten at an Auffrischung: the window starts short; RELEARN right in a row is sicher again.
+  const relearn = s.wasSure && n >= MIN && s.last.length < WINDOW && s.last.length >= RELEARN && s.last.slice(-RELEARN).every(Boolean);
+  if ((n >= MIN && r >= SURE) || fast || relearn) return s.sureSince && now - s.sureSince >= LONG_DAYS * DAY ? "lange" : "sicher";
   return s.wasSure ? "wackelt" : "uebt";
 }
 
-export const isSure = (rec, id, now) => ["sicher", "lange"].includes(stand(rec, id, now));
+export const isSure = (rec, id, now) => ["sicher", "lange", "gemeistert"].includes(stand(rec, id, now));
 
 /** Is the skill open (practised or past)? */
 export const isOpen = (rec, id, now) => stand(rec, id, now) !== "zu";
 
+/** Is the Auffrischung of a gemeistert skill due? */
+export const refreshDue = (rec, id, now = Date.now()) => {
+  const s = rec.skills[id];
+  return !!s?.mastered && now - s.mastered >= REFRESH_DAYS * DAY;
+};
+
 /** How often the owl asks for this skill now (0 to 1). */
-export const often = (rec, id, now) => HOW_OFTEN[stand(rec, id, now)];
+export const often = (rec, id, now) => {
+  const st = stand(rec, id, now);
+  return st === "gemeistert" ? (refreshDue(rec, id, now) ? 1 : 0) : HOW_OFTEN[st];
+};
+
+/** Is the skill in this child's Fragenkatalog: open, and not gemeistert (unless its Auffrischung is due)? Only
+ *  questions of such skills go into a GameRun, and a run is only filled up with them. */
+export const asks = (rec, id, now = Date.now()) => {
+  const st = stand(rec, id, now);
+  return st !== "zu" && (st !== "gemeistert" || refreshDue(rec, id, now));
+};
 
 /** One line per skill, for parents: right, wrong, right of the last 20, stand. */
 export const report = (rec, now = Date.now()) =>

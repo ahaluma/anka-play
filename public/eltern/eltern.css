@@ -41,7 +41,7 @@
 .skill-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .skill-name { font-weight: 700; min-width: 0; }
 .badge { flex: none; padding: 1px 10px; border-radius: 999px; background: #dfe4ea; font-size: 13px; font-weight: 800; white-space: nowrap; }
-.st-sicher .badge, .st-lange .badge { background: var(--ok); color: #fff; }
+.st-sicher .badge, .st-lange .badge, .st-gemeistert .badge { background: var(--ok); color: #fff; }
 .st-wackelt .badge { background: var(--sun); }
 .st-uebt .badge { background: var(--sky); }
 .skill.st-zu { background: transparent; color: var(--muted); }

@@ -53,6 +53,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`
     its world: solids come out of the box and roll off the tipped bench, the mouse paints patterns and half
     butterflies the child copies or completes;
+  - the Fragenkatalog of a child (`skills.js` `asks`): a skill sicher for a week whose next two answers are right is
+    gemeistert and leaves it; no GameRun asks it any more, and no run is filled up with it. After 4 weeks one
+    question comes back (the Auffrischung): wrong, and the skill is practised again;
   - `tal.js` lists the skills of each place, in the order the parents' page shows them.
   - `weg.js` what the child sees of their own way: a petal round a place on the map for every skill learned
     there, a keepsake once all of a place is learned (kept on Home under the map), a sparkle where something new
@@ -69,6 +72,7 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 
 ```sh
 node tools/check-offen.mjs     # simulated children at all places, the owl's choices, the portals, the texts
+node tools/check-katalog.mjs   # gemeisterte Skills leave the Fragenkatalog, the Auffrischung after 4 weeks
 node tools/check-weg.mjs       # the child's way: keepsakes, petals that stay, the owl's tips
 node tools/check-memory.mjs    # the memory boards: one partner per card, right sums, levels
 node tools/check-eltern.mjs    # the parents' page: every skill under a place, the report, memory levels, the backup

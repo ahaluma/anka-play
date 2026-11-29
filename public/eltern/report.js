@@ -10,7 +10,7 @@ import { PLACES } from "../offen/places.js";
 import { SKILLS_AT } from "../offen/tal.js";
 import { TABLES, LADDERS } from "../memory/deck.js";
 
-const SURE = new Set(["sicher", "lange"]);
+const SURE = new Set(["sicher", "lange", "gemeistert"]);
 
 /** Every place in the ring's order with its skills (S.report lines), how many are sicher and whether it was played. */
 export function progress(rec, now = Date.now()) {
