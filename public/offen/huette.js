@@ -160,6 +160,19 @@ export async function render(root) {
         figs[s.sieger].classList.add("wins");
         await voice.tell(s.sieger === "kind" ? Y.gewonnen : Y.verloren);
       }
+    } else if (e.type === "tauschen") {
+      // The two figures change ladders, at the same height.
+      await voice.tell(Y.wirTauschen);
+      for (const wer of ["kind", "eule"]) {
+        place(wer);
+        figs[wer].classList.remove("comes");
+        void figs[wer].offsetWidth;
+        figs[wer].classList.add("comes");
+      }
+      sound.tap();
+      await wait(400);
+      voice.newTask();
+      await voice.tell(Y.farben(s.farben.kind, s.farben.eule));
     } else if (e.type === "leeren") {
       scene.querySelectorAll(".hu-glas .hu-ball, .hu-brett .hu-ball").forEach((b) => b.classList.add("away"));
       await wait(500);
@@ -223,16 +236,14 @@ export async function render(root) {
     else if (st.id === "sicherGewinnen") await about(st.p.wer, () => janein(st.p.wer === "kind" ? Y.sicherDu : Y.sicherEule));
     else if (st.id === "mehrChance") await about(st.p.wer, () => janein(st.p.wer === "kind" ? Y.chanceDu : Y.chanceEule));
     else if (st.id === "gleich") await janein(Y.gleich);
+    else if (st.id === "tauschen") {
+      await janein(Y.tauschen);
+      if (st.answer === "nein") await voice.tell(Y.nichtTauschen);
+    }
     else if (st.id === "eher") await askTap(Y.eher, st.skill, picks(st.options), (b) => b.dataset.f === st.answer);
     else if (st.id === "wer") {
       const nodes = cards(["kind", "eule"], (wer) => (wer === "kind" ? figure("kind", "hu-wer-fig") : owl(null, "hu-wer-fig")), (wer) => (wer === "kind" ? Y.du : Y.eule));
       await askTap(Y.wer, st.skill, nodes, (n) => n.dataset.item === st.answer);
-    } else if (st.id === "etwa") {
-      const [a, b] = st.p.zahlen;
-      await askTap(Y.etwa(String(a), String(b)), st.skill, numbers(st.p.zahlen, (z) => Y.etwaKarte(String(z))), (n) => Number(n.dataset.item) === st.answer);
-      below.replaceChildren();
-      const k = Welt.total(s.glas);
-      await voice.tell(Y.sind(k, w(k)));
     } else if (st.id === "brauchst") await askTap(Y.brauchst, st.skill, numbers(st.p.zahlen, (z) => String(z)), (n) => Number(n.dataset.item) === st.answer);
     else await askTap(Y.meiste, st.skill, [cols.rot, cols.blau, korb], (b) => b.dataset.f === st.answer);
     below.replaceChildren();

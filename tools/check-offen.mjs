@@ -452,12 +452,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Spiel.SKILLS.every((k) => Tal.SKILLS_AT.spielplatz.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("spielplatz")) && E.skills[k]), "spielplatz: its skills are not all listed in skills.js and the texts");
-  for (const k of ["wuerfel", "schnell", "dran", "dranSchnell", "euleDran", "punkte", "punkteZu", "fingerAn", "finger", "wohin", "brauchst", "eulesagt", "mehr", "weniger", "gleich", "vorDir", "vorEule", "schaetzen", "etwa", "sind", "zuviel", "zuvielEule", "gewonnen", "verloren"]) check(T.spielplatz[k], `spielplatz: no text ${k}`);
-  for (let n = 2; n <= 20; n++) {
-    const z = Spiel.paar(n, 20, rnd);
-    if (z) check(z.length === 2 && z[0] !== z[1] && z.every((x) => Spiel.SCHAETZ.includes(x)) && Math.max(Spiel.naeher(n, z) / n, n / Spiel.naeher(n, z)) <= 1.5, `spielplatz: the pair for ${n}`);
-  }
-  for (let n = 2; n <= 10; n++) check((Spiel.paar(n, 10, rnd) ?? []).every((x) => x <= 10), `spielplatz: a distance beyond the path of 10 for ${n}`);
+  for (const k of ["wuerfel", "schnell", "dran", "dranSchnell", "euleDran", "punkte", "punkteZu", "fingerAn", "finger", "wohin", "brauchst", "eulesagt", "mehr", "weniger", "gleich", "vorDir", "vorEule", "zuviel", "zuvielEule", "gewonnen", "verloren"]) check(T.spielplatz[k], `spielplatz: no text ${k}`);
   const w0 = Spiel.create();
   check(w0.send({ type: "start", ziel: 10 }) && !w0.send({ type: "ziehen" }) && w0.send({ type: "wuerfeln", augen: 3 }) && !w0.send({ type: "wuerfeln", augen: 2 }) && !w0.send({ type: "zeigen", n: 2 }) && w0.send({ type: "ziehen" }) && w0.state.kind === 3 && w0.state.dran === "eule", "spielplatz: one die at a time, the child hops, then the owl");
   check(w0.send({ type: "zeigen", n: 4 }) && w0.send({ type: "zu" }) && w0.send({ type: "ziehen" }) && w0.state.eule === 4 && w0.state.letzte.eule === 4 && !w0.state.finger, "spielplatz: the owl's roll with her fingers");
@@ -491,7 +486,6 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       if (st.id === "eulesagt") check(Math.abs(st.p.sagt - s.eule) <= 1, "spielplatz: the owl's claim about her field");
       if (st.id === "mehr" || st.id === "weniger") check(Math.abs(s.letzte.kind - s.letzte.eule) >= 2, "spielplatz: comparing rolls that look alike");
       if (st.id === "abstand") check(st.answer >= 1 && st.answer <= 10, "spielplatz: the distance");
-      if (st.id === "schaetzen") check(st.p.zahlen.includes(st.answer) && Math.max(st.answer / (s.ziel - s.kind), (s.ziel - s.kind) / st.answer) <= 1.5, `spielplatz: ${st.answer} is not near ${s.ziel - s.kind}`);
       S.answer(rec, st.skill, right(st), now);
       for (const e of st.after) check(world.send(e), `spielplatz: the world refused ${e.type} after ${st.id}`);
     }
@@ -520,7 +514,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const again = S.valid(null);
   for (const id of ["reihe10", "fuenfer", "zaehlen5"]) for (let i = 0; i < 8; i++) S.answer(again, id, true, now);
   for (let r = 0; r < 60; r++) race(again, () => true).steps.forEach((s) => kinds.add(s.id));
-  for (const id of ["wuerfel", "finger", "wohin", "eulesagt", "mehr", "abstand", "schaetzen"]) check(kinds.has(id), `spielplatz: ${id} never asked in a race`);
+  for (const id of ["wuerfel", "finger", "wohin", "eulesagt", "mehr", "abstand"]) check(kinds.has(id), `spielplatz: ${id} never asked in a race`);
   console.log(`The playground, a good child, sicher after race: ${Spiel.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", ")}; questions per race ${(per.reduce((a, b) => a + b, 0) / per.length).toFixed(1)}; the child won ${won} of ${races} races`);
   for (const k of Spiel.SKILLS) check(rec.skills[k]?.wasSure, `spielplatz: ${k} never became sicher`);
   check(won >= races * 0.7, `spielplatz: the child won only ${won} of ${races} races`);
@@ -900,7 +894,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Huette.SKILLS.every((k) => Tal.SKILLS_AT.huette.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("huette")) && E.skills[k]), "huette: its skills are not all listed in skills.js and the texts");
   check(Huette.QUESTIONS.every((q) => S.SKILLS.some((d) => d.id === q.skill) && E.skills[q.skill]), "huette: a question counts for a skill that does not exist");
-  for (const k of ["draw", "farben", "regelDu", "regelEule", "regelFenster", "gelb", "neu", "etwa", "etwaKarte", "sind", "eher", "wer", "chanceDu", "chanceEule", "kann", "sicher", "kannDu", "kannEule", "sicherDu", "sicherEule", "brauchst", "gleich", "meiste", "gewonnen", "verloren", "leiter", "fenster"]) check(T.huette[k], `huette: no text ${k}`);
+  for (const k of ["draw", "farben", "regelDu", "regelEule", "regelFenster", "gelb", "neu", "eher", "wer", "chanceDu", "chanceEule", "kann", "sicher", "kannDu", "kannEule", "sicherDu", "sicherEule", "brauchst", "gleich", "tauschen", "wirTauschen", "nichtTauschen", "meiste", "gewonnen", "verloren", "leiter", "fenster"]) check(T.huette[k], `huette: no text ${k}`);
   // The world refuses what cannot happen.
   const w0 = Huette.create();
   check(!w0.send({ type: "fuellen", kugeln: { rot: 2 } }), "huette: balls before the race started");
@@ -949,12 +943,13 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       if (st.id === "meiste") check(s.sieger && s.brett[st.answer] > Math.max(...Huette.FARBEN.filter((f) => f !== st.answer).map((f) => s.brett[f])), "huette: the highest column is not the answer");
       if (st.id === "wer" || st.id === "mehrChance") check(Huette.drin(s, "kind") !== Huette.drin(s, "eule") && Huette.drin(s, "kind") && Huette.drin(s, "eule"), "huette: who climbs more likely, asked when it is even");
       if (st.id === "kannGewinnen" || st.id === "sicherGewinnen") check(Huette.need(s, st.p.wer) === 1, `huette: ${st.id} asked with more than one rung to go`);
-      if (st.id === "etwa") check(st.p.zahlen.includes(st.answer) && Math.max(st.answer / Huette.total(s.glas), Huette.total(s.glas) / st.answer) <= 1.5, "huette: the estimate is not near");
       if (st.id === "brauchst") check(st.p.zahlen.includes(st.answer) && st.answer === s.ziel - s.brett[s.farben.kind], "huette: the rungs still needed");
       if (st.id !== "meiste") check(!s.sieger, `huette: ${st.id} asked after the race was over`);
       const k = `${st.id}:${st.answer}`;
       seen[k] = (seen[k] ?? 0) + 1;
       S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after ?? []) check(world.send(e), `huette: the world refused ${e.type} after ${st.id}`);
+      if (st.id === "tauschen") check((st.answer === "ja") === (st.after.length === 1), "huette: the swap does not follow the answer");
     }
     check(world.state.sieger, "huette: the race ends without a winner");
     check(fillings === n, `huette: ${fillings} fillings for ${n} draws`);
@@ -988,7 +983,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   }
   console.log(`The hut, draws per race: ${Math.min(...draws)} to ${Math.max(...draws)}, ${(draws.reduce((a, b) => a + b, 0) / draws.length).toFixed(1)} on average; questions per race ${(per.reduce((a, b) => a + b, 0) / per.length).toFixed(1)}; the child won ${won} of ${races} races`);
   console.log("The hut, questions seen: " + Object.entries(seen).map(([k, n]) => `${k} ${n}`).join(", "));
-  for (const k of ["kann:ja", "kann:nein", "sicher:ja", "sicher:nein", "kannGewinnen:ja", "kannGewinnen:nein", "sicherGewinnen:ja", "sicherGewinnen:nein", "mehrChance:ja", "mehrChance:nein", "wer:kind", "wer:eule", "eher:rot", "brauchst:1", "gleich:ja", "gleich:nein", "etwa:10", "meiste:rot"]) check((seen[k] ?? 0) > 3, `huette: ${k} came only ${seen[k] ?? 0} times`);
+  for (const k of ["kann:ja", "kann:nein", "sicher:ja", "sicher:nein", "kannGewinnen:ja", "kannGewinnen:nein", "sicherGewinnen:ja", "sicherGewinnen:nein", "mehrChance:ja", "mehrChance:nein", "wer:kind", "wer:eule", "eher:rot", "brauchst:1", "gleich:ja", "gleich:nein", "meiste:rot", "tauschen:ja", "tauschen:nein"]) check((seen[k] ?? 0) > 3, `huette: ${k} came only ${seen[k] ?? 0} times`);
   const ja = (seen["sicher:ja"] ?? 0) + (seen["sicherGewinnen:ja"] ?? 0);
   const nein = (seen["sicher:nein"] ?? 0) + (seen["sicherGewinnen:nein"] ?? 0);
   check(ja > nein / 4, `huette: "sicher" is yes ${ja} times, no ${nein} times`);

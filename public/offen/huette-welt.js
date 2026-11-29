@@ -9,7 +9,8 @@
 //      owl the other ("Du bist Rot, die Eule ist Blau.").
 //   2. Balls roll into the ball machine: red, blue, now and then yellow. Before the draw one question about them:
 //      can a yellow ball come now, does a red one come for sure, which colour comes more often, who has the better
-//      chance to climb now, can the owl win now, do you win for sure now, about how many balls are inside.
+//      chance to climb now, can the owl win now, do you win for sure now; and
+//      while both are as high, now and then the owl asks to swap colours (yes only when hers is more inside).
 //   3. "Dreh am Automaten!" One ball comes out, by chance: each ball inside is as likely as the others. It becomes a
 //      rung on the ladder of its colour, and the one who climbs there goes up a rung; a yellow ball belongs to
 //      nobody and goes into the small basket. Then now and then: how many balls do you still need, are you both
@@ -34,16 +35,16 @@
 //   { type: "start", ziel, farbe }   a new race: empty ladders, the child climbs `farbe`, the owl the other
 //   { type: "fuellen", kugeln }      the balls left roll out, these roll into the machine
 //   { type: "ziehen", farbe }        one ball of this colour comes out of the machine
+//   { type: "tauschen" }             the child and the owl swap colours (only while both ladders are as high)
 //   { type: "leeren" }               the race is over: machine, ladders and basket are emptied
 
-import { paar, naeher } from "./spielplatz-welt.js";
 import * as GameRun from "./gamerun.js";
 
 export const FARBEN = ["rot", "blau", "gelb"];
 /** The two colours of the ladders; yellow is nobody's. */
 export const LEITERN = ["rot", "blau"];
 /** The skills of the hut, in the order the parents' page shows them. The race also asks for skills of other
- *  places: estimating (the playground's), as many or not (the picnic's), how many are still missing (zerlegen). */
+ *  places: as many or not (the picnic's), how many are still missing (zerlegen). */
 export const SKILLS = ["moeglich", "gewiss", "eher", "saeulen"];
 export const MAX = 15; // balls in the machine at most
 export const OTHER = { rot: "blau", blau: "rot" };
@@ -78,6 +79,7 @@ const RULES = {
     const sieger = brett[e.farbe] === s.ziel && e.farbe !== "gelb" ? (s.farben.kind === e.farbe ? "kind" : "eule") : null;
     return { ...s, glas: { ...s.glas, [e.farbe]: s.glas[e.farbe] - 1 }, brett, sieger };
   },
+  tauschen: (s) => (s.farben && !s.sieger && s.brett.rot === s.brett.blau ? { ...s, farben: { kind: s.farben.eule, eule: s.farben.kind } } : null),
   leeren: (s) => (s.sieger ? empty() : null),
 };
 
@@ -125,19 +127,6 @@ export const drin = (s, wer) => s.glas[farbeOf(s, wer)];
 // ctx: { sure(id) }
 const vor = (s) => !s.sieger && s.farben && total(s.glas) > 0;
 export const QUESTIONS = [
-  // "Sind im Automaten etwa 2 oder etwa 10 Kugeln?" Then the owl says how many.
-  {
-    id: "etwa",
-    skill: "schaetzen",
-    when: "mix",
-    params: (s, rnd) => {
-      if (!vor(s) || total(s.glas) < 6) return null;
-      const zahlen = paar(total(s.glas), 20, rnd);
-      return zahlen ? { zahlen } : null;
-    },
-    answer: (s, p) => naeher(total(s.glas), p.zahlen),
-    form: "wahl",
-  },
   // "Kann jetzt eine gelbe Kugel aus dem Automaten kommen?" Half the time a colour that is inside (yes), half the
   // time one that is not.
   {
@@ -170,7 +159,7 @@ export const QUESTIONS = [
     id: "sicher",
     skill: "gewiss",
     when: "mix",
-    params: (s, rnd) => (vor(s) ? { farbe: pick(rnd, present(s.glas)) } : null),
+    params: (s, rnd) => (vor(s) && (present(s.glas).length === 1 || rnd() < 0.3) ? { farbe: pick(rnd, present(s.glas)) } : null),
     answer: (s, p) => (s.glas[p.farbe] === total(s.glas) ? "ja" : "nein"),
     form: "janein",
   },
@@ -182,7 +171,9 @@ export const QUESTIONS = [
     params: (s, rnd) => {
       if (!vor(s)) return null;
       const last = ["kind", "eule"].filter((w) => need(s, w) === 1 && drin(s, w) > 0);
-      return last.length ? { wer: pick(rnd, last) } : null;
+      const sure = last.filter((w) => drin(s, w) === total(s.glas));
+      if (sure.length) return { wer: sure[0] };
+      return last.length && rnd() < 0.5 ? { wer: pick(rnd, last) } : null;
     },
     answer: (s, p) => (drin(s, p.wer) === total(s.glas) ? "ja" : "nein"),
     form: "janein",
@@ -217,6 +208,18 @@ export const QUESTIONS = [
     answer: (s, p) => (drin(s, p.wer) > drin(s, OTHER_WER[p.wer]) ? "ja" : "nein"),
     form: "janein",
   },
+  // "Die Eule möchte die Farbe tauschen. Willst du tauschen?" (asked 29.11.) Only when both ladders are as high, so
+  // a swap changes nothing but the colour; and only when one of the two colours is clearly more in the machine.
+  // Yes when the owl's colour is more. The right answer is what happens: the figures change ladders, or stay.
+  {
+    id: "tauschen",
+    skill: "eher",
+    when: "mix",
+    params: (s, rnd, ctx) => (vor(s) && s.brett.rot === s.brett.blau && klarWer(s, ctx) ? {} : null),
+    answer: (s) => (drin(s, "eule") > drin(s, "kind") ? "ja" : "nein"),
+    after: (s) => (drin(s, "eule") > drin(s, "kind") ? [{ type: "tauschen" }] : []),
+    form: "janein",
+  },
   // "Wie viele Kugeln brauchst du noch bis zum Fenster?" The rungs still missing on the child's ladder.
   {
     id: "brauchst",
@@ -243,8 +246,8 @@ export const QUESTIONS = [
   {
     id: "meiste",
     skill: "saeulen",
-    when: "ende",
-    params: (s) => (present(s.brett).length >= 2 && most(s.brett) ? {} : null),
+    when: "zug",
+    params: (s) => (s.sieger && present(s.brett).length >= 2 && most(s.brett) ? {} : null),
     answer: (s) => most(s.brett),
     form: "saeule",
   },
@@ -295,7 +298,8 @@ export function mischung(rec, s, rnd = Math.random) {
   const big = st === "neu" ? 2 : st === "lernt" ? 3 : 5;
   const kugeln = { rot: 0, blau: 0, gelb: 0 };
   // For whom the balls are this time.
-  const fuer = lead <= 0 ? (rnd() < (st === "neu" ? 0.92 : 0.85) ? k : e) : rnd() < 0.5 ? e : k;
+  // Level: now and then the owl's colour, so her offer to swap is worth taking ("tauschen").
+  const fuer = lead < 0 || st === "neu" ? (rnd() < 0.92 ? k : e) : lead === 0 ? (rnd() < 0.65 ? k : e) : rnd() < 0.42 ? e : k;
   const gegen = OTHER[fuer];
   const last = need(s, "kind") === 1 || need(s, "eule") === 1;
   const r = rnd();
@@ -323,44 +327,66 @@ export const MAX_FRAGEN = 7;
 export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   const st = stufe(rec);
   const ctx = context(rec);
-  // The race ahead: new balls, a draw by chance, until someone is at the window.
-  const sim = create(state);
-  const turns = [];
-  for (let t = 0; t < 40 && !sim.state.sieger; t++) {
-    const kugeln = mischung(rec, sim.state, rnd);
-    sim.send({ type: "fuellen", kugeln });
-    const farbe = draw(sim.state.glas, rnd);
-    sim.send({ type: "ziehen", farbe });
-    turns.push({ kugeln, farbe });
-  }
+  // The race is made while the owl plans it: each filling looks at the race as it is then (who is ahead, whose
+  // colour is whose after a swap), each draw is by chance from the balls inside. Kept per turn, so the race the
+  // child plays is the one planned.
+  const mixes = new Map();
+  const draws = new Map();
+  const TURNS = 40;
   const positions = [];
-  const meta = [];
-  turns.forEach((tu, t) => {
-    const lastTurn = t === turns.length - 1;
+  for (let t = 0; t < TURNS; t++) {
     positions.push({ id: `mix@${t}`, questions: QUESTIONS.filter((q) => q.when === "mix").map((q) => q.id), most: 1, shuffle: true });
-    meta.push({ t, after: { type: "ziehen", farbe: tu.farbe } });
-    positions.push(lastTurn ? { id: "ende", questions: ["meiste"], most: 1 } : { id: `zug@${t}`, questions: ["brauchst", "gleich"], most: 1, shuffle: true });
-    meta.push({ t, after: lastTurn ? null : { type: "fuellen", kugeln: turns[t + 1].kugeln } });
-  });
-  const pass = (at) => (meta[at].after ? [meta[at].after] : []);
+    positions.push({ id: `zug@${t}`, questions: ["brauchst", "gleich", "meiste"], most: 1, shuffle: true });
+  }
+  const fill = (t, s) => {
+    if (!mixes.has(t)) mixes.set(t, mischung(rec, s, rnd));
+    return { type: "fuellen", kugeln: mixes.get(t) };
+  };
+  /** The plain events at the end of a position: after the questions on new balls the draw, after the questions
+   *  on a draw the next balls. Nothing once someone is at the window. */
+  const pass = (at, s) => {
+    if (s.sieger) return [];
+    const t = Math.floor(at / 2);
+    if (at % 2 === 0) {
+      if (!draws.has(t)) draws.set(t, draw(s.glas, rnd));
+      return [{ type: "ziehen", farbe: draws.get(t) }];
+    }
+    return t + 1 < TURNS ? [fill(t + 1, s)] : [];
+  };
   const memo = new Map();
+  const offeredAt = new Map();
+  let endAt;
   const offer = (q, s, chosen, at) => {
+    // After the race only the position right after the last draw (the columns).
+    if (s.sieger && (endAt ??= at) !== at) return [];
     if (st === "neu" && q.id !== "kann") return [];
-    if (st === "lernt" && ["wer", "mehrChance", "sicherGewinnen", "brauchst"].includes(q.id)) return [];
-    // Who has the better chance: once a race.
-    if ((q.id === "wer" || q.id === "mehrChance") && chosen.some((c) => c.q.id === "wer" || c.q.id === "mehrChance")) return [];
+    if (st === "lernt" && ["wer", "mehrChance", "sicherGewinnen", "brauchst", "tauschen"].includes(q.id)) return [];
+    // Who has the better chance, or the owl's swap: once a race.
+    const once = ["wer", "mehrChance", "tauschen"];
+    if (once.includes(q.id) && chosen.some((c) => once.includes(c.q.id))) return [];
     const key = `${q.id}@${at}`;
     if (!memo.has(key)) memo.set(key, q.params(s, rnd, ctx));
     const p = memo.get(key);
-    // The race's own moments (one rung to go) come more often than a question about any colour.
-    const chance = q.id === "kannGewinnen" || q.id === "sicherGewinnen" ? 1 : q.id === "sicher" || q.id === "etwa" ? 0.4 : 0.7;
+    if (p) offeredAt.set(p, at);
+    // The race's own moments (one rung to go, the owl's swap) come more often than a question about any colour.
+    const chance = ["kannGewinnen", "sicherGewinnen", "tauschen"].includes(q.id) ? 1 : q.id === "sicher" ? 0.4 : 0.7;
     return p ? [{ skill: q.skill, p, chance }] : [];
   };
-  const first = { type: "fuellen", kugeln: turns[0].kugeln };
+  let swap = null; // the owl's swap as the plan made it: it changes the race after it, so it is never cut
+  const events = (q, s, p, at) => {
+    const ev = q.after ? q.after(s, p) : [];
+    if (ev.length) swap = { q, p };
+    return ev;
+  };
+  const first = fill(0, state);
   const world = create(state);
   world.send(first);
   const run = { positions, min: st === "neu" ? 1 : MIN, max: MAX_FRAGEN };
-  const chosen = GameRun.plan(run, { rec, rnd, now, world, byId, offer, pass });
+  const chosen = GameRun.plan(run, { rec, rnd, now, world, byId, offer, events, pass });
+  if (swap && !chosen.some((c) => c.q === swap.q)) {
+    if (chosen.length >= MAX_FRAGEN) chosen.pop();
+    chosen.push({ q: swap.q, skill: swap.q.skill, p: swap.p, at: offeredAt.get(swap.p) });
+  }
 
   const w = create(state);
   const steps = [];
@@ -369,12 +395,15 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
     steps.push({ id: e.type, plain: true, tap: e.type === "ziehen", events: [e] });
   };
   plain(first);
-  positions.forEach((pos, at) => {
+  for (let at = 0; at < positions.length && !(w.state.sieger && at % 2 === 0); at++) {
     for (const c of chosen.filter((x) => x.at === at)) {
       const q = c.q;
-      steps.push({ id: q.id, skill: c.skill, form: q.form, p: c.p, answer: q.answer(w.state, c.p), options: q.options?.(w.state, c.p) ?? null, after: [] });
+      const after = q.after ? q.after(w.state, c.p) : [];
+      steps.push({ id: q.id, skill: c.skill, form: q.form, p: c.p, answer: q.answer(w.state, c.p), options: q.options?.(w.state, c.p) ?? null, after });
+      for (const e of after) w.send(e);
     }
-    for (const e of pass(at)) plain(e);
-  });
+    // The planned turn, or a new one when a question that was cut changed the race (a swap the owl did not ask).
+    for (const e of pass(at, w.state)) plain(e.type === "ziehen" && !(w.state.glas[e.farbe] > 0) ? { type: "ziehen", farbe: draw(w.state.glas, rnd) } : e);
+  }
   return { steps };
 }

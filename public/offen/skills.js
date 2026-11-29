@@ -73,11 +73,11 @@ export const SKILLS = [
   { id: "nachmalen", strand: "raum", after: ["genau"], places: ["werkstatt"] },
   { id: "symmetrie", strand: "raum", after: ["nachmalen"], places: ["werkstatt"] },
   // The playground (spielplatz-welt.js): a race to the slide against the owl. Dice patterns first; fingers beside
-  // it; estimating how far the slide still is once the dice are sicher. (The race also asks counting, more and
-  // fewer, the number path and the friends of ten, which are the skills of the pond and the hopscotch.)
+  // it. (The race also asks counting, more and fewer, the number path and the friends of ten, which are the skills
+  // of the pond and the hopscotch.) Estimating left on 29.11.: while the child can see and count, it makes no
+  // sense; it comes back with a game of its own.
   { id: "wuerfelbild", strand: "zahlen", after: [], places: ["spielplatz"] },
   { id: "fingerbild", strand: "zahlen", after: [], places: ["spielplatz"] },
-  { id: "schaetzen", strand: "zahlen", after: ["wuerfelbild"], places: ["spielplatz"] },
   // The garden (garten-welt.js): directions and ways. One arrow first; a way of several arrows once it is sicher.
   { id: "pfeil", strand: "wege", after: [], places: ["garten"] },
   { id: "pfeilweg", strand: "wege", after: ["pfeil"], places: ["garten"] },
