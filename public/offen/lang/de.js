@@ -14,6 +14,8 @@ const DEN = { rot: "roten", gruen: "grünen" }; // auf den roten Teller, auf dem
 const KUGEL = { rot: "Rote", blau: "Blaue", gelb: "Gelbe" }; // eine rote Kugel
 const sitzen = (k, w) => (k === 1 ? "sitzt einer" : k === 0 ? "sitzt keiner" : `sitzen ${w}`);
 
+const BLUME = { rot: "rote Blume", blau: "blaue Blume", gelb: "gelbe Blume", lila: "lila Blume" };
+const DAUER = { schlafen: "eine Nacht schlafen", fruehstueck: "eine Karotte essen", baden: "baden", wachsen: "eine Karotte wachsen lassen" };
 export default {
   title: "Teich",
   open: "Teich frei spielen",
@@ -115,6 +117,43 @@ export default {
     danach: "Aus dem Samen ist ein Keim geworden. Was kommt danach?",
     ordnen: "Leg die Bilder so hin, wie es passiert ist!",
     pics: { samen: "Samen in der Erde", keim: "Keim", karotte: "Karotte" },
+    // Der Gartentag (29.11., vom Hasenhaus): Mit jeder Karotte wandert die Sonne weiter. Nachts schläft der Maulwurf.
+    neu: (tag) => `Ein neuer Tag. Heute ist ${tag}.`,
+    weiter: "Jetzt wandert die Sonne weiter.",
+    jetzt: "Ist es jetzt Morgen, Mittag, Abend oder Nacht?",
+    sagt: { morgen: "Jetzt ist Morgen.", mittag: "Jetzt ist Mittag.", abend: "Jetzt ist Abend.", nacht: "Jetzt ist Nacht." },
+    tunNext: "Was macht der Maulwurf als Nächstes?",
+    tun: { fruehstueck: "frühstücken", spielen: "spielen", baden: "baden", schlafen: "schlafen" },
+    zeiten: { morgen: "Morgen", mittag: "Mittag", abend: "Abend", nacht: "Nacht" },
+    sky: "Himmel",
+    dauer: (a, b) => `Was dauert länger: ${DAUER[a]} oder ${DAUER[b]}?`,
+    dauerName: { schlafen: "eine Nacht schlafen", fruehstueck: "eine Karotte essen", baden: "baden", wachsen: "eine Karotte wachsen lassen" },
+    // Die Woche (Rand). "morgen" (der nächste Tag) klingt wie "Morgen" (die Tageszeit): der Satz sagt, welcher gemeint ist.
+    heute: (tag) => `Heute ist ${tag}.`,
+    gestern: "Tipp auf gestern, den Tag vor heute!",
+    morgen: "Tipp auf morgen, den Tag nach heute!",
+    wetter: "Wie war das Wetter gestern?",
+    wochentag: (tag) => `Tipp auf den ${tag}!`,
+    tage: { montag: "Montag", dienstag: "Dienstag", mittwoch: "Mittwoch", donnerstag: "Donnerstag", freitag: "Freitag", samstag: "Samstag", sonntag: "Sonntag" },
+    wetterName: { sonne: "Sonne", wolke: "Wolken", regen: "Regen" },
+    // Die Blumen am Zaun (29.11., von den Perlen): ein Muster. Angekündigt wird, was gleich passiert (28.11.).
+    zaun: "Blumen am Zaun",
+    blumen: { rot: "rote Blume", blau: "blaue Blume", gelb: "gelbe Blume", lila: "lila Blume" },
+    next: "Welche Blume kommt als Nächstes?",
+    dann: "Und welche Blume kommt dann?",
+    graben: "Oh, der Maulwurf gräbt eine Blume aus!",
+    luecke: "Welche Blume fehlt?",
+    falsch: "Die Eule pflanzt auch eine Blume.",
+    fehler: "Eine Blume passt nicht. Tipp auf sie!",
+    hoer: "Hör gut zu! Die Eule klatscht und stampft.",
+    klangJetzt: "Was kommt jetzt: klatschen oder stampfen?",
+    nachHoer: "Hör gut zu! Dann mach es nach.",
+    nach: "Jetzt du! Klatsch und stampf wie die Eule.",
+    klaenge: { klatsch: "klatschen", stampf: "stampfen" },
+    uebertragen: (a, b) => `Die ${BLUME[a]} heißt Klatschen, die ${BLUME[b]} heißt Stampfen. Klatsch und stampf die Blumen am Zaun!`,
+    toepfe: "Wie viele Blumen kommen in den nächsten Topf?",
+    topf: "Topf",
+    seite: { links: "Ist die Karotte links vom Maulwurf?", rechts: "Ist die Karotte rechts vom Maulwurf?" },
   },
 
   // Die Hütte: ein Leiterrennen gegen die Eule aus dem Kugelautomaten (29.11.). Kugeln rollen in den Automaten (das

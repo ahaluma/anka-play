@@ -1,6 +1,6 @@
 # AnkaPlay – Grundkonzept
 
-Stand: 29.11.2026. Die bearbeitbare Fassung liegt als Dokument in Claude: https://claude.ai/artifact/Taa6ggLjPjkFUhpzdsbeFE. Die Fragen selbst stehen in [FRAGENKATALOG.md](FRAGENKATALOG.md).
+Stand: 29.11.2026. Die bearbeitbare Fassung liegt als Dokument in Claude: https://claude.ai/artifact/Taa6ggLjPjkFUhpzdsbeFE. Die Fragen selbst stehen in [FRAGENKATALOG.md](FRAGENKATALOG.md), welche Frage an welchem Ort vorkommt in [ORTE.md](ORTE.md).
 
 Dieses Dokument hält nur fest, was bisher entschieden ist. Was noch offen ist oder zweimal verschieden entschieden wurde, steht am Ende unter „Offene Punkte“. Was ich nur ableite und nicht ausdrücklich gefunden habe, ist mit *(abgeleitet)* markiert.
 
@@ -21,7 +21,7 @@ Wenige Spiele statt vieler: **vier Orte plus das Memory**. So steht es seit 29.1
 | --- | --- | --- |
 | Picknick (früher Teich) | Kekse auf zwei Teller (Zehnerfelder), Schüssel und Keksdose; Verteilen auf zwei oder drei Teller | Zählen bis 5 und 10, mehr/weniger/gleich, Menge legen, merken, dazu, weg, verteilen, Fünfer und Zehner, Zerlegen, Teilen, Rest |
 | Spielplatz | Wettlauf gegen die Eule zur Rutsche, mit Würfel und Fingern | Würfelbild, Fingerbild, weiter und zurück auf dem Zahlenweg, genanntes Feld antippen, Erster/Zweiter/Letzter in der Reihe |
-| Garten | Maulwurf mit Pfeilen zur Karotte lenken; die Karotte wächst (Samen, Keim, Karotte) | Ein Pfeil, ein Weg aus Pfeilen, „Was war vorher, was kommt danach?“ |
+| Garten | Maulwurf mit Pfeilen zur Karotte lenken; die Karotte wächst (Samen, Keim, Karotte); jede Karotte ist eine Tageszeit (seit 29.11.); Blumen am Zaun als Muster | Ein Pfeil, ein Weg aus Pfeilen, „Was war vorher, was kommt danach?“, was der Maulwurf als Nächstes tut, Tageszeit, was länger dauert, Muster mit zwei und drei Dingen, Klatschen und Stampfen; Rand: links oder rechts, gestern und morgen, Wochentage, Muster mit Klatschen, wachsende Muster |
 | Hütte | Leiter-Wettlauf gegen die Eule am Kugelautomaten | Kann die Farbe kommen? Kommt sie sicher? Was kommt eher? Säulen lesen |
 | Memory | Eigene Tür auf der Startseite, mehrere Tische | Zahl und Punkte, Formen, Rechnungen (plus, minus, später mal und geteilt), das alte Zahlen-Memory |
 
@@ -30,6 +30,8 @@ Wenige Spiele statt vieler: **vier Orte plus das Memory**. So steht es seit 29.1
 - **Die vier Orte bleiben und werden erweitert** (29.11.): Picknick, Spielplatz, Garten und Hütte bleiben. Was fehlt, kommt als neue Spiele oder Runden in diese Orte oder in weitere Orte dazu.
 - **Verworfen:** ein einziges endloses Picknick-Spiel für alles.
 - **Behalten, obwohl über Vorschule hinaus:** „Was kommt eher?“, Teilen mit Rest, mal und geteilt im Memory.
+
+- **Plan vom 29.11. ([ORTE.md](ORTE.md)):** Die vier Orte behalten je ein Spiel und bekommen neue Stellen im Ablauf. Dazu kommt ein fünfter Ort, die **Baustelle** (Lage, Formen, Größen). Der Garten ist gebaut; Baustelle, Spielplatz, Picknick und Hütte folgen, je ein Pull Request.
 
 ## Grundrezept für jedes Spiel
 
@@ -42,6 +44,8 @@ Eine Handlung oder Szene führt zu mehreren Fragen. Das Picknick ist das Vorbild
 - Lange Abläufe, lange Zyklen, mehrere Fähigkeiten in einem Spiel.
 - Keine kurzen Runden, die dieselbe Anweisung wiederholen.
 - Die Eule fragt nach dem, was gerade geschehen ist.
+- **Was ein Kind gemeistert hat, macht die Eule selbst, in jedem Spiel** (29.11.). Jeder Schritt eines Ablaufs hat zwei Formen: Das Kind tut ihn, oder die Eule tut ihn sichtbar und kurz. Welche, entscheidet GameRun nach dem Lernstand. So ergibt jedes Spiel auch dann Sinn, wenn seine Fähigkeiten schon woanders gelernt sind.
+- **Lernmethoden sind Varianten derselben Fähigkeit** (29.11.): Sehen, Machen, Forschen, Anwenden und Prüfen einer Fähigkeit zählen für denselben Lernstand. Sie kosten deshalb keine Fragen extra.
 
 ## Fragenkatalog und GameRun
 
@@ -91,7 +95,9 @@ Kind und Eule sind abwechselnd dran. Der Ausgang muss offen bleiben: Ein Spiel m
 
 ## Regeln für den Inhalt
 
-- **Schätzen** nur dort, wo das Kind nicht einfach hinschauen und zählen kann. Es wurde aus Spielplatz und Hütte genommen und bekommt später ein eigenes Spiel mit anderem Aufbau.
+- **Schätzen** nur dort, wo das Kind nicht einfach hinschauen und zählen kann. Kein eigenes Spiel (29.11.), sondern Stellen in Hütte (Kugelsack), Picknick (Dose) und Baustelle (Kran).
+- **Rand** (Oberkante der Vorschule, Spalte „Stand“ im Katalog) öffnet erst, wenn seine Grundlage sicher ist, und zählt nicht zu „alles gemeistert“ (Andenken eines Orts, Ende des Tals). Das gilt auch für `eher` und `rest` (29.11.). Schul-Fragen kommen nicht ins Kernspiel.
+- **Zusammengelegt** (29.11.): `ablauf` geht in `vorher` auf, `hoeher` in `laenger`, `nachmalen` in `genau`. Der Fortschritt geht mit, der weitere der beiden zählt.
 - **Fairness im Picknick:** Tiere setzen sich nur an die Teller, wenn ein gerechtes Teilen möglich ist. Das Kind darf dann gerecht teilen oder nicht. Das Spiel selbst gibt nie einem Tier weniger.
 - **Altersgerecht:** Für jede Fähigkeit gilt die Prüfung, ob Vorschulkinder sie wirklich lernen. Ausnahme: die oben genannten Inhalte, die bewusst behalten werden.
 - **Fortschritt bleibt erhalten:** Umziehende Fähigkeiten behalten ihren Namen im Code, damit der Stand eines Kindes mitkommt (README/Code).
@@ -104,22 +110,23 @@ Kind und Eule sind abwechselnd dran. Der Ausgang muss offen bleiben: Ein Spiel m
 - **Ein Tippen erledigt die ganze Handlung.**
 - **Tippen geht auch, während die Eule spricht.**
 - **Das, worauf getippt werden soll, zieht selbst die Aufmerksamkeit auf sich.**
+- **Das Bild erklärt die Lage, die Stimme ergänzt** (29.11.). Gesagt wird nur, was das Bild nicht tragen kann.
+- **Jede Anweisung ist klar und eindeutig** (29.11.): genau eine richtige Antwort, und das Bild lässt keine zweite zu (zum Beispiel ein Muster erst fragen, wenn es zweimal zu sehen ist).
+- **Jeder Text wird gesprochen** (29.11.), in drei Sprachen, so wie Eltern mit einem kleinen Kind sprechen.
 
-## Offene Punkte
+## Entschieden am 29.11. (früher „Offene Punkte“)
 
-1. **Welche Vorschul-Inhalte der sechs entfernten Orte fehlen noch, und wohin kommen sie?** Noch ohne Ort auf main:
-   - Bach: Formen, Formen bauen, länger, höher, Wasser, schwerer, drei der Größe nach ordnen
-   - Hügel: Lage (auf, unter, neben, vor, hinter, links, rechts), Bilder vergleichen, Bild merken
-   - Waldrand/Perlen: Muster mit 2 und 3 Teilen, Rhythmus, Sortieren, Regel finden
-   - Hasenhaus: Tageszeit, Ablauf, Uhr, gestern/morgen, Woche
-   - Werkstatt: Körper, genau hinschauen, nachmalen, Symmetrie
-   - Hüpfspiel: Zahlenreihe bis 10 und bis 20
-2. **Welche davon sind wirklich Vorschule?** *(abgeleitet)* Uhr, Woche und Symmetrie standen früher eher beim Schulalter. Das ist für jede einzelne Fähigkeit zu prüfen.
-3. **Garten:** Der Umzug von Inhalten in den Garten war geplant, ist aber pausiert. Was genau kommt dorthin?
-4. **Spielplatz: offener Ausgang oder gelenkt?** Beschlossen ist „der Ausgang muss offen bleiben“. Im Code lenkt das Spiel aber die Würfe, sodass das Kind meist gewinnt und die Eule nur etwa jedes fünfte Mal. In der Hütte ist der Zufall ehrlich. Gilt die Hütten-Regel auch für den Spielplatz?
-5. **Schätzen:** Welches eigene Spiel, an welchem Ort, mit welchem Aufbau?
-6. **„Noch nicht“ im README:** Der Code sagt „Falsch.“, das README beschreibt noch „Noch nicht.“ und „Noch nicht. Versuch es noch mal!“. Nur Text, der nachgezogen werden muss *(abgeleitet)*.
-7. **Inhalte über Vorschule:** Behalten ist entschieden. Offen ist, ob sie gesperrt bleiben, bis die Vorschul-Inhalte gemeistert sind, oder ob jedes Kind sie bekommt.
-8. **Erfolgsquote:** Hauptziel ist 3 von 4 richtig pro Runde. Daneben gibt es eine zweite Chance mit nur zwei Antworten. Zählt die zweite Chance für die 3 von 4? (Im Code zählt nur die erste Antwort für die Fähigkeit.)
-9. **Memory:** Gehört es zum Konzept „jede Vorschul-Fähigkeit an einem Ort“, oder ist es nur ein Zusatz? Das README spricht von drei Tischen, der Code hat vier.
-10. **Altersspanne:** Das README sagt „ab 3“. Gibt es ein oberes Ende (Einschulung mit 6)?
+Mit dem OK zum Plan [ORTE.md](ORTE.md):
+
+1. **Inhalte der sechs entfernten Orte:** Garten bekommt Muster und Zeit, Picknick Sortieren und Wasser, Spielplatz die Zahlenreihe, die neue Baustelle Lage, Formen, Größen und Bilder.
+2. **Was Vorschule ist:** Die Spalte „Stand“ im Katalog gilt. Die Uhr ist Schule; Woche, gestern/morgen, Symmetrie, zwischen sind Rand.
+3. **Garten:** Muster (Blumen am Zaun, Klatschen) und Zeit (der Gartentag). Gebaut.
+4. **Spielplatz:** ehrliche Würfel wie in der Hütte, der Ausgang bleibt offen.
+5. **Schätzen:** kein eigenes Spiel, Stellen in Hütte, Picknick und Baustelle.
+6. **„Noch nicht“ im README:** auf „Falsch.“ nachgezogen.
+7. **Inhalte über Vorschule und Rand:** öffnen erst, wenn die Grundlage sicher ist, und zählen nicht zu „alles gemeistert“; auch `eher` und `rest`.
+8. **Zweite Chance:** zählt nicht für 3 von 4; nur die erste Antwort zählt.
+9. **Memory:** ein Zusatz, kein Ort im Sinn des Katalogs (es führt keinen Lernstand). Vier Tische.
+10. **Altersspanne:** bis zur Einschulung.
+
+Offen bleiben die Fragen am Ende des Fragenkatalogs (Rand-Markierungen im Einzelnen, fehlende Alltagsfragen).

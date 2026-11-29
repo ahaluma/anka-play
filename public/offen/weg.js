@@ -6,7 +6,7 @@
 // skill wobbles and is practised again (the parents' page shows the stand of today).
 // Pure functions over the skill record: no screen, no storage (tools/check-offen.mjs runs them in Node).
 
-import { SKILLS, stand, refreshDue, wasMastered } from "./skills.js";
+import { SKILLS, stand, refreshDue, wasMastered, isRand } from "./skills.js";
 import { SKILLS_AT } from "./tal.js";
 import { PLACES } from "./places.js";
 
@@ -25,29 +25,34 @@ const def = (id) => SKILLS.find((k) => k.id === id);
 /** A skill that opened because the child learned the one before it, and was not tried yet: something new. */
 const fresh = (rec, id, now) => def(id)?.after.length > 0 && stand(rec, id, now) === "neu";
 
-/** Every place in the ring's order: how many skills, how many learned, done, played, something new there. */
+/** The skills of a place that count for its keepsake and the end: not the Rand ones (decided 29.11.). */
+const core = (id) => (SKILLS_AT[id] ?? []).filter((k) => !isRand(k));
+
+/** Every place in the ring's order: how many skills, how many learned, done, played, something new there. Rand
+ *  skills are not counted, but playing one, something new or a check due there still counts. */
 export function growth(rec, now = Date.now()) {
   return PLACES.map(({ id }) => {
-    const skills = SKILLS_AT[id] ?? [];
+    const all = SKILLS_AT[id] ?? [];
+    const skills = core(id);
     const n = skills.filter((k) => learned(rec, k)).length;
     return {
       id,
       total: skills.length,
       learned: n,
       done: skills.length > 0 && n === skills.length,
-      played: skills.some((k) => answers(rec, k) > 0),
+      played: all.some((k) => answers(rec, k) > 0),
       fresh: skills.some((k) => fresh(rec, k, now)),
       practising: skills.some((k) => ["uebt", "wackelt"].includes(stand(rec, k, now))),
       // A check is due here: the week's check of a skill sicher for a week, or a Stichprobe of a gemeistert one.
       // The owl sends the child there too, also to a place that is done (review, 29.11.).
-      due: skills.some((k) => stand(rec, k, now) === "lange" || refreshDue(rec, k, now)),
+      due: all.some((k) => stand(rec, k, now) === "lange" || refreshDue(rec, k, now)),
     };
   });
 }
 
 /** The places whose skills are all learned now, of the places that practise `skill`. */
 export const doneWith = (rec, skill) =>
-  PLACES.filter(({ id }) => (SKILLS_AT[id] ?? []).includes(skill) && (SKILLS_AT[id] ?? []).every((k) => learned(rec, k))).map((p) => p.id);
+  PLACES.filter(({ id }) => (SKILLS_AT[id] ?? []).includes(skill) && core(id).every((k) => learned(rec, k))).map((p) => p.id);
 
 /**
  * Where the owl suggests going next, or null when everything is learned. Only a suggestion: every place stays open.
@@ -72,4 +77,4 @@ export function tip(rec, last = null, now = Date.now()) {
 
 /** The end of the Tal (review, 29.11.): every skill was gemeistert once, so the week's check passed everywhere.
  *  The keepsakes come when a place's skills were sicher; the finale and the certificate only now. */
-export const allMastered = (rec) => SKILLS.every(({ id }) => wasMastered(rec, id));
+export const allMastered = (rec) => SKILLS.every(({ id, rand }) => rand || wasMastered(rec, id));

@@ -22,6 +22,9 @@ and fewer minutes until all is gemeistert is better, as long as the success per 
 only adds play time goes. A change that affects the way to mastery says how many questions and minutes it costs or
 saves, and what it does to the right answers per round for weaker children (the simulated child of the checks).
 
+What is decided: `docs/GRUNDKONZEPT.md`; every question a child must be asked: `docs/FRAGENKATALOG.md`; which
+question is asked at which place, in which game and with which learning method: `docs/ORTE.md`.
+
 ## Try it
 
 ```sh
@@ -57,7 +60,12 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     (a third, blue plate comes for sharing among three); `#/apfelbaum` leads to the picnic;
   - the garden: `garten.js` the screen, `garten-welt.js` its world: the child steers a mole to a carrot with
     arrows and guesses where a plan of arrows leads him; now and then the carrot grows where the child sees it
-    (seed, sprout, carrot) with "what was before, what comes next" (from the meadow since 29.11.);
+    (seed, sprout, carrot) with "what was before, what comes next" (from the meadow since 29.11.). Since the plan
+    `docs/ORTE.md` (29.11.) every carrot is one time of the garden's day (the sky over the garden: morning, noon,
+    evening, night; what the mole does next, the time of day, what takes longer) and flowers grow in a pattern at
+    the fence (what comes next, the gap the mole dug, the owl's wrong flower, her clapping and stamping); Rand: left
+    or right of the mole, the week row at night, the flowers clapped, pots that grow by one. What a child has
+    learned, the owl does herself;
   - the hut (chance and data, a ladder race against the owl, 29.11.): `huette.js` the screen, `huette-welt.js` its
     world: the child climbs red or blue, the owl the other; new balls roll into the ball machine before every turn
     (so the race stays open), the crank brings one by honest chance, a rung on the ladder of its colour (yellow is
@@ -78,18 +86,19 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     there, a keepsake once all of a place is learned (kept on Home under the map), a sparkle where something new
     opened, and the owl's tip above the map where to go next (only a suggestion: every place stays open; once
     every place is done it leads to where a week's check or a Stichprobe is due);
-    `meilenstein.js` what the owl says after an answer (changing praise, "Noch nicht." with the right number) and
+    `meilenstein.js` what the owl says after an answer (changing praise, "Falsch." with the right number) and
     the moment at the end of a round when a skill or a whole place was learned. After a miss on a question with
-    three or more choices (numbers, picture cards) the child gets a second try with only two left ("Noch nicht.
+    three or more choices (numbers, picture cards) the child gets a second try with only two left ("Falsch.
     Versuch es noch mal!", `scene.js`, `teich.js`, `zahlen.js` secondTry); only the first answer counts for the
     skill, so the second try makes rounds feel successful without making a skill look learnt; once every skill is
-    gemeistert (the week's check passed everywhere), every keepsake comes together and the owl lets the child go
+    gemeistert (the week's check passed everywhere; Rand skills, `rand` in `skills.js`, do not count for a keepsake
+    or the end, 29.11.), every keepsake comes together and the owl lets the child go
     (the parents' page then offers a certificate to print).
 - Sound: `engine/ui/sound.js` makes every sound with Web Audio (no files). Every place of the open Tal has its own
   short motif (`MOTIFS`: the lid of the biscuit tin, the crank, a drop of water, a bouncing ball), played on arrival and at the end of every round, never
   waited for, so it costs no play time.
-- `public/memory/`: the memory world, its own door on Home: three tables in a ring (numbers and dots, shapes,
-  sums and their results from plus up to divided). `deck.js` the boards and levels, `memory.js` the screen.
+- `public/memory/`: the memory world, its own door on Home: four tables in a ring (numbers and dots, shapes,
+  sums and their results from plus up to divided, the old number memory). An extra: it keeps no skill record. `deck.js` the boards and levels, `memory.js` the screen.
 - `public/datenschutz/`: the privacy policy.
 - `public/sw.js`: offline after the first visit.
 
