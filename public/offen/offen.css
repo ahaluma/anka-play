@@ -854,6 +854,7 @@ span.offen-frog { cursor: default; }
 .picknick-gast[hidden] { display: none; }
 .picknick-gast.kommt { animation: gast-kommt 0.5s ease-out both; }
 @keyframes gast-kommt { from { transform: translateY(14px) scale(0.6); opacity: 0; } }
+.picknick-gast.geht { transition: transform 0.4s ease-in, opacity 0.4s; transform: translateX(-30px); opacity: 0; }
 .f-cat { fill: #e8a25a; } .f-whisker { fill: none; stroke: var(--o-ink); stroke-width: 0.9; stroke-linecap: round; }
 .f-bear { fill: #9a6b45; } .f-bear-in { fill: #d9b48c; }
 .board.picknick .z-rot .offen-frogs, .board.picknick .z-gruen .offen-frogs, .board.picknick .z-blau .offen-frogs { --frog: clamp(20px, calc((100cqw - 20px) / 5.4), 50px); --gap: 4px; display: grid; grid-template-columns: repeat(5, var(--frog)); max-width: none; }
