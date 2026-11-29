@@ -24,13 +24,13 @@
 .f-ring { fill: none; stroke: #fff; stroke-width: 1.8; opacity: 0.9; }
 
 .offen-pond { display: flex; flex-direction: column; overflow: hidden; padding: 0; touch-action: none; }
-.offen-water { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 22px 10px; background: var(--o-water); }
+.offen-water { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 10px; padding: 10px 10px 12px; background: var(--o-water); }
 .offen-shore { display: flex; gap: 8px; align-items: stretch; padding: 8px 10px 12px; background: var(--o-shore); }
 .offen-shore .z-shore { flex: 1 1 auto; }
 /* The frogs' burrow on the shore: a mound with its dark entrance. The frogs inside are seen only when they look out. */
-.offen-bau { position: relative; flex: 0 0 96px; display: flex; align-items: flex-end; justify-content: center; min-height: 64px; border-radius: 48px 48px 10px 10px; background: var(--o-hill); transition: box-shadow 0.2s; }
+.offen-bau { position: relative; flex: 0 0 116px; display: flex; align-items: flex-end; justify-content: center; min-height: 64px; border-radius: 48px 48px 10px 10px; background: var(--o-hill); transition: box-shadow 0.2s; }
 .offen-bau.asked { box-shadow: 0 0 0 5px var(--o-star); }
-.offen-hole { --frog: 22px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 1px; width: 76px; min-height: 40px; padding: 3px 2px 2px; border-radius: 38px 38px 0 0; background: var(--o-hole); }
+.offen-hole { --frog: 22px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 1px; width: 96px; min-height: 40px; padding: 3px 2px 2px; border-radius: 38px 38px 0 0; background: var(--o-hole); }
 .offen-bau.pop { animation: bau-jump 0.45s ease-out; }
 @keyframes bau-jump { 40% { transform: scale(1.08, 0.94); } }
 @media (prefers-reduced-motion: reduce) { .offen-bau.pop { animation: none; } }
@@ -39,6 +39,9 @@
 .offen-zone.z-shore { min-height: 64px; border-radius: 14px; }
 .offen-pad { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 0.2s; }
 .offen-pad use { fill: var(--o-pad); }
+.offen-lotus { position: absolute; left: 12%; top: -6px; z-index: 1; width: 34px; height: 34px; pointer-events: none; }
+.f-lotus { fill: #f6c3d4; stroke: #d97a9c; stroke-width: 1.2; } .f-lotus-heart { fill: #f2c94c; }
+.z-rot .f-lotus { fill: #fffafb; }
 .z-rot .offen-pad use { fill: var(--o-pad-rose); }
 .offen-zone { transition: box-shadow 0.2s; }
 .offen-zone.target, .offen-zone.asked { box-shadow: 0 0 0 5px var(--o-star); }
@@ -85,7 +88,7 @@ span.offen-frog { cursor: default; }
 .teich-keys .num-btn { grid-column: span 3; }
 .teich-keys .teich-no, .teich-keys .teich-ok, .teich-keys .teich-next { grid-column: span 5; }
 .teich-keys .teich-no { margin-top: 6px; } .teich-keys .teich-ok, .teich-keys .teich-next { margin-top: 6px; }
-.teich-keys .btn { min-height: 54px; padding: 0; }
+.teich-keys .btn { min-height: 54px; padding: 0; overflow: hidden; }
 .teich-keys .num-btn { gap: 3px; font-size: clamp(18px, 5.6vw, 24px); }
 .teich-keys .num-dots { grid-template-columns: repeat(5, 4px); gap: 1.5px; }
 .teich-keys .num-dots i { width: 4px; height: 4px; }
@@ -96,8 +99,13 @@ span.offen-frog { cursor: default; }
 .question.keep[hidden] { display: flex !important; visibility: hidden; }
 /* The shore has room for two rows of frogs from the start, and the burrow's frogs look out over its mound, so
    the pond keeps its height whether 1 or 10 frogs wait on the shore. */
-.board.offen .offen-zone.z-shore { height: calc(2 * clamp(26px, 8.2vw, 48px) + 16px); min-height: 0; }
-.board.offen .offen-hole { height: 40px; min-height: 0; overflow: visible; }
+.board.offen .offen-zone.z-shore { height: auto; min-height: max(calc(2 * clamp(26px, 8.2vw, 48px) + 16px), calc(4 * clamp(20px, 5.6vw, 30px) + 14px)); }
+.board.offen .offen-hole { height: 76px; min-height: 0; overflow: visible; border-radius: 48px 48px 0 0; }
+/* Up to 20 frogs (asked 29.11.): beyond 10 they sit smaller, five in a row on a pad, in the middle of the leaf. */
+.board.offen .z-rot, .board.offen .z-gruen { min-height: 132px; }
+.offen-frogs.many { --frog: clamp(20px, 5.6vw, 30px); max-width: calc(5 * var(--frog) + 10px); padding: 10px 2px 2px; }
+.z-shore .offen-frogs.many { width: 100%; max-width: none; padding: 4px 2px; }
+.offen-hole.many { --frog: 17px; }
 .offen-done, .offen-next { min-width: 160px; font-size: 24px; }
 
 /* The star of a right answer: it grows over the pond, then flies to the stars in the top bar. */
@@ -641,6 +649,8 @@ button.apfel-apple { cursor: pointer; }
    the scene instead of taking a row of its own; the keys and cards are a little flatter. */
 .board.offen { position: relative; }
 .offen-keys .btn, .teich-keys .btn { min-height: 48px; }
+/* The same height with 3 or 20 dots under the number, so the keys never move. */
+.teich-keys .btn { height: 48px; }
 .offen-slot .tal-card { min-height: 76px; padding: 6px; }
 .offen-slot .tal-card .fig { width: 52px; height: 52px; }
 .slot-wiese .wiese-line { min-height: 80px; }
@@ -653,6 +663,7 @@ button.apfel-apple { cursor: pointer; }
   .slot-wiese .wiese-line { min-height: 64px; }
   .slot-werkstatt { --slot: 92px; }
   .offen-keys .btn, .teich-keys .btn { min-height: 44px; }
+  .teich-keys .btn { height: 44px; }
 }
 
 /* ---- The instruction box (offen/fit.js anweisung): three lines high, the same at every place, for everything
@@ -667,7 +678,9 @@ button.apfel-apple { cursor: pointer; }
 .board.offen .offen-below { margin-top: auto; }
 .offen-scene.fits { flex: 1 1 auto; justify-content: center; }
 .offen-pond.fits { flex: 1 1 auto; }
-.offen-pond.fits .offen-water { flex: 1 1 auto; align-items: center; }
+/* The pond (asked 29.11.): the lily pads sit high in a smaller water, and the shore with the burrow takes the
+   rest of the room, enough for up to 20 frogs. */
+.offen-pond.fits .offen-shore { flex: 1 1 auto; }
 /* The meadow's order question: a card tapped in the right order shows its number (wiese.js). */
 .tal-card.placed { position: relative; box-shadow: 0 0 0 4px var(--o-star); }
 .tal-card.placed::after { content: attr(data-n); position: absolute; top: -8px; right: -8px; min-width: 24px; padding: 0 4px; border-radius: 12px; background: var(--o-star); color: var(--o-ink); font-size: 16px; font-weight: 900; line-height: 24px; text-align: center; }
