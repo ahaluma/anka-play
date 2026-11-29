@@ -8,7 +8,7 @@
 //     almost always, sicher about every fourth run, gemeistert only for its Stichprobe), times its own chance;
 //   - the owl plays the run ahead on a copy of the world: a chosen question's events change what later positions
 //     see (a frog hops over, the pads are made fair);
-//   - a run is filled up to `min` (skills being practised first, questions marked `last` at the very end) and cut
+//   - a run is filled up to `min` only with skills being practised (an empty run takes one other question) and cut
 //     at `max` (the most needed kept, or with `cut: "first"` the first positions); the questions stay in the order of the positions.
 //
 // What makes a place different is in its data: how a question offers itself (`offer`), not in its own planner.
@@ -66,16 +66,26 @@ export function plan(run, o) {
       } else spare.push(...take);
     }
   });
-  // Fill up to min: skills being practised first, then any other, the ones marked `last` at the very end.
+  // Fill up to min only with skills being practised (the main goal, 29.11.: a question about what the child can
+  // already do costs time and helps nothing; it may even shake a sicher skill). Not enough of them: the run is
+  // shorter. Only an empty run takes one other question, so a round never passes without one (the week's check
+  // of a sicher skill needs answers too); the ones marked `last` only then.
   const room = (c) => chosen.filter((x) => x.at === c.at).length < run.positions[c.at].most;
   const same = (a, b) => a.q === b.q && a.p === b.p;
   while (chosen.length < run.min) {
     const left = spare.filter((c) => !chosen.some((x) => same(x, c)) && room(c));
-    if (!left.length) break;
-    const needed = left.filter((c) => !c.last && dran(rec, c.skill, now));
-    const others = left.filter((c) => !c.last);
-    const from = needed.length ? needed : others.length ? others : left;
-    chosen.push(from[Math.floor(rnd() * from.length)]);
+    const practised = left.filter((c) => dran(rec, c.skill, now));
+    const needed = practised.some((c) => !c.last) ? practised.filter((c) => !c.last) : practised;
+    if (needed.length) {
+      chosen.push(needed[Math.floor(rnd() * needed.length)]);
+      continue;
+    }
+    if (!chosen.length && left.length) {
+      const others = left.filter((c) => !c.last);
+      const from = others.length ? others : left;
+      chosen.push(from[Math.floor(rnd() * from.length)]);
+    }
+    break;
   }
   // At most max: the most needed are kept, then back into the order of the positions.
   const kept = run.cut === "first" ? [...chosen].sort((a, b) => a.at - b.at).slice(0, run.max) : [...chosen].sort((a, b) => b.need - a.need).slice(0, run.max);

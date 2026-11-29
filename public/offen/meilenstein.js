@@ -1,7 +1,9 @@
 // What the owl says after an answer, and the moments when something was learned (asked for 29.11.). Shared by the
 // pond (teich.js) and every place in the shared frame (scene.js).
 //
-//   - every round ends the same way at every place: the stars it earned pop up (+3);
+//   - every round ends the same way at every place: the stars it earned pop up (+3), briefly;
+//   - the cards below wait only a few seconds after the owl has spoken, and a tap goes on at once (29.11.: as
+//     little play time as possible until everything is learned);
 //   - praise changes, so it does not wear off; after two or more misses in a row a right answer praises keeping
 //     at it; a miss is "Noch nicht.", with the right number named where there is one;
 //   - when a skill becomes sicher for the first time, the end of the round shows it: a flower grows over the
@@ -69,7 +71,7 @@ async function roundStars(scene, n) {
   b.style.top = `${r.top + r.height / 2}px`;
   document.body.append(b);
   sound.tap();
-  await wait(1300);
+  await wait(600);
   b.remove();
 }
 
@@ -114,7 +116,7 @@ async function gift(place, X) {
   card.focus?.();
   const tapped = new Promise((resolve) => card.addEventListener("click", resolve, { once: true }));
   await voice.tell(text);
-  await Promise.race([tapped, wait(9000)]);
+  await Promise.race([tapped, wait(4000)]);
   card.remove();
 }
 
@@ -135,7 +137,7 @@ async function finale(X) {
   document.body.append(card);
   const tapped = new Promise((resolve) => card.addEventListener("click", resolve, { once: true }));
   await voice.tell(X.weg.finale);
-  await Promise.race([tapped, wait(15000)]);
+  await Promise.race([tapped, wait(6000)]);
   card.remove();
 }
 
