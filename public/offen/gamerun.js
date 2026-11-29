@@ -31,8 +31,8 @@ export const dran = (rec, id, now = Date.now()) => DRAN.includes(stand(rec, id, 
  *           `chosen` so far, so a question can follow another (the total after one pad was counted).
  *   o.byId  the catalogue by id
  *   o.events (q, state, p) => events the question sends before it is asked; played on the copy of the world
- *   o.pass   (at, state) => events at the end of position `at`, whatever was chosen there (the sun wanders on at
- *            the hare's house even when no question came); played on the copy of the world
+ *   o.pass   (at, state) => events at the end of position `at`, whatever was chosen there (as the sun wandered on at
+ *            the hare's house until 29.11., even when no question came); played on the copy of the world
  * Returns [{ q, skill, p, at }] in the order of the positions.
  */
 export function plan(run, o) {

@@ -2,7 +2,7 @@
 // (asked for 29.11.: "eine offene Wiese und verschiedene Stationen auf der Karte zurück", as the Tal map of the
 // old game was, kept at commit 5bad194). The landscape is drawn once as an <svg>; each place is a round button
 // with the place's small picture (portals.js) and its name, at its spot in the landscape: the picnic on its blanket (the pond until 29.11.),
-// the stream at the stream, the edge of the wood by the firs, the hill on the hill. A dotted trail joins the
+// the hut below the hill, the garden by the stream, the playground on the meadow (four places since 29.11.). A dotted trail joins the
 // places in the order of their portals (places.js), so the map and the portals tell the same way round.
 // The child's owl stands beside the place played last (store "lastPlace", written by engine/main.js).
 
@@ -18,16 +18,10 @@ import { KEEPSAKES } from "./weg.js";
 const W = 360;
 const H = 540;
 export const SPOTS = {
-  waldrand: { x: 62, y: 92 },
   huette: { x: 170, y: 114 },
-  huegel: { x: 286, y: 84 },
-  werkstatt: { x: 290, y: 184 },
-  hasenhaus: { x: 64, y: 292 },
-  garten: { x: 286, y: 280 },
-  wiese: { x: 78, y: 392 },
-  bach: { x: 290, y: 374 },
+  garten: { x: 286, y: 296 },
+  spielplatz: { x: 64, y: 296 },
   teich: { x: 168, y: 468 },
-  spielplatz: { x: 270, y: 468 },
   memory: { x: 178, y: 284 },
 };
 

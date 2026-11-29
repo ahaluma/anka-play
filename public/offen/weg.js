@@ -13,14 +13,8 @@ import { PLACES } from "./places.js";
 /** The keepsake each place gives once all its skills were sicher: a figure of figures.js. */
 export const KEEPSAKES = {
   teich: "keks", // the picnic (was the pond's lotus until 29.11.)
-  wiese: "huepf", // the hopscotch (the meadow's butterfly until 29.11.)
-  hasenhaus: "sonne",
-  waldrand: "perle-gelb", // the beads (the edge of the wood's cone until 29.11.)
   huette: "kugel",
-  huegel: "regenbogen",
-  werkstatt: "wuerfel",
   garten: "karotte",
-  bach: "schnecke",
   spielplatz: "ball",
 };
 

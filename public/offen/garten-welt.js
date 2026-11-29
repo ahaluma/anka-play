@@ -3,8 +3,8 @@
 // draws it, tools/check-offen.mjs plays it in Node.
 //
 // The skills here are new in the Tal: directions and ways, an early step into planning and programming. Not
-// counting or comparing amounts (the pond), not where something sits (the hill), not the order of numbers (the
-// meadow): here the child reads an arrow, then a way of several arrows, ahead.
+// counting or comparing amounts (the picnic), not the order of numbers (the playground): here the child reads an
+// arrow, then a way of several arrows, ahead.
 //
 // The game is a loop (asked for 28.11.): a garden of 4 × 4 beds, a mole under it.
 //   1. A carrot grows on a bed (seen, not said: the picture shows it).

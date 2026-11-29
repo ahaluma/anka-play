@@ -4,7 +4,7 @@
 //     then (2 to 6 weeks, spread out, 29.11.), only at the highest gemeistert level; right there: out until the
 //     next one, the levels below too; wrong: back in the catalogue (wackelt), sicher again after 6 right in a row,
 //     and the level below is checked next;
-//   - no GameRun asks a question of a gemeistert skill: the pond (placement and run), the hopscotch,
+//   - no GameRun asks a question of a gemeistert skill: the pond (placement and run)
 //     and every other place's plan; a pond whose skills are all gemeistert starts freely and asks nothing.
 // Run: node tools/check-katalog.mjs
 import * as S from "../public/offen/skills.js";
@@ -13,7 +13,6 @@ import * as World from "../public/offen/world.js";
 import { RUNS } from "../public/offen/runs.js";
 import { skillOf } from "../public/offen/questions.js";
 import { SKILLS_AT } from "../public/offen/tal.js";
-import * as Wiese from "../public/offen/wiese-welt.js";
 
 let failed = 0;
 const check = (ok, t) => ok || (failed++, console.error("FAIL " + t));
@@ -69,7 +68,7 @@ const master = (rec, id) => {
 // Stichproben: spread out, and only the highest gemeistert level is checked.
 {
   const rec = S.valid(null);
-  const ids = ["zaehlen5", "mehr", "gleich", "legen", "stein", "pfeil", "formen", "koerper"];
+  const ids = ["zaehlen5", "mehr", "gleich", "legen", "weiter", "pfeil", "moeglich", "wuerfelbild"];
   for (const id of ids) master(rec, id);
   const days = new Set(ids.map((id) => Math.round((rec.skills[id].spot - T0) / DAY)));
   check(days.size >= 5, "the Stichproben of skills gemeistert together fall on different days");
@@ -147,67 +146,8 @@ const master = (rec, id) => {
   }
 }
 
-// The workshop: every skill can still come when it is the only one left (all others gemeistert).
-{
-  const Werk = await import("../public/offen/werkstatt-welt.js");
-  const now = T0 + 8 * DAY;
-  const rnd = seeded(23);
-  for (const id of SKILLS_AT.werkstatt) {
-    const rec = S.valid(null);
-    for (const k of SKILLS_AT.werkstatt) if (k !== id) master(rec, k);
-    rec.skills[id] = { right: 12, wrong: 2, last: [true, false, true, true, true, true], sureSince: null, wasSure: false };
-    let seen = 0;
-    for (let r = 0; r < 200 && !seen; r++) {
-      const world = Werk.create();
-      world.send({ type: "auspacken", dinge: Werk.kiste(rec, rnd) });
-      seen += Werk.plan(rec, world.state, rnd, now).steps.filter((st) => st.skill === id).length;
-    }
-    check(seen > 0, `the workshop never asks ${id} when it is the only skill left`);
-  }
-}
-
-// The beads: the rule still comes once sorting by the sign is gemeistert (review, 29.11.: no nest filled any more,
-// so the rule was never asked again). The owl sorts by herself, and a sign falls off a nest that holds two.
-{
-  const Wald = await import("../public/offen/waldrand-welt.js");
-  const now = T0 + 8 * DAY;
-  const rnd = seeded(29);
-  const rec = S.valid(null);
-  for (const k of SKILLS_AT.waldrand) if (k !== "regel") master(rec, k);
-  S.answer(rec, "regel", true, now);
-  let seen = 0;
-  for (let visit = 0; visit < 3 && !seen; visit++) {
-    const w = Wald.create();
-    for (let r = 0; r < 5; r++) {
-      const p = Wald.plan(rec, w.state, rnd, now);
-      for (const e of p.before) check(w.send(e), `beads: the world refused ${e.type} before the round`);
-      for (let i = 0; i < p.taps; i++) w.send({ type: "haengen", ding: Wald.nth(w.state.muster, i) });
-      for (const st of p.steps) {
-        for (const e of [...st.events, ...st.after]) check(w.send(e), `beads: the world refused ${e.type} (${st.id})`);
-        if (!st.plain) check(S.asks(rec, st.skill, now), `beads: asked ${st.skill} while gemeistert`);
-        if (st.skill === "regel") seen++;
-      }
-      for (const e of p.end) w.send(e);
-    }
-  }
-  check(seen > 0, "the beads never ask the rule once sorting is gemeistert");
-}
-
-// The hopscotch (the meadow).
-{
-  const now = T0 + 8 * DAY;
-  const rnd = seeded(5);
-  const rec = S.valid(null);
-  for (const id of ["stein", "reihe10", "erster"]) master(rec, id);
-  let state = Wiese.empty();
-  for (let r = 0; r < 200; r++) {
-    const p = Wiese.plan(rec, state, rnd, now);
-    for (const st of p.steps) check(S.asks(rec, st.skill, now), `the meadow asked ${st.id} (${st.skill}) while gemeistert`);
-  }
-}
-
 // Every other place: all its skills gemeistert, its plan asks nothing.
-for (const [file, place] of [["bach", "bach"], ["hasenhaus", "hasenhaus"], ["huegel", "huegel"], ["spielplatz", "spielplatz"], ["werkstatt", "werkstatt"], ["waldrand", "waldrand"]]) {
+for (const [file, place] of [["spielplatz", "spielplatz"]]) {
   const M = await import(`../public/offen/${file}-welt.js`);
   const now = T0 + 8 * DAY;
   const rec = S.valid(null);
@@ -226,4 +166,4 @@ for (const [file, place] of [["bach", "bach"], ["hasenhaus", "hasenhaus"], ["hue
 }
 
 if (failed) process.exit(1);
-console.log("ok: gemeisterte Skills leave the Fragenkatalog: the rule, the Stichproben, the pond, the workshop, the hopscotch, the other places");
+console.log("ok: gemeisterte Skills leave the Fragenkatalog: the rule, the Stichproben, the pond, the other places");

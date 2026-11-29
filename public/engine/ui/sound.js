@@ -72,22 +72,10 @@ function glide(f1, f2, start, duration, type = "sine", volume = 0.2) {
 export const MOTIFS = {
   // The picnic: the lid of the biscuit tin.
   teich: () => sound.lid(),
-  // The hopscotch: two hops.
-  wiese: () => (sound.hop(), setTimeout(() => sound.hop(), 160)),
-  // The hare's house (time): a cuckoo clock.
-  hasenhaus: () => (tone(659, 0, 0.18, "sine", 0.22), tone(523, 0.2, 0.26, "sine", 0.2)),
-  // The beads: two glass beads clink.
-  waldrand: () => (tone(1568, 0, 0.12, "sine", 0.14), tone(2093, 0.09, 0.16, "sine", 0.12)),
   // The hut: the crank of the ball machine rattles.
   huette: () => [0, 70, 140, 210].forEach((ms) => setTimeout(() => noise(0.05, 0.3, 900), ms)),
-  // The hill: a bird calls.
-  huegel: () => (glide(1400, 2000, 0, 0.12, "sine", 0.14), glide(1500, 2200, 0.16, 0.12, "sine", 0.12)),
-  // The workshop: knocking on wood.
-  werkstatt: () => [0, 140].forEach((ms) => setTimeout(() => noise(0.06, 0.45, 450), ms)),
   // The garden: a drop of water from the can.
   garten: () => glide(900, 450, 0, 0.18, "sine", 0.2),
-  // The stream: it splashes.
-  bach: () => (noise(0.25, 0.18, 2400), glide(700, 380, 0.05, 0.16, "sine", 0.14)),
   // The playground: a ball bounces.
   spielplatz: () => [0, 180, 300, 380].forEach((ms, i) => setTimeout(() => tone(196, 0, 0.08, "sine", 0.3 - i * 0.06), ms)),
 };

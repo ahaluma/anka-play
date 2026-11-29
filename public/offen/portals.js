@@ -12,36 +12,11 @@ const MINI = {
     <ellipse cx="19" cy="26" rx="10" ry="5.5" class="m-pad"/><ellipse cx="41" cy="26" rx="10" ry="5.5" class="m-pad-rose"/>
     <ellipse cx="19" cy="26" rx="7" ry="3.6" class="m-plate"/><ellipse cx="41" cy="26" rx="7" ry="3.6" class="m-plate"/>
     <circle cx="19" cy="25.5" r="2.6" class="m-keks"/><circle cx="41" cy="25.5" r="2.6" class="m-keks"/>`,
-  // A hopscotch chalked on grey ground, a ball on a field (the meadow's stone path until 29.11.).
-  wiese: `<rect x="0" y="12" width="60" height="28" rx="4" class="m-ground"/>
-    <path d="M4 17h13v13H4ZM17 17h13v13H17ZM30 17h13v13H30ZM43 17h13v13H43Z" class="m-chalk"/>
-    <circle cx="36.5" cy="25" r="4" class="m-ball"/>`,
-  // A bead necklace (red, blue, red, blue) and a bowl below (the edge of the wood until 29.11.).
-  waldrand: `<path d="M4 8q26 26 52 0" class="m-string"/>
-    <circle cx="12" cy="15" r="4.2" class="m-bead-r"/><rect x="19" y="17.5" width="8" height="8" rx="1.5" class="m-bead-b"/><circle cx="33" cy="21" r="4.2" class="m-bead-r"/><rect x="39.5" y="16" width="8" height="8" rx="1.5" class="m-bead-b"/>
-    <path d="M14 30h32l-4 8H18Z" class="m-bowl"/>`,
-  // A hill with a bench, a hare on it, and the puddle below.
-  huegel: `<path d="M0 30Q30 0 60 30Z" class="m-grass"/>
-    <rect x="17" y="17" width="26" height="4" rx="1.5" class="m-trunk"/><rect x="19" y="21" width="3" height="7" class="m-trunk"/><rect x="38" y="21" width="3" height="7" class="m-trunk"/>
-    <ellipse cx="28" cy="6" rx="1.6" ry="4.5" class="m-ear"/><ellipse cx="32" cy="6" rx="1.6" ry="4.5" class="m-ear"/><circle cx="30" cy="13" r="4.5" class="m-ear"/>
-    <ellipse cx="30" cy="35" rx="22" ry="4.5" class="m-water"/>`,
-  // The hare's house: a sky with the sun on its arc and the moon, the hare's ears behind a little roof.
-  hasenhaus: `<rect x="0" y="0" width="60" height="26" rx="4" class="m-sky"/><path d="M6 24a24 18 0 0 1 48 0" class="m-flight m-faint"/>
-    <circle cx="20" cy="10" r="5" class="m-sun"/><circle cx="46" cy="9" r="3.5" class="m-yellow"/>
-    <path d="M18 38V30L30 22 42 30V38Z" class="m-wall"/><path d="M15 31 30 20 45 31" class="m-roof"/>
-    <ellipse cx="48" cy="30" rx="1.6" ry="4.5" class="m-ear"/><ellipse cx="52" cy="30" rx="1.6" ry="4.5" class="m-ear"/><circle cx="50" cy="36" r="4" class="m-ear"/>`,
-  // The workshop: a ball, a cube and a roll on a bench, a little painted board above.
-  werkstatt: `<rect x="2" y="30" width="56" height="5" rx="2" class="m-trunk"/>
-    <circle cx="12" cy="23" r="7" class="m-apple"/><path d="M22 19h11v11H22Z" class="m-blue"/><rect x="37" y="20" width="16" height="10" rx="5" class="m-yellow"/>
-    <rect x="22" y="2" width="16" height="12" rx="1.5" class="m-card"/><rect x="24" y="4" width="4" height="4" class="m-dot"/><rect x="32" y="8" width="4" height="4" class="m-dot"/>`,
   // The playground: a die with five pips beside a ball pit.
   spielplatz: `<rect x="4" y="6" width="22" height="22" rx="4" class="m-card"/>
     <circle cx="10" cy="12" r="2.2" class="m-dot"/><circle cx="20" cy="12" r="2.2" class="m-dot"/><circle cx="15" cy="17" r="2.2" class="m-dot"/><circle cx="10" cy="22" r="2.2" class="m-dot"/><circle cx="20" cy="22" r="2.2" class="m-dot"/>
     <rect x="30" y="20" width="28" height="17" rx="4" class="m-bed"/>
     <circle cx="36" cy="22" r="3.5" class="m-apple"/><circle cx="43" cy="21" r="3.5" class="m-yellow"/><circle cx="50" cy="22" r="3.5" class="m-blue"/><circle cx="39" cy="27" r="3.5" class="m-blue"/><circle cx="47" cy="27" r="3.5" class="m-apple"/>`,
-  // A stream with stones of different shapes on the bank.
-  bach: `<path d="M0 6Q30 16 60 6V18Q30 28 0 18Z" class="m-water"/>
-    <circle cx="12" cy="31" r="5" class="m-stone"/><path d="M24 36 30 25 36 36Z" class="m-stone"/><rect x="42" y="27" width="10" height="10" rx="1" class="m-stone"/>`,
   // The garden: four beds, a carrot on one, the mole's hill on another, an arrow between them.
   garten: `<rect x="3" y="3" width="25" height="16" rx="3" class="m-bed"/><rect x="32" y="3" width="25" height="16" rx="3" class="m-bed"/>
     <rect x="3" y="21" width="25" height="16" rx="3" class="m-bed"/><rect x="32" y="21" width="25" height="16" rx="3" class="m-bed"/>
