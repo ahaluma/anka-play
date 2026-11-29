@@ -29,7 +29,7 @@ const FIG = { kuerbis: "kuerbis", stein: "stein", apfel: "apple", kiesel: "kiese
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.bach;
-  const S = setup(root, { place: "bach", X, title: Y.title, skills: Welt.SKILLS });
+  const S = setup(root, { place: "bach", X, title: Y.title });
   const { rec, count, scene, askTap } = S;
 
   // The water with the dam and the bridge; the bank with what lies loose (stones and things, sticks below); the

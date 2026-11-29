@@ -18,7 +18,7 @@ import { setup, w } from "./scene.js";
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.apfel;
-  const S = setup(root, { place: "apfelbaum", X, title: Y.title, skills: ["legen", "zaehlen5", "zaehlen10", "teilen", "rest"] });
+  const S = setup(root, { place: "apfelbaum", X, title: Y.title });
   const { rec, count, scene, askNumber, askStimmt, done, onward, countAlong } = S;
 
   const world = A.create();

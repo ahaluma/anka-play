@@ -15,7 +15,7 @@ import { setup } from "./scene.js";
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.huette;
-  const S = setup(root, { place: "huette", X, title: Y.title, skills: Welt.SKILLS });
+  const S = setup(root, { place: "huette", X, title: Y.title });
   const { rec, scene, below, askTap } = S;
 
   const row = el("div", "hu-row");

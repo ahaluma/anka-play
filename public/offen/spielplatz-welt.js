@@ -33,7 +33,7 @@
 
 import { isOpen, often } from "./skills.js";
 
-/** The skills of the playground, in the order the parents' table shows them. */
+/** The skills of the playground, in the order the parents' page shows them. */
 export const SKILLS = ["wuerfelbild", "fingerbild", "schaetzen", "gruppen"];
 export const VOLL = 30; // more balls than this, and the pit rolls empty in the evening
 /** The pairs to estimate between: the right one is clearly nearer. */

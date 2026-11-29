@@ -36,7 +36,7 @@ import { isOpen, often } from "./skills.js";
 export const DINGE = ["kugel", "wuerfel", "rolle"];
 /** What rolls when the bench tips. */
 export const ROLLT = { kugel: true, rolle: true, wuerfel: false };
-/** The skills of the workshop, in the order the parents' table shows them. */
+/** The skills of the workshop, in the order the parents' page shows them. */
 export const SKILLS = ["koerper", "genau", "nachmalen", "symmetrie"];
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));

@@ -1,6 +1,8 @@
 // The routes after "#", one page for everything:
 //
-//   #/            Home: who plays, the language, the door to the pond (engine/ui/home.js)
+//   #/            Home: who plays, the doors to the pond and the memory world (engine/ui/home.js)
+//   #/eltern      for parents: what each child can, the children, the language, backup, privacy (eltern/eltern.js);
+//                 #/eltern?kind=<id> shows that child's progress ("guest": the guest's)
 //   #/teich       the pond (offen/teich.js)
 //   #/apfelbaum   the apple tree (offen/apfelbaum.js)
 //   #/wiese, #/hasenhaus, #/waldrand, #/huette, #/huegel, #/werkstatt, #/garten, #/bach, #/spielplatz   the newer places (offen/<id>.js);
@@ -18,6 +20,7 @@ export function parse(hash = location.hash) {
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const q = Object.fromEntries(new URLSearchParams(query));
   if (TAL.includes(parts[0])) return { screen: parts[0], q };
+  if (parts[0] === "eltern") return { screen: "eltern", q };
   if (parts[0] === "himmel") return { screen: "wiese", q };
   if (parts[0] === "bau") return { screen: "teich", q };
   if (parts[0] === "nester") return { screen: "waldrand", q };
@@ -36,4 +39,5 @@ export const href = {
   home: () => "#/",
   teich: () => "#/teich",
   memory: (table = "zahlen") => `#/memory-${table}`,
+  parents: (kid) => (kid ? `#/eltern?kind=${encodeURIComponent(kid)}` : "#/eltern"),
 };

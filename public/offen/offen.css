@@ -81,16 +81,6 @@ span.offen-frog { cursor: default; }
 .offen-below .strip { grid-template-columns: repeat(6, 1fr); }
 .offen-done, .offen-next { min-width: 160px; font-size: 24px; }
 
-.offen-parents { margin-top: 18px; padding: 12px 14px; font-size: 15px; }
-.offen-parents summary { font-weight: 800; cursor: pointer; }
-.offen-note { color: var(--muted); }
-.offen-table { width: 100%; border-collapse: collapse; }
-.offen-table th, .offen-table td { padding: 5px 4px; border-bottom: 1px solid var(--grid); text-align: left; }
-.offen-table td:not(:first-child), .offen-table th:not(:first-child) { text-align: center; }
-.offen-table .st-sicher td:last-child, .offen-table .st-lange td:last-child { color: var(--ok); font-weight: 800; }
-.offen-table .st-wackelt td:last-child { color: var(--go); font-weight: 800; }
-.offen-table .st-zu td { color: var(--muted); }
-
 /* The star of a right answer: it grows over the pond, then flies to the stars in the top bar. */
 .offen-fly { position: fixed; left: 0; top: 0; z-index: 60; width: 60px; height: 60px; pointer-events: none; transition: transform 0.35s ease-out; }
 .offen-fly.going { transition: transform 0.75s cubic-bezier(0.5, 0, 0.75, 0.4); }

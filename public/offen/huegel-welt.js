@@ -39,7 +39,7 @@ export const LAGE1 = ["auf", "unter", "neben"];
 export const LAGE2 = ["vor", "hinter", "zwischen"];
 export const PLAETZE = [...LAGE1, ...LAGE2];
 export const TIERE = ["hase", "frosch", "maus", "vogel"];
-/** The skills of the hill, in the order the parents' table shows them. */
+/** The skills of the hill, in the order the parents' page shows them. */
 export const SKILLS = ["lage1", "lage2", "vergleichen", "bildmerken"];
 export const lageSkill = (platz) => (LAGE1.includes(platz) ? "lage1" : "lage2");
 

@@ -23,7 +23,6 @@ export default {
   home: {
     whoPlays: "Wer spielt?",
     guest: "Gast",
-    add: "Kind dazu",
     name: "Name",
     age: "Alter",
     years: (n) => `${n} Jahre`,
@@ -37,10 +36,9 @@ export default {
     memory: "Memory",
     memoryNote: "Zahlen, Formen und Rechnen: finde die Paare",
     soon: "Bald",
-    privacy: "Alles bleibt auf diesem Gerät. Keine Werbung, kein Tracking.",
-    privacyLink: "Datenschutz",
     parents: "Eltern",
-    parentsLabel: "Für Eltern: Fortschritt, Einstellungen, Sichern",
+    parentsLabel: "Für Eltern (gedrückt halten)",
+    parentsHold: "Für Eltern: zum Öffnen gedrückt halten.",
   },
 
   maps: {

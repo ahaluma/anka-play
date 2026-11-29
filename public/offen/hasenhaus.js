@@ -42,7 +42,7 @@ function stellen(c, h, from = null) {
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.hasenhaus;
-  const S = setup(root, { place: "hasenhaus", X, title: Y.title, skills: Welt.SKILLS });
+  const S = setup(root, { place: "hasenhaus", X, title: Y.title });
   const { rec, scene, below, askTap, askStimmt, cards, onward } = S;
 
   // The sky with the sun and the moon; the house with the hare; the week row.

@@ -17,7 +17,7 @@ const FIG = { hase: "hare", frosch: "frog", maus: "maus", vogel: "vogel" };
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.huegel;
-  const S = setup(root, { place: "huegel", X, title: Y.title, skills: Welt.SKILLS });
+  const S = setup(root, { place: "huegel", X, title: Y.title });
   const { rec, scene, below, askTap, cards, onward } = S;
 
   /** The hill: a stone, a bench, the six places. Drawn twice: on top, and upside down in the puddle. */

@@ -1,7 +1,7 @@
-// The frame every new place of the open Tal shares (apfelbaum.js, bau.js): the top bar with the stars, the
-// question and caption, the board, the answers below it, the portals to the two neighbouring places, and the
-// parents' table. The skill record is the same at every place (key "offen:<child>"), so a skill learnt at the
-// pond counts at the tree too.
+// The frame every new place of the open Tal shares (apfelbaum.js, wiese.js, ...): the top bar with the stars, the
+// question and caption, the board, the answers below it, and the portals to the two neighbouring places. The
+// skill record is the same at every place (key "offen:<child>"), so a skill learnt at the pond counts at the tree
+// too. What the child can is shown to the parents on their own page (eltern/eltern.js), never on a place.
 
 import { state } from "../engine/app.js";
 import { store } from "../engine/store.js";
@@ -20,8 +20,7 @@ export const w = (n) => helpers.w(n);
 export const W = (n) => helpers.big(helpers.w(n));
 export const topFor = (n) => (n <= 5 ? 5 : 10);
 
-/** skills: the skills this place asks, in the order the parents' table shows them. */
-export function setup(root, { place, X, title, skills }) {
+export function setup(root, { place, X, title }) {
   const key = `offen:${state.kid?.id ?? "guest"}`;
   const rec = S.valid(store.get(key, null));
   const save = () => store.set(key, rec);
@@ -41,8 +40,7 @@ export function setup(root, { place, X, title, skills }) {
   const scene = el("div", `offen-scene scene-${place} card`);
   const below = el("div", "offen-below");
   board.append(scene, below);
-  const parents = el("details", "offen-parents card");
-  root.append(question, caption, board, portals(place, X.places, X.portals), parents);
+  root.append(question, caption, board, portals(place, X.places, X.portals));
   voice.mount({ caption, question });
 
   function flyStar(total) {
@@ -70,28 +68,12 @@ export function setup(root, { place, X, title, skills }) {
     setTimeout(land, 1250);
   }
 
-  function drawParents() {
-    const P = X.parents;
-    parents.replaceChildren(el("summary", "", P.title), el("p", "offen-note", P.note));
-    const table = el("table", "offen-table");
-    const head = el("tr");
-    for (const h of P.head) head.append(el("th", "", h));
-    table.append(head);
-    for (const r of S.report(rec).filter((r) => skills.includes(r.id))) {
-      const tr = el("tr", `st-${r.stand}`);
-      tr.append(el("td", "", P.skills[r.id]), el("td", "", num(r.right)), el("td", "", num(r.wrong)), el("td", "", r.lastN ? P.of(num(r.lastRight), num(r.lastN)) : "–"), el("td", "", P.stands[r.stand]));
-      table.append(tr);
-    }
-    parents.append(table);
-  }
-  drawParents();
 
   const count = (skill, right) => {
     S.answer(rec, skill, right);
     save();
     if (right) flyStar(rec.stars);
     else starNum.textContent = num(rec.stars);
-    drawParents();
   };
 
   const signButton = (cls, label, sign) => {

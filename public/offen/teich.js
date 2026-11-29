@@ -34,7 +34,7 @@ export async function render(root) {
   const save = () => store.set(key, rec);
   voice.aloud = profiles.readAloud(state.kid, "vorschule");
 
-  // ---- The screen: top bar with the stars, question, caption, the pond, the answers, parents' table.
+  // ---- The screen: top bar with the stars, question, caption, the pond, the answers.
   mountFigures();
   const starBox = el("span", "offen-stars");
   const starNum = el("b", "", num(rec.stars));
@@ -52,8 +52,7 @@ export async function render(root) {
   const below = el("div", "offen-below");
   pond.append(water, shoreBox);
   board.append(pond, below);
-  const parents = el("details", "offen-parents card");
-  root.append(question, caption, board, portals("teich", X.places, X.portals), parents);
+  root.append(question, caption, board, portals("teich", X.places, X.portals));
   voice.mount({ caption, question });
 
   // ---- The frogs: how many sit where, and the zones that draw them.
@@ -213,7 +212,6 @@ export async function render(root) {
     save();
     if (right) flyStar(rec.stars);
     else starNum.textContent = num(rec.stars);
-    drawParents();
   };
 
   /** A right answer: a big star appears over the pond and flies to the stars in the top bar, which then count
@@ -732,23 +730,6 @@ export async function render(root) {
     next.addEventListener("click", () => event());
   }
 
-  // ---- For parents: one line per skill.
-  function drawParents() {
-    const P = X.parents;
-    parents.replaceChildren(el("summary", "", P.title), el("p", "offen-note", P.note));
-    const table = el("table", "offen-table");
-    const head = el("tr");
-    for (const h of P.head) head.append(el("th", "", h));
-    table.append(head);
-    const here = S.skillsAt("teich").map((k) => k.id);
-    for (const r of S.report(rec).filter((r) => here.includes(r.id))) {
-      const tr = el("tr", `st-${r.stand}`);
-      tr.append(el("td", "", P.skills[r.id]), el("td", "", num(r.right)), el("td", "", num(r.wrong)), el("td", "", r.lastN ? P.of(num(r.lastRight), num(r.lastN)) : "–"), el("td", "", P.stands[r.stand]));
-      table.append(tr);
-    }
-    parents.append(table);
-  }
-  drawParents();
 
   event().catch(() => {});
   return () => {

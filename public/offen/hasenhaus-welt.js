@@ -36,7 +36,7 @@ export const TUN = { morgen: "fruehstueck", mittag: "spielen", abend: "baden", n
 export const STUNDEN = { morgen: [6, 7, 8], mittag: [11, 12, 1], abend: [5, 6, 7], nacht: [8, 9, 10] };
 export const WETTER = ["sonne", "wolke", "regen"];
 export const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"];
-/** The skills of the hare's house, in the order the parents' table shows them. */
+/** The skills of the hare's house, in the order the parents' page shows them. */
 export const SKILLS = ["tageszeit", "ablauf", "uhr", "gestern", "woche"];
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
