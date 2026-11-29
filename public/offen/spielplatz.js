@@ -2,7 +2,7 @@
 // simulated in spielplatz-welt.js; this screen only draws it and plays its events. A round is one race: the child
 // rolls ("Tipp auf den Würfel!"), its figure hops along the numbered fields, then the owl rolls (or shows her roll
 // with her fingers) and hops. Between the hops the owl asks what the race makes possible: the dots of the die, the
-// field the child lands on, who rolled more, how many fields lie between the two, how far the slide still is.
+// field the child lands on, who rolled more, how many fields lie between the two.
 
 import { textsIn, num } from "../engine/i18n.js";
 import { el, button, wait } from "../engine/ui/parts.js";
@@ -245,19 +245,9 @@ export async function render(root) {
       below.replaceChildren();
       return right;
     }
-    if (st.id === "wohin") {
-      const can = fields.slice(s.kind + 1, s.ziel + 1);
-      const right = await askTap(Y.wohin, st.skill, can, (n) => Number(n.dataset.item) === st.answer);
-      return right;
-    }
-    // schaetzen: two distances to choose from.
-    const [a, b] = st.p.zahlen;
-    const nodes = cards(st.p.zahlen, (z) => el("b", "sp-zahl", num(z)), (z) => Y.etwa(String(z)));
-    const right = await askTap(Y.schaetzen(String(a), String(b)), st.skill, nodes, (n) => Number(n.dataset.item) === st.answer);
-    below.replaceChildren();
-    const d = s.ziel - s.kind;
-    await voice.tell(Y.sind(d, w(d)));
-    return right;
+    // wohin: the child taps the field where it will land.
+    const can = fields.slice(s.kind + 1, s.ziel + 1);
+    return askTap(Y.wohin, st.skill, can, (n) => Number(n.dataset.item) === st.answer);
   }
 
   let first = true;

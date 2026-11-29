@@ -63,11 +63,11 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     world: a bead necklace the child threads, the owl takes the beads off into bowls, a bead that rolls into the
     wrong bowl, and the necklace's own pattern as a rhythm to clap and stamp;
   - the hut (chance and data, a ladder race against the owl, 29.11.): `huette.js` the screen, `huette-welt.js` its
-    world: balls roll into a ball machine, the child takes the colour with more balls (red or blue), the owl the
-    other; each turn of the crank brings one ball by honest chance, a rung on the ladder of its colour (yellow is
+    world: the child climbs red or blue, the owl the other; new balls roll into the ball machine before every turn
+    (so the race stays open), the crank brings one by honest chance, a rung on the ladder of its colour (yellow is
     nobody's and goes into a basket); whoever is at the window first wins. Between the draws: can this colour come,
-    does it come for sure, can the owl still win, who has the better chance, how many balls you still need, about
-    how many balls are in the machine, of which colour came the most;
+    does it come for sure, can the owl win now, do you win for sure now, who has the better chance to climb, how
+    many balls you still need, whether to swap colours with the owl, of which colour came the most;
   - the stream: `bach.js` the screen, `bach-welt.js` its world: stones the child washes ashore, built into a
     dam, a bridge of the longer stick (the shorter one does not reach the other bank), a fence of sticks in order, a seesaw that tips;
   - the hare's house (time): `hasenhaus.js` the screen, `hasenhaus-welt.js` its world: one round is one day,
@@ -78,7 +78,7 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the playground (a race to the slide, 29.11.): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child and the owl take turns on a path of 10 numbered fields (20 once counting to 10 is sicher); each roll
     makes the next questions (the dots of the die, the owl's roll shown with her fingers, the field the child lands
-    on, who rolled more, how many fields lie between, how far the slide still is, the friends of ten near the end);
+    on, who rolled more, how many fields lie between, the friends of ten near the end);
     the slide needs the exact number; the game decides the rolls so the race stays close and the child wins most;
   - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`
     its world: solids come out of the box and roll down the ramp (or stay at the top), the mouse paints patterns and half

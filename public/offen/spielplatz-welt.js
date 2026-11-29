@@ -13,7 +13,8 @@
 //      rolls the die ("Wie viele Punkte hat der Würfel?"). She hops; "Die Eule sagt: Ich bin auf Feld 6. Stimmt
 //      das?" (her figure covers the field's number).
 //   5. Both rolls side by side: "Wer hat mehr Punkte gewürfelt?" (or fewer, or the same).
-//   6. "Wie viele Felder ist die Eule vor dir?" and "Ist die Rutsche noch etwa 2 oder etwa 10 Felder weit weg?"
+//   6. "Wie viele Felder ist die Eule vor dir?" (Estimating how far the slide still is went, 29.11.: while the child
+//      can see and count the fields, estimating makes no sense; it gets its own game later.)
 // The slide needs the exact number: a roll that goes past it leaves the figure where it is. Whoever reaches the
 // slide first slides down; the race is over. The game decides every roll in advance (wuerfe()): the race stays
 // close and the child wins most races, the owl about one in five once the dice are known.
@@ -48,9 +49,7 @@ import * as GameRun from "./gamerun.js";
 
 /** The skills of the playground, in the order the parents' page shows them. (The ball pit and the buckets went
  *  with the race, 29.11.: "gruppen", the same number in each bucket, is what the picnic's sharing practises.) */
-export const SKILLS = ["wuerfelbild", "fingerbild", "schaetzen"];
-/** The distances to estimate between: the right one is clearly nearer. */
-export const SCHAETZ = [2, 10, 20];
+export const SKILLS = ["wuerfelbild", "fingerbild"];
 export const OTHER = { kind: "eule", eule: "kind" };
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
@@ -121,18 +120,6 @@ export function create(state = empty()) {
   return w;
 }
 
-/** The two distances to estimate between for n fields: one clearly nearer (by ratio), none beyond the path. */
-export function paar(n, ziel = 20, rnd = Math.random) {
-  if (n < 2) return null;
-  const ratio = (a) => Math.max(a / n, n / a);
-  const can = SCHAETZ.filter((a) => a <= ziel);
-  const near = [...can].sort((a, b) => ratio(a) - ratio(b))[0];
-  const far = can.filter((a) => ratio(a) >= 2.2 * ratio(near));
-  if (ratio(near) > 1.5 || !far.length) return null;
-  return shuffled(rnd, [near, pick(rnd, far)]);
-}
-export const naeher = (n, [a, b]) => (Math.max(a / n, n / a) < Math.max(b / n, n / b) ? a : b);
-
 /** The child's dice: 1 to 3 at first, then 1 to 6. */
 export const top = (rec) => (answers(rec, "wuerfelbild") >= 4 ? 6 : 3);
 /** The path: 10 fields, 20 once counting to 10 (or the number path to 10) is sicher. */
@@ -176,8 +163,7 @@ export function wuerfe(rec, ziel, rnd = Math.random) {
 // ---- The question catalogue --------------------------------------------------------------------------------
 //   id, skill (or a method (s, p) => skill); params (s, rnd, rec, ctx) => p or null (ctx: { b } the owl's roll of
 //   this turn); events (s, p) => before; answer (s, p) => read from the world; after (s, p) => what follows;
-//   form: zahl (number keys) | feld (a field of the path) | wer (the two rolls as cards) | stimmt (ja or nein) |
-//   wahl (two distances)
+//   form: zahl (number keys) | feld (a field of the path) | wer (the two rolls as cards) | stimmt (ja or nein)
 export const QUESTIONS = [
   // The die, the child's or the owl's: open at first, then under the cup.
   {
@@ -287,20 +273,6 @@ export const QUESTIONS = [
     after: () => [],
     form: "zahl",
   },
-  // "Ist die Rutsche noch etwa 2 oder etwa 10 Felder weit weg?" From the child's figure.
-  {
-    id: "schaetzen",
-    skill: "schaetzen",
-    params: (s, rnd) => {
-      if (s.dran !== "kind" || s.sieger) return null;
-      const zahlen = paar(s.ziel - s.kind, s.ziel, rnd);
-      return zahlen ? { zahlen } : null;
-    },
-    events: () => [],
-    answer: (s, p) => naeher(s.ziel - s.kind, p.zahlen),
-    after: () => [],
-    form: "wahl",
-  },
 ];
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 export const skillOf = (q, s) => (typeof q.skill === "function" ? q.skill(s) : q.skill);
@@ -316,7 +288,6 @@ const TURN = [
   { id: "e-sagt", questions: ["eulesagt"], most: 1 },
   { id: "vergleich", questions: ["mehr", "weniger", "gleich"], most: 1, shuffle: true },
   { id: "abstand", questions: ["abstand"], most: 1 },
-  { id: "weit", questions: ["schaetzen"], most: 1 },
 ];
 export const MIN = 3;
 export const MAX = 8;

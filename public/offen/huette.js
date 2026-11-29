@@ -1,8 +1,9 @@
 // The hut of the open Tal (#/huette): a ladder race against the owl, out of a ball machine. The world is simulated
-// in huette-welt.js; this screen only draws it and plays its events. Balls roll into the machine, the child takes
-// red or blue (the owl the other), and each turn of the crank brings one ball by chance: it becomes a rung on the
+// in huette-welt.js; this screen only draws it and plays its events. The child climbs red or blue (the owl the
+// other). Balls roll into the machine, and the turn of the crank brings one by chance: it becomes a rung on the
 // ladder of its colour, and whoever climbs there goes up. Yellow belongs to nobody and goes into the small basket.
-// Whoever is at the window of the hut first wins. Between the draws the owl asks what the race makes possible.
+// Then the balls left roll out and new ones roll in. Whoever is at the window of the hut first wins. Between the
+// draws the owl asks what the balls in the machine make possible.
 
 import { textsIn, num } from "../engine/i18n.js";
 import { el, button, wait } from "../engine/ui/parts.js";
@@ -67,7 +68,7 @@ export async function render(root) {
 
   /** The ladders for a new race: a spot on the ground, `ziel` rungs, the window at the top. */
   function drawLadders() {
-    const { ziel, glas: g } = world.state;
+    const { ziel } = world.state;
     for (const f of Welt.LEITERN) {
       const c = cols[f];
       c.replaceChildren();
@@ -80,7 +81,6 @@ export async function render(root) {
       c.append(...[...list].reverse());
     }
     korb.replaceChildren();
-    korb.hidden = !g.gelb;
     kid.remove();
     eule.remove();
   }
@@ -98,18 +98,24 @@ export async function render(root) {
     const before = world.state;
     if (!world.send(e)) throw new Error(`huette: the event ${e.type} cannot happen`);
     const s = world.state;
-    if (e.type === "einfuellen") {
-      drawLadders();
+    if (e.type === "fuellen") {
+      // The balls left roll out, then the new ones roll in, quickly one after the other, in a mixed order.
+      const old = [...pile.children];
+      if (old.length) {
+        old.forEach((b) => b.classList.add("away"));
+        await wait(450);
+        old.forEach((b) => b.remove());
+      }
       pile.classList.toggle("voll", Welt.total(s.glas) > 9);
-      // The balls roll in one by one, in a mixed order.
       const order = Welt.FARBEN.flatMap((f) => Array(e.kugeln[f] ?? 0).fill(f)).sort(() => Math.random() - 0.5);
       for (const f of order) {
         pile.append(ball(f, "in"));
         sound.tap();
-        await wait(order.length > 9 ? 160 : 240);
+        await wait(90);
       }
-      await wait(400);
-    } else if (e.type === "waehlen") {
+      await wait(450);
+    } else if (e.type === "start") {
+      drawLadders();
       for (const wer of ["kind", "eule"]) {
         place(wer);
         figs[wer].classList.add("comes");
@@ -154,6 +160,19 @@ export async function render(root) {
         figs[s.sieger].classList.add("wins");
         await voice.tell(s.sieger === "kind" ? Y.gewonnen : Y.verloren);
       }
+    } else if (e.type === "tauschen") {
+      // The two figures change ladders, at the same height.
+      await voice.tell(Y.wirTauschen);
+      for (const wer of ["kind", "eule"]) {
+        place(wer);
+        figs[wer].classList.remove("comes");
+        void figs[wer].offsetWidth;
+        figs[wer].classList.add("comes");
+      }
+      sound.tap();
+      await wait(400);
+      voice.newTask();
+      await voice.tell(Y.farben(s.farben.kind, s.farben.eule));
     } else if (e.type === "leeren") {
       scene.querySelectorAll(".hu-glas .hu-ball, .hu-brett .hu-ball").forEach((b) => b.classList.add("away"));
       await wait(500);
@@ -217,18 +236,16 @@ export async function render(root) {
     else if (st.id === "sicherGewinnen") await about(st.p.wer, () => janein(st.p.wer === "kind" ? Y.sicherDu : Y.sicherEule));
     else if (st.id === "mehrChance") await about(st.p.wer, () => janein(st.p.wer === "kind" ? Y.chanceDu : Y.chanceEule));
     else if (st.id === "gleich") await janein(Y.gleich);
-    else if (st.id === "nimm" || st.id === "eher") await askTap(st.id === "nimm" ? Y.nimm : Y.eher, st.skill, picks(st.options), (b) => b.dataset.f === st.answer);
+    else if (st.id === "tauschen") {
+      await janein(Y.tauschen);
+      if (st.answer === "nein") await voice.tell(Y.nichtTauschen);
+    }
+    else if (st.id === "eher") await askTap(Y.eher, st.skill, picks(st.options), (b) => b.dataset.f === st.answer);
     else if (st.id === "wer") {
       const nodes = cards(["kind", "eule"], (wer) => (wer === "kind" ? figure("kind", "hu-wer-fig") : owl(null, "hu-wer-fig")), (wer) => (wer === "kind" ? Y.du : Y.eule));
       await askTap(Y.wer, st.skill, nodes, (n) => n.dataset.item === st.answer);
-    } else if (st.id === "etwa") {
-      const [a, b] = st.p.zahlen;
-      await askTap(Y.etwa(String(a), String(b)), st.skill, numbers(st.p.zahlen, (z) => Y.etwaKarte(String(z))), (n) => Number(n.dataset.item) === st.answer);
-      below.replaceChildren();
-      const k = Welt.total(s.glas);
-      await voice.tell(Y.sind(k, w(k)));
     } else if (st.id === "brauchst") await askTap(Y.brauchst, st.skill, numbers(st.p.zahlen, (z) => String(z)), (n) => Number(n.dataset.item) === st.answer);
-    else await askTap(Y.meiste, st.skill, [cols.rot, cols.blau, korb].filter((c) => !c.hidden), (b) => b.dataset.f === st.answer);
+    else await askTap(Y.meiste, st.skill, [cols.rot, cols.blau, korb], (b) => b.dataset.f === st.answer);
     below.replaceChildren();
     for (const e of st.after ?? []) await act(e);
     await wait(300);
@@ -237,19 +254,19 @@ export async function render(root) {
   let erklaert = false;
   async function race() {
     voice.newTask();
-    await act(Welt.pour(rec));
+    await act(Welt.start(rec));
+    // The rules once a visit, before the first balls roll in.
+    if (!erklaert) {
+      erklaert = true;
+      for (const line of [Y.regelDu(world.state.farben.kind), Y.regelEule(world.state.farben.eule), Y.gelb, Y.neu, Y.regelFenster]) {
+        voice.newTask();
+        await voice.tell(line);
+      }
+    }
     const p = Welt.plan(rec, world.state);
     let first = true;
     for (const st of p.steps) {
       if (st.tap) {
-        // The rules once a visit, before the first draw.
-        if (first && !erklaert) {
-          erklaert = true;
-          for (const line of [Y.regelDu(world.state.farben.kind), Y.regelEule(world.state.farben.eule), Y.regelFenster, ...(world.state.glas.gelb ? [Y.gelb] : [])]) {
-            voice.newTask();
-            await voice.tell(line);
-          }
-        }
         await pull(st.events[0], first);
         first = false;
         await wait(250);
