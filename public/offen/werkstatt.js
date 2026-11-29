@@ -1,8 +1,10 @@
 // The mouse's workshop of the open Tal (#/werkstatt): solids, looking closely, copying and symmetry. The world is
 // simulated in werkstatt-welt.js; this screen only draws it and plays its events. A round: "Tipp auf die Kiste!"
-// The box opens, solids roll onto the bench: "Tipp auf die Kugel!" Later: "Gleich kippt die Maus das Brett. Was
-// bleibt liegen?" The mouse paints a pattern: "Mal das gleiche Muster!" or "Welches Bild ist genau gleich?"; or
-// half a butterfly: "Mal die andere Hälfte!"
+// The box opens, solids roll onto the bench: "Tipp auf die Kugel!" Later: "Gleich stellt die Maus alles auf die
+// Rampe. Was bleibt oben liegen?" One by one: the ball and the roll roll down into the basket, the cube stays (a
+// ramp since 29.11., before the bench tipped). The mouse paints a pattern: "Mal das gleiche Muster!" or "Welches
+// Bild ist genau gleich?"; or half a butterfly: "Mal die andere Hälfte!" Then she folds the paper: the left half
+// lies on the right one, so the child sees whether both halves are the same (29.11.).
 
 import { textsIn } from "../engine/i18n.js";
 import { el, button, wait } from "../engine/ui/parts.js";
@@ -18,15 +20,17 @@ export async function render(root) {
   const S = setup(root, { place: "werkstatt", X, title: Y.title });
   const { rec, count, scene, below, askTap, cards, done, onward } = S;
 
-  // Above: the mouse, the box, the workbench and the basket. Below: the boards.
+  // Above: the mouse, the box, the workbench, the ramp down to the floor and the basket. Below: the boards.
   const top = el("div", "ws-top");
   const maus = el("span", "ws-maus");
   maus.append(figure("maus"));
   const kiste = button("ws-kiste", Y.kisteLabel);
   kiste.append(el("span", "ws-lid"));
   const bank = el("div", "ws-bank");
+  const rampe = el("span", "ws-rampe");
+  rampe.setAttribute("aria-label", Y.rampe);
   const korb = el("span", "ws-korb");
-  top.append(maus, kiste, bank, korb);
+  top.append(maus, kiste, bank, rampe, korb);
   const boards = el("div", "ws-boards");
   scene.append(top, boards);
 
@@ -38,7 +42,9 @@ export async function render(root) {
         const b = (solids[d] ??= button(`ws-ding d-${d}`, Y.dinge[d]));
         if (!b.firstChild) b.append(figure(d));
         b.dataset.item = d;
-        b.classList.remove("rolls", "roll-in");
+        b.classList.remove("roll-in");
+        b.style.visibility = "";
+        b.getAnimations().forEach((a) => a.cancel());
         return b;
       }),
     );
@@ -86,14 +92,29 @@ export async function render(root) {
       await wait(700);
       bank.querySelectorAll(".ws-ding").forEach((b) => b.classList.remove("roll-in"));
     } else if (e.type === "kippen") {
-      bank.classList.add("tip");
-      bank.querySelectorAll(".ws-ding").forEach((b) => Welt.ROLLT[b.dataset.item] && b.classList.add("rolls"));
-      await wait(1000);
-      bank.classList.remove("tip");
+      // One by one: the mouse sets each solid on the top of the ramp. What rolls, rolls down into the basket; the
+      // cube comes last and stays up there for a moment, then she puts it back on the bench.
+      const top0 = rampe.getBoundingClientRect();
+      const end = korb.getBoundingClientRect();
+      const order = [...bank.querySelectorAll(".ws-ding")].reverse().sort((a, b) => !Welt.ROLLT[a.dataset.item] - !Welt.ROLLT[b.dataset.item]);
+      for (const b of order) {
+        const r = b.getBoundingClientRect();
+        const up = `translate(${top0.left - r.left - r.width * 0.55}px, 0)`;
+        const lift = `translate(${(top0.left - r.left) / 2}px, -26px)`;
+        if (Welt.ROLLT[b.dataset.item]) {
+          const down = `translate(${end.left + end.width / 2 - r.left - r.width / 2}px, ${end.top - r.top - r.height * 0.3}px) rotate(540deg) scale(0.5)`;
+          const run = b.animate([{ transform: "none" }, { transform: lift, offset: 0.25 }, { transform: up, offset: 0.4 }, { transform: down }], { duration: 1100, easing: "ease-in", fill: "forwards" });
+          await run.finished;
+          b.style.visibility = "hidden";
+          sound.tap();
+        } else {
+          const run = b.animate([{ transform: "none" }, { transform: lift, offset: 0.6 }, { transform: up }], { duration: 800, easing: "ease-in-out", fill: "forwards" });
+          await run.finished;
+          await wait(1200);
+        }
+      }
       drawBank();
-      sound.tap();
-      await wait(500);
-    } else if (e.type === "malen" || e.type === "falter") {
+      await wait(400);    } else if (e.type === "malen" || e.type === "falter") {
       drawBoards();
       boards.querySelectorAll(".ws-feld.on").forEach((c, i) => {
         c.style.animationDelay = `${i * 120}ms`;
@@ -139,6 +160,29 @@ export async function render(root) {
     });
   }
 
+  /** The mouse folds the butterfly paper: the left half turns over onto the right one and back. The child sees
+   *  whether the two halves lie on each other. */
+  async function fold() {
+    const f = world.state.falter;
+    const half = el("div", "ws-fold");
+    half.style.setProperty("--cols", f.cols / 2);
+    [...f.felder].forEach((x, i) => {
+      if (Welt.rechtsHalb(f, i)) return;
+      half.append(el("span", x === "1" ? "ws-feld on" : "ws-feld"));
+    });
+    falterBrett.append(half);
+    const told = voice.tell(Y.falten);
+    await wait(100);
+    half.classList.add("folded");
+    await wait(900);
+    sound.tap();
+    await wait(1300);
+    half.classList.remove("folded");
+    await wait(800);
+    half.remove();
+    await told;
+  }
+
   /** Painting on a board: every tap paints or wipes a cell; Fertig ends it. One answer for the skill. */
   async function paint(st, text, brett, type, now) {
     await voice.ask(text, true, true);
@@ -156,6 +200,7 @@ export async function render(root) {
     await done();
     offs.forEach((off) => off());
     brett.classList.remove("painting");
+    if (type === "fluegel") await fold();
     const right = now() === st.answer;
     if (right) sound.right();
     else sound.wrong();

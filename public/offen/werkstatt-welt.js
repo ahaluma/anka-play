@@ -4,12 +4,14 @@
 //
 // A round:
 //   1. "Tipp auf die Kiste!" (each round): the box opens and two or three solids roll onto the workbench (a ball, a
-//      cube, a roll). Free, nothing to get wrong. "Tipp auf die Kugel!" Later: "Gleich kippt die Maus das Brett.
-//      Was bleibt liegen?" Then she tips it: the ball and the roll roll into the basket, the cube stays.
+//      cube, a roll). Free, nothing to get wrong. "Tipp auf die Kugel!" Later: "Gleich stellt die Maus alles auf
+//      die Rampe. Was bleibt oben liegen?" Then she does: the ball and the roll roll down into the basket, the cube
+//      stays. (The event keeps its old name kippen, from the bench that tipped until 29.11.)
 //   2. The mouse paints a pattern on her board (announced): "Mal das gleiche Muster!" The child paints the cells on
 //      the second board and taps Fertig; the mouse puts right what differs. Or: "Welches Bild ist genau gleich?"
 //      (three small pictures, two with one cell different).
-//   3. Later the mouse paints half a butterfly (announced): "Mal die andere Hälfte!"
+//   3. Later the mouse paints half a butterfly (announced): "Mal die andere Hälfte!" Then she folds the paper, so
+//      the child sees whether the halves lie on each other (only on the screen; the world does not change).
 //   4. Evening: the bench and the boards are cleared.
 // Every question comes right after the event that makes its state; the answer is read from the world.
 //
@@ -22,7 +24,7 @@
 //             row), rechts the child's right half as such a string of the whole board
 // Events:
 //   { type: "auspacken", dinge }    the box opens: the solids onto the bench
-//   { type: "kippen" }              the bench tips: what rolls goes into the basket
+//   { type: "kippen" }              everything onto the ramp: what rolls goes down into the basket
 //   { type: "malen", n, felder }    the mouse paints her board; the child's board is empty
 //   { type: "setzen", i }           the child paints (or wipes) cell i of her board
 //   { type: "richten" }             the mouse puts the child's board right
@@ -145,7 +147,7 @@ export const QUESTIONS = [
     after: () => [],
     form: "ding",
   },
-  // "Gleich kippt die Maus das Brett. Was bleibt liegen?" Then she tips it.
+  // "Gleich stellt die Maus alles auf die Rampe. Was bleibt oben liegen?" Then she does.
   {
     id: "kippen",
     skill: "koerper",

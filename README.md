@@ -73,8 +73,8 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the playground (amounts at a glance): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child rolls, the owl shows fingers, the balls of every roll stay in the pit for estimating;
   - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`
-    its world: solids come out of the box and roll off the tipped bench, the mouse paints patterns and half
-    butterflies the child copies or completes;
+    its world: solids come out of the box and roll down the ramp (or stay at the top), the mouse paints patterns and half
+    butterflies the child copies or completes, then folds the paper to check;
   - the Fragenkatalog of a child (`skills.js` `asks`): a skill sicher for a week whose next two answers are right is
     gemeistert and leaves it; no GameRun asks it any more, and no run is filled up with it. Now and then (2 to 6
     weeks, spread out) one question comes back as a Stichprobe, only at the highest gemeistert level (`LEVELS`):

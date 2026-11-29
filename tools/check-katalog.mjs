@@ -147,6 +147,25 @@ const master = (rec, id) => {
   }
 }
 
+// The workshop: every skill can still come when it is the only one left (all others gemeistert).
+{
+  const Werk = await import("../public/offen/werkstatt-welt.js");
+  const now = T0 + 8 * DAY;
+  const rnd = seeded(23);
+  for (const id of SKILLS_AT.werkstatt) {
+    const rec = S.valid(null);
+    for (const k of SKILLS_AT.werkstatt) if (k !== id) master(rec, k);
+    rec.skills[id] = { right: 12, wrong: 2, last: [true, false, true, true, true, true], sureSince: null, wasSure: false };
+    let seen = 0;
+    for (let r = 0; r < 200 && !seen; r++) {
+      const world = Werk.create();
+      world.send({ type: "auspacken", dinge: Werk.kiste(rec, rnd) });
+      seen += Werk.plan(rec, world.state, rnd, now).steps.filter((st) => st.skill === id).length;
+    }
+    check(seen > 0, `the workshop never asks ${id} when it is the only skill left`);
+  }
+}
+
 // The hopscotch (the meadow).
 {
   const now = T0 + 8 * DAY;
@@ -180,4 +199,4 @@ for (const [file, place] of [["bach", "bach"], ["hasenhaus", "hasenhaus"], ["hue
 }
 
 if (failed) process.exit(1);
-console.log("ok: gemeisterte Skills leave the Fragenkatalog: the rule, the Stichproben, the pond, the hopscotch, the other places");
+console.log("ok: gemeisterte Skills leave the Fragenkatalog: the rule, the Stichproben, the pond, the workshop, the hopscotch, the other places");

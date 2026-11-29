@@ -178,17 +178,19 @@ export default {
   werkstatt: {
     title: "Workshop",
     kisteLabel: "Box",
+    rampe: "Ramp",
     feld: "Square",
     bildLabel: "Picture",
     kiste: "Tap the box!",
     namen: { kugel: "Tap the ball!", wuerfel: "Tap the cube!", rolle: "Tap the roll!" },
     dinge: { kugel: "Ball", wuerfel: "Cube", rolle: "Roll" },
-    kippen: "Soon the mouse tips the board. What stays where it is?",
+    kippen: "Soon the mouse puts everything on the ramp. What stays at the top?",
     malt: "The mouse paints a pattern.",
     nach: "Paint the same pattern! Then tap the tick.",
     gleich: "Which picture is exactly the same as the pattern?",
     falter: "The mouse paints half a butterfly.",
     haelfte: "Paint the other half! Then tap the tick.",
+    falten: "The mouse folds the paper.",
   },
 
   spielplatz: {
