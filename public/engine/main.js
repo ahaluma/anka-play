@@ -24,20 +24,14 @@ const screens = {
   eltern: () => import("../eltern/eltern.js"),
 };
 
-// Layout trial (29.11., UX review for small hands): "?layout=a" or "?layout=b" in the address switches the keys of
-// the places to a trial layout (offen/offen.css, "Layout trial"); "?layout=" switches back. Kept on this device.
+// A small phone turned sideways at a place shows a phone that turns itself upright (offen/offen.css, "Keys for small
+// hands"): the keys do not fit there.
 {
-  const asked = new URLSearchParams(location.search).get("layout");
-  if (asked !== null) store.set("layoutTrial", /^[ab]$/.test(asked) ? asked : "");
-  const lay = store.get("layoutTrial", "");
-  if (lay) {
-    document.documentElement.dataset.layout = lay;
-    const turn = document.createElement("div");
-    turn.className = "turn-back";
-    turn.setAttribute("aria-hidden", "true");
-    turn.innerHTML = `<svg viewBox="0 0 150 150"><path d="M118 40 A58 58 0 1 1 40 26" fill="none" stroke="#f0b232" stroke-width="9" stroke-linecap="round"/><path d="M28 14 L46 24 L30 38 Z" fill="#f0b232"/><g class="phone"><rect x="47" y="25" width="56" height="100" rx="12" fill="#fff" stroke="#1f2340" stroke-width="6"/><rect x="56" y="38" width="38" height="68" rx="4" fill="#dcedf3"/><circle cx="75" cy="115" r="4" fill="#1f2340"/></g></svg>`;
-    document.body.append(turn);
-  }
+  const turn = document.createElement("div");
+  turn.className = "turn-back";
+  turn.setAttribute("aria-hidden", "true");
+  turn.innerHTML = `<svg viewBox="0 0 150 150"><path d="M118 40 A58 58 0 1 1 40 26" fill="none" stroke="#f0b232" stroke-width="9" stroke-linecap="round"/><path d="M28 14 L46 24 L30 38 Z" fill="#f0b232"/><g class="phone"><rect x="47" y="25" width="56" height="100" rx="12" fill="#fff" stroke="#1f2340" stroke-width="6"/><rect x="56" y="38" width="38" height="68" rx="4" fill="#dcedf3"/><circle cx="75" cy="115" r="4" fill="#1f2340"/></g></svg>`;
+  document.body.append(turn);
 }
 
 let cleanup = null;

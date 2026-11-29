@@ -29,6 +29,15 @@ export function fitScene(scene, below) {
     const room = innerHeight - top - gap - below.getBoundingClientRect().height - pad;
     z = Math.max(MIN, Math.min(1, room / h));
     scene.style.zoom = z > 0.99 ? "" : String(z);
+    // Some pictures do not shrink quite in step with the zoom (borders, rows of a fixed size): if the keys still
+    // stick out below the screen, zoom down by what is missing.
+    for (let i = 0; i < 4; i++) {
+      const over = below.getBoundingClientRect().bottom + scrollY + pad - innerHeight;
+      if (over < 0.5 || z <= MIN) break;
+      const now = scene.getBoundingClientRect().height;
+      z = Math.max(MIN, z * ((now - over - 1) / now));
+      scene.style.zoom = String(z);
+    }
   };
   const later = () => {
     if (!scene.isConnected && started) return stop();
@@ -42,6 +51,7 @@ export function fitScene(scene, below) {
     removeEventListener("resize", later);
   };
   ro.observe(scene);
+  ro.observe(below);
   addEventListener("resize", later);
   later();
   started = true;
@@ -57,10 +67,9 @@ export function anweisung(question, caption) {
   return box;
 }
 
-/** Layout trial (29.11.): a tap on a faded key, or beside the keys, makes the keys that can be pressed now hop once,
- *  so a small child sees where to tap instead of thinking the game is broken. Only with ?layout=a or b. */
+/** Keys for small hands (29.11.): a tap on a faded key, or beside the keys, makes the keys that can be pressed now hop once,
+ *  so a small child sees where to tap instead of thinking the game is broken. */
 export function hintOnIdle(keys) {
-  if (!document.documentElement.dataset.layout) return;
   keys.addEventListener("pointerdown", (e) => {
     const t = e.target.closest?.("button");
     if (t && !t.disabled) return;
