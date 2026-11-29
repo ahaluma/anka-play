@@ -28,9 +28,9 @@
 .offen-shore { display: flex; gap: 8px; align-items: stretch; padding: 8px 10px 12px; background: var(--o-shore); }
 .offen-shore .z-shore { flex: 1 1 auto; }
 /* The frogs' burrow on the shore: a mound with its dark entrance. The frogs inside are seen only when they look out. */
-.offen-bau { position: relative; flex: 0 0 116px; display: flex; align-items: flex-end; justify-content: center; min-height: 64px; border-radius: 48px 48px 10px 10px; background: var(--o-hill); transition: box-shadow 0.2s; }
+.offen-bau { position: relative; flex: 0 0 106px; display: flex; align-items: flex-end; justify-content: center; min-height: 64px; border-radius: 48px 48px 10px 10px; background: var(--o-hill); transition: box-shadow 0.2s; }
 .offen-bau.asked { box-shadow: 0 0 0 5px var(--o-star); }
-.offen-hole { --frog: 22px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 1px; width: 96px; min-height: 40px; padding: 3px 2px 2px; border-radius: 38px 38px 0 0; background: var(--o-hole); }
+.offen-hole { --frog: 22px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 3px; width: 90px; min-height: 40px; padding: 3px 2px 2px; border-radius: 38px 38px 0 0; background: var(--o-hole); }
 .offen-bau.pop { animation: bau-jump 0.45s ease-out; }
 @keyframes bau-jump { 40% { transform: scale(1.08, 0.94); } }
 @media (prefers-reduced-motion: reduce) { .offen-bau.pop { animation: none; } }
@@ -58,7 +58,7 @@
 .apfel-apple.bud.next { animation: nudge 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .offen-zone.offer .offen-frog, .apfel-apple.bud.next { animation: none; } }
 
-.offen-frogs { --frog: clamp(26px, 8.2vw, 48px); position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; max-width: calc(5 * var(--frog) + 4px); padding: 6px 2px; }
+.offen-frogs { --frog: clamp(28px, 9vw, 52px); --gap: 5px; position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: calc(5 * var(--frog) + 4 * var(--gap) + 4px); padding: 6px 2px; }
 .offen-frog { position: relative; display: block; flex: 0 0 var(--frog); width: var(--frog); height: var(--frog); padding: 1px; border: 0; background: none; cursor: grab; touch-action: none; }
 span.offen-frog { cursor: default; }
 .offen-frog .on-frog { position: absolute; inset: 1px; width: auto; height: auto; animation: mask-on 0.35s ease-out; }
@@ -99,13 +99,15 @@ span.offen-frog { cursor: default; }
 .question.keep[hidden] { display: flex !important; visibility: hidden; }
 /* The shore has room for two rows of frogs from the start, and the burrow's frogs look out over its mound, so
    the pond keeps its height whether 1 or 10 frogs wait on the shore. */
-.board.offen .offen-zone.z-shore { height: auto; min-height: max(calc(2 * clamp(26px, 8.2vw, 48px) + 16px), calc(4 * clamp(20px, 5.6vw, 30px) + 14px)); }
+.board.offen .offen-zone.z-shore { height: auto; min-height: max(calc(2 * clamp(28px, 9vw, 52px) + 5px + 16px), calc(3 * clamp(22px, 6.2vw, 32px) + 6px + 14px)); }
+/* Narrow phones: 20 frogs on the shore need four rows there, so the shore keeps that height from the start. */
+@media (max-width: 380px) { .board.offen .offen-zone.z-shore { min-height: calc(4 * clamp(22px, 6.2vw, 32px) + 9px + 14px); } }
 .board.offen .offen-hole { height: 76px; min-height: 0; overflow: visible; border-radius: 48px 48px 0 0; }
 /* Up to 20 frogs (asked 29.11.): beyond 10 they sit smaller, five in a row on a pad, in the middle of the leaf. */
-.board.offen .z-rot, .board.offen .z-gruen { min-height: 132px; }
-.offen-frogs.many { --frog: clamp(20px, 5.6vw, 30px); max-width: calc(5 * var(--frog) + 10px); padding: 10px 2px 2px; }
+.board.offen .z-rot, .board.offen .z-gruen { min-height: 150px; }
+.offen-frogs.many { --frog: clamp(22px, 6.2vw, 32px); --gap: 3px; padding: 10px 2px 2px; }
 .z-shore .offen-frogs.many { width: 100%; max-width: none; padding: 4px 2px; }
-.offen-hole.many { --frog: 17px; }
+.offen-hole.many { --frog: 16px; gap: 2px; }
 .offen-done, .offen-next { min-width: 160px; font-size: 24px; }
 
 /* The star of a right answer: it grows over the pond, then flies to the stars in the top bar. */
@@ -681,6 +683,8 @@ button.apfel-apple { cursor: pointer; }
 /* The pond (asked 29.11.): the lily pads sit high in a smaller water, and the shore with the burrow takes the
    rest of the room, enough for up to 20 frogs. */
 .offen-pond.fits .offen-shore { flex: 1 1 auto; }
+/* A bit more water again (asked 29.11.): water and shore share the free room. */
+.offen-pond.fits .offen-water { flex: 1 1 auto; }
 /* The meadow's order question: a card tapped in the right order shows its number (wiese.js). */
 .tal-card.placed { position: relative; box-shadow: 0 0 0 4px var(--o-star); }
 .tal-card.placed::after { content: attr(data-n); position: absolute; top: -8px; right: -8px; min-width: 24px; padding: 0 4px; border-radius: 12px; background: var(--o-star); color: var(--o-ink); font-size: 16px; font-weight: 900; line-height: 24px; text-align: center; }
