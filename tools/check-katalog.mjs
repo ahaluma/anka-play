@@ -166,6 +166,33 @@ const master = (rec, id) => {
   }
 }
 
+// The beads: the rule still comes once sorting by the sign is gemeistert (review, 29.11.: no nest filled any more,
+// so the rule was never asked again). The owl sorts by herself, and a sign falls off a nest that holds two.
+{
+  const Wald = await import("../public/offen/waldrand-welt.js");
+  const now = T0 + 8 * DAY;
+  const rnd = seeded(29);
+  const rec = S.valid(null);
+  for (const k of SKILLS_AT.waldrand) if (k !== "regel") master(rec, k);
+  S.answer(rec, "regel", true, now);
+  let seen = 0;
+  for (let visit = 0; visit < 3 && !seen; visit++) {
+    const w = Wald.create();
+    for (let r = 0; r < 5; r++) {
+      const p = Wald.plan(rec, w.state, rnd, now);
+      for (const e of p.before) check(w.send(e), `beads: the world refused ${e.type} before the round`);
+      for (let i = 0; i < p.taps; i++) w.send({ type: "haengen", ding: Wald.nth(w.state.muster, i) });
+      for (const st of p.steps) {
+        for (const e of [...st.events, ...st.after]) check(w.send(e), `beads: the world refused ${e.type} (${st.id})`);
+        if (!st.plain) check(S.asks(rec, st.skill, now), `beads: asked ${st.skill} while gemeistert`);
+        if (st.skill === "regel") seen++;
+      }
+      for (const e of p.end) w.send(e);
+    }
+  }
+  check(seen > 0, "the beads never ask the rule once sorting is gemeistert");
+}
+
 // The hopscotch (the meadow).
 {
   const now = T0 + 8 * DAY;

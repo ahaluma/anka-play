@@ -254,8 +254,9 @@ export default {
     sagt: { morgen: "Jetzt ist Morgen.", mittag: "Jetzt ist Mittag.", abend: "Jetzt ist Abend.", nacht: "Jetzt ist Nacht." },
     danach: "Was macht der Hase als Nächstes?",
     heute: (tag) => `Heute ist ${tag}.`,
-    gestern: "Tipp auf gestern!",
-    morgen: "Tipp auf morgen!",
+    // "morgen" (der nächste Tag) klingt wie "Morgen" (die Tageszeit) im selben Ort: der Satz sagt, welcher gemeint ist.
+    gestern: "Tipp auf gestern, den Tag vor heute!",
+    morgen: "Tipp auf morgen, den Tag nach heute!",
     wetter: "Wie war das Wetter gestern?",
     wochentag: (tag) => `Tipp auf den ${tag}!`,
     tage: { montag: "Montag", dienstag: "Dienstag", mittwoch: "Mittwoch", donnerstag: "Donnerstag", freitag: "Freitag", samstag: "Samstag", sonntag: "Sonntag" },

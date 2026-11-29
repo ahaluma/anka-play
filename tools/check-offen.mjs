@@ -200,23 +200,42 @@ function play(events, skill, seed = 1) {
   check(w.history.length === 3, "the world remembers what happened");
 }
 
-// One more, one fewer: a frog hops from one pad to the other, so both together stay the same (28.11.).
+// One more, one fewer: the owl puts a biscuit on a plate or eats one, so the total changes too (the picnic,
+// 29.11.). The plan ahead plays the same events, so it knows the number afterwards (review, 29.11.).
 {
   const ctx = { open: () => true, dran: () => false, easy: false };
+  check(!byId["einer-weg"].fits({ shore: 0, rot: 0, gruen: 0 }, ctx), "einer-weg: no biscuit to eat, so it does not fit");
+  check(!byId["einer-dazu"].fits({ shore: 0, rot: 10, gruen: 10 }, ctx), "einer-dazu: no room on a full plate");
   for (const id of ["einer-dazu", "einer-weg"]) {
     const q = byId[id];
-    check(!q.fits({ shore: 0, rot: 0, gruen: 0 }, ctx), `${id}: no frog to hop, so it does not fit`);
     const w = World.create();
     w.send({ type: "kommen", n: 5 });
     for (const to of ["rot", "rot", "rot", "gruen", "gruen"]) w.send({ type: "huepf", from: "shore", to });
-    check(q.fits(w.state, ctx), `${id}: fits with frogs on both pads`);
+    check(q.fits(w.state, ctx), `${id}: fits with biscuits on both plates`);
     const pad = q.params(w.state, Math.random, ctx);
     const before = { ...w.state };
     for (const e of q.events(w.state, pad)) check(w.send(e), `${id}: its event can happen`);
-    check(w.state.rot + w.state.gruen === before.rot + before.gruen, `${id}: both together stay the same`);
+    check(w.state.rot + w.state.gruen === before.rot + before.gruen + (id === "einer-dazu" ? 1 : -1), `${id}: the total changes by one`);
     check(answerOf(q, w.state, pad) === before[pad] + (id === "einer-dazu" ? 1 : -1), `${id}: the answer is read from the world`);
   }
-  check(!byId["einer-dazu"].fits({ shore: 0, rot: 3, gruen: 0 }, ctx) || byId["einer-dazu"].params({ shore: 0, rot: 3, gruen: 0 }, Math.random, ctx) === "gruen", "einer-dazu: only onto a pad whose partner has a frog");
+  // Making both plates the same comes before one more or one fewer in the run, and both of those come about
+  // equally often (review, 29.11.: "one fewer" came about one time in ten, making the same almost never).
+  const ids = RUNS.teich.positions.map((p) => p.id);
+  check(ids.indexOf("gerecht") < ids.indexOf("veraendern"), "the picnic: making the plates the same comes before one more or one fewer");
+  const rec = S.valid(null);
+  for (const k of ["zaehlen5", "zaehlen10", "mehr", "gleich", "weniger", "legen", "verteilen", "merken"]) for (let i = 0; i < 20; i++) S.answer(rec, k, true);
+  for (const k of ["dazu", "weg", "umverteilen"]) S.answer(rec, k, true);
+  const rnd = seeded(41);
+  const n = { dazu: 0, weg: 0, umverteilen: 0 };
+  for (let e = 0; e < 2000; e++) {
+    const w = World.create();
+    const k = 4 + Math.floor(rnd() * 6);
+    w.send({ type: "kommen", n: k });
+    for (let i = 0; i < k; i++) w.send({ type: "huepf", from: "shore", to: rnd() < 0.5 ? "rot" : "gruen" });
+    for (const { q } of Owl.plan(RUNS.teich, rec, w.state, rnd)) if (q.id === "einer-dazu") n.dazu++; else if (q.id === "einer-weg") n.weg++; else if (q.id === "mach-gerecht") n.umverteilen++;
+  }
+  check(n.weg > 0.6 * n.dazu && n.dazu > 0.6 * n.weg, `the picnic: one more ${n.dazu} times, one fewer ${n.weg} times`);
+  check(n.umverteilen > 300, `the picnic: making the plates the same only ${n.umverteilen} times in 2000 rounds`);
 }
 
 // The burrow at the pond: some frogs of a pad hop in, or all of one pad while both make 5 or 10 (28.11.).

@@ -93,7 +93,7 @@ export async function render(root, route) {
   prog.append(el("p", "p-summary", T.summary(num(P.stars), num(P.sure), num(P.skills))));
   if (!P.answers) prog.append(el("p", "muted", T.nothingYet));
   // Everything learned: the end, with a certificate to print.
-  if (Weg.growth(rec).every((g) => g.done)) prog.append(finished(shown, P.skills));
+  if (Weg.allMastered(rec)) prog.append(finished(shown, P.skills));
   // Learned this week: what to praise the child for.
   const WEEK = 7 * 864e5;
   const fresh = Object.entries(rec.skills).filter(([, s]) => s.wasSure && s.sureSince && Date.now() - s.sureSince < WEEK).map(([id]) => id);

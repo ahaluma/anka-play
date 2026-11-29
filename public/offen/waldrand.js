@@ -273,6 +273,12 @@ export async function render(root) {
     await wait(400);
     for (const [i, st] of p.steps.entries()) {
       voice.newTask();
+      if (st.plain) {
+        // The owl sorts a bead herself (sorting is learnt): seen, not asked.
+        for (const e of [...st.events, ...st.after]) await act(e);
+        await wait(300);
+        continue;
+      }
       await announce(st.id === "nachmachen" ? { type: "takt", nach: true } : st.events.at(0));
       for (const e of st.events) await act(e);
       await ask(st, i, p.steps);

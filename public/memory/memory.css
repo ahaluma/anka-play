@@ -25,3 +25,6 @@
 .mem-pics { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2px; padding: 6px; }
 .mem-pics .fig { display: block; }
 .mem-pics.few .fig { width: 34%; } .mem-pics.some .fig { width: 30%; } .mem-pics.lots .fig { width: 24%; } .mem-pics.heaps .fig { width: 19%; }
+/* The smallest phones (iPhone SE of the first kind, 568 px high): the cards a little less tall, so the table fits
+   without scrolling (review, 29.11.). */
+@media (max-height: 600px) { .mem-card { aspect-ratio: 1 / 1.15; } }

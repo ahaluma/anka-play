@@ -126,13 +126,19 @@ const range = (s, skill, ctx) => (skill === "reihe20" ? [11, s.gelegt] : [1, Mat
 const coveredBy = (s, p) => s.falter.find((f) => f.farbe === p.farbe)?.stein;
 
 export const QUESTIONS = [
-  // ---- Finden: a butterfly lands beside a number. "Auf welchem Stein sitzt der gelbe Schmetterling?"
+  // ---- Finden: a ball lands on a field and covers its number (29.11.). "Auf welchem Feld liegt der gelbe Ball?"
+  // The child reads it from the numbers around it, so it is a question of the numbers in order, not of finding a
+  // number: it counts for reihe10 or reihe20 and comes once those are open (review, 29.11.: as the first question
+  // of a new child it was harder than "between", which opens only later). Finding a number is "stein-tipp".
   {
     id: "stein-wo",
     position: "finden",
-    skills: ["stein"],
+    skills: ["reihe10", "reihe20"],
     fits: () => true,
-    params: (s, rnd, skill, ctx) => ({ farbe: freeColour(s, rnd), stein: between(rnd, 1, ctx.easy ? Math.min(5, s.gelegt) : s.gelegt) }),
+    params: (s, rnd, skill, ctx) => {
+      const [lo, hi] = range(s, skill, ctx);
+      return { farbe: freeColour(s, rnd), stein: between(rnd, lo, hi) };
+    },
     events: (s, p) => [{ type: "landen", farbe: p.farbe, stein: p.stein }],
     answer: (s, p) => s.falter.find((f) => f.farbe === p.farbe).stein,
     after: (s, p) => [{ type: "wegfliegen", stein: p.stein }],

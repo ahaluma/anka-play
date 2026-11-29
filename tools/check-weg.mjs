@@ -2,7 +2,8 @@
 //   - every place has a keepsake that is a figure;
 //   - a new child is sent to the pond; the tip never names a place that is done, and walks on round the ring;
 //   - once a skill was sicher its petal stays, even when the skill wobbles;
-//   - a place is done exactly when all its skills were sicher once; with everything learned there is no tip;
+//   - a place is done exactly when all its skills were sicher once; with everything learned there is no tip,
+//     unless a week's check or a Stichprobe is due; the end comes once every skill was gemeistert;
 //   - the daily play time: minutes by age, extra time once a day, a new day starts fresh, no limit.
 // Run: node tools/check-weg.mjs
 import * as Weg from "../public/offen/weg.js";
@@ -45,6 +46,17 @@ rec = valid(null);
 for (const ids of Object.values(SKILLS_AT)) for (const id of ids) sure(rec, id);
 check(Weg.growth(rec).every((g) => g.done), "all places done");
 check(Weg.tip(rec, "teich") === null, "no tip once everything is learned");
+// Review, 29.11.: the end comes once every skill is gemeistert, and the owl leads to the checks that are due.
+const DAY = 864e5;
+const week = Date.now() + 8 * DAY;
+check(!Weg.allMastered(rec), "sicher everywhere is not the end yet: the week's checks are still to come");
+const t2 = Weg.tip(rec, "teich", week);
+check(t2 && t2.why === "ueben", "a week later the owl leads to a week's check");
+for (const ids of Object.values(SKILLS_AT)) for (const id of ids) answer(rec, id, true, week), answer(rec, id, true, week);
+check(Weg.allMastered(rec), "every week's check passed: the end");
+check(Weg.tip(rec, "teich", week) === null, "nothing due: no tip");
+const late = week + 50 * DAY;
+check(Weg.tip(rec, "teich", late)?.why === "ueben", "a Stichprobe is due: the owl leads there");
 
 // The daily play time (public/engine/spielzeit.js), on a stand-in for the browser's storage.
 const mem = new Map();
