@@ -4,8 +4,10 @@
 // of arrows lies by the garden, "In welchem Beet kommt der Maulwurf raus?", and he digs it. Then the next carrot.
 // About every second time a guess comes right after the carrot grew: "Kommt der Maulwurf genau bei der Karotte
 // raus?" (tick or cross) or "In welchem Beet kommt er raus?"; if the plan brings him there, he eats it at once.
+// Now and then the carrot grows where the child sees it (from the meadow, 29.11.): seed, sprout, carrot, and right
+// after a step "Was war vorher?", "Was kommt danach?" or "Leg die Bilder so hin, wie es passiert ist!".
 
-import { textsIn } from "../engine/i18n.js";
+import { textsIn, num } from "../engine/i18n.js";
 import { el, button, wait, shake } from "../engine/ui/parts.js";
 import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
@@ -17,7 +19,7 @@ export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.garten;
   const S = setup(root, { place: "garten", X, title: Y.title });
-  const { rec, scene, below, askTap } = S;
+  const { rec, scene, below, askTap, cards, count } = S;
 
   const zettel = el("div", "gt-zettel");
   const garden = el("div", "gt-garden");
@@ -79,6 +81,21 @@ export async function render(root) {
       bed(Welt.key(e)).append(carrotNode);
       sound.tap();
       await wait(650);
+    } else if (e.type === "saeen" || e.type === "spriessen") {
+      // The carrot grows step by step where the child sees it: seed, sprout, carrot.
+      if (e.type === "saeen") {
+        zettel.replaceChildren();
+        carrotNode = el("span", "gt-veg");
+        bed(Welt.key(e)).append(carrotNode);
+      }
+      const pic = Welt.STUFEN[s.stufe - 1];
+      carrotNode.setAttribute("aria-label", Y.pics[pic]);
+      carrotNode.replaceChildren(figure(pic));
+      carrotNode.classList.remove("grow");
+      void carrotNode.offsetWidth;
+      carrotNode.classList.add("grow");
+      sound.tap();
+      await wait(900);
     } else if (e.type === "fressen") {
       carrotNode?.classList.add("eaten");
       sound.right();
@@ -170,9 +187,85 @@ export async function render(root) {
     await wait(300);
   }
 
+  /** The carrot grows where the child sees it, then the question about what came before or after. */
+  async function story(st) {
+    voice.newTask();
+    for (const e of st.events) await act(e);
+    const frames = Welt.STUFEN;
+    if (st.form === "pic") {
+      const text = st.id === "vorher" ? Y.vorher[Welt.STUFEN[world.state.stufe - 1]] : Y.danach;
+      const nodes = cards([...frames].sort(() => Math.random() - 0.5), (f) => figure(f), (f) => Y.pics[f]);
+      await askTap(text, st.skill, nodes, (b) => b.dataset.item === st.answer);
+      below.replaceChildren();
+    } else await order(st, frames);
+    for (const e of st.after) await act(e);
+    await wait(300);
+  }
+
+  /** "Leg die Bilder so hin, wie es passiert ist!": three pictures tapped in order. One answer for the skill. */
+  async function order(st, frames) {
+    // One row of cards: a card tapped in the right order gets its number, and at the end they lie in that order.
+    const nodes = cards([...frames].sort(() => Math.random() - 0.5), (f) => figure(f), (f) => Y.pics[f]);
+    const row = nodes[0].parentNode;
+    const place = (b, i) => {
+      b.dataset.n = num(i + 1);
+      b.classList.add("placed");
+    };
+    await voice.ask(Y.ordnen, true, true);
+    let right = true;
+    let done = 0;
+    for (let i = 0; i < frames.length; i++) {
+      const node = await new Promise((resolve) => {
+        const left = nodes.filter((b) => !b.classList.contains("placed"));
+        const offs = left.map((b) => {
+          const f = () => {
+            if (document.body.classList.contains("listening")) return;
+            offs.forEach((off) => off());
+            resolve(b);
+          };
+          b.classList.add("choosable");
+          b.addEventListener("click", f);
+          return () => {
+            b.removeEventListener("click", f);
+            b.classList.remove("choosable");
+          };
+        });
+      });
+      if (node.dataset.item !== frames.at(i)) {
+        right = false;
+        shake(node);
+        break;
+      }
+      sound.tap();
+      place(node, i);
+      done++;
+    }
+    if (right) sound.right();
+    else sound.wrong();
+    count(st.skill, right);
+    await voice.tell(S.said(right));
+    if (!right) {
+      // The owl numbers the rest in order.
+      for (let i = done; i < frames.length; i++) {
+        place(nodes.find((x) => x.dataset.item === frames[i]), i);
+        sound.tap();
+        await wait(450);
+      }
+    }
+    await wait(300);
+    for (const f of frames) row.append(nodes.find((x) => x.dataset.item === f));
+    await wait(900);
+    below.replaceChildren();
+    return right;
+  }
+
   async function loop() {
     voice.newTask();
-    await act(Welt.carrot(rec, world.state));
+    // The next carrot: now and then it grows where the child sees it, with a question; else it just grows.
+    const c = Welt.carrot(rec, world.state);
+    const grows = Welt.story(rec, world.state, c);
+    if (grows) await story(grows);
+    else await act(c);
     await wait(300);
     // Now and then a guess right after the carrot grew: does the plan reach it, or where does he come out?
     for (const st of Welt.first(rec, world.state)) await guess(st);

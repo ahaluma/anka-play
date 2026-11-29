@@ -1,58 +1,42 @@
-// The meadow of the open Tal (#/wiese): the number path. The world is simulated in wiese-welt.js; this screen
-// only draws it and plays its events. A run: the child lays the stones of the path (or, once it lies, calls the
-// butterflies): nothing to get wrong. Then the owl's questions, each right after the event that makes its state:
-// a butterfly lands beside a number ("Auf welchem Stein sitzt der gelbe Schmetterling?"), sits on a number and
-// hides it ("Welche Zahl kommt nach sechs?"), the snail comes onto a stone ("Die Schnecke will zwei Steine weiter
-// kriechen. Wo kommt sie an?"), hedgehogs walk to the flower one behind the other ("Tipp auf den dritten Igel!"; the
-// path is put away meanwhile, no numbers in sight), the story beside the flower grows ("Was war vorher?"). The path
-// stays while the child is here.
+// The hopscotch of the open Tal (#/wiese, the meadow until 29.11.): the number line, chalked on the ground. The
+// world is simulated in wiese-welt.js; this screen only draws it and plays its events. A run: the child taps the
+// ground and the chalk draws the fields (or, once they are there, balls bounce): nothing to get wrong. Then the
+// owl's questions, each right after the event that makes its state: a ball lands on a field ("Auf welchem Feld
+// liegt der gelbe Ball?"), a leaf falls on a number and hides it ("Welche Zahl kommt nach sechs?"), the owl hops
+// ("Die Eule hüpft zwei Felder weiter. Wo kommt sie an?", a hop sound per field), children line up on the fields,
+// the first on field 1 ("Tipp auf das dritte Kind!"). The fields stay while the child is here. The world keeps its
+// old words: falter is a ball (deckt: a leaf), schnecke is the owl, reihe the children.
 
 import { textsIn, num } from "../engine/i18n.js";
-import { el, button, wait, shake } from "../engine/ui/parts.js";
+import { el, button, wait } from "../engine/ui/parts.js";
 import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
 import * as Welt from "./wiese-welt.js";
 import { figure } from "./figures.js";
 import { setup, w } from "./scene.js";
+import { owl } from "../engine/ui/owl.js";
 
 export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.wiese;
   const S = setup(root, { place: "wiese", X, title: Y.title });
-  const { rec, count, scene, below, askNumber, askTap, cards, onward } = S;
+  const { rec, scene, below, askNumber, askTap, cards, onward } = S;
 
-  const top = el("div", "wiese-top");
-  const flower = el("div", "wiese-flower");
-  flower.append(figure("blume"));
-  const story = el("div", "wiese-story");
-  top.append(el("span", "wiese-reihe"), flower, story);
   const path = el("div", "wiese-path");
-  // The hedgehogs' trail to the flower: shown instead of the path while they walk (first one in front, at the flower).
-  const trail = el("div", "wiese-trail");
-  const goal = el("span", "wiese-goal");
-  goal.append(figure("blume"));
-  scene.append(top, trail, path);
+  scene.append(path);
 
   const world = Welt.create();
-  const stones = []; // stones[k - 1] is stone k
-  let snail = null;
+  const stones = []; // stones[k - 1] is field k
+  let snail = null; // the owl that hops
   let seeker = null;
 
-  const falter = (farbe, tap = false) => {
-    const f = tap ? button(`wiese-falter c-${farbe}`, `${Y.farbe[farbe]} ${Y.butterfly}`) : el("span", `wiese-falter c-${farbe}`);
+  /** A ball (falter in the world), or a leaf when it hides the number. Spans: they sit inside the field buttons. */
+  const falter = (farbe, deckt = false) => {
+    const f = el("span", deckt ? "wiese-leaf" : `wiese-ball c-${farbe}`);
     f.dataset.farbe = farbe;
-    f.append(figure("falter"));
+    if (deckt) f.append(figure("blatt"));
+    else f.setAttribute("aria-label", `${Y.farbe[farbe]} ${Y.butterfly}`);
     return f;
-  };
-  const showStory = (grow) => {
-    const { art, stufe } = world.state.geschichte;
-    story.replaceChildren(figure(Welt.STORIES[art].at(stufe - 1)));
-    story.setAttribute("aria-label", Y.pics[Welt.STORIES[art].at(stufe - 1)]);
-    if (grow) {
-      story.classList.remove("grow");
-      void story.offsetWidth;
-      story.classList.add("grow");
-    }
   };
   const drawPath = () => {
     const s = world.state;
@@ -80,63 +64,67 @@ export async function render(root) {
     } else if (e.type === "landen" || e.type === "zudecken") {
       seeker?.remove();
       seeker = null;
-      const f = falter(e.farbe);
-      f.classList.add("pop");
-      if (e.type === "zudecken") f.classList.add("deckt");
+      const f = falter(e.farbe, e.type === "zudecken");
+      f.classList.add(e.type === "zudecken" ? "falls" : "lands");
       stone(e.stein).append(f);
-      await wait(600);
+      sound.hop();
+      await wait(650);
     } else if (e.type === "suchen") {
+      // The ball bounces above the fields: it wants to land on one.
       seeker = falter(e.farbe);
-      seeker.classList.replace("wiese-falter", "wiese-seeker");
+      seeker.classList.add("wiese-seeker");
       scene.append(seeker);
       await wait(400);
     } else if (e.type === "wegfliegen") {
-      const f = stone(e.stein).querySelector(".wiese-falter");
+      const f = stone(e.stein).querySelector(".wiese-ball, .wiese-leaf");
       f.classList.add("away");
       await wait(500);
       f.remove();
     } else if (e.type === "schnecke") {
       snail?.remove();
-      snail = el("span", "wiese-snail pop");
-      snail.append(figure("schnecke"));
+      snail = owl(null, "wiese-owl pop");
+      snail.setAttribute("aria-label", Y.snail);
       stone(e.stein).append(snail);
+      sound.hop();
       await wait(600);
     } else if (e.type === "kriechen") {
-      // Stone by stone, so the child sees each step.
+      // Field by field, a hop each, so the child sees and hears each step.
       const step = Math.sign(e.n);
       for (let k = s.schnecke - e.n + step; ; k += step) {
         stone(k).append(snail);
-        sound.tap();
-        await wait(450);
+        snail.classList.remove("hops");
+        void snail.offsetWidth;
+        snail.classList.add("hops");
+        sound.hop();
+        await wait(480);
         if (k === s.schnecke) break;
       }
     } else if (e.type === "anstellen") {
-      // The path goes away, the hedgehogs walk in one behind the other, the first one up to the flower.
-      trail.replaceChildren(goal);
-      scene.classList.add("walking");
-      for (const ding of e.dinge) {
-        const h = button("wiese-igel", `${Y.igel}, ${Y.dinge[ding]}`);
+      // The children come and stand on the fields one behind the other, the first on field 1. The owl makes room.
+      if (snail) {
+        snail.classList.add("away");
+        await wait(400);
+        snail.remove();
+        snail = null;
+      }
+      for (const [i, ding] of e.dinge.entries()) {
+        const h = el("span", `wiese-kind s-${ding}`);
+        h.setAttribute("role", "button");
+        h.setAttribute("aria-label", `${Y.igel}, ${Y.dinge[ding]}`);
         h.dataset.ding = ding;
         const d = el("span", "wiese-ding");
         d.append(figure(ding === "apfel" ? "apple" : ding));
-        h.append(figure("igel"), d);
-        trail.append(h);
-        sound.tap();
-        await wait(450);
+        h.append(figure("kind"), d);
+        stone(i + 1).append(h);
+        sound.hop();
+        await wait(420);
       }
-      await wait(500);
-    } else if (e.type === "saeen") {
-      showStory(true);
-      await wait(700);
-    } else if (e.type === "wachsen") {
-      showStory(true);
-      await wait(900);
+      await wait(400);
     } else if (e.type === "wind") {
-      const gone = [...scene.querySelectorAll(".wiese-falter, .wiese-snail, .wiese-seeker, .wiese-igel")];
+      const gone = [...scene.querySelectorAll(".wiese-ball, .wiese-leaf, .wiese-owl, .wiese-kind")];
       gone.forEach((g) => g.classList.add("away"));
       await wait(500);
       gone.forEach((g) => g.remove());
-      scene.classList.remove("walking");
       snail = null;
       seeker = null;
     }
@@ -156,7 +144,8 @@ export async function render(root) {
         else {
           const r = scene.getBoundingClientRect();
           const v = falter(Welt.COLOURS.at(k % Welt.COLOURS.length));
-          v.className = `wiese-visit c-${v.dataset.farbe}`;
+          v.classList.add("wiese-visit");
+          sound.hop();
           v.style.left = `${ev.clientX - r.left - 20}px`;
           v.style.top = `${ev.clientY - r.top - 20}px`;
           scene.append(v);
@@ -195,7 +184,7 @@ export async function render(root) {
       return askTap(text, st.skill, open, (b) => Number(b.dataset.n) === st.answer);
     }
     if (st.form === "igel") {
-      const row = [...trail.querySelectorAll(".wiese-igel")];
+      const row = [...path.querySelectorAll(".wiese-kind")];
       const last = st.id === "reihe-erster" && p.rank > 0;
       const text = st.id === "reihe-tipp" ? Y.rang.at(p.rank) : last ? Y.letzter : Y.erster;
       return askTap(text, st.skill, row, (h) => h.dataset.ding === st.answer);
@@ -211,74 +200,6 @@ export async function render(root) {
       below.replaceChildren();
       return right;
     }
-    const { art } = world.state.geschichte;
-    const frames = Welt.STORIES[art];
-    if (st.form === "pic") {
-      const nodes = cards(Welt.shuffled(Math.random, frames), (f) => figure(f), (f) => Y.pics[f]);
-      const right = await askTap((st.id === "vorher" ? Y.vorher : Y.danach)[art], st.skill, nodes, (b) => b.dataset.item === st.answer);
-      below.replaceChildren();
-      return right;
-    }
-    return order(st, frames);
-  }
-
-  /** "Leg die Bilder so hin, wie es passiert ist!": three pictures tapped in order. One answer for the skill. */
-  async function order(st, frames) {
-    // One row of cards, no second row (one screen, 29.11.): a card tapped in the right order gets its number, and at
-    // the end the cards lie in that order.
-    const nodes = cards(Welt.shuffled(Math.random, frames), (f) => figure(f), (f) => Y.pics[f]);
-    const row = nodes[0].parentNode;
-    const place = (b, i) => {
-      b.dataset.n = num(i + 1);
-      b.classList.add("placed");
-    };
-    await voice.ask(Y.ordnen, true, true);
-    let right = true;
-    let done = 0;
-    for (let i = 0; i < 3; i++) {
-      const node = await new Promise((resolve) => {
-        const left = nodes.filter((b) => !b.classList.contains("placed"));
-        const offs = left.map((b) => {
-          const f = () => {
-            if (document.body.classList.contains("listening")) return;
-            offs.forEach((off) => off());
-            resolve(b);
-          };
-          b.classList.add("choosable");
-          b.addEventListener("click", f);
-          return () => {
-            b.removeEventListener("click", f);
-            b.classList.remove("choosable");
-          };
-        });
-      });
-      if (node.dataset.item !== frames.at(i)) {
-        right = false;
-        shake(node);
-        break;
-      }
-      sound.tap();
-      place(node, i);
-      done++;
-    }
-    if (right) sound.right();
-    else sound.wrong();
-    count(st.skill, right);
-    await voice.tell(S.said(right));
-    if (!right) {
-      // The owl numbers the rest in order.
-      for (let i = done; i < frames.length; i++) {
-        place(nodes.find((x) => x.dataset.item === frames[i]), i);
-        sound.tap();
-        await wait(450);
-      }
-    }
-    // The cards lie down in the order it happened.
-    await wait(300);
-    for (const f of frames) row.append(nodes.find((x) => x.dataset.item === f));
-    await wait(900);
-    below.replaceChildren();
-    return right;
   }
 
   async function run() {
@@ -304,7 +225,6 @@ export async function render(root) {
   }
 
   drawPath();
-  showStory(false);
   run().catch(() => {});
   return () => {
     voice.clear();

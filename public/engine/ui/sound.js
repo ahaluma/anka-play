@@ -72,6 +72,11 @@ export const sound = {
     tone(420, 0, 0.09, "sine", 0.25);
     tone(260, 0.05, 0.14, "sine", 0.2);
   },
+  /** One hop on a hopscotch field (the meadow): a short bouncy rise. */
+  hop() {
+    tone(330, 0, 0.07, "sine", 0.3);
+    tone(520, 0.04, 0.08, "sine", 0.22);
+  },
   win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.25, "triangle", 0.2)),
 };
 
