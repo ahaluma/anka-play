@@ -7,7 +7,7 @@
 //
 // VERSION and FILES are written by tools/check-offline.mjs --write (run it after changing any file).
 
-const VERSION = "49d5633b4606";
+const VERSION = "dd2548747b4d";
 const CACHE = `anka-${VERSION}`;
 
 const FILES = [
@@ -90,6 +90,7 @@ const FILES = [
   "/offen/wiese-welt.js",
   "/offen/wiese.js",
   "/offen/world.js",
+  "/offen/zahlen.js",
 ];
 
 self.addEventListener("install", (event) => {

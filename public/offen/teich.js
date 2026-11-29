@@ -22,6 +22,7 @@ import { RUNS } from "./runs.js";
 import { skillOf, answerOf } from "./questions.js";
 import { mountFigures, figure } from "./figures.js";
 import { fitScene } from "./fit.js";
+import { SLOTS, numbersFor } from "./zahlen.js";
 const ZONES = ["gruen", "rot", "shore"];
 const OTHER = { rot: "gruen", gruen: "rot" };
 const w = (n) => helpers.w(n);
@@ -190,13 +191,16 @@ export async function render(root) {
     return b;
   };
   // Every answer has a fixed place under the pond (asked for 29.11.: nothing moves, a button is only active or
-  // not): two rows of seven, the numbers 0 to 10 and after them ✗ (no), ✓ (yes, or done) and → (next). Only the
-  // buttons a step asks for are active; the others stay where they are, faded.
-  const numBtns = Array.from({ length: 11 }, (_, i) => {
-    const b = button("btn num-btn", w(i));
-    b.append(el("b", "", num(i)), dots(i));
-    return b;
-  });
+  // not): two rows kept apart, five number places (zahlen.js: the game puts the numbers of a question on them, the right one
+  // always among them) above, and the controls ✗ (no), ✓ (yes, or done) and → (next) below. Only the buttons a step asks for are active; the
+  // others stay where they are, faded.
+  const numBtns = Array.from({ length: SLOTS }, () => button("btn num-btn"));
+  const label = (b, n) => {
+    b.replaceChildren();
+    b.setAttribute("aria-label", n === null ? "" : w(n));
+    if (n !== null) b.append(el("b", "", num(n)), dots(n));
+  };
+  numBtns.forEach((b) => label(b, null));
   const noBtn = signButton("btn word-btn teich-no", X.no, "no");
   const okBtn = signButton("btn ok teich-ok", X.yes, "ok");
   const nextBtn = signButton("btn go teich-next", X.next, "next");
@@ -226,13 +230,17 @@ export async function render(root) {
       resolve({ value: entries.get(b), node: b });
     });
   idle();
-  const choose = (options) => {
+  const choose = (options, truth) => {
     if (options[0] === "ja") {
       okBtn.setAttribute("aria-label", X.yes);
       return offer(new Map([[okBtn, "ja"], [noBtn, "nein"]]));
     }
-    return offer(new Map(options.map((o) => [numBtns[o], o])));
+    const shown = numbersFor(truth, options[0], options.at(-1));
+    numBtns.forEach((b, i) => label(b, i < shown.length ? shown[i] : null));
+    return offer(new Map(shown.map((o, i) => [numBtns[i], o])));
   };
+  /** After a number question the five places are empty again. */
+  const clearNumbers = () => numBtns.forEach((b) => label(b, null));
   /** The child taps ✓ when done placing. */
   const doneTap = () => {
     okBtn.setAttribute("aria-label", X.done);
@@ -302,7 +310,7 @@ export async function render(root) {
     zone[pad].box.classList.add("asked");
     await voice.ask(X.count(pad), true, true);
     const top = skill === "zaehlen5" ? 5 : 10;
-    const { value, node } = await choose(Array.from({ length: top + 1 }, (_, i) => i));
+    const { value, node } = await choose(Array.from({ length: top + 1 }, (_, i) => i), k);
     idle();
     if (value === k) {
       sound.right();
@@ -317,6 +325,7 @@ export async function render(root) {
       await countAlong(pad);
       showSign(pad);
     }
+    clearNumbers();
     zone[pad].box.classList.remove("asked");
   }
 
@@ -324,7 +333,7 @@ export async function render(root) {
    *  and the caller reveals. */
   async function askNumber(text, skill, truth, top) {
     await voice.ask(text, true, true);
-    const { value, node } = await choose(Array.from({ length: top + 1 }, (_, i) => i));
+    const { value, node } = await choose(Array.from({ length: top + 1 }, (_, i) => i), truth);
     idle();
     const right = value === truth;
     if (right) sound.right();
@@ -334,6 +343,7 @@ export async function render(root) {
     }
     count(skill, right);
     await (right ? praise() : oops());
+    clearNumbers();
     return right;
   }
   const topFor = (n) => (n <= 5 ? 5 : 10);

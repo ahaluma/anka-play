@@ -20,13 +20,14 @@ import { sound } from "../engine/ui/sound.js";
 import * as S from "./skills.js";
 import { mountFigures, figure } from "./figures.js";
 import { fitScene } from "./fit.js";
+import { SLOTS, numbersFor } from "./zahlen.js";
 
 export const w = (n) => helpers.w(n);
 export const W = (n) => helpers.big(helpers.w(n));
 export const topFor = (n) => (n <= 5 ? 5 : 10);
 
-/** The numbers each place asks, as [first, how many]: fixed keys under its slot. Places not listed ask none. */
-const NUMBERS = { apfelbaum: [0, 11], spielplatz: [1, 10], wiese: [1, 10] };
+/** The places that ask numbers: they get five fixed number keys (zahlen.js). */
+const NUMBERS = new Set(["apfelbaum", "spielplatz", "wiese"]);
 /** Places without picture cards or own controls under the scene: no slot. */
 const NO_SLOT = new Set(["apfelbaum", "bach"]);
 
@@ -97,20 +98,22 @@ export function setup(root, { place, X, title }) {
   };
 
   // ---- The fixed keys.
-  const [first, many] = NUMBERS[place] ?? [0, 0];
-  const numKeys = Array.from({ length: many }, () => button("btn num-btn key"));
+  const numKeys = NUMBERS.has(place) ? Array.from({ length: SLOTS }, () => button("btn num-btn key")) : [];
+  /** A number key shows `n` (dots up to ten, unless plain), or nothing while no number is asked. */
   const label = (b, n, plain) => {
+    b.replaceChildren();
+    if (n === null) return b.setAttribute("aria-label", "");
     b.setAttribute("aria-label", w(n));
-    b.replaceChildren(el("b", "", num(n)));
+    b.append(el("b", "", num(n)));
     if (n <= 10 && !plain) b.append(dots(n));
   };
-  numKeys.forEach((b, i) => label(b, first + i, place === "wiese"));
+  numKeys.forEach((b) => label(b, null));
   const noKey = signButton("btn word-btn key key-no", X.no, "no");
   const okKey = signButton("btn ok key key-ok", X.yes, "ok");
   const nextKey = signButton("btn go key key-next", X.next, "next");
   noKey.dataset.item = "nein";
   okKey.dataset.item = "ja";
-  const keys = el("div", `answers offen-keys${many ? " with-numbers" : ""}`);
+  const keys = el("div", `answers offen-keys${numKeys.length ? " with-numbers" : ""}`);
   keys.append(...numKeys, noKey, okKey, nextKey);
   below.append(keys);
   fitScene(scene, keys);
@@ -139,21 +142,18 @@ export function setup(root, { place, X, title }) {
     return [okKey, noKey];
   };
 
-  /** The number keys from..top active. When the place's keys do not reach that far (the meadow's 11 to 20),
-   *  the keys show from.. for this question and their own numbers again afterwards. */
-  const choose = async (top, from = 0, plain = false) => {
-    const shift = from < first || top >= first + many ? from - first : 0;
-    if (shift) numKeys.forEach((b, i) => label(b, first + shift + i, plain));
-    const active = numKeys.filter((_, i) => first + shift + i >= from && first + shift + i <= top);
-    const b = await press(active);
-    if (shift) numKeys.forEach((k, i) => label(k, first + i, place === "wiese"));
-    return { value: first + shift + numKeys.indexOf(b), node: b };
+  /** The five number keys show numbers from..top around `truth` (zahlen.js); resolves with the one tapped. */
+  const choose = async (top, from, plain, truth) => {
+    const shown = numbersFor(truth, from, top);
+    numKeys.forEach((b, i) => label(b, i < shown.length ? shown[i] : null, plain));
+    const b = await press(numKeys.slice(0, shown.length));
+    return { value: shown[numKeys.indexOf(b)], node: b };
   };
 
   /** Ask a number; counts the answer for the skill. Returns whether it was right. */
   async function askNumber(text, skill, truth, top = topFor(truth), from = 0, plain = false) {
     await voice.ask(text, true, true);
-    const { value, node } = await choose(top, from, plain);
+    const { value, node } = await choose(top, from, plain, truth);
     const right = value === truth;
     if (right) sound.right();
     else {
@@ -162,6 +162,7 @@ export function setup(root, { place, X, title }) {
     }
     count(skill, right);
     await voice.tell(right ? X.right : X.wrong);
+    numKeys.forEach((b) => label(b, null));
     return right;
   }
 

@@ -80,7 +80,11 @@ span.offen-frog { cursor: default; }
 .offen-below { min-height: 72px; display: flex; justify-content: center; }
 .offen-below .strip { grid-template-columns: repeat(6, 1fr); }
 /* The pond: every answer has its fixed place (offen/teich.js), only active or faded: two rows of seven. */
-.teich-keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+/* Two rows, kept apart (asked for 29.11.): the five number places above, the controls ✗ ✓ → below. */
+.teich-keys { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px 6px; }
+.teich-keys .num-btn { grid-column: span 3; }
+.teich-keys .teich-no, .teich-keys .teich-ok, .teich-keys .teich-next { grid-column: span 5; }
+.teich-keys .teich-no { margin-top: 6px; } .teich-keys .teich-ok, .teich-keys .teich-next { margin-top: 6px; }
 .teich-keys .btn { min-height: 54px; padding: 0; }
 .teich-keys .num-btn { gap: 3px; font-size: clamp(18px, 5.6vw, 24px); }
 .teich-keys .num-dots { grid-template-columns: repeat(5, 4px); gap: 1.5px; }
@@ -621,15 +625,16 @@ button.apfel-apple { cursor: pointer; }
 @media (max-height: 820px) { .slot-garten { --slot: 112px; } }
 .offen-slot .gt-pad { width: auto; align-self: center; }
 .offen-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.offen-keys.with-numbers { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+/* Two rows, kept apart (asked for 29.11.): the five number places above, the controls ✗ ✓ → below. */
+.offen-keys.with-numbers { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px 6px; }
+.offen-keys.with-numbers .num-btn { grid-column: span 3; }
+.offen-keys.with-numbers .key-no, .offen-keys.with-numbers .key-ok, .offen-keys.with-numbers .key-next { grid-column: span 5; margin-top: 6px; }
 .offen-keys .btn { min-height: 54px; padding: 0; }
 .offen-keys .num-btn { gap: 3px; font-size: clamp(18px, 5.6vw, 24px); }
 .offen-keys .num-dots { grid-template-columns: repeat(5, 4px); gap: 1.5px; }
 .offen-keys .num-dots i { width: 4px; height: 4px; }
 .offen-keys .btn-sign { width: 26px; height: 26px; }
 .offen-below.fixed .key:disabled { opacity: 0.25; box-shadow: 0 2px 0 var(--ink); }
-/* Ten numbers and three signs: the signs take the last three of fourteen places. */
-.offen-keys.with-numbers .key-no:nth-child(11) { grid-column: 5; }
 
 /* ---- One screen, no scrolling (offen/fit.js zooms the scene down where needed). What is said lies over the top of
    the scene instead of taking a row of its own; the keys and cards are a little flatter. */
