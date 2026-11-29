@@ -25,8 +25,9 @@ export const dran = (rec, id, now = Date.now()) => DRAN.includes(stand(rec, id, 
  *           in a new order each run (otherwise in the order given)
  *   o.rec   the child's record; o.rnd, o.now
  *   o.world a world with `state`, `send(e)` and `fork()`; it is not changed (the plan runs on a fork)
- *   o.offer (q, state, chosen, at) => [{ skill, p, chance?, always?, last? }]: how the question would be asked
- *           in this scene; empty: it does not fit. `always`: taken whenever its skill is in the catalogue (it
+ *   o.offer (q, state, chosen, at) => [{ skill, p, chance?, always?, last?, free? }]: how the question would be
+ *           asked in this scene; empty: it does not fit. `free`: not a question but a scene step (skill null),
+ *           always taken and not counted. `always`: taken whenever its skill is in the catalogue (it
  *           follows another question); `last`: filled up with only when nothing else is left. Entries of one offer are taken together ("Wie viele?" on both pads).
  *           `chosen` so far, so a question can follow another (the total after one pad was counted).
  *   o.byId  the catalogue by id
@@ -38,6 +39,7 @@ export function plan(run, o) {
   const ahead = o.world.fork();
   const chosen = [];
   const spare = [];
+  const scene = [];
   const order = (ids) => {
     if (!run.shuffle) return ids;
     const a = [...ids];
@@ -52,7 +54,17 @@ export function plan(run, o) {
     for (const id of order(pos.questions)) {
       if (here >= pos.most) break;
       const q = o.byId[id];
-      const offered = (o.offer(q, ahead.state, chosen, at) ?? []).filter((c) => c.skill && asks(rec, c.skill, now));
+      const all = o.offer(q, ahead.state, chosen, at) ?? [];
+      // A scene step (`free`): something the world does at this position, no question (the wind shakes the
+      // apples down). Always taken, not counted for most, min or max.
+      if (all.length && all.every((c) => c.free)) {
+        for (const c of all) {
+          scene.push({ q, skill: null, p: c.p, at });
+          for (const e of o.events?.(q, ahead.state, c.p) ?? []) ahead.send(e);
+        }
+        continue;
+      }
+      const offered = all.filter((c) => c.skill && asks(rec, c.skill, now));
       if (!offered.length) continue;
       const need = Math.max(...offered.map((c) => often(rec, c.skill, now))) + rnd() * 0.2;
       const take = offered.map((c) => ({ q, skill: c.skill, p: c.p, at, need, last: !!c.last }));
@@ -89,7 +101,7 @@ export function plan(run, o) {
   }
   // At most max: the most needed are kept, then back into the order of the positions.
   const kept = run.cut === "first" ? [...chosen].sort((a, b) => a.at - b.at).slice(0, run.max) : [...chosen].sort((a, b) => b.need - a.need).slice(0, run.max);
-  return kept.sort((a, b) => a.at - b.at || chosen.indexOf(a) - chosen.indexOf(b)).map(({ q, skill, p, at }) => ({ q, skill, p, at }));
+  return [...kept, ...scene].sort((a, b) => a.at - b.at || chosen.indexOf(a) - chosen.indexOf(b)).map(({ q, skill, p, at }) => ({ q, skill, p, at }));
 }
 
 /** One of `ids`, weighted by how often each should come now (a question that can count for several skills). */

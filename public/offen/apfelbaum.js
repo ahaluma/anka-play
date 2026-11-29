@@ -13,7 +13,6 @@ import { el, button, wait } from "../engine/ui/parts.js";
 import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
 import * as A from "./apfel.js";
-import { asks } from "./skills.js";
 import { figure } from "./figures.js";
 import { setup, w } from "./scene.js";
 
@@ -164,90 +163,83 @@ export async function render(root) {
     draw();
     await wait(400);
 
-    // The first question: "Wie viele Äpfel hängen auf dem Baum?" Every round while counting is practised,
-    // then about every third round (apfel.js plan).
-    if (p.askFirst) {
-      crown.classList.add("asked");
-      const ok = p.sagt === null ? await askNumber(Y.first, A.countSkill(p.n), p.n) : await askStimmt(Y.sagt(p.sagt, w(p.sagt)), A.countSkill(p.n), p.sagt === p.n);
-      if (!ok || (p.sagt !== null && p.sagt !== p.n)) await countAlong([...crown.children]);
-      crown.classList.remove("asked");
-      treeSign.textContent = num(p.n);
-      treeSign.classList.add("known");
-      await wait(500);
-      treeSign.textContent = "?";
-      treeSign.classList.remove("known");
+    // The GameRun of the tree (apfel.js RUN), planned by the one owl of every place: each step is a question of
+    // the catalogue, or a scene step (the wind). Answers are read from the world as it is now.
+    const pile = () => [...basket.querySelectorAll(".apfel-apple")];
+    const countAt = async (node, text, skill, k, nodes, top) => {
       voice.newTask();
-    }
-
-    if (p.fall) {
-      // The apples fall into the basket by themselves, one after the other (announced first, 28.11.).
-      voice.newTask();
-      await voice.tell(Y.wind);
-      while (world.state.basket < p.pick) {
-        send({ type: "pflueck" });
-        sound.tap();
-        draw();
-        basket.querySelector(".apfel-pile")?.lastChild?.classList.add("fall");
-        await wait(500);
-      }
-      await wait(300);
-    } else await pickApples(p);
-
-    // "Wie viele Äpfel sind im Korb?"
-    if (p.askBasket) {
-      voice.newTask();
-      const k = world.state.basket;
-      basket.classList.add("asked");
-      if (!(await askNumber(Y.inBasket, A.countSkill(k), k))) await countAlong([...basket.querySelectorAll(".apfel-apple")]);
-      basket.classList.remove("asked");
-    }
-
-    // "Wie viele hängen noch?"
-    if (p.askLeft) {
-      voice.newTask();
-      const left = world.state.tree;
-      crown.classList.add("asked");
-      if (!(await askNumber(Y.left, A.countSkill(left), left))) await countAlong([...crown.children]);
-      crown.classList.remove("asked");
-    }
-    treeSign.textContent = num(world.state.tree);
-    treeSign.classList.add("known");
-
-    // One more apple falls by itself (seen, not told): "Wie viele sind jetzt im Korb?"
-    if (p.oneFalls) {
-      voice.newTask();
-      await voice.tell(Y.wind);
+      node.classList.add("asked");
+      if (!(await askNumber(text, skill, k, top))) await countAlong(nodes());
+      node.classList.remove("asked");
+    };
+    const fallOne = async () => {
       send({ type: "pflueck" });
       sound.tap();
       draw();
       basket.querySelector(".apfel-pile")?.lastChild?.classList.add("fall");
       treeSign.textContent = num(world.state.tree);
-      await wait(700);
-      const k = world.state.basket;
-      basket.classList.add("asked");
-      if (!(await askNumber(Y.basketNow, A.oneMoreSkill(rec, k), k))) await countAlong([...basket.querySelectorAll(".apfel-apple")]);
-      basket.classList.remove("asked");
-    }
-
-    // Hares come: "Gib jedem gleich viele."
-    if (p.share) {
-      voice.newTask();
-      await voice.tell(Y.hares(p.share.hares));
-      send({ type: "hasen", n: p.share.hares });
-      draw();
-      await wait(700);
-      mode = "share";
-      draw();
-      await voice.ask(Y.share, true, true);
-      if (p.share.rest) await voice.ask(Y.shareRest, true);
-      await done();
-      mode = "wait";
-      draw();
-      const fair = A.fair(world.state);
-      fair ? sound.right() : sound.wrong();
-      count("teilen", fair);
-      await voice.tell(S.said(fair));
-      if (!fair) {
+    };
+    const STEP = {
+      "am-baum": async ({ skill, p: q }) => {
+        const k = world.state.tree;
+        crown.classList.add("asked");
+        const ok = q.sagt === null ? await askNumber(Y.first, skill, k) : await askStimmt(Y.sagt(q.sagt, w(q.sagt)), skill, q.sagt === k);
+        if (!ok || (q.sagt !== null && q.sagt !== k)) await countAlong([...crown.children]);
+        crown.classList.remove("asked");
+        treeSign.textContent = num(k);
+        treeSign.classList.add("known");
+        await wait(500);
+        treeSign.textContent = "?";
+        treeSign.classList.remove("known");
+      },
+      pflueck: ({ p: q }) => pickApples({ pick: q.k }),
+      // The apples fall into the basket by themselves, one after the other (announced first, 28.11.).
+      wind: async ({ p: q }) => {
+        await voice.tell(Y.wind);
+        for (let i = 0; i < q.k; i++) {
+          await fallOne();
+          await wait(400);
+        }
+      },
+      "im-korb": ({ skill }) => countAt(basket, Y.inBasket, skill, world.state.basket, pile),
+      noch: async ({ skill }) => {
+        await countAt(crown, Y.left, skill, world.state.tree, () => [...crown.children]);
+        treeSign.textContent = num(world.state.tree);
+        treeSign.classList.add("known");
+      },
+      // One more apple falls (announced): "Wie viele Äpfel sind jetzt im Korb?"
+      "einer-faellt": async ({ skill }) => {
+        await voice.tell(Y.wind);
+        await fallOne();
+        await wait(700);
+        await countAt(basket, Y.basketNow, skill, world.state.basket, pile);
+      },
+      // Hares come: "Gib jedem Hasen gleich viele!"
+      teilen: async ({ skill, p: sh }) => {
+        await voice.tell(Y.hares(sh.hares));
+        send({ type: "hasen", n: sh.hares });
+        draw();
+        await wait(700);
+        if (!skill) {
+          // Sharing is gemeistert: the owl shares, one apple to each hare in turn (a scene step, no question).
+          for (let i = 0; world.state.basket >= world.state.hares.length; i = (i + 1) % world.state.hares.length) {
+            send({ type: "gib", to: i });
+            await step();
+          }
+          return;
+        }
+        mode = "share";
+        draw();
+        await voice.ask(Y.share, true, true);
+        if (sh.rest) await voice.ask(Y.shareRest, true);
+        await done();
+        mode = "wait";
+        draw();
+        const fair = A.fair(world.state);
+        fair ? sound.right() : sound.wrong();
+        count("teilen", fair);
+        await voice.tell(S.said(fair));
+        if (fair) return;
         // The owl shares again, one apple to each hare in turn.
         for (let i = 0; i < world.state.hares.length; i++)
           while (world.state.hares[i] > 0) {
@@ -260,21 +252,16 @@ export async function render(root) {
           i = (i + 1) % world.state.hares.length;
           await step();
         }
-      }
+      },
+      rest: ({ skill }) => countAt(basket, Y.rest, skill, world.state.basket, pile, Math.max(3, world.state.basket)),
+      jeder: ({ skill }) => countAt(hares, Y.each, skill, world.state.hares[0], () => [...hares.firstChild.querySelectorAll(".apfel-apple")]),
+    };
+    for (const st of p.steps) {
       voice.newTask();
-      if (p.share.rest) {
-        basket.classList.add("asked");
-        const r = world.state.basket;
-        if (!(await askNumber(Y.rest, "rest", r, Math.max(3, r)))) await countAlong([...basket.querySelectorAll(".apfel-apple")]);
-        basket.classList.remove("asked");
-      } else if (asks(rec, A.countSkill(world.state.hares[0]))) {
-        // "Wie viele hat jeder?" only while that counting is in the child's Fragenkatalog.
-        const each = world.state.hares[0];
-        hares.classList.add("asked");
-        if (!(await askNumber(Y.each, A.countSkill(each), each))) await countAlong([...hares.firstChild.querySelectorAll(".apfel-apple")]);
-        hares.classList.remove("asked");
-      }
+      await STEP[st.q.id](st);
     }
+    treeSign.textContent = num(world.state.tree);
+    treeSign.classList.add("known");
 
     voice.newTask();
     scene.classList.add("bye");

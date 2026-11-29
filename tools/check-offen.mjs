@@ -289,7 +289,14 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
         S.answer(rec, "rest", rnd() < 0.95, now);
       }
     }
-    check(A.questions(p) >= A.MIN_Q && A.questions(p) <= A.MAX_Q, `apple tree: ${A.questions(p)} questions in one event`);
+    // Since 29.11. a round is filled up only with what is practised: at least one question, at most MAX_Q.
+    const asked = p.steps.filter((x) => x.skill).length;
+    check(asked >= 1 && asked <= A.MAX_Q, `apple tree: ${asked} questions in one round`);
+    // The run (apfel.js RUN) plays on the world: every step's events can happen, in the order of the positions.
+    const tw = A.create({ tree: p.n, basket: 0, hares: [] });
+    for (const x of p.steps) for (const ev of x.q.events?.(tw.state, x.p) ?? []) check(tw.send(ev), `apple tree: ${x.q.id} cannot ${ev.type}`);
+    check(p.steps.every((x, i) => !i || p.steps[i - 1].at <= x.at), "apple tree: steps out of the order of the run");
+    check(p.steps.some((x) => x.q.id === "pflueck" || x.q.id === "wind"), "apple tree: no picking and no wind");
     check(!p.oneFalls || !p.share, "apple tree: one more apple falls while the basket is shared");
     check(!p.askBasket || p.fall, "apple tree: asked what is in the basket right after picking the owl's number");
   }
@@ -299,7 +306,7 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   for (let e = 0; e < 200; e++) {
     const fresh = S.valid(null);
     const ap = A.plan(fresh, rnd, now);
-    check(A.questions(ap) === 1 && ap.askFirst && ap.pick === 1 && ap.n <= 3 && !ap.fall, `apple tree: a new child gets ${A.questions(ap)} questions on ${ap.n} apples`);
+    check(A.questions(ap) === 1 && ap.steps.length === 2 && ap.askFirst && ap.pick === 1 && ap.n <= 3 && !ap.fall, `apple tree: a new child gets ${A.questions(ap)} questions on ${ap.n} apples`);
   }
   for (const id of ["teilen", "rest", "zerlegen5", "zerlegen10"]) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
 }

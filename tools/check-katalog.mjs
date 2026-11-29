@@ -133,6 +133,17 @@ const master = (rec, id) => {
     check(p.fall, "legen gemeistert: the apples fall by themselves, no picking asked");
     check(A.questions(p) === 0, `everything gemeistert at the apple tree: no questions (${A.questions(p)})`);
   }
+  // Every skill of the tree stays reachable when the others are gemeistert (29.11.: "rest" was only asked after
+  // sharing, so with sharing gemeistert it waited weeks for a Stichprobe of sharing).
+  const ALL = ["legen", "zaehlen5", "zaehlen10", "dazu", "teilen", "rest", "verteilen", "gleich", "mehr"];
+  for (const left of ["legen", "teilen", "rest", "zaehlen10", "dazu"]) {
+    const r = S.valid(null);
+    for (const id of ALL) if (id !== left) master(r, id);
+    sure(r, left, now);
+    let asked = 0;
+    for (let i = 0; i < 40; i++) asked += A.plan(r, rnd, now).steps.filter((x) => x.skill === left).length;
+    check(asked >= 4, `apple tree: ${left} is the only one left and asked ${asked} times in 40 rounds`);
+  }
 }
 
 // Every other place: all its skills gemeistert, its plan asks nothing.

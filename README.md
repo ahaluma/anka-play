@@ -45,9 +45,10 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the pond: `teich.js` the screen, `world.js` the simulated frogs, `questions.js` the question catalogue,
     `owl.js` which question comes next, `runs.js`;
   - `gamerun.js` the one owl of every place: plans a run from a place's GameRun (positions as data) and its
-    Fragenkatalog with the same rules everywhere; a place only says how a question offers itself (the pond and the
-    meadow so far);
-  - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world and plan, in the shared frame `scene.js`;
+    Fragenkatalog with the same rules everywhere; a place only says how a question offers itself (the pond, the
+    meadow and the apple tree so far); a position may hold a scene step (`free`: the wind), no question;
+  - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world, Fragenkatalog (`QUESTIONS`) and GameRun
+    (`RUN`), planned by `gamerun.js`, in the shared frame `scene.js`;
   - the meadow (with the sky folded in): `wiese.js` the screen, `wiese-welt.js` its world, question catalogue
     and run (every question right after the event that makes its state);
   - the edge of the wood (with the nests folded in): `waldrand.js` the screen, `waldrand-welt.js` its world:

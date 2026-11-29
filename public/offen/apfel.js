@@ -14,6 +14,7 @@
 // An event that cannot happen is refused and changes nothing.
 
 import { isOpen, isSure, often, stand, asks } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 const RULES = {
   wachsen: (s, e) => (e.n > 0 ? { tree: e.n, basket: 0, hares: [] } : null),
@@ -40,6 +41,7 @@ export function create(state = { tree: 0, basket: 0, hares: [] }) {
       w.state = s;
       return true;
     },
+    fork: () => create(w.state),
   };
   return w;
 }
@@ -55,43 +57,93 @@ export const countSkill = (k) => (k <= 5 ? "zaehlen5" : "zaehlen10");
 /** The skill of "Wie viele sind jetzt im Korb?" after one more apple fell: one more, once it is open. */
 export const oneMoreSkill = (rec, k, now = Date.now()) => (isOpen(rec, "dazu", now) ? "dazu" : countSkill(k));
 
-/** Questions per event at the tree (picking not counted): very few at first, then longer, but not overdone. */
+/** Questions per round at the tree (scene steps not counted): very few at first, then longer, but not overdone. */
 export const MIN_Q = 2;
-export const MAX_Q = 5;
+export const MAX_Q = 6;
 const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
 /** A child new here: a small tree and one question besides picking (asked for every place 28.11.: very easy at first). */
 export const early = (rec) => answers(rec, "zaehlen5") + answers(rec, "legen") < 6;
 
-/** How many questions a plan asks. */
-export const questions = (p) => [p.askFirst, p.askBasket, p.askLeft, p.oneFalls, !!p.share].filter(Boolean).length;
+// ---- The Fragenkatalog of the apple tree (plan "Orte nach Fragenkatalog und GameRun", step 4) ---------------
+// Every question is data: its position in the run, how it offers itself in the scene (skill and what the owl
+// chose), the events it sends to the world, and its form on the screen. Answers are read from the world when the
+// question is asked (apfelbaum.js). `free`: a scene step, no question (the wind shakes the apples down).
+//   id      offer(s, c) => [{ skill, p, always?, free? }]   c: { rec, now, rnd, setup, early }
+//   events  (s, p) => the events it sends; the owl plays them ahead on a copy of the world
+//   form    number | stimmt | pick | share | scene
+const times = (k, e) => Array.from({ length: k }, () => ({ ...e }));
+export const QUESTIONS = [
+  // "Wie viele Äpfel hängen auf dem Baum?" Now and then a check: "Die Eule sagt: Am Baum hängen fünf Äpfel. Stimmt das?"
+  {
+    id: "am-baum",
+    form: "number",
+    offer: (s, c) => {
+      const skill = countSkill(s.tree);
+      if (c.early) return [{ skill, p: { sagt: null }, always: true }];
+      // Half the time the owl is right, else one off.
+      const check = answers(c.rec, skill) >= 6 && c.rnd() < 0.3;
+      const sagt = !check ? null : c.rnd() < 0.5 ? s.tree : s.tree === 1 || c.rnd() < 0.5 ? s.tree + 1 : s.tree - 1;
+      return [{ skill, p: { sagt } }];
+    },
+  },
+  // "Pflück vier Äpfel!" (Menge legen), or the wind shakes them down (announced, a scene step).
+  { id: "pflueck", form: "pick", offer: (s, c) => (c.setup.fall ? [] : [{ skill: "legen", p: { k: c.setup.pick }, always: true }]), events: (s, p) => times(p.k, { type: "pflueck" }) },
+  { id: "wind", form: "scene", offer: (s, c) => (c.setup.fall ? [{ free: true, p: { k: c.setup.pick } }] : []), events: (s, p) => times(p.k, { type: "pflueck" }) },
+  // "Wie viele Äpfel sind im Korb?" only when they fell by themselves: after picking the owl's number it would ask
+  // what the child just did (28.11.: no pointless steps).
+  { id: "im-korb", form: "number", offer: (s, c) => (c.setup.fall && !c.early ? [{ skill: countSkill(s.basket), p: null }] : []) },
+  // "Wie viele Äpfel hängen noch am Baum?"
+  { id: "noch", form: "number", offer: (s, c) => (c.early || !s.tree ? [] : [{ skill: countSkill(s.tree), p: null }]) },
+  // One more falls in the wind: "Wie viele Äpfel sind jetzt im Korb?" (one more). Not while sharing: the basket goes to the hares.
+  {
+    id: "einer-faellt",
+    form: "number",
+    offer: (s, c) => (c.early || c.setup.share || !s.tree ? [] : [{ skill: oneMoreSkill(c.rec, s.basket + 1, c.now), p: null }]),
+    events: () => [{ type: "pflueck" }],
+  },
+  // Hares come: "Gib jedem Hasen gleich viele!" The owl planned the apples for it, so it always comes when planned.
+  {
+    id: "teilen",
+    form: "share",
+    // Sharing left the Fragenkatalog but the rest is still practised: the owl shares (a scene step), then asks
+    // the rest. Otherwise the rest could only come back with a Stichprobe of sharing (found 29.11.).
+    offer: (s, c) => (!c.setup.share ? [] : asks(c.rec, "teilen", c.now) ? [{ skill: "teilen", p: c.setup.share, always: true }] : [{ free: true, p: c.setup.share }]),
+    // Planned ahead as the fair share it ends in (the owl puts it right after a miss).
+    events: (s, p) => [{ type: "hasen", n: p.hares }, ...Array.from({ length: p.hares * p.each }, (_, i) => ({ type: "gib", to: i % p.hares }))],
+  },
+  // After sharing: "Wie viele Äpfel bleiben übrig?" with a rest, otherwise "Wie viele Äpfel hat jeder Hase?".
+  { id: "rest", form: "number", offer: (s, c) => (c.setup.share?.rest ? [{ skill: "rest", p: null, always: true }] : []) },
+  { id: "jeder", form: "number", offer: (s, c) => (c.setup.share && !c.setup.share.rest && s.hares.length ? [{ skill: countSkill(s.hares[0]), p: null }] : []) },
+];
+export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
-/**
- * One event at the tree. It starts with the child tapping the bare crown until n apples have grown (nothing to
- * get wrong), then:
- *   { n, pick, share: null | { hares, each, rest }, askFirst, askBasket, askLeft, oneFalls, fall }
- * in this order: "Wie viele Äpfel hängen auf dem Baum?" (askFirst), picking, "Wie viele Äpfel sind im Korb?"
- * (askBasket), "Wie viele hängen noch am Baum?" (askLeft), one more apple falls: "Wie viele sind jetzt im
- * Korb?" (oneFalls, one more), sharing among hares. At least MIN_Q questions per event.
- * n apples grow; "Pflück vier Äpfel." (Menge legen) takes `pick` of them, or about every fifth time (fall)
- * they fall into the basket by themselves; "Wie viele hängen noch?" (counting)
- * when askLeft. Once sharing fairly is open (sicher at the pond first), the owl often brings hares: the picked
- * apples are shared among them, "Gib jedem gleich viele.", and once that is sicher sometimes with a rest:
- * "Wie viele bleiben übrig?". Up to 5 until counting to 10 is open.
- */
-export function plan(rec, rnd = Math.random, now = Date.now()) {
-  if (early(rec)) {
-    // Two or three apples, the child picks one: "Wie viele Äpfel hängen auf dem Baum?" and the picking, no more.
-    const n = between(rnd, 2, 3);
-    return { n, pick: 1, share: null, askFirst: true, askBasket: false, askLeft: false, oneFalls: false, fall: false, sagt: null };
-  }
+/** The GameRun of the apple tree: positions in order. */
+export const RUN = {
+  positions: [
+    { id: "baum", questions: ["am-baum"], most: 1 },
+    { id: "pfluecken", questions: ["pflueck", "wind"], most: 1 },
+    { id: "korb", questions: ["im-korb"], most: 1 },
+    { id: "noch", questions: ["noch"], most: 1 },
+    { id: "wind", questions: ["einer-faellt"], most: 1 },
+    { id: "teilen", questions: ["teilen"], most: 1 },
+    { id: "danach", questions: ["rest", "jeder"], most: 1 },
+  ],
+  min: MIN_Q,
+  max: MAX_Q,
+};
+
+/** How the round is set up before the run: how many apples grow, how many are picked (or fall), hares or not. */
+function setup(rec, rnd, now) {
+  if (early(rec)) return { n: between(rnd, 2, 3), pick: 1, share: null, fall: false };
   const big = isOpen(rec, "zaehlen10", now);
   const top = big ? 10 : 5;
-  const wantShare = rec.wrongRow < 3 && isOpen(rec, "teilen", now) && rnd() < often(rec, "teilen", now);
+  // Hares come while sharing is wanted, or while the rest is (it needs the sharing first).
+  const wantShare = rec.wrongRow < 3 && ((asks(rec, "teilen", now) && rnd() < often(rec, "teilen", now)) || (asks(rec, "rest", now) && isSure(rec, "teilen", now) && rnd() < often(rec, "rest", now)));
   let share = null;
   let pick;
   if (wantShare) {
     const hares = isSure(rec, "teilen", now) && big && rnd() < 0.5 ? 3 : 2;
-    const withRest = asks(rec, "rest", now) && rnd() < Math.max(often(rec, "rest", now), 0.3);
+    const withRest = asks(rec, "rest", now) && (!asks(rec, "teilen", now) || rnd() < Math.max(often(rec, "rest", now), 0.3));
     const rest = withRest ? between(rnd, 1, hares - 1) : 0;
     const most = Math.floor((top - rest) / hares);
     const each = between(rnd, 1, Math.max(1, Math.min(most, big ? 4 : 2)));
@@ -99,36 +151,41 @@ export function plan(rec, rnd = Math.random, now = Date.now()) {
     share = { hares, each, rest };
   } else pick = between(rnd, 1, Math.min(top - 1, big ? 6 : 4));
   const n = Math.min(top, pick + between(rnd, 1, big ? 4 : 2));
-  // Counting what still hangs: almost always while counting is practised, now and then once it is sicher.
-  const left = n - pick;
-  const skill = countSkill(left);
-  // About every fifth time the apples fall into the basket by themselves (seen, not told): no picking, so the
-  // owl always asks what still hangs.
-  // Picking counts for "legen": once that left the Fragenkatalog, the apples always fall by themselves.
-  const fall = rnd() < FALL || !asks(rec, "legen", now);
-  const askLeft = asks(rec, skill, now) && (fall || rnd() < (DRAN.includes(stand(rec, skill, now)) ? 0.9 : often(rec, skill, now) + 0.15));
-  // "Wie viele Äpfel hängen auf dem Baum?" first: every round while counting this many is practised, then about
-  // every third round.
-  const first = countSkill(n);
-  const askFirst = asks(rec, first, now) && (DRAN.includes(stand(rec, first, now)) || rnd() < 1 / 3);
-  // Fill up to MIN_Q questions: the basket, one more falling (not while sharing: the basket goes to the hares),
-  // what still hangs, and the first question last, so it keeps its own rhythm (every third round once sure).
-  // "Wie viele Äpfel sind im Korb?" only when they fell by themselves: after picking the owl's number it would ask
-  // what the child just did (28.11.: no pointless steps).
-  const p = { n, pick, share, askFirst, askBasket: fall && rnd() < 0.6, askLeft, oneFalls: false, fall };
-  const basketSkill = countSkill(pick);
-  if (!asks(rec, basketSkill, now)) p.askBasket = false;
-  const fill = [
-    () => fall && asks(rec, basketSkill, now) && !p.askBasket && (p.askBasket = true),
-    () => !share && !p.oneFalls && asks(rec, oneMoreSkill(rec, pick + 1, now), now) && (p.oneFalls = true),
-    () => asks(rec, skill, now) && !p.askLeft && (p.askLeft = true),
-    () => asks(rec, first, now) && !p.askFirst && (p.askFirst = true),
-  ];
-  for (const f of fill) if (questions(p) < MIN_Q) f();
-  if (questions(p) > MAX_Q) p.askBasket = false;
-  // Now and then the first question is a check: "Die Eule sagt: Am Baum hängen 5 Äpfel. Stimmt das?" Half the
-  // time the owl is right, else one off.
-  p.sagt = null;
-  if (p.askFirst && answers(rec, first) >= 6 && rnd() < 0.3) p.sagt = rnd() < 0.5 ? n : n === 1 || rnd() < 0.5 ? n + 1 : n - 1;
-  return p;
+  // About every fifth time the apples fall by themselves; always once picking ("legen") left the Fragenkatalog or
+  // is sicher and not wanted this time (the main goal: no task that teaches nothing).
+  const fall = rnd() < FALL || !asks(rec, "legen", now) || !(DRAN.includes(stand(rec, "legen", now)) || rnd() < often(rec, "legen", now));
+  return { n, pick, share, fall };
 }
+
+/**
+ * One round at the tree: the apples grow (the child taps the crown in the first round of a visit), then the
+ * GameRun, planned by the one owl of every place (gamerun.js):
+ *   { n, pick, share, fall, steps: [{ q, skill, p, at }] }
+ * For the checks also: askFirst, askBasket, askLeft, oneFalls, sagt (what the steps ask).
+ */
+export function plan(rec, rnd = Math.random, now = Date.now()) {
+  const s = setup(rec, rnd, now);
+  const c = { rec, now, rnd, setup: s, early: early(rec) };
+  const steps = GameRun.plan(RUN, {
+    rec,
+    rnd,
+    now,
+    world: create({ tree: s.n, basket: 0, hares: [] }),
+    byId,
+    offer: (q, state) => q.offer(state, c),
+    events: (q, state, p) => q.events?.(state, p) ?? [],
+  });
+  const has = (id) => steps.some((x) => x.q.id === id);
+  return {
+    ...s,
+    steps,
+    askFirst: has("am-baum"),
+    sagt: steps.find((x) => x.q.id === "am-baum")?.p.sagt ?? null,
+    askBasket: has("im-korb"),
+    askLeft: has("noch"),
+    oneFalls: has("einer-faellt"),
+  };
+}
+
+/** How many questions a plan asks (scene steps and picking not counted, as before). */
+export const questions = (p) => p.steps.filter((x) => x.skill && x.q.id !== "pflueck").length;
