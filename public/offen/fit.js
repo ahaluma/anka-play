@@ -1,27 +1,34 @@
-// One screen, no scrolling (asked for 29.11., important for the preschool places): everything above and below the
-// scene has a fixed size, so the scene is the one part that may give way. When the keys under it would end below
-// the screen, the scene is zoomed down just as far as needed (never below MIN). Every part keeps its place; only the
-// picture gets smaller.
+// One screen, no scrolling (asked for 29.11., important for the preschool places). From the top: the instruction
+// box, the scene, and at the bottom of the screen the slot and the keys. Everything but the scene has a fixed
+// size, so the scene takes the room between: it stretches to fill it (more room for the play field), and when its
+// picture is too tall for it, the picture is zoomed down just as far as needed (never below MIN). Every part keeps
+// its place.
 
 const MIN = 0.45;
-const MARGIN = 10;
 
-/** Keeps `scene` small enough that `last` (the keys) ends on the screen. Returns a function that stops it. */
-export function fitScene(scene, last) {
+/** Lets `scene` fill the room above `below` (slot and keys), zoomed down if needed. Returns a function that stops it. */
+export function fitScene(scene, below) {
+  scene.classList.add("fits");
   let z = 1;
   let queued = false;
   let started = false;
   const apply = () => {
     queued = false;
     if (!scene.isConnected) return;
-    const h = scene.getBoundingClientRect().height / z; // the scene's own height, unzoomed
-    if (!h) return;
-    const bottom = last.getBoundingClientRect().bottom + scrollY;
-    const rest = bottom - h * z; // everything from the top of the page to the keys, without the scene
-    const want = Math.max(MIN, Math.min(1, (innerHeight - MARGIN - rest) / h));
-    if (Math.abs(want - z) < 0.01) return;
-    z = want;
-    scene.style.zoom = z === 1 ? "" : String(z);
+    // The picture's own height: measured unzoomed and unstretched, for a moment.
+    scene.style.zoom = "";
+    scene.style.flex = "none";
+    const h = scene.getBoundingClientRect().height;
+    scene.style.flex = "";
+    if (!h) return void (scene.style.zoom = z === 1 ? "" : String(z));
+    const board = scene.parentElement;
+    const app = board.parentElement;
+    const gap = parseFloat(getComputedStyle(board).rowGap) || 0;
+    const pad = parseFloat(getComputedStyle(app).paddingBottom) || 0;
+    const top = scene.getBoundingClientRect().top + scrollY;
+    const room = innerHeight - top - gap - below.getBoundingClientRect().height - pad;
+    z = Math.max(MIN, Math.min(1, room / h));
+    scene.style.zoom = z > 0.99 ? "" : String(z);
   };
   const later = () => {
     if (!scene.isConnected && started) return stop();
@@ -39,4 +46,13 @@ export function fitScene(scene, last) {
   later();
   started = true;
   return stop;
+}
+
+/** The instruction box at the top: one box, three lines high, for everything said: the question of the task, and
+ *  under it what the owl says now ("Richtig!", counting, ...). It keeps its size, empty or full. */
+export function anweisung(question, caption) {
+  const box = document.createElement("div");
+  box.className = "anweisung card";
+  box.append(question, caption);
+  return box;
 }

@@ -21,7 +21,7 @@ import * as World from "./world.js";
 import { RUNS } from "./runs.js";
 import { skillOf, answerOf } from "./questions.js";
 import { mountFigures, figure } from "./figures.js";
-import { fitScene } from "./fit.js";
+import { fitScene, anweisung } from "./fit.js";
 import { SLOTS, numbersFor } from "./zahlen.js";
 const ZONES = ["gruen", "rot", "shore"];
 const OTHER = { rot: "gruen", gruen: "rot" };
@@ -42,9 +42,8 @@ export async function render(root) {
   starBox.append(figure("star"), starNum);
   starBox.setAttribute("aria-label", X.stars);
   root.append(topbar({ back: { href: href.home(), label: T.labels.home, kid: true }, middle: el("h1", "title", X.title), extra: [starBox] }));
-  const question = el("p", "question card");
+  const question = el("p", "question keep");
   question.hidden = true;
-  question.classList.add("keep"); // its place stays when it is empty, so the pond does not move
   const caption = el("p", "caption");
   caption.setAttribute("aria-live", "polite");
   const board = el("div", "board offen");
@@ -54,8 +53,7 @@ export async function render(root) {
   const below = el("div", "offen-below");
   pond.append(water, shoreBox);
   board.append(pond, below);
-  board.prepend(caption); // over the top of the pond, no row of its own (one screen, no scrolling)
-  root.append(question, board);
+  root.append(anweisung(question, caption), board);
   voice.mount({ caption, question });
 
   // ---- The frogs: how many sit where, and the zones that draw them.
@@ -208,7 +206,7 @@ export async function render(root) {
   const keys = el("div", "answers teich-keys");
   keys.append(...all);
   below.append(keys);
-  fitScene(pond, keys);
+  fitScene(pond, below);
   let pending = null;
   /** Nothing to answer: every button stays in its place, inactive. */
   const idle = () => {
