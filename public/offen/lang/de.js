@@ -191,20 +191,46 @@ export default {
     pics: { samen: "Samen in der Erde", keim: "Keim", karotte: "Karotte" },
   },
 
-  // Die Hütte: ein Kugelautomat. Kugeln rollen hinein (das zeigt das Bild), das Kind zieht eine nach der
-  // anderen, jede kommt in den Korb ihrer Farbe und stapelt sich dort zu einer Säule. Gesagt wird nur die Anweisung und die Frage;
-  // die gefragte Farbe zeigt zusätzlich eine Kugel mit Fragezeichen am Automaten.
+  // Die Hütte: ein Leiterrennen gegen die Eule aus dem Kugelautomaten (29.11.). Kugeln rollen in den Automaten (das
+  // zeigt das Bild), das Kind klettert an der Leiter einer Farbe, die Eule an der anderen. Jede Kugel aus dem Automaten
+  // wird eine Sprosse auf der Leiter ihrer Farbe; Gelb gehört niemandem und kommt in den Korb. Wer zuerst am Fenster
+  // ist, gewinnt. Die gefragte Farbe zeigt zusätzlich eine Kugel mit Fragezeichen am Automaten.
   huette: {
     title: "Hütte",
     draw: "Dreh am Automaten!",
     jar: "Kugelautomat",
-    board: "Körbe",
+    board: "Leitern und Korb",
+    fenster: "Fenster",
+    du: "Du",
+    eule: "Eule",
     ball: (f) => `${KUGEL[f]} Kugel`,
+    leiter: (f) => `${KUGEL[f]} Leiter`,
+    basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
+    farben: (k, e) => `Du bist ${KUGEL[k].slice(0, -1)}, die Eule ist ${KUGEL[e].slice(0, -1)}.`,
+    // Die Regel, einmal pro Besuch, Satz für Satz.
+    regelDu: (k) => `Kommt eine ${KUGEL[k].toLowerCase()} Kugel, kletterst du hoch.`,
+    regelEule: (e) => `Kommt eine ${KUGEL[e].toLowerCase()}, klettert die Eule.`,
+    regelFenster: "Wer zuerst am Fenster ist, gewinnt!",
+    gelb: "Eine gelbe Kugel gehört niemandem.",
+    etwa: (a, b) => `Sind im Automaten etwa ${a} oder etwa ${b} Kugeln?`,
+    etwaKarte: (n) => `etwa ${n} Kugeln`,
+    sind: (k, w) => `Es sind ${w} Kugeln.`,
+    nimm: "Welche Farbe kommt öfter aus dem Automaten? Die nimmst du!",
+    eher: "Welche Farbe kommt öfter aus dem Automaten?",
+    wer: "Wer hat mehr Chancen zu gewinnen, du oder die Eule?",
+    chanceDu: "Hast du mehr Chancen zu gewinnen als die Eule?",
+    chanceEule: "Hat die Eule mehr Chancen zu gewinnen als du?",
     kann: (f) => `Kann jetzt eine ${KUGEL[f].toLowerCase()} Kugel aus dem Automaten kommen?`,
     sicher: (f) => `Kommt jetzt sicher eine ${KUGEL[f].toLowerCase()} Kugel aus dem Automaten?`,
-    eher: "Welche Farbe kommt öfter aus dem Automaten?",
-    meiste: "In welchem Korb liegen die meisten Kugeln?",
-    basket: (f) => `${KUGEL[f].replace(/e$/, "er")} Korb`,
+    kannDu: "Kannst du noch gewinnen?",
+    kannEule: "Kann die Eule noch gewinnen?",
+    sicherDu: "Gewinnst du jetzt sicher?",
+    sicherEule: "Gewinnt die Eule jetzt sicher?",
+    brauchst: "Wie viele Kugeln brauchst du noch bis zum Fenster?",
+    gleich: "Seid ihr beide gleich hoch?",
+    meiste: "Von welcher Farbe kamen die meisten Kugeln?",
+    gewonnen: "Du bist zuerst am Fenster!",
+    verloren: "Die Eule ist zuerst am Fenster. Diesmal hatte sie Glück!",
   },
 
   werkstatt: {

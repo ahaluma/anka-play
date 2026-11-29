@@ -62,8 +62,12 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the beads (id `waldrand`, the edge of the wood until 29.11.): `waldrand.js` the screen, `waldrand-welt.js` its
     world: a bead necklace the child threads, the owl takes the beads off into bowls, a bead that rolls into the
     wrong bowl, and the necklace's own pattern as a rhythm to clap and stamp;
-  - the hut (chance and data: balls out of a ball machine with a crank, a column picture of them): `huette.js` the screen,
-    `huette-welt.js` its world, question catalogue and loop;
+  - the hut (chance and data, a ladder race against the owl, 29.11.): `huette.js` the screen, `huette-welt.js` its
+    world: balls roll into a ball machine, the child takes the colour with more balls (red or blue), the owl the
+    other; each turn of the crank brings one ball by honest chance, a rung on the ladder of its colour (yellow is
+    nobody's and goes into a basket); whoever is at the window first wins. Between the draws: can this colour come,
+    does it come for sure, can the owl still win, who has the better chance, how many balls you still need, about
+    how many balls are in the machine, of which colour came the most;
   - the stream: `bach.js` the screen, `bach-welt.js` its world: stones the child washes ashore, built into a
     dam, a bridge of the longer stick (the shorter one does not reach the other bank), a fence of sticks in order, a seesaw that tips;
   - the hare's house (time): `hasenhaus.js` the screen, `hasenhaus-welt.js` its world: one round is one day,
