@@ -1,0 +1,94 @@
+// The texts of the newer places (offen/lang) and of the memory world (memory/lang) in every language:
+//   - each language has every text German has, of the same kind (sentence, list, group);
+//   - every sentence, called the way the screens call it (number words, colours, pads, days, hours), gives
+//     text with no German word in it, no "undefined", and in Nepali no Latin digits.
+// Run: node tools/check-texts.mjs
+import { LANGS } from "../public/engine/i18n.js";
+
+let failed = 0;
+const fail = (t) => {
+  failed++;
+  console.error("FAIL " + t);
+};
+
+// Shared number words per language, as the screens pass them in (h.w).
+const words = {};
+for (const l of Object.keys(LANGS)) words[l] = (await import(`../public/lang/${l}.js`)).default.numbers;
+
+// How the screens call each sentence: a list of argument lists, built from the language's own number words
+// (W) and the ids the screens pass. Paths not listed are called with no arguments.
+const calls = (W, T) => ({
+  make: [["rot", 1, W[1]], ["gruen", 3, W[3]]],
+  rest: [["rot"], ["gruen"]],
+  now: [["rot"]], count: [["gruen"]], comes: [["rot"], ["gruen"]], goes: [["rot"], ["gruen"]],
+  intoBau: [["rot", 3, W[3]], ["gruen", 2, W[2]]],
+  intoBauAll: [[5, W[5], "rot"]],
+  imBau: [[true, W[5], "rot"], [false, W[3], "gruen"], [false, W[1], "rot"]],
+  eule: [[T.apfel?.sagt?.(3, W[3]) ?? "x"]],
+  point: [["mehr"], ["weniger"]],
+  look: [["rot"]], won: [["rot"], ["gruen"]], masked: [["gruen"]],
+  sum: [[W[3], W[2], W[5], false], [W[5], W[1], W[4], true]],
+  "apfel.pick": [[1, W[1]], [4, W[4]]],
+  "apfel.sagt": [[1, W[1]], [6, W[6]]],
+  "apfel.hares": [[2], [3]],
+  "wiese.stone": [[7]],
+  "wiese.kommt": Object.values(T.wiese.farbe).map((f) => [f]),
+  "wiese.wo": Object.values(T.wiese.farbe).map((f) => [f]),
+  "wiese.tipp": [["4"]],
+  "wiese.nach": [[W[7]]], "wiese.vor": [[W[7]]], "wiese.zwischen": [[W[3], W[5]]],
+  "wiese.weiter": [[1, W[1]], [3, W[3]]], "wiese.zurueck": [[1, W[1]], [2, W[2]]],
+  "wiese.wievielte": Object.values(T.wiese.dinge).map((d) => [d]),
+  "waldrand.nest": ["pilz", "blatt", "beere", "zapfen"].map((d) => [d]),
+  "waldrand.nestName": ["pilz", "blatt", "beere", "zapfen"].map((d) => [d]),
+  "huegel.wer": Object.values(T.huegel.at).map((a) => [a]),
+  "huegel.setz": Object.values(T.huegel.animals).flatMap((a) => Object.values(T.huegel.to).map((t) => [a[1], t])),
+  "huette.ball": [["rot"], ["blau"], ["gelb"]], "huette.basket": [["rot"], ["blau"], ["gelb"]],
+  "huette.kann": [["rot"], ["blau"], ["gelb"]], "huette.sicher": [["rot"], ["blau"], ["gelb"]],
+  "spielplatz.sagt": [["1"], ["5"]],
+  "spielplatz.schaetzen": [["5", "20"]], "spielplatz.eher": [["20"]],
+  "spielplatz.sind": [[W[12]], [W[1]]],
+  "hasenhaus.neu": Object.values(T.hasenhaus.tage).map((t) => [t]),
+  "hasenhaus.heute": Object.values(T.hasenhaus.tage).map((t) => [t]),
+  "hasenhaus.wochentag": Object.values(T.hasenhaus.tage).map((t) => [t]),
+  "hasenhaus.stunde": [[7], [12]], "hasenhaus.welcheUhr": [[8]],
+  "hasenhaus.um.fruehstueck": [[7]], "hasenhaus.um.spielen": [[10]], "hasenhaus.um.baden": [[6]], "hasenhaus.um.schlafen": [[8]],
+  "parents.of": [["18", "20"]],
+});
+
+// Words that give German away in another language.
+const GERMAN = /[äöüßÄÖÜ]|\b(der|die|das|den|dem|ein|eine|einen|und|ist|sind|auf|wie|viele|Frosch|Frösche|Hase|Hasen|Seerose|Tipp|Jetzt|Eule|Uhr|rote|roten|grüne|gelbe|blaue|Igel|Schmetterling|Stein|Kugel|Korb|Montag|Sonntag|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf)\b/;
+
+function walk(de, other, path, l, T, sample) {
+  for (const [k, v] of Object.entries(de)) {
+    const p = path ? `${path}.${k}` : k;
+    const o = other?.[k];
+    if (o === undefined) {
+      fail(`${l}: ${p} is missing (German would show)`);
+      continue;
+    }
+    if (typeof v !== typeof o || Array.isArray(v) !== Array.isArray(o)) fail(`${l}: ${p} is not of the same kind as in German`);
+    else if (Array.isArray(v) && v.length !== o.length) fail(`${l}: ${p} has ${o.length} entries, German ${v.length}`);
+    const outs = typeof o === "function" ? (sample[p] ?? [[]]).map((args) => o(...args)) : typeof o === "string" ? [o] : Array.isArray(o) ? o.filter((x) => typeof x === "string") : [];
+    for (const s of outs) {
+      if (typeof s !== "string" || !s) fail(`${l}: ${p} gives no text`);
+      else if (/undefined|NaN|\[object/.test(s)) fail(`${l}: ${p} gives "${s}"`);
+      else if (l !== "de" && GERMAN.test(s)) fail(`${l}: ${p} has German in it: "${s}"`);
+      else if (l === "ne" && /[0-9A-Za-z]/.test(s.replace(/AnkaPlay/g, ""))) fail(`${l}: ${p} has Latin letters or digits: "${s}"`);
+    }
+    if (v && typeof v === "object" && !Array.isArray(v) && o && typeof o === "object") walk(v, o, p, l, T, sample);
+  }
+}
+
+for (const dir of ["offen", "memory"]) {
+  const de = (await import(`../public/${dir}/lang/de.js`)).default;
+  for (const l of Object.keys(LANGS)) {
+    const T = (await import(`../public/${dir}/lang/${l}.js`)).default;
+    walk(de, T, "", l, T, dir === "offen" ? calls(words[l], T) : {});
+  }
+}
+
+if (failed) {
+  console.error(`${failed} text check(s) failed`);
+  process.exit(1);
+}
+console.log(`ok: offen and memory texts complete in ${Object.keys(LANGS).join(", ")}`);
