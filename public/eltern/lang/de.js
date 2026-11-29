@@ -31,7 +31,7 @@ export default {
 
   // Was an jedem Ort geschieht
   about: {
-    teich: "Frösche hüpfen zwischen zwei Seerosen und in ihren Bau: zählen, vergleichen, einer mehr und einer weniger, gerecht verteilen, Zahlen zerlegen.",
+    teich: "Kekse auf zwei Tellern, einer Schüssel und in einer Dose: zählen, vergleichen, einer mehr und einer weniger, gerecht verteilen, Zahlen zerlegen.",
     wiese: "Ein Weg aus Zahlensteinen: Zahlen finden, was davor und danach kommt, weiter und zurück; Erster und Letzter in einer Reihe, vorher und nachher.",
     hasenhaus: "Ein Tag beim Hasen: Morgen, Mittag, Abend und Nacht, was als Nächstes kommt, die Uhr mit vollen Stunden, gestern und morgen, die Wochentage.",
     apfelbaum: "Äpfel wachsen lassen, pflücken und unter Hasen gerecht teilen, auch wenn etwas übrig bleibt.",

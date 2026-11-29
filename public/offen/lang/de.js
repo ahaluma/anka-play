@@ -40,7 +40,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "am Teich", wiese: "auf der Wiese", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "am Waldrand",
+      teich: "beim Picknick", wiese: "auf der Wiese", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "am Waldrand",
       huette: "in der Hütte", huegel: "auf dem Hügel", werkstatt: "in der Werkstatt", garten: "im Garten", bach: "am Bach", spielplatz: "auf dem Spielplatz",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
@@ -89,7 +89,7 @@ export default {
 
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
-    home: "Zuhause", teich: "Teich", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
+    home: "Zuhause", teich: "Picknick", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Waldrand",
     huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz", werkstatt: "Werkstatt",
   },
   portals: "Wege zu anderen Orten",

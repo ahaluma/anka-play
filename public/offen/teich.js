@@ -3,8 +3,8 @@
 // skills need (skills.js). The frogs live in a simulated world (world.js): every move is an event sent to it,
 // the screen draws its state, and the questions of the catalogue (questions.js) read their answers from it. One star for every right answer. The current Tal stays as it is beside it.
 //
-// The same screen is the picnic (#/picknick, offen/picknick.js, asked for 29.11. as a simpler everyday setting for the
-// same run): two plates instead of two lily pads, biscuits instead of frogs, the bowl instead of the shore, the
+// Since 29.11. this place is the picnic (#/teich and #/picknick; the frogs stay in the code as the skin "teich", not
+// reached from the game), asked for as a simpler everyday setting for the same run: two plates instead of two lily pads, biscuits instead of frogs, the bowl instead of the shore, the
 // biscuit tin instead of the burrow, a napkin instead of the masks. Each plate is a ten-frame (two rows of five
 // places), so five and ten are seen at a glance. One more is a biscuit the owl puts on, one fewer one she eats (the
 // world's dazu and weg): the total changes, as in daily life. Same progress, same questions, same catalogue.
@@ -35,7 +35,7 @@ const OTHER = { rot: "gruen", gruen: "rot" };
 const w = (n) => helpers.w(n);
 const W = (n) => helpers.big(helpers.w(n));
 
-export async function render(root, route, skin = "teich") {
+export async function render(root, route, skin = "picknick") {
   const P = skin === "picknick";
   const X0 = await textsIn(new URL("./lang/", import.meta.url));
   const X = P ? { ...X0, ...X0.picknick } : X0;

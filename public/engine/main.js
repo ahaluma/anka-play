@@ -13,7 +13,6 @@ const root = document.getElementById("app");
 const screens = {
   home: () => import("./ui/home.js"),
   teich: () => import("../offen/teich.js"),
-  picknick: () => import("../offen/picknick.js"),
   apfelbaum: () => import("../offen/apfelbaum.js"),
   wiese: () => import("../offen/wiese.js"),
   hasenhaus: () => import("../offen/hasenhaus.js"),
@@ -51,7 +50,7 @@ async function show() {
   if (PLAYING(route.screen) && spielzeit.isUp(state.kid)) return go(href.home());
   // The map on Home puts the child's owl beside the place played last (offen/karte.js).
   if (route.screen === "memory") store.set("lastPlace", "memory");
-  else if (!["home", "eltern"].includes(route.screen)) store.set("lastPlace", route.screen === "picknick" ? "teich" : route.screen);
+  else if (!["home", "eltern"].includes(route.screen)) store.set("lastPlace", route.screen);
   const mine = ++shown;
   voice.clear();
   // Cards of the child's way (offen/meilenstein.js) belong to the screen that showed them.

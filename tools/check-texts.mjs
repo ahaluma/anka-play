@@ -31,7 +31,7 @@ const calls = (W, T) => ({
   eule: [[T.apfel?.sagt?.(3, W[3]) ?? "x"]],
   point: [["mehr"], ["weniger"]],
   look: [["rot"]], won: [["rot"], ["gruen"]], masked: [["gruen"]],
-  // The picnic (offen/picknick.js) speaks the pond's sentences with plates and biscuits.
+  // The picnic (offen/teich.js) speaks the pond's sentences with plates and biscuits.
   "picknick.make": [["rot", 1, W[1]], ["gruen", 3, W[3]]],
   "picknick.rest": [["rot"], ["gruen"]],
   "picknick.now": [["rot"]], "picknick.count": [["gruen"]], "picknick.comes": [["rot"], ["gruen"]], "picknick.goes": [["rot"], ["gruen"]],

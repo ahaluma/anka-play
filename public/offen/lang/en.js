@@ -31,7 +31,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "at the pond", wiese: "on the meadow", hasenhaus: "at the hare's house", apfelbaum: "at the apple tree", waldrand: "in the woods",
+      teich: "at the picnic", wiese: "on the meadow", hasenhaus: "at the hare's house", apfelbaum: "at the apple tree", waldrand: "in the woods",
       huette: "in the hut", huegel: "on the hill", werkstatt: "in the workshop", garten: "in the garden", bach: "at the stream", spielplatz: "at the playground",
     },
     start: (at) => `Come, let's start ${at}!`,
@@ -75,7 +75,7 @@ export default {
   masked: (pad) => `How many frogs were on the ${PAD[pad]} lily pad?`,
 
   places: {
-    home: "Home", teich: "Pond", apfelbaum: "Apple tree", wiese: "Meadow", waldrand: "Woods",
+    home: "Home", teich: "Picnic", apfelbaum: "Apple tree", wiese: "Meadow", waldrand: "Woods",
     huegel: "Hill", garten: "Garden", huette: "Hut", bach: "Stream", hasenhaus: "Hare's house", spielplatz: "Playground", werkstatt: "Workshop",
   },
   portals: "Ways to other places",

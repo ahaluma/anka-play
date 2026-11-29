@@ -32,7 +32,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "पोखरीमा", wiese: "चौरमा", hasenhaus: "खरायोको घरमा", apfelbaum: "स्याउको रुखमा", waldrand: "वनको छेउमा",
+      teich: "पिकनिकमा", wiese: "चौरमा", hasenhaus: "खरायोको घरमा", apfelbaum: "स्याउको रुखमा", waldrand: "वनको छेउमा",
       huette: "कुटीमा", huegel: "डाँडोमा", werkstatt: "कार्यशालामा", garten: "बगैँचामा", bach: "खोल्सोमा", spielplatz: "खेल मैदानमा",
     },
     start: (at) => `आऊ, ${at} सुरु गरौँ!`,
@@ -76,7 +76,7 @@ export default {
   masked: (pad) => `${PAD[pad]} कमलपातमा कतिवटा भ्यागुता थिए?`,
 
   places: {
-    home: "घर", teich: "पोखरी", apfelbaum: "स्याउको रुख", wiese: "चौर", waldrand: "वनको छेउ",
+    home: "घर", teich: "पिकनिक", apfelbaum: "स्याउको रुख", wiese: "चौर", waldrand: "वनको छेउ",
     huegel: "डाँडो", garten: "बगैँचा", huette: "कुटी", bach: "खोल्सो", hasenhaus: "खरायोको घर", spielplatz: "खेल मैदान", werkstatt: "कार्यशाला",
   },
   portals: "अरू ठाउँ जाने बाटो",
