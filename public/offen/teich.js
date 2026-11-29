@@ -43,6 +43,7 @@ export async function render(root) {
   root.append(topbar({ back: { href: href.home(), label: T.labels.home, kid: true }, middle: el("h1", "title", X.title), extra: [starBox] }));
   const question = el("p", "question card");
   question.hidden = true;
+  question.classList.add("keep"); // its place stays when it is empty, so the pond does not move
   const caption = el("p", "caption");
   caption.setAttribute("aria-live", "polite");
   const board = el("div", "board offen");
@@ -187,19 +188,54 @@ export async function render(root) {
     b.append(figure(sign, "btn-sign"));
     return b;
   };
-  const choose = (options, labels = null) =>
+  // Every answer has a fixed place under the pond (asked for 29.11.: nothing moves, a button is only active or
+  // not): two rows of seven, the numbers 0 to 10 and after them ✗ (no), ✓ (yes, or done) and → (next). Only the
+  // buttons a step asks for are active; the others stay where they are, faded.
+  const numBtns = Array.from({ length: 11 }, (_, i) => {
+    const b = button("btn num-btn", w(i));
+    b.append(el("b", "", num(i)), dots(i));
+    return b;
+  });
+  const noBtn = signButton("btn word-btn teich-no", X.no, "no");
+  const okBtn = signButton("btn ok teich-ok", X.yes, "ok");
+  const nextBtn = signButton("btn go teich-next", X.next, "next");
+  const all = [...numBtns, noBtn, okBtn, nextBtn];
+  const keys = el("div", "answers teich-keys");
+  keys.append(...all);
+  below.append(keys);
+  let pending = null;
+  /** Nothing to answer: every button stays in its place, inactive. */
+  const idle = () => {
+    pending = null;
+    for (const b of all) b.disabled = true;
+  };
+  /** Makes the given buttons (a Map button -> value) active; resolves with the one tapped. */
+  const offer = (entries) =>
     new Promise((resolve) => {
-      below.replaceChildren();
-      const box = el("div", labels ? "answers words" : "answers strip");
-      for (const o of options) {
-        const b = button(labels ? "btn word-btn" : "btn num-btn", labels ? labels[o] : w(o));
-        if (labels) b.append(figure(o === "ja" ? "ok" : "no", "btn-sign"));
-        else b.append(el("b", "", num(o)), dots(o));
-        b.addEventListener("click", () => resolve({ value: o, node: b }));
-        box.append(b);
-      }
-      below.append(box);
+      idle();
+      pending = { entries, resolve };
+      for (const b of entries.keys()) b.disabled = false;
     });
+  for (const b of all)
+    b.addEventListener("click", () => {
+      if (!pending?.entries.has(b)) return;
+      const { entries, resolve } = pending;
+      idle();
+      resolve({ value: entries.get(b), node: b });
+    });
+  idle();
+  const choose = (options) => {
+    if (options[0] === "ja") {
+      okBtn.setAttribute("aria-label", X.yes);
+      return offer(new Map([[okBtn, "ja"], [noBtn, "nein"]]));
+    }
+    return offer(new Map(options.map((o) => [numBtns[o], o])));
+  };
+  /** The child taps ✓ when done placing. */
+  const doneTap = () => {
+    okBtn.setAttribute("aria-label", X.done);
+    return offer(new Map([[okBtn, "done"]]));
+  };
 
   const showSign = (pad) => {
     signs[pad].textContent = num(at[pad]);
@@ -265,7 +301,7 @@ export async function render(root) {
     await voice.ask(X.count(pad), true, true);
     const top = skill === "zaehlen5" ? 5 : 10;
     const { value, node } = await choose(Array.from({ length: top + 1 }, (_, i) => i));
-    below.replaceChildren();
+    idle();
     if (value === k) {
       sound.right();
       count(skill, true);
@@ -287,7 +323,7 @@ export async function render(root) {
   async function askNumber(text, skill, truth, top) {
     await voice.ask(text, true, true);
     const { value, node } = await choose(Array.from({ length: top + 1 }, (_, i) => i));
-    below.replaceChildren();
+    idle();
     const right = value === truth;
     if (right) sound.right();
     else {
@@ -371,8 +407,8 @@ export async function render(root) {
 
   async function askSame(q) {
     await voice.ask(X.same, true, true);
-    const { value, node } = await choose(["ja", "nein"], { ja: X.yes, nein: X.no });
-    below.replaceChildren();
+    const { value, node } = await choose(["ja", "nein"]);
+    idle();
     const same = answerOf(q, at);
     const skill = skillOf(q, at);
     if ((value === "ja") === same) {
@@ -419,12 +455,9 @@ export async function render(root) {
     mode = "share";
     signs.rot.textContent = signs.gruen.textContent = "?";
     draw();
-    const done = signButton("btn ok offen-done", X.done, "ok");
-    below.replaceChildren(done);
-    await new Promise((resolve) => done.addEventListener("click", resolve));
+    await doneTap();
     mode = "wait";
     selected = null;
-    below.replaceChildren();
     draw();
     if (answerOf(q, at)) {
       sound.right();
@@ -564,10 +597,7 @@ export async function render(root) {
    *  other pad afterwards. */
   async function makeAmount({ pad, k }) {
     await voice.ask(X.make(pad, k, w(k)), true, true);
-    const done = signButton("btn ok offen-done", X.done, "ok");
-    below.replaceChildren(done);
-    await new Promise((resolve) => done.addEventListener("click", resolve));
-    below.replaceChildren();
+    await doneTap();
     const right = at[pad] === k;
     if (right) sound.right();
     else sound.wrong();
@@ -614,10 +644,7 @@ export async function render(root) {
   async function shareOut(withRest) {
     const n = at.shore;
     await voice.ask(withRest ? X.shareOutRest : X.shareOut, true, true);
-    const done = signButton("btn ok offen-done", X.done, "ok");
-    below.replaceChildren(done);
-    await new Promise((resolve) => done.addEventListener("click", resolve));
-    below.replaceChildren();
+    await doneTap();
     mode = "wait";
     selected = null;
     draw();
@@ -659,7 +686,7 @@ export async function render(root) {
   let first = true;
   async function event() {
     voice.newTask();
-    below.replaceChildren();
+    idle();
     peek = false;
     masked = null;
     selected = null;
@@ -725,9 +752,7 @@ export async function render(root) {
     pond.classList.add("bye");
     await wait(900);
     if (rec.stars && rec.stars % 10 === 0) celebrate(40);
-    const next = signButton("btn go offen-next", X.next, "next");
-    below.replaceChildren(next);
-    next.addEventListener("click", () => event());
+    offer(new Map([[nextBtn, "next"]])).then(() => event());
   }
 
 
