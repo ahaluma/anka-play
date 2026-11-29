@@ -181,7 +181,8 @@ const SYMBOLS = {
   // Signs on buttons, so a child who cannot read knows them: done (a tick), no (a cross), on (an arrow).
   ok: `<symbol id="fig-ok" viewBox="0 0 40 40"><path d="M8 21l8 8 16-17" class="f-sign"/></symbol>`,
   no: `<symbol id="fig-no" viewBox="0 0 40 40"><path d="M11 11l18 18M29 11L11 29" class="f-sign"/></symbol>`,
-  next: `<symbol id="fig-next" viewBox="0 0 40 40"><path d="M8 20h22M21 10l10 10-10 10" class="f-sign"/></symbol>`,
+  // "Nochmal spielen" (asked 29.11.: the key only ever starts a new round): a round arrow, not an arrow onward.
+  next: `<symbol id="fig-next" viewBox="0 0 40 40"><path d="M30.5 24A11 11 0 1 1 27.8 12.2" class="f-sign"/><path d="M29.5 5.5v8h-8" class="f-sign"/></symbol>`,
   // A lily pad with its notch, stretched to the size of its place.
   pad: `<symbol id="fig-pad" viewBox="0 0 200 120" preserveAspectRatio="none">
       <path d="M100 60L29.8 21.8A96 56 0 1 1 23.3 26.3Z"/>

@@ -251,6 +251,6 @@ export default {
     things: { kuerbis: "Pumpkin", stein: "Stone", apfel: "Apple", kiesel: "Pebble" },
   },
 
-  next: "Next",
+  next: "Play again",
 
 };
