@@ -30,9 +30,9 @@ export const SKILLS = [
   // pond, 28.11.).
   { id: "zerlegen5", strand: "zahlen", after: ["zaehlen5"] },
   { id: "zerlegen10", strand: "zahlen", after: ["zerlegen5", "zaehlen10"] },
-  // Taught at the apple tree (apfelbaum.js): sharing apples among two or three hares, then what is left over.
-  { id: "teilen", strand: "zahlen", after: ["verteilen"], places: ["apfelbaum"] },
-  { id: "rest", strand: "zahlen", after: ["teilen"], places: ["apfelbaum"] },
+  // Sharing among two or three plates, then what is left over in the bowl (the apple tree's until 29.11.).
+  { id: "teilen", strand: "zahlen", after: ["verteilen"] },
+  { id: "rest", strand: "zahlen", after: ["teilen"] },
   // The seven newer places (tal.js). Inside a place the next skill opens once the one before was sicher; across
   // places nothing locks, so the child can wander freely.
   // The meadow (wiese-welt.js): the number path. Finding a number on it comes first, then what comes before and

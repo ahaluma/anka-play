@@ -12,12 +12,6 @@ const MINI = {
     <ellipse cx="19" cy="26" rx="10" ry="5.5" class="m-pad"/><ellipse cx="41" cy="26" rx="10" ry="5.5" class="m-pad-rose"/>
     <ellipse cx="19" cy="26" rx="7" ry="3.6" class="m-plate"/><ellipse cx="41" cy="26" rx="7" ry="3.6" class="m-plate"/>
     <circle cx="19" cy="25.5" r="2.6" class="m-keks"/><circle cx="41" cy="25.5" r="2.6" class="m-keks"/>`,
-  // A tree with a round crown and red apples.
-  apfelbaum: `<rect x="27" y="22" width="6" height="15" rx="2" class="m-trunk"/>
-    <ellipse cx="30" cy="17" rx="17" ry="13" class="m-crown"/>
-    <circle cx="22" cy="15" r="2.6" class="m-apple"/><circle cx="34" cy="11" r="2.6" class="m-apple"/>
-    <circle cx="37" cy="20" r="2.6" class="m-apple"/><circle cx="27" cy="22" r="2.6" class="m-apple"/>
-    <ellipse cx="30" cy="37" rx="22" ry="3" class="m-grass"/>`,
   // A hopscotch chalked on grey ground, a ball on a field (the meadow's stone path until 29.11.).
   wiese: `<rect x="0" y="12" width="60" height="28" rx="4" class="m-ground"/>
     <path d="M4 17h13v13H4ZM17 17h13v13H17ZM30 17h13v13H30ZM43 17h13v13H43Z" class="m-chalk"/>

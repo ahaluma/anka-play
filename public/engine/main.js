@@ -13,7 +13,6 @@ const root = document.getElementById("app");
 const screens = {
   home: () => import("./ui/home.js"),
   teich: () => import("../offen/teich.js"),
-  apfelbaum: () => import("../offen/apfelbaum.js"),
   wiese: () => import("../offen/wiese.js"),
   hasenhaus: () => import("../offen/hasenhaus.js"),
   waldrand: () => import("../offen/waldrand.js"),

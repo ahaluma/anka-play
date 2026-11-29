@@ -44,12 +44,11 @@ check(E.about.memory, "the memory world has no sentence for parents");
 
   const rec = S.valid(null);
   const t0 = Date.UTC(2026, 10, 1);
-  for (let i = 0; i < 20; i++) S.answer(rec, "zaehlen5", true, t0); // sicher, practised at the pond and the apple tree
+  for (let i = 0; i < 20; i++) S.answer(rec, "zaehlen5", true, t0); // sicher, practised at the picnic
   S.answer(rec, "pfeil", false, t0);
   const r = progress(rec, t0);
   const at = (id) => r.places.find((p) => p.id === id);
   check(at("teich").played && at("teich").sure === 1, "the pond does not show zaehlen5 sicher");
-  check(at("apfelbaum").played && at("apfelbaum").sure === 1, "the apple tree does not show zaehlen5, learnt at the pond");
   check(at("garten").played && at("garten").sure === 0, "the garden does not show its wrong answer");
   check(!at("wiese").played, "the meadow shows something played");
   check(r.sure === 1 && r.answers === 21 && r.stars === 20, `totals wrong: ${JSON.stringify({ sure: r.sure, answers: r.answers, stars: r.stars })}`);

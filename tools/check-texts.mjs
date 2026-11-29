@@ -28,7 +28,7 @@ const calls = (W, T) => ({
   intoBau: [["rot", 3, W[3]], ["gruen", 2, W[2]]],
   intoBauAll: [[5, W[5], "rot"]],
   imBau: [[true, W[5], "rot"], [false, W[3], "gruen"], [false, W[1], "rot"]],
-  eule: [[T.apfel?.sagt?.(3, W[3]) ?? "x"]],
+  eule: [[T.picknick.leftIs]],
   point: [["mehr"], ["weniger"]],
   look: [["rot"]], won: [["rot"], ["gruen"]], masked: [["gruen"]],
   // The picnic (offen/teich.js) speaks the pond's sentences with plates and biscuits.
@@ -41,9 +41,6 @@ const calls = (W, T) => ({
   "picknick.point": [["mehr"], ["weniger"]],
   "picknick.look": [["rot"]], "picknick.masked": [["gruen"]],
   sum: [[W[3], W[2], W[5], false], [W[5], W[1], W[4], true]],
-  "apfel.pick": [[1, W[1]], [4, W[4]]],
-  "apfel.sagt": [[1, W[1]], [6, W[6]]],
-  "apfel.hares": [[2], [3]],
   "wiese.stone": [[7]],
   "wiese.kommt": Object.values(T.wiese.farbe).map((f) => [f]),
   "wiese.wo": Object.values(T.wiese.farbe).map((f) => [f]),

@@ -33,7 +33,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "at the picnic", wiese: "at hopscotch", hasenhaus: "at the hare's house", apfelbaum: "at the apple tree", waldrand: "with the beads",
+      teich: "at the picnic", wiese: "at hopscotch", hasenhaus: "at the hare's house", waldrand: "with the beads",
       huette: "in the hut", huegel: "on the hill", werkstatt: "in the workshop", garten: "in the garden", bach: "at the stream", spielplatz: "at the playground",
     },
     start: (at) => `Come, let's start ${at}!`,
@@ -77,30 +77,10 @@ export default {
   masked: (pad) => `How many frogs were on the ${PAD[pad]} lily pad?`,
 
   places: {
-    home: "Home", teich: "Picnic", apfelbaum: "Apple tree", wiese: "Hopscotch", waldrand: "Beads",
+    home: "Home", teich: "Picnic", wiese: "Hopscotch", waldrand: "Beads",
     huegel: "Hill", garten: "Garden", huette: "Hut", bach: "Stream", hasenhaus: "Hare's house", spielplatz: "Playground", werkstatt: "Workshop",
   },
   portals: "Ways to other places",
-
-  apfel: {
-    title: "Apple tree",
-    apple: "Apple",
-    basket: "Basket",
-    hare: "Hare",
-    grow: "Tap the tree until all the apples are red!",
-    pick: (k, w) => (k === 1 ? "Pick one apple!" : `Pick ${w} apples!`),
-    first: "How many apples are hanging on the tree?",
-    sagt: (n, w) => (n === 1 ? "There is one apple on the tree." : `There are ${w} apples on the tree.`),
-    left: "How many apples are still on the tree?",
-    inBasket: "How many apples are in the basket?",
-    basketNow: "How many apples are in the basket now?",
-    share: "Give each hare the same number!",
-    shareRest: "Whatever is left over stays in the basket.",
-    each: "How many apples does each hare have?",
-    rest: "How many apples are left over?",
-    wind: "Here comes the wind.",
-    hares: (n) => (n === 3 ? "Here come three hares." : "Here come two hares."),
-  },
 
   wiese: {
     title: "Hopscotch",
@@ -282,7 +262,7 @@ export default {
   // The picnic (#/picknick): the pond's run with everyday things. See de.js.
   picknick: {
     title: "Picnic",
-    pads: { rot: "red plate", gruen: "green plate", shore: "bowl", bau: "biscuit tin" },
+    pads: { rot: "red plate", gruen: "green plate", shore: "bowl", bau: "biscuit tin", blau: "blue plate" },
     frog: "Biscuit",
     place: "Put the biscuits on the plates.",
     make: (pad, k, w) => `Put ${k === 1 ? "one biscuit" : `${w} biscuits`} on the ${PAD[pad]} plate!`,
@@ -304,6 +284,10 @@ export default {
     share: "Put the same number of biscuits on both plates!",
     look: (pad) => `Look at the ${PAD[pad]} plate!`,
     masked: (pad) => `How many biscuits were on the ${PAD[pad]} plate?`,
+    teilen2: "Share the biscuits fairly between the two plates!",
+    teilen3: "Share the biscuits fairly among the three plates!",
+    teilenRest: "What is left stays in the bowl.",
+    restQ: "How many biscuits are left in the bowl?",
   },
 
   next: "Play again",
