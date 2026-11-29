@@ -21,7 +21,7 @@ import * as World from "./world.js";
 import { RUNS } from "./runs.js";
 import { skillOf, answerOf } from "./questions.js";
 import { mountFigures, figure } from "./figures.js";
-import { portals } from "./portals.js";
+import { fitScene } from "./fit.js";
 const ZONES = ["gruen", "rot", "shore"];
 const OTHER = { rot: "gruen", gruen: "rot" };
 const w = (n) => helpers.w(n);
@@ -53,7 +53,8 @@ export async function render(root) {
   const below = el("div", "offen-below");
   pond.append(water, shoreBox);
   board.append(pond, below);
-  root.append(question, caption, board, portals("teich", X.places, X.portals));
+  board.prepend(caption); // over the top of the pond, no row of its own (one screen, no scrolling)
+  root.append(question, board);
   voice.mount({ caption, question });
 
   // ---- The frogs: how many sit where, and the zones that draw them.
@@ -203,6 +204,7 @@ export async function render(root) {
   const keys = el("div", "answers teich-keys");
   keys.append(...all);
   below.append(keys);
+  fitScene(pond, keys);
   let pending = null;
   /** Nothing to answer: every button stays in its place, inactive. */
   const idle = () => {

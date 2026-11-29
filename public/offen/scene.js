@@ -1,5 +1,6 @@
 // The frame every new place of the open Tal shares (apfelbaum.js, wiese.js, ...): the top bar with the stars, the
-// question and caption, the board, the answers below it, and the portals to the two neighbouring places.
+// question and caption, the board and the answers below it. No portals at the bottom any more (asked for 29.11., to
+// save room): the way to another place is the map on Home, the house at the top left.
 // Every answer has a fixed place (asked for 29.11., first at the pond): under the scene a slot of fixed height for
 // the place's picture cards and own controls, and under it the keys, always there: the place's numbers (if it asks
 // numbers) and ✗ (no), ✓ (yes, or done), → (next). A step only makes the keys it needs active; the others stay
@@ -18,7 +19,7 @@ import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
 import * as S from "./skills.js";
 import { mountFigures, figure } from "./figures.js";
-import { portals } from "./portals.js";
+import { fitScene } from "./fit.js";
 
 export const w = (n) => helpers.w(n);
 export const W = (n) => helpers.big(helpers.w(n));
@@ -51,7 +52,9 @@ export function setup(root, { place, X, title }) {
   const slot = el("div", `offen-slot slot-${place}`);
   if (!NO_SLOT.has(place)) below.append(slot);
   board.append(scene, below);
-  root.append(question, caption, board, portals(place, X.places, X.portals));
+  // What is said lies over the top of the scene, so it takes no row of its own (one screen, no scrolling).
+  board.prepend(caption);
+  root.append(question, board);
   voice.mount({ caption, question });
 
   function flyStar(total) {
@@ -110,6 +113,7 @@ export function setup(root, { place, X, title }) {
   const keys = el("div", `answers offen-keys${many ? " with-numbers" : ""}`);
   keys.append(...numKeys, noKey, okKey, nextKey);
   below.append(keys);
+  fitScene(scene, keys);
   const allKeys = [...numKeys, noKey, okKey, nextKey];
   const idle = () => allKeys.forEach((b) => (b.disabled = true));
   idle();
