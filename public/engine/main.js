@@ -81,7 +81,9 @@ show();
 // Works without a connection after the first visit (sw.js). Network first, so a change still shows at once.
 // (The modules wait for their texts, so the page may have loaded already.)
 if ("serviceWorker" in navigator) {
-  const register = () => navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // With a connection, the worker refreshes its offline copies of all files (sw.js "refresh").
+  const refresh = () => navigator.onLine && navigator.serviceWorker.ready.then((r) => r.active?.postMessage("refresh"));
+  const register = () => navigator.serviceWorker.register("/sw.js").then(refresh).catch(() => {});
   if (document.readyState === "complete") register();
   else addEventListener("load", register);
 }

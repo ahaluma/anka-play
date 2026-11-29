@@ -3,12 +3,15 @@
 //
 // Network first: with a connection the newest file is used and its copy is refreshed, so an update goes live
 // at once. Without a connection the copy is used. Every file of the site is copied when the worker is installed,
-// so every station plays offline, also one the child has never opened. Registered by engine/main.js.
+// so every station plays offline, also one the child has never opened. Each time the app starts with a
+// connection it asks the worker to refresh all copies (engine/main.js, "refresh"): the browser only asks the
+// server whether a file changed, so unchanged files cost almost nothing. That keeps the offline copies of a new
+// version together without a version stamp in this file, which used to change in every pull request and made
+// parallel pull requests conflict (29.11.).
 //
-// VERSION and FILES are written by tools/check-offline.mjs --write (run it after changing any file).
+// FILES is written by tools/check-offline.mjs --write (run it after adding, moving or removing a file).
 
-const VERSION = "ab99b81bc957";
-const CACHE = `anka-${VERSION}`;
+const CACHE = "anka-offline";
 
 const FILES = [
   "/app.css",
@@ -97,13 +100,16 @@ const FILES = [
   "/offen/zahlen.js",
 ];
 
+/** Copies every file of the site, asking the server only whether each one changed. */
+const copyAll = () => caches.open(CACHE).then((cache) => Promise.all(FILES.map((url) => cache.add(new Request(url, { cache: "no-cache" })).catch(() => {}))));
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) => Promise.all(FILES.map((url) => cache.add(new Request(url, { cache: "no-cache" })).catch(() => {}))))
-      .then(() => self.skipWaiting()),
-  );
+  event.waitUntil(copyAll().then(() => self.skipWaiting()));
+});
+
+// The app started with a connection: refresh every copy, so offline play gets the newest version of all files.
+self.addEventListener("message", (event) => {
+  if (event.data === "refresh") event.waitUntil(copyAll());
 });
 
 self.addEventListener("activate", (event) => {
