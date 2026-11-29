@@ -1,4 +1,4 @@
-/* The open Tal: the pond (offen/teich.js) and the apple tree (apfelbaum.js), linked by portals (portals.js). At
+/* The open Tal: the picnic (offen/teich.js) and the other places, linked by portals (portals.js). At
    the pond: water above with two lily pads, the shore below with the frogs' burrow. */
 .offen-door { display: flex; justify-content: center; margin-top: 12px; text-decoration: none; color: var(--ink); }
 .offen-stars { display: inline-flex; align-items: center; gap: 6px; min-width: 70px; padding: 5px 12px 5px 8px; border: 3px solid var(--ink); border-radius: 999px; background: var(--card); font-weight: 900; font-size: 20px; }
@@ -52,11 +52,7 @@
 /* What can be moved bobs, so the scene shows what to do without words (no "Frosch antippen"). */
 .offen-zone.offer .offen-frog { animation: nudge 1.6s ease-in-out infinite; }
 .offen-zone.offer .offen-frog:nth-child(2n) { animation-delay: 0.4s; }
-.apfel-crown.offer { cursor: pointer; }
-/* A bud: an apple still to grow, pale; the next one bobs, so one tap after the other is shown, not told. */
-.apfel-apple.bud { opacity: 0.28; filter: grayscale(1); }
-.apfel-apple.bud.next { animation: nudge 1.4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .offen-zone.offer .offen-frog, .apfel-apple.bud.next { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .offen-zone.offer .offen-frog { animation: none; } }
 
 .offen-frogs { --frog: clamp(28px, 9vw, 52px); --gap: 5px; position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: calc(5 * var(--frog) + 4 * var(--gap) + 4px); padding: 6px 2px; }
 .offen-frog { position: relative; display: block; flex: 0 0 var(--frog); width: var(--frog); height: var(--frog); padding: 1px; border: 0; background: none; cursor: grab; touch-action: none; }
@@ -140,33 +136,11 @@ span.offen-frog { cursor: default; }
 
 /* ---- A new place's scene (offen/scene.js). */
 .offen-scene { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 0; }
-.offen-scene.bye .apfel-apple { animation: go-away 0.7s ease-in forwards; }
 .offen-scene .asked { box-shadow: 0 0 0 5px var(--o-star); }
 .counted { position: relative; }
 .counted::after { content: attr(data-n); position: absolute; top: -6px; right: -4px; min-width: 18px; padding: 0 3px; border-radius: 9px; background: var(--o-star); color: var(--o-ink); font-size: 12px; font-weight: 900; text-align: center; }
 
-/* The apple tree: sky with the tree, the meadow with the basket and the hares. */
-.scene-apfelbaum { background: linear-gradient(#d9ecf2 0 62%, #dcebc4 62%); }
-.apfel-tree { position: relative; display: grid; place-items: center; min-height: 210px; padding: 14px 14px 0; }
-.apfel-trunk { position: absolute; bottom: 0; left: 50%; width: 30px; height: 70px; margin-left: -15px; border-radius: 6px 6px 0 0; background: var(--o-trunk); }
-.apfel-crown { --a: clamp(30px, 9vw, 44px); position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 4px; width: min(86%, 300px); min-height: 160px; margin-bottom: 50px; padding: 22px 26px; border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; background: var(--o-crown); }
-.apfel-ground { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
-/* The basket: narrower than the scene, a darker wicker brown with a rim and a handle, so it reads as a basket. */
-.apfel-basket { position: relative; align-self: center; display: grid; place-items: center; width: min(62%, 250px); min-height: 64px; margin-top: 22px; padding: 12px 10px 12px; border-radius: 4px 4px 30px 30px; background: #c99a5e; box-shadow: inset 0 7px 0 #a5753e; }
-.apfel-basket::before { content: ""; position: absolute; left: 18%; right: 18%; bottom: 100%; height: 26px; border: 6px solid #a5753e; border-bottom: 0; border-radius: 60px 60px 0 0; }
-.apfel-basket-bowl { display: none; }
-.apfel-pile { --a: clamp(24px, 7vw, 34px); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: var(--a); }
-.apfel-apple { display: block; width: var(--a); height: var(--a); padding: 0; border: 0; background: none; }
-button.apfel-apple { cursor: pointer; }
-.apfel-hares { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
-.apfel-hares[hidden] { display: none; }
-.apfel-hare { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 110px; padding: 6px; border: 3px solid transparent; border-radius: 16px; background: rgba(255, 255, 255, 0.55); color: var(--ink); }
-.apfel-hare.tappable { border-color: var(--ink); cursor: pointer; }
-.apfel-hare-face { display: block; width: 52px; height: 52px; }
 
-@keyframes apple-fall { from { transform: translateY(-150px) rotate(-30deg); } 80% { transform: translateY(6px); } }
-.apfel-apple.fall { animation: apple-fall 0.45s ease-in; }
-@media (prefers-reduced-motion: reduce) { .apfel-apple.fall { animation: none; } }
 .m-card { fill: #fff; stroke: var(--o-ink); stroke-width: 1.5; }
 .m-num { font: 900 17px system-ui, sans-serif; text-anchor: middle; fill: var(--o-ink); }
 .m-sum { font: 900 11px system-ui, sans-serif; text-anchor: middle; fill: var(--o-ink); }
@@ -847,8 +821,21 @@ button.apfel-apple { cursor: pointer; }
 @keyframes tuch-lay { from { transform: translateY(-120%) rotate(-6deg); opacity: 0; } 30% { opacity: 1; } 80% { transform: translateY(3%) rotate(1deg); } to { transform: none; } }
 @keyframes tuch-lift { 30% { transform: translateY(-8%) rotate(-2deg); opacity: 1; } to { transform: translateY(-120%) rotate(-6deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .picknick-tuch, .picknick-tuch.lift { animation-duration: 0.01s; } }
-.board.picknick .z-rot, .board.picknick .z-gruen { container-type: inline-size; }
-.board.picknick .z-rot .offen-frogs, .board.picknick .z-gruen .offen-frogs { --frog: clamp(20px, calc((100cqw - 20px) / 5.4), 50px); --gap: 4px; display: grid; grid-template-columns: repeat(5, var(--frog)); max-width: none; }
+.board.picknick .z-rot, .board.picknick .z-gruen, .board.picknick .z-blau { container-type: inline-size; }
+/* The third plate (blue) stands beside the bowl where the tin is, only while three share (29.11.). */
+.offen-zone.z-blau { display: none; }
+.board.drei .offen-zone.z-blau { display: grid; flex: 1 1 0; min-width: 0; }
+.board.drei .offen-bau { display: none; }
+.board.drei .offen-zone.z-shore { flex: 1 1 0; min-width: 0; }
+.board.picknick .z-blau .offen-pad use { fill: #7fa7d8; }
+/* The guest of a plate (asked 29.11.): an animal sits at the plate's edge; the guests change every round. */
+.picknick-gast { position: absolute; left: -8px; bottom: -10px; z-index: 2; display: block; width: clamp(42px, 13vw, 56px); height: clamp(42px, 13vw, 56px); pointer-events: none; filter: drop-shadow(0 2px 1px rgba(36, 48, 74, 0.25)); }
+.picknick-gast .fig { width: 100%; height: 100%; }
+.picknick-gast.kommt { animation: gast-kommt 0.5s ease-out both; }
+@keyframes gast-kommt { from { transform: translateY(14px) scale(0.6); opacity: 0; } }
+.f-cat { fill: #e8a25a; } .f-whisker { fill: none; stroke: var(--o-ink); stroke-width: 0.9; stroke-linecap: round; }
+.f-bear { fill: #9a6b45; } .f-bear-in { fill: #d9b48c; }
+.board.picknick .z-rot .offen-frogs, .board.picknick .z-gruen .offen-frogs, .board.picknick .z-blau .offen-frogs { --frog: clamp(20px, calc((100cqw - 20px) / 5.4), 50px); --gap: 4px; display: grid; grid-template-columns: repeat(5, var(--frog)); max-width: none; }
 .offen-slot { display: block; width: var(--frog); height: var(--frog); border: 2px dashed rgba(36, 48, 74, 0.2); border-radius: 50%; box-sizing: border-box; }
 .board.picknick .offen-masked { grid-column: 1 / -1; justify-self: center; width: calc(var(--frog) * 5.4); height: calc(var(--frog) * 2.6); animation: none; }
 .board.picknick .offen-zone.z-shore { background: #d9b28a; border-radius: 16px 16px 70px 70px / 16px 16px 40px 40px; }

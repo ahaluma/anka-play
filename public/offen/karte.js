@@ -21,7 +21,6 @@ export const SPOTS = {
   waldrand: { x: 62, y: 92 },
   huette: { x: 170, y: 114 },
   huegel: { x: 286, y: 84 },
-  apfelbaum: { x: 70, y: 194 },
   werkstatt: { x: 290, y: 184 },
   hasenhaus: { x: 64, y: 292 },
   garten: { x: 286, y: 280 },

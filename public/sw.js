@@ -57,8 +57,6 @@ const FILES = [
   "/memory/lang/ne.js",
   "/memory/memory.css",
   "/memory/memory.js",
-  "/offen/apfel.js",
-  "/offen/apfelbaum.js",
   "/offen/bach-welt.js",
   "/offen/bach.js",
   "/offen/figures.js",

@@ -4,7 +4,7 @@ Small maths and thinking games for children from 3 to 12 („अङ्क“ / *
 and Nepali.
 
 **Status: Neubau.** AnkaPlay is being rebuilt from the ground up, step by step. The picnic („Picknick“, the pond until 29.11.: biscuits
-on two plates that are ten-frames, a bowl and a biscuit tin: how many went into the tin?), the apple tree (picking, sharing among hares, the rest), the
+on two plates that are ten-frames, a bowl and a biscuit tin: how many went into the tin? sharing among two or three plates, what is left in the bowl), the
 hopscotch, the garden, the hut and more. An owl asks what the child is ready for, a simulated world is behind each
 place. The map on Home (an open meadow) leads to every place; the house at the top left of a place leads back.
 Each place fits on one screen without scrolling, and every button has a fixed place (`offen/fit.js`, `offen/scene.js`).
@@ -50,7 +50,8 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - `gamerun.js` the one owl of every place: plans a run from a place's GameRun (positions as data) and its
     Fragenkatalog with the same rules everywhere; a place only says how a question offers itself (the pond and the
     meadow so far);
-  - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world and plan, in the shared frame `scene.js`;
+  - the apple tree left the map on 29.11.: its sharing among two or three and the rest are the picnic's now
+    (a third, blue plate comes for sharing among three); `#/apfelbaum` leads to the picnic;
   - the hopscotch (id `wiese`, the meadow until 29.11.): `wiese.js` the screen, `wiese-welt.js` its world, question
     catalogue and run: chalk fields with numbers, a ball lands on a field, a leaf hides a number, the owl hops on
     and back, children line up on the fields (every question right after the event that makes its state);
@@ -66,7 +67,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     dam, a bridge of the longer stick, a fence of sticks in order, a seesaw that tips;
   - the hare's house (time): `hasenhaus.js` the screen, `hasenhaus-welt.js` its world: one round is one day,
     the sun wanders from morning to night, the clock beside the house shows the full hour, the week row keeps
-    each day's weather;
+    each day's weather; its GameRun is the day (`RUN`: noon, evening, night, then the week), planned by the one
+    owl (`gamerun.js`, which plays a position's `pass` events, here the sun wandering on, also when no question
+    came there);
   - the playground (amounts at a glance): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child rolls, the owl shows fingers, the balls of every roll stay in the pit for estimating;
   - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`

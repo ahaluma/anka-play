@@ -145,15 +145,15 @@ export async function render(root) {
   }
 
   /** The free action: tap the die. Said each round (once per new start). */
-  function roll() {
+  function roll(event, quick) {
     die.classList.add("offer");
-    const asked = voice.ask(Welt.schnell(rec) ? Y.schnell : Y.wuerfel, true, true);
+    const asked = voice.ask(quick ? Y.schnell : Y.wuerfel, true, true);
     return new Promise((resolve) => {
       const f = async () => {
         if (document.body.classList.contains("listening")) return;
         die.removeEventListener("click", f);
         die.classList.remove("offer");
-        await act({ type: "wuerfeln", augen: Welt.augen(rec) });
+        await act(event);
         await asked;
         resolve();
       };
@@ -176,11 +176,20 @@ export async function render(root) {
 
   async function round() {
     voice.newTask();
-    await roll();
+    // The round is planned before the roll, on a copy of the world with the roll in it, so the words before the
+    // roll fit: "… schau schnell hin!" only when the cup will cover the die and it is asked.
+    const event = { type: "wuerfeln", augen: Welt.augen(rec) };
+    const ahead = world.fork();
+    ahead.send(event);
+    const p = Welt.plan(rec, ahead.state);
+    await roll(event, p.steps.some((st) => st.id === "wuerfel" && st.p.zu));
     voice.newTask();
-    const p = Welt.plan(rec, world.state);
     for (const st of p.steps) {
       voice.newTask();
+      if (st.plain) {
+        for (const e of st.events) await act(e);
+        continue;
+      }
       if (st.id === "finger") await voice.tell(Y.fingerAn);
       if (st.id === "eimer") await voice.tell(Y.eimerAn);
       for (const e of st.events) await act(e);

@@ -8,7 +8,7 @@
 // it, about every fourth event when it is sicher, every tenth when it is long sicher. So "Wie viele?" gets rarer
 // by itself. While mehr or weniger is practised, only a clear difference (at least 2: 1 against 4, not 4 against 5).
 
-import { isOpen, isSure, often } from "./skills.js";
+import { isOpen, isSure, often, asks } from "./skills.js";
 import { byId, skillOf } from "./questions.js";
 import * as World from "./world.js";
 import * as GameRun from "./gamerun.js";
@@ -44,18 +44,27 @@ export function target(rec, n, rnd = Math.random, now = Date.now()) {
  *   { kind: "make", n, pad, k }   "Setz drei Frösche auf die rote Seerose."            legen
  *   { kind: "share", n }          "Verteil die Frösche gleich auf beide Seerosen!"  verteilen
  *   { kind: "rest", n }           the same with an odd number: one stays on the shore    verteilen
+ *   { kind: "teilen", n, plates, each, rest }   "Teil die Kekse gerecht auf die drei Teller auf!"  teilen
+ *                                 two or three plates, given counts, sometimes a rest in the bowl: "Wie viele
+ *                                 Kekse bleiben in der Schüssel?" (rest). From the apple tree, 29.11.
+ *                                 byOwl: "teilen" is gemeistert, the owl shares and only the rest is asked
  * Sharing comes in slowly: 2 and 4 frogs for the first ten answers, then 6, and up to 10 once counting to 10
  * is open. Once sharing is sicher, about every third time the number is odd and one frog is left over. That is
  * only to be seen ("geht auf" or "einer bleibt übrig"), not a skill that is practised or counted here.
  */
 export function placement(rec, rnd = Math.random, now = Date.now()) {
   const want = (id) => isOpen(rec, id, now) && rnd() < often(rec, id, now);
+  const big = isOpen(rec, "zaehlen10", now);
+  // Sharing among two or three, with a rest: its own short event (the apple tree's sharing, 29.11.).
+  // While "rest" is still asked once "teilen" is gemeistert, the owl shares by itself and asks the rest, so the
+  // rest can always come (the apple tree's deadlock, found 29.11.).
+  const restOnly = !asks(rec, "teilen", now) && asks(rec, "rest", now) && isOpen(rec, "rest", now);
+  if (rec.wrongRow < 3 && ((asks(rec, "teilen", now) && rnd() < often(rec, "teilen", now)) || (restOnly && rnd() < often(rec, "rest", now)))) return teilen(rec, big, rnd, now);
   const kinds = [];
   if (rec.wrongRow < 3 && want("verteilen")) kinds.push("share");
   const goal = target(rec, frogs(rec, rnd, now), rnd, now);
   if (goal) kinds.push("make");
   const kind = kinds.length ? kinds[Math.floor(rnd() * kinds.length)] : "free";
-  const big = isOpen(rec, "zaehlen10", now);
   if (kind === "share" && isSure(rec, "verteilen", now) && rnd() < 1 / 3) return { kind: "rest", n: 2 * between(rnd, 1, big ? 4 : 2) + 1 };
   if (kind === "share") {
     const s = rec.skills.verteilen;
@@ -65,6 +74,18 @@ export function placement(rec, rnd = Math.random, now = Date.now()) {
   }
   if (kind === "make") return { kind, n: goal.n, pad: goal.pad, k: goal.k };
   return { kind, n: frogs(rec, rnd, now) };
+}
+
+/** Sharing among plates: three once two are sicher (and counting to 10 is open), else two; a rest in the bowl
+ *  while "rest" is in the Fragenkatalog (at least every third time); 1 to 4 on each plate (1 to 2 up to 5). */
+export function teilen(rec, big, rnd = Math.random, now = Date.now()) {
+  const plates = isSure(rec, "teilen", now) && big && rnd() < 0.5 ? 3 : 2;
+  const byOwl = !asks(rec, "teilen", now); // the owl shares, only the rest is asked
+  const withRest = asks(rec, "rest", now) && (byOwl || rnd() < Math.max(often(rec, "rest", now), 0.3));
+  const rest = withRest ? between(rnd, 1, plates - 1) : 0;
+  const most = Math.floor(((big ? 10 : 5) - rest) / plates);
+  const each = between(rnd, 1, Math.max(1, Math.min(most, big ? 4 : 2)));
+  return { kind: "teilen", n: plates * each + rest, plates, each, rest, byOwl };
 }
 
 /** A difference a child sees without counting, while the comparing words are still practised. */
