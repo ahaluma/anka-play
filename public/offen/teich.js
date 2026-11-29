@@ -21,7 +21,7 @@ import * as World from "./world.js";
 import { RUNS } from "./runs.js";
 import { skillOf, answerOf } from "./questions.js";
 import { mountFigures, figure } from "./figures.js";
-import { fitScene, anweisung } from "./fit.js";
+import { fitScene, anweisung, hintOnIdle } from "./fit.js";
 import { SLOTS, numbersFor } from "./zahlen.js";
 const ZONES = ["gruen", "rot", "shore"];
 const OTHER = { rot: "gruen", gruen: "rot" };
@@ -209,6 +209,7 @@ export async function render(root) {
   const keys = el("div", "answers teich-keys");
   keys.append(...all);
   below.append(keys);
+  hintOnIdle(keys);
   fitScene(pond, below);
   let pending = null;
   /** Nothing to answer: every button stays in its place, inactive. */

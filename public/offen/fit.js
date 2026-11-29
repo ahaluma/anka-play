@@ -56,3 +56,19 @@ export function anweisung(question, caption) {
   box.append(question, caption);
   return box;
 }
+
+/** Layout trial (29.11.): a tap on a faded key, or beside the keys, makes the keys that can be pressed now hop once,
+ *  so a small child sees where to tap instead of thinking the game is broken. Only with ?layout=a or b. */
+export function hintOnIdle(keys) {
+  if (!document.documentElement.dataset.layout) return;
+  keys.addEventListener("pointerdown", (e) => {
+    const t = e.target.closest?.("button");
+    if (t && !t.disabled) return;
+    const live = [...keys.querySelectorAll("button:not(:disabled)")];
+    live.forEach((b) => {
+      b.classList.remove("hop");
+      void b.offsetWidth;
+      b.classList.add("hop");
+    });
+  });
+}

@@ -700,3 +700,47 @@ button.apfel-apple { cursor: pointer; }
 @keyframes key-call { 0%, 100% { box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(240, 178, 50, 0.7); } 50% { box-shadow: 0 4px 0 var(--ink), 0 0 0 7px rgba(240, 178, 50, 0.45); } }
 .offen-below .btn:disabled { opacity: 0.2; }
 @media (prefers-reduced-motion: reduce) { .offen-keys .key:not(:disabled), .teich-keys .btn:not(:disabled) { animation: none; } }
+
+/* ---- Layout trial (29.11., UX review for small hands), only with ?layout=a or ?layout=b (engine/main.js).
+   A, "Größer": the same order, but every key at least 64 px high (about 1 cm, a child's fingertip), wider gaps so a
+   slightly wrong tap does not hit the neighbour, dots big enough to count. B, "Mit Abstand": like A, the numbers as
+   round stones, and the round arrow between ✗ and ✓, so a slip from ✗ never lands on ✓ (and back). Both: a tap on
+   a faded key makes the active keys hop (fit.js hintOnIdle), and a small phone turned sideways asks to turn it back,
+   because the keys do not fit there. */
+html[data-layout] .offen-keys .key:disabled, html[data-layout] .teich-keys .btn:disabled { pointer-events: none; }
+html[data-layout] .offen-keys.with-numbers, html[data-layout] .teich-keys { gap: 14px 10px; }
+html[data-layout] .offen-keys:not(.with-numbers) { gap: 12px; }
+html[data-layout] .offen-keys .btn, html[data-layout] .teich-keys .btn { min-height: 64px; height: 64px; border-radius: 18px; }
+html[data-layout] .offen-keys .num-btn, html[data-layout] .teich-keys .num-btn { flex-direction: column; gap: 4px; font-size: 26px; line-height: 1; }
+html[data-layout] .offen-keys .num-dots, html[data-layout] .teich-keys .num-dots { grid-template-columns: repeat(5, 7px); gap: 2px; }
+html[data-layout] .offen-keys .num-dots i, html[data-layout] .teich-keys .num-dots i { width: 7px; height: 7px; opacity: 1; }
+html[data-layout] .offen-keys .btn-sign, html[data-layout] .teich-keys .btn-sign { width: 34px; height: 34px; }
+html[data-layout] .offen-keys.with-numbers .key-no, html[data-layout] .offen-keys.with-numbers .key-ok, html[data-layout] .offen-keys.with-numbers .key-next,
+html[data-layout] .teich-keys .teich-no, html[data-layout] .teich-keys .teich-ok, html[data-layout] .teich-keys .teich-next { margin-top: 0; }
+@media (max-height: 600px) {
+  html[data-layout] .offen-keys .btn, html[data-layout] .teich-keys .btn { min-height: 58px; height: 58px; }
+  html[data-layout] .offen-keys.with-numbers, html[data-layout] .teich-keys { gap: 10px 8px; }
+}
+.offen-keys .btn.hop, .teich-keys .btn.hop { animation: key-hop 0.5s ease-out, key-call 1.6s ease-in-out infinite 0.5s; }
+@keyframes key-hop { 30% { transform: translateY(-10px) scale(1.06); } 60% { transform: translateY(0) scale(0.98); } }
+
+/* B: round number stones, the round arrow in the middle, ✗ and ✓ at the two sides. */
+html[data-layout="b"] .offen-keys .num-btn, html[data-layout="b"] .teich-keys .num-btn { border-radius: 50%; aspect-ratio: 1; width: 100%; max-width: 66px; height: auto; min-height: 0; justify-self: center; align-self: center; }
+html[data-layout="b"] .offen-keys .key-no, html[data-layout="b"] .teich-keys .teich-no { order: 1; }
+html[data-layout="b"] .offen-keys .key-next, html[data-layout="b"] .teich-keys .teich-next { order: 2; }
+html[data-layout="b"] .offen-keys .key-ok, html[data-layout="b"] .teich-keys .teich-ok { order: 3; }
+html[data-layout="b"] .offen-keys.with-numbers, html[data-layout="b"] .teich-keys { column-gap: 12px; }
+html[data-layout="b"] .offen-keys:not(.with-numbers) { column-gap: 18px; }
+html[data-layout="b"] .offen-keys .num-btn, html[data-layout="b"] .teich-keys .num-btn { gap: 2px; font-size: 23px; padding-bottom: 4px; }
+html[data-layout="b"] .num-btn .num-dots { grid-template-columns: repeat(5, 6px); gap: 1.5px; }
+html[data-layout="b"] .num-btn .num-dots i { width: 6px; height: 6px; }
+@media (max-height: 600px) { html[data-layout="b"] .offen-keys .num-btn, html[data-layout="b"] .teich-keys .num-btn { height: auto; min-height: 0; max-width: 60px; } }
+
+/* Both: a small phone turned sideways shows a phone that turns itself back upright, no words needed. */
+.turn-back { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  html[data-layout] body:has(.board.offen) .turn-back { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--paper); }
+  .turn-back svg { width: 150px; height: 150px; }
+  .turn-back .phone { transform-origin: 75px 75px; animation: turn-back 2.4s ease-in-out infinite; }
+}
+@keyframes turn-back { 0%, 25% { transform: rotate(-90deg); } 60%, 100% { transform: rotate(0deg); } }
