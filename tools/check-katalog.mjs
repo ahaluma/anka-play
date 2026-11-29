@@ -1,8 +1,9 @@
 // Gemeisterte Skills leave the Fragenkatalog (decided 29.11.: "Ausnehmen mit Auffrischung"), public/offen/skills.js:
 //   - sicher for a week (lange), then the next 2 answers right: gemeistert; a wrong one starts the check again;
-//   - a gemeistert skill is not in the catalogue (asks) and is never wanted (often 0), until its Auffrischung after
-//     4 weeks; right there: out for another 4 weeks; wrong: back in the catalogue (wackelt), sicher again after 6
-//     right in a row;
+//   - a gemeistert skill is not in the catalogue (asks) and is never wanted (often 0), but for a Stichprobe now and
+//     then (2 to 6 weeks, spread out, 29.11.), only at the highest gemeistert level; right there: out until the
+//     next one, the levels below too; wrong: back in the catalogue (wackelt), sicher again after 6 right in a row,
+//     and the level below is checked next;
 //   - no GameRun asks a question of a gemeistert skill: the pond (placement and run), the meadow, the apple tree,
 //     and every other place's plan; a pond whose skills are all gemeistert starts freely and asks nothing.
 // Run: node tools/check-katalog.mjs
@@ -50,18 +51,44 @@ const master = (rec, id) => {
   check(S.stand(rec, "zaehlen5", W) === "gemeistert", "two right in a row after a week: gemeistert");
   check(!S.asks(rec, "zaehlen5", W) && S.often(rec, "zaehlen5", W) === 0, "gemeistert: out of the catalogue");
   check(S.isSure(rec, "zaehlen5", W) && S.isOpen(rec, "zaehlen10", W), "gemeistert counts as sicher for what builds on it");
-  const R = W + 28 * DAY;
-  check(!S.asks(rec, "zaehlen5", R - DAY), "no Auffrischung before 4 weeks");
-  check(S.asks(rec, "zaehlen5", R) && S.often(rec, "zaehlen5", R) === 1, "after 4 weeks: one Auffrischung");
+  const spot = rec.skills.zaehlen5.spot;
+  check(spot >= W + S.SPOT_MIN * DAY && spot <= W + S.SPOT_MAX * DAY, "the Stichprobe is between 2 and 6 weeks later");
+  check(!S.asks(rec, "zaehlen5", spot - DAY), "no Stichprobe before its day");
+  check(S.asks(rec, "zaehlen5", spot) && S.often(rec, "zaehlen5", spot) === 1, "on its day: one Stichprobe");
+  const R = spot;
   S.answer(rec, "zaehlen5", true, R);
-  check(S.stand(rec, "zaehlen5", R) === "gemeistert" && !S.asks(rec, "zaehlen5", R + 27 * DAY), "Auffrischung right: out for another 4 weeks");
-  const F = R + 28 * DAY;
+  check(S.stand(rec, "zaehlen5", R) === "gemeistert" && !S.asks(rec, "zaehlen5", R + (S.SPOT_MIN - 1) * DAY), "Stichprobe right: out until the next one");
+  const F = rec.skills.zaehlen5.spot;
   S.answer(rec, "zaehlen5", false, F);
   check(S.stand(rec, "zaehlen5", F) === "wackelt" && S.asks(rec, "zaehlen5", F) && S.often(rec, "zaehlen5", F) > 0.5, "Auffrischung wrong: back in the catalogue, practised");
   for (let i = 0; i < 5; i++) S.answer(rec, "zaehlen5", true, F);
   check(S.stand(rec, "zaehlen5", F) === "wackelt", "5 right after forgetting: not yet sicher");
   S.answer(rec, "zaehlen5", true, F);
   check(S.stand(rec, "zaehlen5", F) === "sicher", "6 right in a row after forgetting: sicher again");
+}
+
+// Stichproben: spread out, and only the highest gemeistert level is checked.
+{
+  const rec = S.valid(null);
+  const ids = ["zaehlen5", "mehr", "gleich", "legen", "stein", "pfeil", "formen", "koerper"];
+  for (const id of ids) master(rec, id);
+  const days = new Set(ids.map((id) => Math.round((rec.skills[id].spot - T0) / DAY)));
+  check(days.size >= 5, "the Stichproben of skills gemeistert together fall on different days");
+  master(rec, "zaehlen10");
+  const late = T0 + 100 * DAY;
+  check(!S.asks(rec, "zaehlen5", late) && S.asks(rec, "zaehlen10", late), "counting to 10 gemeistert: only it is checked, not counting to 5");
+  S.answer(rec, "zaehlen10", true, late);
+  check(rec.skills.zaehlen5.mastered === late && rec.skills.zaehlen5.spot > late, "right at the higher level: the level below counts as checked too");
+  const later = late + 100 * DAY;
+  S.answer(rec, "zaehlen10", false, later);
+  check(S.stand(rec, "zaehlen10", later) === "wackelt" && S.asks(rec, "zaehlen10", later), "wrong at the higher level: it is practised again");
+  check(S.asks(rec, "zaehlen5", later) && S.stand(rec, "zaehlen5", later) === "gemeistert", "and the level below is checked next");
+  // Every gemeistert skill is checked within SPOT_MAX days, itself or through its highest level.
+  const all = S.valid(null);
+  for (const { id } of S.SKILLS) master(all, id);
+  const end = T0 + 7 * DAY + S.SPOT_MAX * DAY;
+  const top = S.SKILLS.map((k) => k.id).filter((id) => !S.LEVELS.some((c) => c.indexOf(id) >= 0 && c.indexOf(id) < c.length - 1));
+  check(top.every((id) => S.asks(all, id, end)), "every highest level comes back within 6 weeks");
 }
 
 // The pond: a run never asks a gemeistert skill; everything gemeistert: a free start and no questions.
@@ -128,4 +155,4 @@ for (const [file, place] of [["bach", "bach"], ["hasenhaus", "hasenhaus"], ["hue
 }
 
 if (failed) process.exit(1);
-console.log("ok: gemeisterte Skills leave the Fragenkatalog: the rule, the Auffrischung, the pond, the meadow, the apple tree, the other places");
+console.log("ok: gemeisterte Skills leave the Fragenkatalog: the rule, the Stichproben, the pond, the meadow, the apple tree, the other places");
