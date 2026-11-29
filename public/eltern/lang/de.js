@@ -31,10 +31,9 @@ export default {
 
   // Was an jedem Ort geschieht
   about: {
-    teich: "Kekse auf zwei Tellern, einer Schüssel und in einer Dose: zählen, vergleichen, einer mehr und einer weniger, gerecht verteilen, Zahlen zerlegen.",
+    teich: "Kekse auf zwei Tellern, einer Schüssel und in einer Dose: zählen, vergleichen, einer mehr und einer weniger, gerecht verteilen und auf drei Teller teilen, was übrig bleibt, Zahlen zerlegen.",
     wiese: "Ein Hüpfspiel mit Zahlenfeldern: Zahlen finden, was davor und danach kommt, weiter und zurück; Erster und Letzter in einer Reihe.",
     hasenhaus: "Ein Tag beim Hasen: Morgen, Mittag, Abend und Nacht, was als Nächstes kommt, die Uhr mit vollen Stunden, gestern und morgen, die Wochentage.",
-    apfelbaum: "Äpfel wachsen lassen, pflücken und unter Hasen gerecht teilen, auch wenn etwas übrig bleibt.",
     waldrand: "Perlenketten und Klatsch-Rhythmen fortsetzen, Perlen in Schalen sortieren und die Regel dahinter finden.",
     huette: "Kugeln aus einem Kugelautomaten: was kommen kann, was sicher kommt, was eher kommt; dazu ein Säulenbild lesen.",
     huegel: "Wo ist es: auf, unter, neben, vor, hinter, zwischen. Dazu genau vergleichen und sich ein Bild merken.",
@@ -115,10 +114,9 @@ export default {
   newPraise: "Loben Sie Ihr Kind dafür ganz konkret, zum Beispiel: „Du kannst jetzt bis zehn zählen!“ Das wirkt stärker als jeder Stern.",
   everyday: "Im Alltag",
   alltag: {
-    teich: "Beim Treppensteigen zählen; Kekse gerecht auf zwei Teller verteilen.",
+    teich: "Beim Treppensteigen zählen; Kekse gerecht auf zwei oder drei Teller verteilen: Bleibt etwas übrig?",
     wiese: "Hausnummern lesen: Welche kommt als Nächstes? Wer ist Erster in der Schlange?",
     hasenhaus: "Beim Abendessen erzählen, was heute Morgen war und was morgen kommt.",
-    apfelbaum: "Obst gerecht teilen: Bekommt jeder gleich viel? Bleibt etwas übrig?",
     waldrand: "Perlen nach einem Muster auffädeln; zusammen Klatsch-Rhythmen erfinden.",
     huette: "Socken aus dem Wäschekorb ziehen: Welche Farbe kommt eher?",
     huegel: "Verstecken mit dem Kuscheltier: Ist es unter, neben oder hinter dem Stuhl?",

@@ -6,8 +6,7 @@
 //   - the stands follow the rule: 20 answers, then 18 of the last 20;
 //   - while "mehr" or "weniger" is practised, the owl asks to point only at a clear difference (at least 2);
 //   - every place links to exactly two others, both ways (places.js);
-//   - the apple tree and the burrow: their worlds refuse impossible events, and a child who did the pond well
-//     becomes sicher in sharing, the rest, and splitting there;
+//   - sharing among two or three plates with a rest (the apple tree's until 29.11.) is part of the picnic's run;
 //   - the meadow (wiese-welt.js): every question comes right after the event that makes its state, that event can
 //     happen, the answer is read from the world; a new child gets 3 to 5 questions for open skills; a good child
 //     becomes sicher in every skill there, and a question of a sicher skill comes rarer than while it is practised;
@@ -26,7 +25,6 @@ import * as World from "../public/offen/world.js";
 import { RUNS } from "../public/offen/runs.js";
 import { QUESTIONS, byId, skillOf, answerOf } from "../public/offen/questions.js";
 import { PLACES, placeById } from "../public/offen/places.js";
-import * as A from "../public/offen/apfel.js";
 import * as Tal from "../public/offen/tal.js";
 import * as Wiese from "../public/offen/wiese-welt.js";
 import * as Wald from "../public/offen/waldrand-welt.js";
@@ -71,6 +69,21 @@ function play(events, skill, seed = 1) {
     const n = plan.n;
     world.send({ type: "kommen", n });
     const hop = (to) => world.send({ type: "huepf", from: "shore", to });
+    if (plan.kind === "teilen") {
+      // Sharing among two or three plates (the apple tree's until 29.11.): its own short event.
+      check(S.asks(rec, "teilen", now), "teilen while it is not in the Fragenkatalog");
+      check(plan.n === plan.plates * plan.each + plan.rest && plan.rest < plan.plates && plan.n <= 10 && plan.each >= 1, `teilen: ${JSON.stringify(plan)}`);
+      check(plan.plates === 2 || S.isSure(rec, "teilen", now), "three plates before sharing among two was sicher");
+      if (plan.rest) check(S.isOpen(rec, "rest", now), "a rest to ask before it was open");
+      const on = plan.plates === 3 ? ["rot", "gruen", "blau"] : ["rot", "gruen"];
+      for (let i = 0; i < plan.each; i++) for (const p of on) check(hop(p), "teilen: a biscuit could not go on its plate");
+      check(world.state.shore === plan.rest, "teilen: the rest is not what stays in the bowl");
+      if (plan.byOwl) check(plan.rest > 0 && S.asks(rec, "rest", now), "the owl shares without a rest to ask");
+      else S.answer(rec, "teilen", rnd() < skill, now);
+      if (plan.rest && S.asks(rec, "rest", now)) S.answer(rec, "rest", rnd() < skill, now);
+      for (const { id } of S.SKILLS) if (S.isSure(rec, id, now) && sureAt[id] === undefined) sureAt[id] = e + 1;
+      continue;
+    }
     if (plan.kind === "share" || plan.kind === "rest") {
       const id = "verteilen";
       if (plan.kind === "rest") check(S.isSure(rec, "verteilen", now), "one left over before sharing was sicher");
@@ -261,48 +274,6 @@ check(lucky <= 1, `a child with 60 % right is sicher in counting in ${lucky} of 
   for (const k of S.SKILLS) check(E.skills[k.id], `no parents' name for ${k.id}`);
 }
 
-// The apple tree and the burrow, played by a child who is sicher at the pond.
-{
-  const rnd = seeded(11);
-  const now = Date.now();
-  const rec = good.rec;
-  rec.wrongRow = 0;
-  const w = A.create();
-  check(w.send({ type: "wachsen", n: 3 }) && w.send({ type: "pflueck" }) && w.state.basket === 1, "an apple is picked");
-  check(!w.send({ type: "gib", to: 0 }), "no hare to give to");
-  check(w.send({ type: "hasen", n: 2 }) && w.send({ type: "gib", to: 1 }) && !w.send({ type: "gib", to: 0 }), "only apples in the basket can be given");
-  let shares = 0;
-  let rests = 0;
-  let firsts = 0;
-  for (let e = 0; e < 300; e++) {
-    const p = A.plan(rec, rnd, now);
-    if (p.askFirst) firsts++;
-    check(p.pick >= 1 && p.pick < p.n + 1 && p.n <= 10, `apple tree: ${p.n} apples, pick ${p.pick}`);
-    if (p.share) {
-      shares++;
-      check(p.pick === p.share.hares * p.share.each + p.share.rest && p.share.rest < p.share.hares, "apple tree: the picked apples do not share as planned");
-      check(S.isOpen(rec, "teilen", now), "sharing apples before it was open");
-      S.answer(rec, "teilen", rnd() < 0.95, now);
-      if (p.share.rest) {
-        rests++;
-        check(S.isOpen(rec, "rest", now), "a rest before it was open");
-        S.answer(rec, "rest", rnd() < 0.95, now);
-      }
-    }
-    check(A.questions(p) >= A.MIN_Q && A.questions(p) <= A.MAX_Q, `apple tree: ${A.questions(p)} questions in one event`);
-    check(!p.oneFalls || !p.share, "apple tree: one more apple falls while the basket is shared");
-    check(!p.askBasket || p.fall, "apple tree: asked what is in the basket right after picking the owl's number");
-  }
-  console.log(`Apple tree, 300 events after the pond: ${shares} with sharing, ${rests} with a rest; ` + ["teilen", "rest", "zerlegen5", "zerlegen10"].map((id) => `${id} ${S.stand(rec, id, now)}`).join(", "));
-  check(firsts > 50 && firsts < 160, `"Wie viele Äpfel hängen auf dem Baum?" in ${firsts} of 300 rounds for a sure counter, wanted about every third`);
-  check(A.plan(S.valid(null), rnd, now).askFirst, "a new child is always asked how many apples hang on the tree");
-  for (let e = 0; e < 200; e++) {
-    const fresh = S.valid(null);
-    const ap = A.plan(fresh, rnd, now);
-    check(A.questions(ap) === 1 && ap.askFirst && ap.pick === 1 && ap.n <= 3 && !ap.fall, `apple tree: a new child gets ${A.questions(ap)} questions on ${ap.n} apples`);
-  }
-  for (const id of ["teilen", "rest", "zerlegen5", "zerlegen10"]) check(rec.skills[id]?.wasSure, `${id} never became sicher at its place`);
-}
 
 // ---- Every skill of a newer place is in its place's list (tal.js).
 for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Tal.SKILLS_AT[k.places[0]].includes(k.id), `${k.id} missing from its place's list`);

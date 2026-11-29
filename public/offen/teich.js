@@ -30,8 +30,10 @@ import { mountFigures, figure } from "./figures.js";
 import { fitScene, anweisung, hintOnIdle } from "./fit.js";
 import { SLOTS, numbersFor } from "./zahlen.js";
 import { tracker, bedtime } from "./meilenstein.js";
-const ZONES = ["gruen", "rot", "shore"];
+const ZONES = ["gruen", "rot", "shore", "blau"]; // blau: the third plate, only for sharing among three
 const OTHER = { rot: "gruen", gruen: "rot" };
+/** The guests of the picnic: each plate belongs to an animal, a new one every round (asked 29.11.). */
+const GAESTE = ["hare", "maus", "igel", "kueken", "vogel", "maulwurf", "frog", "schnecke", "katze", "baer"];
 const w = (n) => helpers.w(n);
 const W = (n) => helpers.big(helpers.w(n));
 
@@ -79,13 +81,32 @@ export async function render(root, route, skin = "picknick") {
     box.setAttribute("aria-label", X.pads[z]);
     const frogs = el("div", "offen-frogs");
     box.append(frogs);
-    if (z !== "shore") {
+    if (z === "blau") {
+      // The third plate stands beside the bowl, where the tin is; the tin goes while three share (29.11.).
+      shoreBox.append(box);
+    } else if (z !== "shore") {
       signs[z] = el("span", "offen-sign", "?");
       box.append(signs[z]);
       water.append(box);
     } else shoreBox.append(box);
     zone[z] = { box, frogs };
   }
+  // The picnic's guests: an animal at the edge of each plate, three new ones every round.
+  const gast = {};
+  if (P)
+    for (const z of ["rot", "gruen", "blau"]) {
+      gast[z] = el("span", "picknick-gast");
+      zone[z].box.append(gast[z]);
+    }
+  const newGuests = () => {
+    const pick = [...GAESTE].sort(() => Math.random() - 0.5);
+    for (const [i, z] of Object.keys(gast).entries()) {
+      gast[z].replaceChildren(figure(pick[i]));
+      gast[z].classList.remove("kommt");
+      void gast[z].offsetWidth;
+      gast[z].classList.add("kommt");
+    }
+  };
   // The frogs' burrow on the shore (the place Bau became part of the pond, 28.11.).
   const bau = el("div", "offen-bau");
   bau.setAttribute("aria-label", X.pads.bau);
@@ -95,7 +116,7 @@ export async function render(root, route, skin = "picknick") {
   if (P) bau.append(el("div", "picknick-lid"));
   /** The biscuits or frogs of a zone, without the empty places of the ten-frame. */
   const kids = (z) => [...zone[z].frogs.querySelectorAll(".offen-frog")];
-  shoreBox.append(bau);
+  shoreBox.insertBefore(bau, zone.blau.box);
 
   let mode = "wait"; // wait | place | share | pick (tap a pad to answer) | hidden
   let selected = null; // the zone of the tapped frog
@@ -735,6 +756,67 @@ export async function render(root, route, skin = "picknick") {
     if (withRest) await voice.tell(X.leftIs);
   }
 
+  /** "Teil die Kekse gerecht auf die drei Teller auf!": from the bowl onto two or three plates, the same on each;
+   *  what is left stays in the bowl. Then Fertig, and "Wie viele Kekse bleiben in der Schüssel?" (rest) or "Wie
+   *  viele Kekse liegen auf jedem Teller?". Its own short event: sharing came from the apple tree (29.11.). */
+  async function shareAmong({ plates, each, rest, byOwl }) {
+    const on = plates === 3 ? ["rot", "gruen", "blau"] : ["rot", "gruen"];
+    if (byOwl) {
+      // Sharing is gemeistert: the owl shares, one round of biscuits after the other, then only the rest is asked.
+      mode = "wait";
+      draw();
+      for (let i = 0; i < each; i++)
+        for (const p of on) {
+          hop("shore", p);
+          sound.tap();
+          draw();
+          await wait(300);
+        }
+      return askRest(rest, each);
+    }
+    await voice.ask(plates === 3 ? X.teilen3 : X.teilen2, true, true);
+    if (rest) await voice.tell(X.teilenRest);
+    await doneTap();
+    mode = "wait";
+    selected = null;
+    draw();
+    const right = on.every((p) => at[p] === each) && at.shore === rest;
+    if (right) sound.right();
+    else sound.wrong();
+    count("teilen", right);
+    await (right ? praise() : oops());
+    if (!right) {
+      // The owl puts it right, one biscuit at a time: what is too many back into the bowl, then onto the plates.
+      const step = async () => {
+        sound.tap();
+        draw();
+        await wait(500);
+      };
+      for (const p of on)
+        while (at[p] > each) {
+          hop(p, "shore");
+          await step();
+        }
+      for (const p of on)
+        while (at[p] < each) {
+          hop("shore", p);
+          await step();
+        }
+    }
+    return askRest(rest, each);
+  }
+
+  /** After sharing: "Wie viele Kekse bleiben in der Schüssel?" (rest), else "Wie viele Kekse liegen auf jedem Teller?". */
+  async function askRest(rest, each) {
+    voice.newTask();
+    if (rest && S.asks(rec, "rest")) {
+      zone.shore.box.classList.add("asked");
+      const ok = await askNumber(X.restQ, "rest", rest, topFor(rest));
+      zone.shore.box.classList.remove("asked");
+      if (!ok) await countAlong("shore");
+    } else if (!(await askNumber(X.each, Owl.countSkill(each), each, topFor(each)))) await countAlong("rot");
+  }
+
   // ---- One event, then the next. The first event after coming here starts with free placing (the very first
   // time ever by the child, later the frogs hop on by themselves).
   let first = true;
@@ -754,12 +836,18 @@ export async function render(root, route, skin = "picknick") {
     const plan = first ? { kind: "free", n: owlPlan.n } : owlPlan;
     first = false;
     world.send({ type: "kommen", n: plan.n });
+    newGuests();
+    board.classList.toggle("drei", plan.kind === "teilen" && plan.plates === 3);
     mode = "wait";
     draw();
     pond.classList.remove("bye");
     await wait(700);
     mode = "place";
     draw();
+    if (plan.kind === "teilen") {
+      await shareAmong(plan);
+      return endEvent();
+    }
     if (plan.kind === "make") await makeAmount(plan);
     else if (plan.kind === "share" || plan.kind === "rest") await shareOut(plan.kind === "rest");
     else if (!Object.keys(rec.skills).length) {
@@ -814,6 +902,11 @@ export async function render(root, route, skin = "picknick") {
     }
 
     await sumAloud();
+    return endEvent();
+  }
+
+  /** The end of an event: the biscuits go, then → for the next one. */
+  async function endEvent() {
     voice.newTask();
     pond.classList.add("bye");
     await wait(900);

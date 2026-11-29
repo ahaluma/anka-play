@@ -1,4 +1,4 @@
-// The frame every new place of the open Tal shares (apfelbaum.js, wiese.js, ...): the top bar with the stars, the
+// The frame every new place of the open Tal shares (wiese.js, huette.js, ...): the top bar with the stars, the
 // question and caption, the board and the answers below it. No portals at the bottom any more (asked for 29.11., to
 // save room): the way to another place is the map on Home, the house at the top left.
 // Every answer has a fixed place (asked for 29.11., first at the pond): under the scene a slot of fixed height for
@@ -28,9 +28,9 @@ export const W = (n) => helpers.big(helpers.w(n));
 export const topFor = (n) => (n <= 5 ? 5 : 10);
 
 /** The places that ask numbers: they get five fixed number keys (zahlen.js). */
-const NUMBERS = new Set(["apfelbaum", "spielplatz", "wiese"]);
+const NUMBERS = new Set(["spielplatz", "wiese"]);
 /** Places without picture cards or own controls under the scene: no slot. */
-const NO_SLOT = new Set(["apfelbaum", "bach"]);
+const NO_SLOT = new Set(["bach"]);
 
 export function setup(root, { place, X, title }) {
   const key = `offen:${state.kid?.id ?? "guest"}`;

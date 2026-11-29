@@ -19,7 +19,6 @@ export const SKILLS_AT = {
   teich: skillsAt("teich").map((k) => k.id),
   wiese: WIESE_SKILLS,
   hasenhaus: HASENHAUS_SKILLS,
-  apfelbaum: ["legen", "zaehlen5", "zaehlen10", "teilen", "rest"],
   waldrand: WALDRAND_SKILLS,
   huette: HUETTE_SKILLS,
   huegel: HUEGEL_SKILLS,

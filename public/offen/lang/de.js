@@ -41,7 +41,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "beim Picknick", wiese: "beim Hüpfspiel", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "bei den Perlen",
+      teich: "beim Picknick", wiese: "beim Hüpfspiel", hasenhaus: "im Hasenhaus", waldrand: "bei den Perlen",
       huette: "in der Hütte", huegel: "auf dem Hügel", werkstatt: "in der Werkstatt", garten: "im Garten", bach: "am Bach", spielplatz: "auf dem Spielplatz",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
@@ -90,31 +90,10 @@ export default {
 
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
-    home: "Zuhause", teich: "Picknick", apfelbaum: "Apfelbaum", wiese: "Hüpfspiel", waldrand: "Perlen",
+    home: "Zuhause", teich: "Picknick", wiese: "Hüpfspiel", waldrand: "Perlen",
     huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz", werkstatt: "Werkstatt",
   },
   portals: "Wege zu anderen Orten",
-
-  apfel: {
-    title: "Apfelbaum",
-    apple: "Apfel",
-    basket: "Korb",
-    hare: "Hase",
-    grow: "Tipp auf den Baum, bis alle Äpfel rot sind!",
-    pick: (k, w) => (k === 1 ? "Pflück einen Apfel!" : `Pflück ${w} Äpfel!`),
-    first: "Wie viele Äpfel hängen auf dem Baum?",
-    sagt: (n, w) => (n === 1 ? "Am Baum hängt ein Apfel." : `Am Baum hängen ${w} Äpfel.`),
-    left: "Wie viele Äpfel hängen noch am Baum?",
-    inBasket: "Wie viele Äpfel sind im Korb?",
-    basketNow: "Wie viele Äpfel sind jetzt im Korb?",
-    share: "Gib jedem Hasen gleich viele!",
-    shareRest: "Was übrig bleibt, bleibt im Korb.",
-    each: "Wie viele Äpfel hat jeder Hase?",
-    rest: "Wie viele Äpfel bleiben übrig?",
-    // Whatever comes is announced before (28.11.).
-    wind: "Jetzt kommt der Wind.",
-    hares: (n) => (n === 3 ? "Jetzt kommen drei Hasen." : "Jetzt kommen zwei Hasen."),
-  },
 
   // Das Hüpfspiel (bis 29.11. die Wiese mit Steinen, Schmetterlingen, Schnecke und Igeln): Kästchen mit Kreide,
   // ein Ball landet auf einem Feld, ein Blatt versteckt eine Zahl, die Eule hüpft, Kinder stellen sich an.
@@ -318,7 +297,7 @@ export default {
   // statt der Masken. Einer mehr heißt: Die Eule legt einen Keks dazu; einer weniger: Die Eule isst einen.
   picknick: {
     title: "Picknick",
-    pads: { rot: "roter Teller", gruen: "grüner Teller", shore: "Schüssel", bau: "Keksdose" },
+    pads: { rot: "roter Teller", gruen: "grüner Teller", shore: "Schüssel", bau: "Keksdose", blau: "blauer Teller" },
     frog: "Keks",
     place: "Leg die Kekse auf die Teller.",
     make: (pad, k, w) => `Leg ${k === 1 ? "einen Keks" : `${w} Kekse`} auf den ${DEN[pad]} Teller!`,
@@ -340,6 +319,11 @@ export default {
     share: "Mach auf beiden Tellern gleich viele Kekse!",
     look: (pad) => `Schau auf den ${DEN[pad]} Teller!`,
     masked: (pad) => `Wie viele Kekse lagen auf dem ${DEN[pad]} Teller?`,
+    // Gerecht teilen (vom Apfelbaum, 29.11.): auf zwei oder drei Teller, was übrig ist, bleibt in der Schüssel.
+    teilen2: "Teil die Kekse gerecht auf die zwei Teller auf!",
+    teilen3: "Teil die Kekse gerecht auf die drei Teller auf!",
+    teilenRest: "Was übrig ist, bleibt in der Schüssel.",
+    restQ: "Wie viele Kekse bleiben in der Schüssel?",
   },
 
   next: "Nochmal spielen",
