@@ -109,7 +109,7 @@ export default {
     kommt: (f) => `Jetzt kommt der ${f} Ball.`,
     deckt: "Jetzt fällt ein Blatt auf eine Zahl.",
     schnecke: "Jetzt kommt die Eule.",
-    anstellen: "Jetzt kommen die Kinder. Sie stellen sich an.",
+    anstellen: "Jetzt kommen die Kinder. Sie stellen sich an der Fahne an.",
     farbe: { gelb: "gelbe", blau: "blaue", rot: "rote", lila: "lila", orange: "orange" },
     wo: (f) => `Auf welchem Feld liegt der ${f} Ball?`,
     tipp: (n) => `Der Ball soll auf die ${n}. Tipp auf das Feld mit der ${n}!`,

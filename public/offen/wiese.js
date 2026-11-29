@@ -107,6 +107,12 @@ export async function render(root) {
         snail.remove();
         snail = null;
       }
+      // A flag at the front of the line, at field 1: the first child stands next to it (29.11.).
+      scene.querySelector(".wiese-fahne")?.remove();
+      const flag = el("span", "wiese-fahne");
+      flag.append(figure("fahne"));
+      stone(1).append(flag);
+      await wait(300);
       for (const [i, ding] of e.dinge.entries()) {
         const h = el("span", `wiese-kind s-${ding}`);
         h.setAttribute("role", "button");
@@ -121,7 +127,7 @@ export async function render(root) {
       }
       await wait(400);
     } else if (e.type === "wind") {
-      const gone = [...scene.querySelectorAll(".wiese-ball, .wiese-leaf, .wiese-owl, .wiese-kind")];
+      const gone = [...scene.querySelectorAll(".wiese-ball, .wiese-leaf, .wiese-owl, .wiese-kind, .wiese-fahne")];
       gone.forEach((g) => g.classList.add("away"));
       await wait(500);
       gone.forEach((g) => g.remove());
@@ -130,7 +136,12 @@ export async function render(root) {
     }
   }
 
-  /** The free action: every tap lays the next stone, or (once the path lies) calls a butterfly. */
+  const dist = (b, ev) => {
+    const t = b.getBoundingClientRect();
+    return Math.hypot(t.left + t.width / 2 - ev.clientX, t.top + t.height / 2 - ev.clientY);
+  };
+
+  /** The free action: every tap draws the next field, or (once the fields are there) sends a ball onto one. */
   function freeAction(start, n) {
     const text = start === "legen" ? Y.lay : Y.call;
     scene.classList.add("offer");
@@ -142,14 +153,36 @@ export async function render(root) {
         sound.tap();
         if (start === "legen") act({ type: "legen" });
         else {
+          // The ball jumps from where the child tapped onto the nearest field, stays a moment, and rolls off.
           const r = scene.getBoundingClientRect();
           const v = falter(Welt.COLOURS.at(k % Welt.COLOURS.length));
           v.classList.add("wiese-visit");
           sound.hop();
-          v.style.left = `${ev.clientX - r.left - 20}px`;
-          v.style.top = `${ev.clientY - r.top - 20}px`;
+          const x0 = ev.clientX - r.left - 17;
+          const y0 = ev.clientY - r.top - 17;
+          v.style.left = `${x0}px`;
+          v.style.top = `${y0}px`;
           scene.append(v);
-          setTimeout(() => v.remove(), 1700);
+          const open = stones.filter((b) => !b.classList.contains("bud"));
+          const near = open.length ? open.reduce((a, b) => (dist(b, ev) < dist(a, ev) ? b : a)) : null;
+          if (near) {
+            const t = near.getBoundingClientRect();
+            const dx = t.left + t.width / 2 - r.left - 17 - x0;
+            const dy = t.top + t.height / 2 - r.top - 17 - y0;
+            const up = Math.min(dy, 0) - 50;
+            v.animate(
+              [
+                { transform: "scale(0.6)" },
+                { transform: `translate(${dx / 2}px, ${up}px)`, offset: 0.35 },
+                { transform: `translate(${dx}px, ${dy}px)`, offset: 0.6 },
+                { transform: `translate(${dx}px, ${dy - 14}px)`, offset: 0.72 },
+                { transform: `translate(${dx}px, ${dy}px)`, offset: 0.84, opacity: 1 },
+                { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 },
+              ],
+              { duration: 1900, easing: "ease-out", fill: "forwards" },
+            );
+          } else v.classList.add("bounce");
+          setTimeout(() => v.remove(), 2000);
         }
         if (++k >= n) {
           scene.removeEventListener("click", f);
