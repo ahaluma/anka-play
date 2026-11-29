@@ -112,13 +112,13 @@ export async function render(root) {
     }
   }
 
-  /** The free action: tap the sun, it rises. Said each new day (once per new start, not per tap). */
+  /** The free action: tap the sun, it rises. Said each new day (once per new start, not per tap). The sun takes
+   *  the tap even while the owl still says it (29.11., as the hut's machine: a tap that does nothing reads as broken). */
   function sunrise() {
     sun.classList.add("offer");
     const asked = voice.ask(Y.sonne, true, true);
     return new Promise((resolve) => {
       const f = async () => {
-        if (document.body.classList.contains("listening")) return;
         sun.removeEventListener("click", f);
         sun.classList.remove("offer");
         await act({ type: "auf", stunde: Welt.stunde(0) });

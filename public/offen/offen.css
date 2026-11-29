@@ -493,6 +493,8 @@ body.listening .board .hu-glas.offer { pointer-events: auto; }
 .hs-sky.z-nacht { background: linear-gradient(#1d2547, #34406e); }
 .hs-sun { position: absolute; left: 6%; top: 88%; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #f9d45c 55%, rgba(249, 212, 92, 0.35) 57%); transition: left 0.9s ease-in-out, top 0.9s ease-in-out; }
 .hs-sun.offer { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55); animation: glitter 1.4s ease-in-out infinite; }
+/* The sun takes the tap while the owl still says it (hasenhaus.js sunrise). */
+body.listening .board .hs-sun.offer { pointer-events: auto; }
 .hs-sky:not(.z-dawn) .hs-sun:not(.offer) { pointer-events: none; }
 .z-morgen .hs-sun { left: 16%; top: 62%; } .z-mittag .hs-sun { left: 50%; top: 24%; } .z-abend .hs-sun { left: 84%; top: 62%; background: radial-gradient(circle, #f08a4b 55%, rgba(240, 138, 75, 0.35) 57%); }
 .z-nacht .hs-sun { left: 96%; top: 120%; }
@@ -585,6 +587,8 @@ body.listening .board .hu-glas.offer { pointer-events: auto; }
    pulses out from it (asked 29.11.). Only transform and opacity move. */
 .sp-ring { position: absolute; inset: 2px; border-radius: 26px; box-shadow: 0 0 0 6px #ffc21a, 0 0 16px 8px rgba(255, 194, 26, 0.55); opacity: 0; pointer-events: none; }
 .sp-wuerfel.offer .sp-ring { animation: ring-call 1.4s ease-out infinite; }
+/* The die takes the tap while the owl still says it (spielplatz.js roll). */
+body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .sp-wuerfel.offer .sp-hop { animation: die-call 1.4s ease-in-out infinite; }
 .sp-wuerfel.offer .sp-shadow { animation: shadow-call 1.4s ease-in-out infinite; }
 @keyframes ring-call { 0% { transform: scale(0.9); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.28); opacity: 0; } }
