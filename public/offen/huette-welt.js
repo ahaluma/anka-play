@@ -202,8 +202,9 @@ export function pour(rec, rnd = Math.random) {
 
 // The questions of the hut, planned by the one owl of every place (gamerun.js, review 29.11.): a run here is one
 // moment of the round (right after the marbles rolled in, after a draw, at the end), with at most one question;
-// the catalogue's questions in a new order each time, each with the chance of its skill's stand. Nothing is filled
-// up: a moment without a question is fine, the next draw comes.
+// the catalogue's questions in a new order each time, each with the chance of its skill's stand. A moment without a
+// question is fine, the next draw comes; but a round never ends without one (29.11.: "Dreh am Automaten!", the ball
+// rolls out, the machine is emptied and nothing came of it): the end of a round that had none always asks.
 const MOMENT = { anfang: 0.5, zug: 0.6, ende: 0.6 };
 
 /**
@@ -211,15 +212,16 @@ const MOMENT = { anfang: 0.5, zug: 0.6, ende: 0.6 };
  *   "anfang"  right after the marbles rolled in, before the first draw: from the eighth answer on, every second time
  *   "zug"     after a draw, while two colours or more are left: most times one question
  *   "ende"    one colour is left, the round ends: often one last question (sure: yes; the colour that ran out; the board)
+ * `must`: the round had no question yet, so this moment asks one (the end of a round, when any question fits).
  * A step: { id, skill, form, p, answer, options }.
  */
-export function ask(rec, state, when, rnd = Math.random, now = Date.now()) {
+export function ask(rec, state, when, rnd = Math.random, now = Date.now(), must = false) {
   const ctx = context(rec);
   if (when === "anfang" && !ctx.sure("moeglich") && ctx.answers("moeglich") < 8) return [];
   if (when === "zug" && !open(state)) return [];
   if (when === "ende" && open(state)) return [];
   const ids = ctx.easy ? ["moeglich"] : SKILLS;
-  const run = { positions: [{ id: when, questions: QUESTIONS.map((q) => q.id), most: 1 }], min: 0, max: 1, shuffle: true };
+  const run = { positions: [{ id: when, questions: QUESTIONS.map((q) => q.id), most: 1 }], min: must ? 1 : 0, max: 1, shuffle: true };
   const offer = (q, s) => {
     if (!ids.includes(q.skill)) return [];
     const p = q.params(s, rnd, ctx);
