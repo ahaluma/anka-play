@@ -92,9 +92,10 @@ export async function render(root, route, skin = "picknick") {
     } else shoreBox.append(box);
     zone[z] = { box, frogs };
   }
-  // The picnic's guests: an animal at the edge of each plate, new ones every time. Only in the rounds of fair
-  // sharing (29.11.): in the other rounds the plates get different amounts on purpose, and a guest who gets
-  // less, or whose cookie the owl eats, would make the child think of fairness instead of numbers.
+  // The picnic's guests: an animal at the edge of each plate, new ones every time. The rule (29.11.): if guests
+  // sit at the plates, it must be possible to share fairly, and the game itself never leaves one with less. So
+  // they come only when the child fills the plates and a fair share is possible (see fairRound); before the owl
+  // brings, eats or puts away a cookie, they go (guestsGo). The child itself is free to share fairly or not.
   const gast = {};
   if (P)
     for (const z of ["rot", "gruen", "blau"]) {
@@ -111,7 +112,25 @@ export async function render(root, route, skin = "picknick") {
       void gast[z].offsetWidth;
       gast[z].classList.add("kommt");
     }
+    guestsHere = come;
   };
+  let guestsHere = false;
+  const guestsGo = async () => {
+    if (!guestsHere) return;
+    guestsHere = false;
+    Object.values(gast).forEach((g) => g.classList.add("geht"));
+    await wait(450);
+    Object.values(gast).forEach((g) => {
+      g.hidden = true;
+      g.classList.remove("geht");
+    });
+  };
+  /** Whether the guests may sit at the plates this round: the child fills them, and a fair share is possible.
+   *  Sharing fairly (on two or three plates, a rest stays in the bowl), making both plates the same (what is
+   *  left over stays in the bowl), or the very first free placing with an even number of cookies. Not when the
+   *  task asks for different amounts, nor when the cookies hop onto the plates by themselves. */
+  const fairRound = (plan) =>
+    plan.kind === "teilen" || plan.kind === "share" || plan.kind === "rest" || (plan.kind === "free" && !Object.keys(rec.skills).length && plan.n % 2 === 0);
   // The frogs' burrow on the shore (the place Bau became part of the pond, 28.11.).
   const bau = el("div", "offen-bau");
   bau.setAttribute("aria-label", X.pads.bau);
@@ -857,7 +876,7 @@ export async function render(root, route, skin = "picknick") {
     const plan = first ? { kind: "free", n: owlPlan.n } : owlPlan;
     first = false;
     world.send({ type: "kommen", n: plan.n });
-    newGuests(plan.kind === "teilen");
+    newGuests(P && fairRound(plan));
     board.classList.toggle("drei", plan.kind === "teilen" && plan.plates === 3);
     mode = "wait";
     draw();
@@ -916,6 +935,8 @@ export async function render(root, route, skin = "picknick") {
       if (!q.fits(at, Owl.context(rec))) continue;
       const p = q.still && !q.still(at, planned) ? q.params(at, Math.random, Owl.context(rec)) : planned;
       if (q.events && q.form !== "action" && !q.events(at, p).every((e) => World.next(at, e))) continue;
+      // The owl brings, eats or puts away a cookie: the guests go first, so no guest gets less by the game.
+      if (["einer-dazu", "einer-weg", "im-bau"].includes(q.id)) await guestsGo();
       await ASK[q.id](q, p);
       // Only after "Wo sind mehr?": the pad with more wins. After "gleich viele?" or "weniger" it makes no sense.
       if (q.id === "zeig-mehr") await cheer();
