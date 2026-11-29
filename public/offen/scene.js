@@ -38,6 +38,7 @@ export function setup(root, { place, X, title }) {
   const save = () => store.set(key, rec);
   voice.aloud = profiles.readAloud(state.kid, "vorschule");
   mountFigures();
+  sound.place(place); // the place's own sound on arrival (engine/ui/sound.js MOTIFS)
 
   const starBox = el("span", "offen-stars");
   const starNum = el("b", "", num(rec.stars));
@@ -299,6 +300,7 @@ export function setup(root, { place, X, title }) {
    *  up the owl says goodbye (then it never resolves: the child is on the way Home). Places that go on by
    *  themselves without the ↻ key (garden, hut) call it between their rounds. */
   const roundEnd = async () => {
+    sound.place(place);
     await track.play(scene);
     if (await bedtime(X)) await new Promise(() => {});
   };
