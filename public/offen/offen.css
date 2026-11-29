@@ -688,3 +688,15 @@ button.apfel-apple { cursor: pointer; }
    and → is not red (red reads as "wrong"). Active ones are full, the others faded. */
 .offen-keys .key-no, .offen-keys .key-ok, .offen-keys .key-next,
 .teich-keys .teich-no, .teich-keys .teich-ok, .teich-keys .teich-next { background: var(--card); color: var(--ink); }
+/* The control keys that can be pressed now stand out (asked 29.11.), so a child sees at once how to go on: sunny
+   yellow, a thick dark border, and a soft ring that breathes. Every active control gets exactly the same look, so
+   when ✗ and ✓ are both active neither is favoured. The others stay faded. */
+.offen-keys .key-no:not(:disabled), .offen-keys .key-ok:not(:disabled), .offen-keys .key-next:not(:disabled),
+.teich-keys .teich-no:not(:disabled), .teich-keys .teich-ok:not(:disabled), .teich-keys .teich-next:not(:disabled) {
+  background: var(--o-star); color: var(--ink); animation: key-call 1.6s ease-in-out infinite;
+}
+.offen-keys .key-no:not(:disabled) .btn-sign, .offen-keys .key-ok:not(:disabled) .btn-sign, .offen-keys .key-next:not(:disabled) .btn-sign,
+.teich-keys .teich-no:not(:disabled) .btn-sign, .teich-keys .teich-ok:not(:disabled) .btn-sign, .teich-keys .teich-next:not(:disabled) .btn-sign { transform: scale(1.15); }
+@keyframes key-call { 0%, 100% { box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(240, 178, 50, 0.7); } 50% { box-shadow: 0 4px 0 var(--ink), 0 0 0 7px rgba(240, 178, 50, 0.45); } }
+.offen-below .btn:disabled { opacity: 0.2; }
+@media (prefers-reduced-motion: reduce) { .offen-keys .key:not(:disabled), .teich-keys .btn:not(:disabled) { animation: none; } }
