@@ -31,7 +31,8 @@
 //   { type: "leeren" }            the cloth off, the buckets back into the pit
 //   { type: "abend" }             a very full pit rolls empty
 
-import { isOpen, often, asks } from "./skills.js";
+import { asks } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 /** The skills of the playground, in the order the parents' page shows them. */
 export const SKILLS = ["wuerfelbild", "fingerbild", "schaetzen", "gruppen"];
@@ -174,43 +175,69 @@ export const QUESTIONS = [
 ];
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
-const want = (rec, id, rnd, now) => isOpen(rec, id, now) && rnd() < often(rec, id, now);
 
 /** The child's roll: 1 to 3 at first, then 1 to 6. */
 export const augen = (rec, rnd = Math.random) => between(rnd, 1, answers(rec, "wuerfelbild") >= 4 ? 6 : 3);
-/** Whether the cup comes at once (the screen says "Schau schnell hin!" before the roll then). */
-export const schnell = (rec) => answers(rec, "wuerfelbild") >= 6;
+
+// The GameRun of the playground (plan step 7, 29.11.): the die of the child's roll, then at most two more (fingers,
+// estimating, buckets). The one owl of every place (gamerun.js) picks them: the die too only while it is still
+// practised (or now and then once sicher), so a child who knows the dice is not asked every round. Without a
+// question the die is simply put away and its balls jump into the pit.
+export const RUN = {
+  positions: [
+    { id: "wuerfel", questions: ["wuerfelSagt", "wuerfel"], most: 1 },
+    { id: "mehr", questions: ["finger", "schaetzen", "eimer"], most: 2 },
+  ],
+  min: 1,
+  max: 3,
+  shuffle: true,
+};
 
 /**
- * One round, after the child rolled (the screen sends "wuerfeln" first). Returns { steps, end }. The die is
- * always asked; then at most two more: fingers, estimating, buckets. Very easy at first: only the open die.
+ * One round, after the roll (the plan is made on the state after "wuerfeln"). Returns { steps, end }: each step
+ * { id, skill, form, p, events, answer, after }, or a plain step { id: "rein", plain: true, events } where the die
+ * is put away without a question. Very easy at first: only the open die.
  */
 export function plan(rec, state, rnd = Math.random, now = Date.now()) {
+  const memo = new Map();
+  const once = (key, f) => (memo.has(key) ? memo.get(key) : (memo.set(key, f()), memo.get(key)));
+  const n = answers(rec, "wuerfelbild");
+  const offer = (q, s, chosen, at) => {
+    if (at === 0) {
+      // Per round either the owl's claim (a quarter of the time, once the dice are known a little) or the die.
+      if (q.id !== once("way", () => (n >= 6 && rnd() < 0.25 ? "wuerfelSagt" : "wuerfel"))) return [];
+    } else if (n < 3) return []; // a new child: only the die
+    const p = once(`${q.id}@${at}:${JSON.stringify(s)}`, () => q.params(s, rnd, rec));
+    return p ? [{ skill: q.skill, p, always: at === 0 && n < 3 }] : [];
+  };
+  /** The events of a question and what happens after it, so the owl plans on the playground as it will be. */
+  const events = (q, s, p) => {
+    const f = create(s);
+    const ev = q.events(s, p);
+    ev.forEach((e) => f.send(e));
+    return [...ev, ...q.after(f.state, p, q.answer(f.state, p))];
+  };
+  const pass = (at, s) => (at === 0 && s.wurf ? [{ type: "rein" }] : []);
+  const chosen = GameRun.plan(RUN, { rec, rnd, now, world: create(state), byId, offer, events, pass });
+  // The round on the real playground, in the order of the positions.
   const w = create(state);
   const steps = [];
-  const add = (id) => {
-    const q = byId[id];
-    if (!asks(rec, q.skill, now)) return false; // only questions in the child's Fragenkatalog
-    const p = q.params(w.state, rnd, rec);
-    if (!p) return false;
-    const events = q.events(w.state, p);
-    const ahead = w.fork();
-    if (!events.every((e) => ahead.send(e))) return false;
-    const answer = q.answer(ahead.state, p);
-    const after = q.after(ahead.state, p, answer);
-    if (!after.every((e) => ahead.send(e))) return false;
-    for (const e of [...events, ...after]) w.send(e);
-    steps.push({ id, skill: q.skill, form: q.form, p, events, answer, after });
-    return true;
-  };
-  if (!(answers(rec, "wuerfelbild") >= 6 && rnd() < 0.25 && add("wuerfelSagt"))) add("wuerfel");
-  if (answers(rec, "wuerfelbild") >= 3) {
-    const more = shuffled(rnd, [
-      ["finger", "fingerbild"],
-      ["schaetzen", "schaetzen"],
-      ["eimer", "gruppen"],
-    ]).filter(([, k]) => want(rec, k, rnd, now));
-    for (const [id] of more) if (steps.length < 3) add(id);
+  for (let at = 0; at < RUN.positions.length; at++) {
+    for (const c of chosen.filter((x) => x.at === at)) {
+      const q = c.q;
+      const ahead = w.fork();
+      const ev = q.events(w.state, c.p);
+      if (!ev.every((e) => ahead.send(e))) continue;
+      const answer = q.answer(ahead.state, c.p);
+      const after = q.after(ahead.state, c.p, answer);
+      if (!after.every((e) => ahead.send(e))) continue;
+      for (const e of [...ev, ...after]) w.send(e);
+      steps.push({ id: q.id, skill: q.skill, form: q.form, p: c.p, events: ev, answer, after });
+    }
+    if (at === 0 && w.state.wurf) {
+      w.send({ type: "rein" });
+      steps.push({ id: "rein", plain: true, events: [{ type: "rein" }], after: [] });
+    }
   }
   return { steps, end: [{ type: "abend" }] };
 }
