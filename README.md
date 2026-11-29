@@ -64,7 +64,7 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the hut (chance and data: balls out of a ball machine with a crank, a column picture of them): `huette.js` the screen,
     `huette-welt.js` its world, question catalogue and loop;
   - the stream: `bach.js` the screen, `bach-welt.js` its world: stones the child washes ashore, built into a
-    dam, a bridge of the longer stick, a fence of sticks in order, a seesaw that tips;
+    dam, a bridge of the longer stick (the shorter one does not reach the other bank), a fence of sticks in order, a seesaw that tips;
   - the hare's house (time): `hasenhaus.js` the screen, `hasenhaus-welt.js` its world: one round is one day,
     the sun wanders from morning to night, the clock beside the house shows the full hour, the week row keeps
     each day's weather; its GameRun is the day (`RUN`: noon, evening, night, then the week), planned by the one

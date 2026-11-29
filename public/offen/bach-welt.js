@@ -11,8 +11,8 @@
 //      a stone in the dam: "Wo ist noch ein Dreieck?" (the dam shows which one).
 //   2b. Building: the owl draws a house in the sand: "Bau das Haus mit den Steinen!" The child lays the stones
 //      from the bank into it (once "formen" is sicher; only a picture whose shapes lie on the bank, each once).
-//   3. Lengths: the stream brings two sticks: "Welcher Stock ist länger?" The longer one is laid across the water
-//      as a bridge. Later three sticks: "Leg die Stöcke vom kurzen zum langen!", and they stand as a fence.
+//   3. Lengths: the stream brings two sticks: "Welcher Stock ist länger?" The shorter one does not reach the other
+//      bank (only on the screen); the longer one is laid across the water as a bridge. Later three sticks: "Leg die Stöcke vom kurzen zum langen!", and they stand as a fence.
 //   4. Height and amount: two towers of pebbles: "Welcher Turm ist höher?" The higher one stands in the yard. Two
 //      glasses of water: "In welchem Glas ist mehr Wasser?" That one waters the flower in the yard, and it grows.
 //   5. Weight: the stream brings two things: "Was ist schwerer?" Then both go onto the seesaw and it tips.

@@ -287,7 +287,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Bach.SKILLS.every((k) => Tal.SKILLS_AT.bach.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bach")) && E.skills[k]), "bach: its skills are not all listed in skills.js and the texts");
   for (const b of Object.keys(Bach.BILDER)) check(T.bach.malt[b], `bach: no text for the picture ${b}`);
-  for (const k of ["wash", "laenger", "schwerer", "ordnen", "hoeher", "wasser", "tower", "glass", "bau"]) check(T.bach[k], `bach: no text ${k}`);
+  for (const k of ["wash", "laenger", "kurz", "lang", "schwerer", "ordnen", "hoeher", "wasser", "tower", "glass", "bau"]) check(T.bach[k], `bach: no text ${k}`);
   for (const f of Bach.FORMEN) check(T.bach.form[f] && T.bach.noch[f] && T.bach.names[f], `bach: no words for ${f}`);
   for (const d of Bach.DINGE) check(T.bach.things[d], `bach: no word for ${d}`);
   for (const k of ["steine", "stoecke2", "stoecke3", "dinge", "tuerme", "glaeser"]) check(T.bach.bringt[k], `bach: no text bringt.${k}`);

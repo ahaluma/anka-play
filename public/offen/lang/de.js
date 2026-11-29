@@ -290,6 +290,8 @@ export default {
     tower: "Turm",
     glass: "Glas",
     laenger: "Welcher Stock ist länger?",
+    kurz: "Der kürzere Stock reicht nicht bis ans andere Ufer.",
+    lang: "Der längere reicht hinüber. Jetzt ist er eine Brücke.",
     schwerer: "Was ist schwerer?",
     ordnen: "Leg die Stöcke vom kurzen zum langen!",
     stick: "Stock",
