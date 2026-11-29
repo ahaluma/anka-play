@@ -42,7 +42,7 @@
 //   { type: "ablaufen" }            the mole digs the plan, arrow by arrow; an arrow over the edge: he bumps, stays
 //   { type: "weglegen" }            the plan is put away
 
-import { isOpen, often, asks } from "./skills.js";
+import { isOpen, often, asks, stand, isRand } from "./skills.js";
 import * as GameRun from "./gamerun.js";
 
 export const N = 4;
@@ -50,7 +50,7 @@ export const DIRS = { hoch: [0, -1], runter: [0, 1], links: [-1, 0], rechts: [1,
 export const DIR_IDS = Object.keys(DIRS);
 const BACK = { hoch: "runter", runter: "hoch", links: "rechts", rechts: "links" };
 /** The skills of the garden, in the order the parents' page shows them. */
-export const SKILLS = ["pfeil", "pfeilweg", "vorher"];
+export const SKILLS = ["pfeil", "pfeilweg", "vorher", "tageszeit", "dauer", "muster2", "muster3", "rhythmus", "linksrechts", "gestern", "woche", "uebertragen", "wachsend"];
 /** How a carrot grows, one picture per step. */
 export const STUFEN = ["samen", "keim", "karotte"];
 
@@ -65,6 +65,96 @@ const step = (c, dir) => ({ x: c.x + DIRS[dir][0], y: c.y + DIRS[dir][1] });
 const same = (a, b) => !!a && !!b && a.x === b.x && a.y === b.y;
 export const dist = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 
+// ---- The garden's day and its fence (the plan "Orte nach Fragenkatalog", 29.11.) ----------------------------
+// Every carrot is one time of the day: the sun rises in the morning, wanders to noon and to the evening, then it is
+// night, the mole sleeps, and a new day begins (the hare's house's day, from 29.11. in the garden). Along the fence
+// flowers grow in a pattern (the beads' necklace, from 29.11. in the garden): the owl plants it, the child says
+// what comes next, finds the gap the mole dug or the flower that does not fit; now and then the owl claps the
+// pattern. Rand: the week row at night (yesterday, tomorrow, the days), pots of flowers that grow by one, the
+// flower pattern carried to clapping, left or right of the mole.
+//
+// More state:
+//   zeit    0 Morgen, 1 Mittag, 2 Abend, 3 Nacht, or null before the sun rose
+//   tag     today, 0 (Montag) to 6 (Sonntag), or -1 before the first day
+//   wetter  the weather of each day of this week so far: [sonne | wolke | regen | null] × 7
+//   muster  the pattern of the flowers at the fence (a unit, repeated), e.g. ["rot", "gelb"]
+//   blumen  the flowers at the fence, left to right; null where the mole dug one out
+//   takt    the owl's rhythm, { muster, schlaege }, or null
+//   toepfe  pots of flowers that grow by one: [1, 2, 3, …] flowers in each, or null
+// More events:
+//   { type: "tag", wetter }   a new day with its weather (only before the first or after the night)
+//   { type: "auf" }           the sun rises: morning
+//   { type: "weiter" }        the sun wanders on: noon, evening, night
+//   { type: "anfangen", muster }  a new row at the fence: no flower yet, this pattern
+//   { type: "pflanzen", blume }   the next flower is planted at the end of the row
+//   { type: "ausgraben", at }     the mole digs the flower at `at` out: a gap
+//   { type: "flicken", blume }    the gap is planted again
+//   { type: "vertauschen", at, blume }  the owl plants a wrong flower at `at` (instead of the one there)
+//   { type: "richten", at }       the flower at `at` is put right again
+//   { type: "takt", muster }, { type: "schlag", ding }, { type: "still" }   the owl's rhythm: start, a beat, over
+//   { type: "toepfe", n }     n pots appear with 1, 2, … n flowers
+//   { type: "topf" }          one more pot, with one more flower than the last
+//   { type: "abraeumen" }     the pots go
+
+export const ZEITEN = ["morgen", "mittag", "abend", "nacht"];
+/** What the mole does at each time of day (the hare's day, 29.11.): breakfast, play, bath, sleep. */
+export const TUN = { morgen: "fruehstueck", mittag: "spielen", abend: "baden", nacht: "schlafen" };
+export const WETTER = ["sonne", "wolke", "regen"];
+export const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"];
+/** The flowers of the fence: shape and colour both tell them apart. */
+export const BLUMEN = ["rot", "blau", "gelb", "lila"];
+/** The two sounds of the owl's rhythm. */
+export const KLAENGE = ["klatsch", "stampf"];
+/** Flowers along the fence at most (one line on a small phone). */
+export const LAENGE = 8;
+/** Beats of a rhythm at most. */
+export const TAKT = 10;
+/** Units of a pattern of two kinds (AB, AAB, ABB) and of three (ABC). At most three long: the fence shows a
+ *  pattern twice before it asks (rule "eindeutig", 29.11.) and still has room for the answers. */
+const UNITS2 = [[0, 1], [0, 0, 1], [0, 1, 1]];
+const UNITS3 = [[0, 1, 2]];
+/** Two things to compare "Was dauert länger?": the first takes longer, always clearly (no pair of two long ones). */
+export const DAUER = [
+  ["schlafen", "fruehstueck"],
+  ["schlafen", "baden"],
+  ["wachsen", "fruehstueck"],
+  ["wachsen", "baden"],
+];
+
+/** What belongs at place i of a row made of `muster`. */
+export const nth = (muster, i) => muster[i % muster.length];
+/** The kinds of a pattern, in the order they first come. */
+export const kinds = (muster) => [...new Set(muster)];
+
+function emptyDay() {
+  return { zeit: null, tag: -1, wetter: Array(7).fill(null), muster: [], blumen: [], takt: null, toepfe: null };
+}
+
+const full = (s) => s.blumen.length >= LAENGE;
+const DAY_RULES = {
+  tag: (s, e) => {
+    if (!WETTER.includes(e.wetter) || (s.zeit !== null && s.zeit !== 3)) return null;
+    const tag = (s.tag + 1) % 7;
+    const wetter = tag === 0 ? Array(7).fill(null) : [...s.wetter];
+    wetter[tag] = e.wetter;
+    return { ...s, tag, zeit: null, wetter };
+  },
+  auf: (s) => (s.tag >= 0 && s.zeit === null ? { ...s, zeit: 0 } : null),
+  weiter: (s) => (s.zeit !== null && s.zeit < 3 ? { ...s, zeit: s.zeit + 1 } : null),
+  anfangen: (s, e) => (e.muster?.length >= 2 && e.muster.every((d) => BLUMEN.includes(d)) && new Set(e.muster).size >= 2 ? { ...s, muster: [...e.muster], blumen: [] } : null),
+  pflanzen: (s, e) => (BLUMEN.includes(e.blume) && s.muster.length && !full(s) && !s.blumen.includes(null) ? { ...s, blumen: [...s.blumen, e.blume] } : null),
+  ausgraben: (s, e) => (s.blumen[e.at] && !s.blumen.includes(null) ? { ...s, blumen: s.blumen.map((d, i) => (i === e.at ? null : d)) } : null),
+  flicken: (s, e) => (BLUMEN.includes(e.blume) && s.blumen.includes(null) ? { ...s, blumen: s.blumen.map((d) => d ?? e.blume) } : null),
+  vertauschen: (s, e) => (BLUMEN.includes(e.blume) && s.blumen[e.at] && s.blumen[e.at] !== e.blume ? { ...s, blumen: s.blumen.map((d, i) => (i === e.at ? e.blume : d)) } : null),
+  richten: (s, e) => (s.blumen[e.at] && s.blumen[e.at] !== nth(s.muster, e.at) ? { ...s, blumen: s.blumen.map((d, i) => (i === e.at ? nth(s.muster, i) : d)) } : null),
+  takt: (s, e) => (!s.takt && e.muster?.length >= 2 && e.muster.every((d) => KLAENGE.includes(d)) && new Set(e.muster).size === 2 ? { ...s, takt: { muster: [...e.muster], schlaege: [] } } : null),
+  schlag: (s, e) => (s.takt && KLAENGE.includes(e.ding) && s.takt.schlaege.length < TAKT ? { ...s, takt: { ...s.takt, schlaege: [...s.takt.schlaege, e.ding] } } : null),
+  still: (s) => (s.takt ? { ...s, takt: null } : null),
+  toepfe: (s, e) => (!s.toepfe && Number.isInteger(e.n) && e.n >= 2 && e.n <= 4 ? { ...s, toepfe: Array.from({ length: e.n }, (_, i) => i + 1) } : null),
+  topf: (s) => (s.toepfe && s.toepfe.length < 5 ? { ...s, toepfe: [...s.toepfe, s.toepfe.at(-1) + 1] } : null),
+  abraeumen: (s) => (s.toepfe ? { ...s, toepfe: null } : null),
+};
+
 /** Where a plan leads from c, arrow by arrow; an arrow over the edge is a bump (he stays). Every bed on the way. */
 export function walk(s, from, pfeile) {
   const way = [from];
@@ -77,7 +167,7 @@ export function walk(s, from, pfeile) {
   return way;
 }
 
-export const empty = () => ({ n: N, maul: null, karotte: null, stufe: 0, zettel: null, spur: [] });
+export const empty = () => ({ n: N, maul: null, karotte: null, stufe: 0, zettel: null, spur: [], ...emptyDay() });
 
 const RULES = {
   auftauchen: (s, e) => (inside(s, e) && !s.maul ? { ...s, maul: { x: e.x, y: e.y } } : null),
@@ -93,6 +183,7 @@ const RULES = {
   zettel: (s, e) => (Array.isArray(e.pfeile) && e.pfeile.length >= 1 && e.pfeile.length <= 6 && e.pfeile.every((d) => DIRS[d]) ? { ...s, zettel: [...e.pfeile], spur: [] } : null),
   ablaufen: (s) => (s.maul && s.zettel ? { ...s, maul: walk(s, s.maul, s.zettel).at(-1) } : null),
   weglegen: (s) => (s.zettel ? { ...s, zettel: null } : null),
+  ...DAY_RULES,
 };
 
 /** The state after an event, or null when it cannot happen. Pure. */
@@ -229,7 +320,11 @@ export function carrot(rec, state, rnd = Math.random, now = Date.now()) {
   const [lo, hi] = !ctx.sure("pfeil") ? (ctx.answers("pfeil") < 10 ? [1, 2] : [1, 3]) : [2, rec.wrongRow >= 3 ? 3 : near ? wayLength(ctx, () => 0.999) : 5];
   const beds = Array.from({ length: state.n * state.n }, (_, i) => ({ x: i % state.n, y: Math.floor(i / state.n) }));
   const spots = beds.filter((c) => dist(c, state.maul) >= lo && dist(c, state.maul) <= hi);
-  const c = pick(rnd, spots);
+  // Rand, left or right of the mole: while it is practised the carrot often grows in the mole's row, where the
+  // question has one answer.
+  const row = spots.filter((c) => c.y === state.maul.y);
+  const side = asks(rec, "linksrechts", now) && isOpen(rec, "linksrechts", now) && row.length && rnd() < (["neu", "uebt", "wackelt"].includes(stand(rec, "linksrechts", now)) ? 0.4 : 0.15);
+  const c = pick(rnd, side ? row : spots);
   return { type: "wachsen", x: c.x, y: c.y };
 }
 
@@ -314,4 +409,301 @@ export function guesses(rec, state, rnd = Math.random, now = Date.now()) {
   const pos = (id, chance) => ({ id, questions: ["ein-pfeil", "weg-wo"], most: 1, chance });
   const run = { positions: [pos("eins", 1), pos("zwei", 0.5)], min: 1, max: 2, shuffle: true };
   return guessRun(rec, state, run, rnd, now);
+}
+
+// ---- The day and the fence: questions and the plan of one time of day ----------------------------------------
+//   id, skill (a name, or (s) => name), params (s, rnd, ctx) => p or null, events (s, p) before it is asked,
+//   answer (s, p) read from the world after them, after (s, p, answer) what happens next, form how it is asked:
+//   blume (cards of flowers) | reihe (tap a flower at the fence) | klang (clap or stamp) | nach (clap and stamp
+//   back) | uebertragen (clap and stamp the flowers) | toepfe (cards of pots) | tun (cards of what the mole does) |
+//   zeit (cards of four skies) | stimmt (the owl's claim, yes or no) | dauer (two cards) | tag (tap a day in the week
+//   row) | wetter (cards of the weather)
+export function shuffled(rnd, list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const musterSkill = (s) => (kinds(s.muster).length >= 3 ? "muster3" : "muster2");
+const gap = (s) => s.blumen.includes(null);
+/** The pattern can be seen: two whole units at the fence at least (rule "eindeutig", 29.11.). */
+const seen = (s) => s.muster.length > 0 && s.blumen.length >= 2 * s.muster.length;
+/** Whole units of the row that are as they should be, the one at `at` left out. */
+const intact = (s, at) => {
+  let n = 0;
+  for (let u = 0; (u + 1) * s.muster.length <= s.blumen.length; u++) {
+    const from = u * s.muster.length;
+    if (at >= from && at < from + s.muster.length) continue;
+    if (s.muster.every((d, i) => s.blumen[from + i] === d)) n++;
+  }
+  return n;
+};
+/** The owl's rhythm: AB at first, later AAB or ABB too; from the fence's own pattern when it has two kinds, so the
+ *  child hears the pattern it sees (the beads' rule, 29.11.). */
+function beats(s, rnd, ctx) {
+  const ks = kinds(s.muster);
+  if (ks.length === 2 && (ctx.answers("rhythmus") >= 4 || s.muster.length === 2)) return { muster: s.muster.map((d) => (d === ks[0] ? "klatsch" : "stampf")), blumen: s.muster };
+  const unit = ctx.answers("rhythmus") < 4 ? UNITS2[0] : pick(rnd, UNITS2);
+  const k = shuffled(rnd, KLAENGE);
+  return { muster: unit.map((i) => k[i]), blumen: null };
+}
+
+export const DAY = [
+  // "Welche Blume kommt als Nächstes?" The answer is planted, so the row grows by the answers.
+  { id: "naechstes", skill: musterSkill, params: (s) => (seen(s) && !full(s) && !gap(s) ? {} : null), events: () => [], answer: (s) => nth(s.muster, s.blumen.length), after: (s, p, a) => [{ type: "pflanzen", blume: a }], form: "blume" },
+  // "Der Maulwurf hat eine Blume ausgegraben. Welche Blume fehlt?" Never in the first unit, which starts the pattern.
+  {
+    id: "luecke",
+    skill: musterSkill,
+    params: (s, rnd) => (seen(s) && !gap(s) && s.blumen.length > s.muster.length ? { at: between(rnd, s.muster.length, s.blumen.length - 1) } : null),
+    events: (s, p) => [{ type: "ausgraben", at: p.at }],
+    answer: (s, p) => nth(s.muster, p.at),
+    after: (s, p, a) => [{ type: "flicken", blume: a }],
+    form: "blume",
+  },
+  // "Die Eule hat eine falsche Blume gepflanzt. Tipp auf sie!" (Prüfen) Only where two whole units stay right
+  // besides it, so exactly one flower is wrong; the wrong one is a flower of the pattern, not a new colour.
+  {
+    id: "fehler",
+    skill: musterSkill,
+    params: (s, rnd, ctx) => {
+      if (ctx.easy || !seen(s) || gap(s) || ctx.answers(musterSkill(s)) < 6) return null;
+      const can = s.blumen.map((_, at) => at).filter((at) => at >= s.muster.length && intact(s, at) >= 2);
+      if (!can.length) return null;
+      const at = pick(rnd, can);
+      return { at, blume: pick(rnd, kinds(s.muster).filter((d) => d !== s.blumen[at])) };
+    },
+    events: (s, p) => [{ type: "vertauschen", at: p.at, blume: p.blume }],
+    answer: (s, p) => p.at,
+    after: (s, p) => [{ type: "richten", at: p.at }],
+    form: "reihe",
+  },
+  // "Hör gut zu! Die Eule klatscht und stampft. Was kommt jetzt?" The rhythm twice (later a little more).
+  {
+    id: "takt",
+    skill: "rhythmus",
+    params: (s, rnd, ctx) => {
+      if (!s.muster.length) return null;
+      const r = beats(s, rnd, ctx);
+      return { ...r, n: r.muster.length * 2 + (ctx.answers("rhythmus") < 4 ? 0 : between(rnd, 0, r.muster.length - 1)) };
+    },
+    events: (s, p) => [{ type: "takt", muster: p.muster }, ...Array.from({ length: p.n }, (_, i) => ({ type: "schlag", ding: nth(p.muster, i) }))],
+    answer: (s) => nth(s.takt.muster, s.takt.schlaege.length),
+    after: (s, p, a) => [{ type: "schlag", ding: a }, { type: "still" }],
+    form: "klang",
+  },
+  // "Hör gut zu und mach es nach!" Four beats; the child claps and stamps them back. The answer is the beats.
+  {
+    id: "nachmachen",
+    skill: "rhythmus",
+    params: (s, rnd, ctx) => (s.muster.length && ctx.answers("rhythmus") >= 4 ? beats(s, rnd, ctx) : null),
+    events: (s, p) => [{ type: "takt", muster: p.muster }, ...Array.from({ length: 4 }, (_, i) => ({ type: "schlag", ding: nth(p.muster, i) }))],
+    answer: (s) => s.takt.schlaege.join(" "),
+    after: () => [{ type: "still" }],
+    form: "nach",
+  },
+  // Rand: "Die rote Blume ist Klatschen. Mach die Blumen mit Klatschen und Stampfen!" The first two units of the
+  // fence, the first kind a clap (said, so there is one right answer).
+  {
+    id: "uebertragen",
+    skill: "uebertragen",
+    params: (s) => (kinds(s.muster).length === 2 && seen(s) && !gap(s) ? {} : null),
+    events: () => [],
+    answer: (s) => s.blumen.slice(0, 2 * s.muster.length).map((d) => (d === s.muster[0] ? "klatsch" : "stampf")).join(" "),
+    after: () => [],
+    form: "uebertragen",
+  },
+  // Rand: pots by the fence with 1, 2, 3 flowers: "Wie viele Blumen kommen in den nächsten Topf?" Then it comes.
+  { id: "wachsend", skill: "wachsend", params: (s) => (s.toepfe ? null : { n: 3 }), events: (s, p) => [{ type: "toepfe", n: p.n }], answer: (s) => s.toepfe.at(-1) + 1, after: () => [{ type: "topf" }, { type: "abraeumen" }], form: "toepfe" },
+  // "Was macht der Maulwurf als Nächstes?" before the sun wanders on; then it does.
+  { id: "tun", skill: "vorher", params: (s, rnd, ctx) => (s.zeit !== null && s.zeit < 3 && s.zeit === ctx.z0 ? {} : null), events: () => [], answer: (s) => TUN[ZEITEN[s.zeit + 1]], after: () => [{ type: "weiter" }], form: "tun" },
+  // "Ist es jetzt Morgen, Mittag, Abend oder Nacht?" right after the sun wandered on.
+  { id: "jetzt", skill: "tageszeit", params: (s, rnd, ctx) => (s.zeit !== null && s.zeit < 3 && s.zeit === ctx.z0 ? {} : null), events: () => [{ type: "weiter" }], answer: (s) => ZEITEN[s.zeit], after: () => [], form: "zeit" },
+  // "Die Eule sagt: Jetzt ist Abend. Stimmt das?" (Prüfen) Half the time she is right.
+  {
+    id: "jetztSagt",
+    skill: "tageszeit",
+    params: (s, rnd, ctx) => {
+      if (s.zeit === null || s.zeit >= 3 || s.zeit !== ctx.z0 || ctx.easy || ctx.answers("tageszeit") < 6) return null;
+      const z = ZEITEN[s.zeit + 1];
+      return { sagt: rnd() < 0.5 ? z : pick(rnd, ZEITEN.filter((x) => x !== z)) };
+    },
+    events: () => [{ type: "weiter" }],
+    answer: (s, p) => (ZEITEN[s.zeit] === p.sagt ? "ja" : "nein"),
+    after: () => [],
+    form: "stimmt",
+  },
+  // At night. "Was dauert länger?" Two pictures, one clearly longer (DAUER).
+  { id: "dauer", skill: "dauer", params: (s, rnd) => (s.zeit === 3 ? { paar: shuffled(rnd, pick(rnd, DAUER)) } : null), events: () => [], answer: (s, p) => DAUER.find((d) => p.paar.includes(d[0]) && p.paar.includes(d[1]))[0], after: () => [], form: "dauer" },
+  // Rand, at night, on the week row: "Heute ist Mittwoch. Tipp auf gestern!" ("… auf morgen!").
+  {
+    id: "gestern",
+    skill: "gestern",
+    params: (s, rnd) => {
+      if (s.zeit !== 3) return null;
+      const can = [s.tag >= 1 && "gestern", s.tag <= 5 && "morgen"].filter(Boolean);
+      return can.length ? { wann: pick(rnd, can) } : null;
+    },
+    events: () => [],
+    answer: (s, p) => s.tag + (p.wann === "gestern" ? -1 : 1),
+    after: () => [],
+    form: "tag",
+  },
+  // Rand: "Wie war das Wetter gestern?" Only when yesterday's weather differs from today's.
+  { id: "wetter", skill: "gestern", params: (s) => (s.zeit === 3 && s.tag >= 1 && s.wetter[s.tag - 1] !== s.wetter[s.tag] ? {} : null), events: () => [], answer: (s) => s.wetter[s.tag - 1], after: () => [], form: "wetter" },
+  // Rand: "Tipp auf den Freitag!" Any day but today.
+  { id: "wochentag", skill: "woche", params: (s, rnd) => (s.zeit === 3 ? { tag: pick(rnd, [0, 1, 2, 3, 4, 5, 6].filter((t) => t !== s.tag)) } : null), events: () => [], answer: (s, p) => p.tag, after: () => [], form: "tag" },
+];
+// Rand, right after a carrot grew in the mole's row: "Ist die Karotte rechts vom Maulwurf?" (or links), yes or no.
+export const SEITE = {
+  id: "seite",
+  skill: "linksrechts",
+  params: (s, rnd) => (s.karotte && s.maul && s.karotte.y === s.maul.y && s.karotte.x !== s.maul.x ? { frage: rnd() < 0.5 ? "links" : "rechts" } : null),
+  events: () => [],
+  answer: (s, p) => ((s.karotte.x < s.maul.x ? "links" : "rechts") === p.frage ? "ja" : "nein"),
+  after: () => [],
+  form: "janein",
+};
+for (const q of [...DAY, SEITE]) byId[q.id] = q;
+export const dayById = Object.fromEntries(DAY.map((q) => [q.id, q]));
+export const skillOf = (q, s) => (typeof q.skill === "function" ? q.skill(s) : q.skill);
+
+/** The pattern of the next row at the fence (the beads' rule): AB at first; once AB is sicher AAB or ABB too; with
+ *  muster3 open three kinds, the more often the more it is practised. */
+export function muster(rec, rnd = Math.random, now = Date.now()) {
+  const dran = ["neu", "uebt", "wackelt"].includes(stand(rec, "muster3", now));
+  const three = isOpen(rec, "muster3", now) && asks(rec, "muster3", now) && (dran ? rnd() < 0.7 : rnd() < often(rec, "muster3", now) + 0.2);
+  const unit = three ? pick(rnd, UNITS3) : wasSure(rec, "muster2") ? pick(rnd, UNITS2) : UNITS2[0];
+  const k = shuffled(rnd, BLUMEN);
+  return unit.map((i) => k[i]);
+}
+/** The weather of a new day: often the same as the day before, so a different yesterday is worth asking about. */
+const weather = (s, rnd) => (s.tag >= 0 && rnd() < 0.3 ? s.wetter[s.tag] : pick(rnd, WETTER));
+
+/**
+ * What happens before a carrot grows, without a question: a new day (before the first one, or after the night)
+ * with its sunrise, and a new row at the fence (at the start, or once the row is full), planted by the owl two
+ * units long so the pattern can be seen. Returns the events.
+ */
+export function morning(rec, state, rnd = Math.random, now = Date.now()) {
+  const w = create(state);
+  const out = [];
+  const send = (e) => w.send(e) && out.push(e);
+  if (w.state.zeit === null || w.state.zeit === 3) {
+    send({ type: "tag", wetter: weather(w.state, rnd) });
+    send({ type: "auf" });
+  }
+  if (!w.state.muster.length || full(w.state)) {
+    send({ type: "anfangen", muster: muster(rec, rnd, now) });
+    for (let i = 0; i < 2 * w.state.muster.length; i++) send({ type: "pflanzen", blume: nth(w.state.muster, i) });
+  }
+  return out;
+}
+
+/** "Ist die Karotte rechts vom Maulwurf?" right after the carrot grew, as often as its skill should come; or null. */
+export function seite(rec, state, rnd = Math.random, now = Date.now()) {
+  if (!asks(rec, "linksrechts", now) || rec.wrongRow >= 3 || rnd() >= often(rec, "linksrechts", now)) return null;
+  const p = SEITE.params(state, rnd);
+  return p ? { id: SEITE.id, skill: SEITE.skill, form: SEITE.form, p, events: [], answer: SEITE.answer(state, p), after: [] } : null;
+}
+
+/** The positions of the rest of one time of day, after the carrot: the fence (once or twice), the owl's clapping,
+ *  the pots, before and after the sun wanders on, the night, and the week row at night (Rand). */
+export const DAY_RUN = {
+  positions: [
+    { id: "zaun", questions: ["fehler", "luecke", "naechstes"], most: 1 },
+    { id: "zaun2", questions: ["naechstes"], most: 1, chance: 0.5 },
+    { id: "klang", questions: ["nachmachen", "takt", "uebertragen"], most: 1, shuffle: true, chance: 0.5 },
+    { id: "toepfe", questions: ["wachsend"], most: 1, chance: 0.5 },
+    { id: "vor", questions: ["tun"], most: 1, chance: 0.6 },
+    { id: "nach", questions: ["jetztSagt", "jetzt"], most: 1 },
+    { id: "nacht", questions: ["dauer"], most: 1 },
+    { id: "woche", questions: ["gestern", "wetter", "wochentag"], most: 1, shuffle: true },
+  ],
+  min: 0,
+  max: 3,
+};
+const ZAUN = new Set(["zaun", "zaun2"]);
+/** How often a question comes when its skill is due, on top of its skill's chance: the plain way to ask first, the
+ *  gap, the owl's mistake and her claim less often. */
+const QCHANCE = { luecke: 0.5, fehler: 0.4, jetztSagt: 0.4 };
+
+/**
+ * The rest of one time of day, after the carrot and the guesses, on the world as it is. The one owl of every place
+ * (gamerun.js) picks the questions; what is not asked the owl does herself and the child sees it (rule, 29.11.:
+ * what a child has learned, the owl does): a flower is planted at each fence position, and the sun wanders on
+ * once. While the garden is new to the child, one question at most. Returns the steps, each
+ * { id, skill, form, p, events, answer, after } or a plain step { id, plain: true, events }.
+ */
+export function day(rec, state, rnd = Math.random, now = Date.now()) {
+  const base = context(rec);
+  const ctx = { ...base, z0: state.zeit };
+  const played = SKILLS.reduce((a, k) => a + ctx.answers(k), 0);
+  const run = { ...DAY_RUN, max: played < 20 ? 1 : DAY_RUN.max };
+  const memo = new Map();
+  const params = (q, s, at) => {
+    const k = `${q.id}@${at}:${JSON.stringify(s)}`;
+    if (!memo.has(k)) memo.set(k, q.params(s, rnd, ctx));
+    return memo.get(k);
+  };
+  const ahead = (q, s, p) => {
+    const f = create(s);
+    q.events(f.state, p).forEach((e) => f.send(e));
+    return f;
+  };
+  const offer = (q, s, chosen, at) => {
+    const p = params(q, s, at);
+    if (!p) return [];
+    const skill = skillOf(q, ahead(q, s, p).state);
+    if (ctx.easy && isRand(skill)) return [];
+    // A position's own chance (the second flower, the clapping, the pots) only thins out what is sicher: a skill
+    // being practised comes whenever it fits, so it is learned in fewer loops.
+    const practised = ["neu", "uebt", "wackelt"].includes(stand(rec, skill, now));
+    return [{ skill, p, chance: practised ? 1 : (run.positions[at].chance ?? 1) * (QCHANCE[q.id] ?? 1) }];
+  };
+  const events = (q, s, p) => {
+    const f = ahead(q, s, p);
+    const ev = q.events(s, p);
+    return [...ev, ...q.after(f.state, p, q.answer(f.state, p))];
+  };
+  // What the owl does herself at the end of a position: plants a flower, lets the sun wander on.
+  const pass = (at, s, before) => {
+    const id = run.positions[at].id;
+    if (ZAUN.has(id)) return !full(s) && !gap(s) && s.blumen.length === before ? [{ type: "pflanzen", blume: nth(s.muster, s.blumen.length) }] : [];
+    if (id === "nach") return s.zeit !== null && s.zeit === ctx.z0 && s.zeit < 3 ? [{ type: "weiter" }] : [];
+    return [];
+  };
+  const lens = [];
+  const chosen = GameRun.plan(run, {
+    rec,
+    rnd,
+    now,
+    world: create(state),
+    byId: dayById,
+    offer: (q, s, c, at) => ((lens[at] ??= s.blumen.length), offer(q, s, c, at)),
+    events,
+    pass: (at, s) => pass(at, s, lens[at] ?? s.blumen.length),
+  });
+  const w = create(state);
+  const steps = [];
+  for (let at = 0; at < run.positions.length; at++) {
+    const before = w.state.blumen.length;
+    for (const c of chosen.filter((x) => x.at === at)) {
+      const f = w.fork();
+      const ev = c.q.events(f.state, c.p);
+      if (!ev.every((e) => f.send(e))) continue;
+      const skill = skillOf(c.q, f.state);
+      if (!asks(rec, skill, now)) continue;
+      const answer = c.q.answer(f.state, c.p);
+      const after = c.q.after(f.state, c.p, answer);
+      if (!after.every((e) => f.send(e))) continue;
+      w.state = f.state;
+      steps.push({ id: c.q.id, skill, form: c.q.form, p: c.p, events: ev, answer, after });
+    }
+    const plain = pass(at, w.state, before);
+    if (plain.length && plain.every((e) => w.send(e))) steps.push({ id: "selbst", plain: true, events: plain });
+  }
+  return steps;
 }

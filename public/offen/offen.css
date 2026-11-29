@@ -204,7 +204,8 @@ span.offen-frog { cursor: default; }
 .gt-tile .fig { width: 78%; height: 78%; }
 .gt-tile.now { background: var(--o-star); }
 /* The garden shrinks on short screens so the arrow buttons stay in sight (svh: with the address bar showing). */
-.gt-garden { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 6px; width: min(100%, 340px, max(160px, 100vh - var(--gt-rest))); width: min(100%, 340px, max(160px, 100svh - var(--gt-rest))); margin: 0 auto; padding: 8px 10px 10px; --gt-rest: 416px; }
+.gt-garden { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 6px; width: min(100%, 340px, max(160px, 100vh - var(--gt-rest))); width: min(100%, 340px, max(160px, 100svh - var(--gt-rest))); margin: 0 auto; padding: 8px 10px 10px; --gt-rest: 470px; }
+.scene-garten.mit-woche .gt-garden { --gt-rest: 500px; }
 .app:has(.scene-garten) > .caption { min-height: 1.4em; }
 .gt-bed { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 12px; background: repeating-linear-gradient(#a98157 0 9px, #b58d62 9px 18px); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.14); cursor: default; }
 .gt-bed.choosable { cursor: pointer; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.14), 0 0 0 3px rgba(255, 255, 255, 0.9); }
@@ -229,6 +230,76 @@ span.offen-frog { cursor: default; }
 .m-bed { fill: #b58d62; } .m-mole { fill: #57493f; }
 @keyframes grow-up { from { transform: translateY(30%) scale(0.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .gt-key.offer, .gt-veg.grow { animation: none; } }
+/* The garden's day (29.11.): a band of sky over the garden; the sun rises, wanders, sets, then the moon. */
+.scene-garten { justify-content: flex-start; }
+.scene-garten .gt-field { margin-block: auto; }
+.gt-sky { position: relative; flex: none; height: 54px; margin: 0; overflow: hidden; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; transition: background 0.9s; }
+.scene-garten.mit-woche .gt-sky { height: 92px; }
+.gt-sky.z-dawn { background: linear-gradient(#2f3a63, #6b6d9a); }
+.gt-sky.z-morgen, .gt-mini.z-morgen { background: linear-gradient(#9fd0ee, #f6d6a8); }
+.gt-sky.z-mittag, .gt-mini.z-mittag { background: linear-gradient(#7fc0ea, #bfe2f5); }
+.gt-sky.z-abend, .gt-mini.z-abend { background: linear-gradient(#7c6fae, #f2a46b); }
+.gt-sky.z-nacht, .gt-mini.z-nacht { background: linear-gradient(#1d2547, #34406e); }
+.gt-sun { position: absolute; left: 6%; top: 110%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: radial-gradient(circle, #f9d45c 55%, rgba(249, 212, 92, 0.35) 57%); transition: left 0.9s ease-in-out, top 0.9s ease-in-out; pointer-events: none; }
+.z-morgen .gt-sun { left: 14%; top: 62%; } .z-mittag .gt-sun { left: 50%; top: 30%; } .z-abend .gt-sun { left: 86%; top: 62%; background: radial-gradient(circle, #f08a4b 55%, rgba(240, 138, 75, 0.35) 57%); }
+.z-nacht .gt-sun { left: 96%; top: 140%; }
+.mit-woche .z-morgen .gt-sun, .mit-woche .z-abend .gt-sun { top: 36%; } .mit-woche .z-mittag .gt-sun { top: 20%; }
+.gt-moon { position: absolute; left: 20%; top: 12px; width: 24px; height: 24px; border-radius: 50%; box-shadow: 7px -4px 0 0 #f2e6a8; opacity: 0; transition: opacity 0.9s; pointer-events: none; }
+.z-nacht .gt-moon { opacity: 1; }
+.gt-stars { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s; pointer-events: none; background: radial-gradient(circle at 60% 30%, #fff 1.5px, transparent 2px), radial-gradient(circle at 75% 55%, #fff 1.5px, transparent 2px), radial-gradient(circle at 40% 60%, #fff 1.2px, transparent 2px), radial-gradient(circle at 88% 20%, #fff 1.5px, transparent 2px); }
+.z-nacht .gt-stars, .z-dawn .gt-stars { opacity: 1; }
+.gt-woche { position: absolute; left: 6px; right: 6px; bottom: 5px; display: none; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.mit-woche .gt-woche { display: grid; }
+.gt-tag { height: 32px; min-width: 0; padding: 2px; border: 2px solid rgba(0, 0, 0, 0.12); border-radius: 8px; background: rgba(223, 238, 250, 0.6); }
+.gt-tag .f-cloud { stroke: #8a97a8; stroke-width: 1.6; }
+.gt-tag .fig { width: 100%; height: 100%; }
+.gt-tag.vorbei { background: #dfeefa; }
+.gt-tag.heute { border-color: var(--o-star); box-shadow: 0 0 0 3px var(--o-star); background: #dfeefa; }
+.gt-tag.pop { animation: pop 0.6s ease-out both; }
+.gt-mini { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; }
+.gt-mini .gt-sun { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+.gt-mini .gt-moon { top: 18%; width: 18px; height: 18px; box-shadow: 5px -3px 0 0 #f2e6a8; }
+.gt-prop { position: absolute; right: -14%; bottom: -10%; display: block; width: 52%; height: 52%; pointer-events: none; }
+.gt-prop:empty { display: none; }
+.gt-prop .fig { width: 100%; height: 100%; }
+.gt-prop.pop { animation: pop 0.5s ease-out both; }
+.gt-mole { transition: transform 0.5s; }
+.gt-mole.asleep > .fig { transform: rotate(-80deg) scale(0.85); transition: transform 0.5s; }
+/* The flowers at the fence: one line, a place for each, the gap the mole dug and the next place dashed. */
+.gt-zaun { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; width: min(100%, 340px); height: 44px; margin: 4px auto 0; padding: 2px 8px 0; background: linear-gradient(transparent 62%, #c9a477 62% 70%, transparent 70%); }
+.gt-blume { position: relative; display: block; min-width: 0; height: 40px; padding: 0; border: 0; background: none; }
+.gt-blume .fig { width: 100%; height: 100%; }
+.gt-blume.gap, .gt-blume.next { border: 3px dashed rgba(36, 48, 74, 0.55); border-radius: 10px; }
+.gt-blume.next { border-color: var(--o-ink); animation: nudge 1.6s ease-in-out infinite; }
+.gt-blume.pop { animation: pop 0.4s ease-out both; }
+.gt-blume.away { animation: eaten 0.5s ease-in forwards; }
+.gt-blume.now { border-radius: 10px; box-shadow: 0 0 0 3px var(--o-star); }
+.gt-blume.choosable { cursor: pointer; border-radius: 10px; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9); }
+.f-fl-rot { fill: #e0484a; } .f-fl-blau { fill: #4a78d6; } .f-fl-gelb { fill: #f2c230; } .f-fl-mitte { fill: #7a4b26; }
+.f-fl-lila { fill: #9b59c6; } .f-fl-herz { fill: #fff3b0; } .f-pot { fill: #c8693e; } .f-pot.dark { fill: #b05a33; }
+/* The air over the garden: the owl's clapping and the pots appear here, over the beds. */
+.gt-field { position: relative; }
+.gt-air { position: absolute; left: 0; right: 0; top: 10px; display: grid; justify-items: center; gap: 6px; pointer-events: none; }
+.gt-air:empty { display: none; }
+.gt-takt { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; max-width: 94%; padding: 5px 8px; border-radius: 14px; background: rgba(255, 253, 245, 0.92); box-shadow: 0 2px 0 rgba(36, 48, 74, 0.18); }
+.gt-takt.kind { background: #fff3c4; }
+.gt-beat { display: grid; place-items: center; width: clamp(28px, 8vw, 36px); height: clamp(28px, 8vw, 36px); border-radius: 50%; background: rgba(255, 255, 255, 0.8); }
+.gt-beat .fig { width: 84%; height: 84%; }
+.gt-beat.gap { border: 3px dashed var(--o-ink); background: none; }
+.gt-beat.pop { animation: pop 0.35s ease-out both; }
+.gt-takt.zu .gt-beat { visibility: hidden; }
+.gt-klang { display: grid; place-items: center; width: 100%; aspect-ratio: 1; max-width: 96px; margin: 0 auto; }
+.gt-klang .fig { width: 100%; height: 100%; }
+.gt-toepfe { display: flex; align-items: flex-end; justify-content: center; gap: 6px; padding: 6px 10px; border-radius: 14px; background: rgba(255, 253, 245, 0.92); box-shadow: 0 2px 0 rgba(36, 48, 74, 0.18); }
+.gt-topf { display: grid; justify-items: center; width: 54px; }
+.gt-topf > .fig { width: 40px; height: 40px; margin-top: -14px; }
+.gt-topf.gap { height: 62px; border: 3px dashed var(--o-ink); border-radius: 10px; }
+.gt-topf.pop { animation: pop 0.4s ease-out both; }
+.gt-topf-blumen { display: flex; flex-wrap: wrap; justify-content: center; width: 54px; min-height: 22px; }
+.gt-topf-blumen .fig { width: 18px; height: 22px; }
+.gt-topf-karte { display: grid; justify-items: center; gap: 2px; }
+.gt-topf-karte b { font-size: 1.4rem; }
+@media (prefers-reduced-motion: reduce) { .gt-sun, .gt-sky, .gt-moon, .gt-mole.asleep > .fig { transition: none; } .gt-blume.next, .gt-prop.pop, .gt-tag.pop { animation: none; } }
 
 /* Hütte (offen/huette.js): a ball machine on the left, the board with a column per colour on the right, on a
    wooden table. Small enough that the answers stay in sight on a small phone with the address bar showing. */
@@ -694,3 +765,11 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
    its place of the ten-frame (it was much smaller than the place). */
 .board.picknick .z-rot, .board.picknick .z-gruen, .board.picknick .z-blau { border-radius: 17% / 28%; }
 .board.picknick .offen-frog .fig-keks, .board.picknick .offen-frog.peek .fig-keks { transform: scale(1.22); }
+/* Short screens: the garden's sky and fence get thinner, so the beds stay big enough to tap (29.11.). */
+@media (max-height: 760px) {
+  .gt-sky { height: 40px; } .scene-garten.mit-woche .gt-sky { height: 70px; }
+  .gt-tag { height: 26px; }
+  .gt-sun { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  .gt-zaun { height: 34px; } .gt-blume { height: 30px; }
+  .gt-garden { --gt-rest: 440px; } .scene-garten.mit-woche .gt-garden { --gt-rest: 466px; }
+}

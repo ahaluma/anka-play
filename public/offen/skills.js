@@ -32,11 +32,29 @@ export const SKILLS = [
   { id: "zerlegen10", strand: "zahlen", after: ["zerlegen5", "zaehlen10"] },
   // Sharing among two or three plates, then what is left over in the bowl (the apple tree's until 29.11.).
   { id: "teilen", strand: "zahlen", after: ["verteilen"] },
-  { id: "rest", strand: "zahlen", after: ["teilen"] },
+  // rand: the upper edge of preschool (FRAGENKATALOG "Rand", decided 29.11.): it opens only once the skill before
+  // it was sicher, and it does not count for "everything learned" (a place's keepsake, the end of the Tal).
+  { id: "rest", strand: "zahlen", after: ["teilen"], rand: true },
   // The other places (tal.js). Inside a place the next skill opens once the one before was sicher; across
   // places nothing locks, so the child can wander freely.
-  // Before and after in a story: the carrot that grows in the garden (from the meadow, 29.11.).
+  // Before and after in a story: the carrot that grows in the garden (from the meadow, 29.11.), and since the plan
+  // "Orte nach Fragenkatalog" (29.11.) the mole's day too: what he does next (the hare's house's "ablauf" went
+  // into it, MERGED below).
   { id: "vorher", strand: "ordnen", after: [], places: ["garten"] },
+  // The garden's day and the flowers at its fence (the plan, 29.11.): the times of day and how long things take;
+  // patterns of flowers and the owl's clapping (the beads' skills, with their ids, so a child's progress comes
+  // back). Yesterday and tomorrow, the days of the week, a pattern carried to sounds, a growing pattern and left or
+  // right are Rand.
+  { id: "tageszeit", strand: "zeit", after: [], places: ["garten"] },
+  { id: "dauer", strand: "zeit", after: ["vorher"], places: ["garten"] },
+  { id: "muster2", strand: "ordnen", after: [], places: ["garten"] },
+  { id: "muster3", strand: "ordnen", after: ["muster2"], places: ["garten"] },
+  { id: "rhythmus", strand: "ordnen", after: ["muster2"], places: ["garten"] },
+  { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["garten"], rand: true },
+  { id: "woche", strand: "zeit", after: ["gestern"], places: ["garten"], rand: true },
+  { id: "uebertragen", strand: "ordnen", after: ["muster2", "rhythmus"], places: ["garten"], rand: true },
+  { id: "wachsend", strand: "ordnen", after: ["muster3"], places: ["garten"], rand: true },
+  { id: "linksrechts", strand: "wege", after: ["pfeil"], places: ["garten"], rand: true },
   // Six places left the map on 29.11. (the hopscotch, the beads, the hill, the stream, the hare's house, the
   // workshop); their skills that are meant for preschool children move into the four places, each with its own id
   // as before, so a child's progress carries over. Walking on and back on the number path stays at the playground.
@@ -58,12 +76,19 @@ export const SKILLS = [
   // comes more likely and reading the board's columns once that is sicher.
   { id: "moeglich", strand: "daten", after: [], places: ["huette"] },
   { id: "gewiss", strand: "daten", after: ["moeglich"], places: ["huette"] },
-  { id: "eher", strand: "daten", after: ["moeglich"], places: ["huette"] },
+  { id: "eher", strand: "daten", after: ["moeglich"], places: ["huette"], rand: true },
   { id: "saeulen", strand: "daten", after: ["moeglich"], places: ["huette"] },
 ];
 /** The skills a place practises: the pond's are the ones without `places`. Counting, comparing and laying an
  *  amount come back everywhere, so a skill is the same skill at every place. */
 export const skillsAt = (place) => SKILLS.filter((k) => (k.places ?? ["teich"]).includes(place));
+/** Is the skill Rand: not part of "everything learned"? */
+export const isRand = (id) => !!SKILLS.find((k) => k.id === id)?.rand;
+
+/** Skills that went into another one (the plan, 29.11.: fewer skills, less play time to the end): the old id's
+ *  progress is carried over to the new one when a record is loaded, the further of the two wins. */
+export const MERGED = { ablauf: "vorher", hoeher: "laenger", nachmalen: "genau" };
+const reach = (s) => (s ? (s.wasMastered || s.mastered ? 3 : 0) + (s.wasSure ? 2 : 0) + (s.right + s.wrong) / 1e4 : -1);
 
 export const WINDOW = 20; // the last answers that decide the stand
 export const MIN = 20; // answers before a skill can be sicher
@@ -99,6 +124,7 @@ export const LEVELS = [
   ["verteilen", "umverteilen"],
   ["teilen", "rest"],
   ["fuenfer", "zehner"],
+  ["muster2", "muster3"],
 ];
 const chainOf = (id) => LEVELS.find((c) => c.includes(id)) ?? [id];
 const above = (id) => chainOf(id).slice(chainOf(id).indexOf(id) + 1);
@@ -118,7 +144,13 @@ export const HOW_OFTEN = { neu: 0.9, uebt: 0.9, wackelt: 0.9, sicher: 0.25, lang
 /** An empty record, or the saved one made safe. */
 export function valid(rec) {
   const r = rec && typeof rec === "object" ? rec : {};
-  return { skills: r.skills && typeof r.skills === "object" ? r.skills : {}, stars: Number(r.stars) || 0, wrongRow: Number(r.wrongRow) || 0 };
+  const skills = r.skills && typeof r.skills === "object" ? r.skills : {};
+  for (const [old, into] of Object.entries(MERGED)) {
+    if (!skills[old]) continue;
+    if (reach(skills[old]) > reach(skills[into])) skills[into] = skills[old];
+    delete skills[old];
+  }
+  return { skills, stars: Number(r.stars) || 0, wrongRow: Number(r.wrongRow) || 0 };
 }
 
 const entry = (rec, id) => (rec.skills[id] ??= { right: 0, wrong: 0, last: [], sureSince: null, wasSure: false });

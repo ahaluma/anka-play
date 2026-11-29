@@ -10,6 +10,10 @@
 //   - the garden (garten-welt.js), a loop: a carrot grows away from the mole, the child steers him there, then one
 //     or two guesses, each after the plan that makes its state, starting where the one before left the mole; a
 //     good child becomes sicher in both skills, and a sicher one comes rarer;
+//     since 29.11. each loop is one time of the garden's day: the sun wanders on exactly once, the fence shows its
+//     pattern twice before a pattern question, exactly one flower is wrong or missing when asked, the fence is
+//     right again after the day; left or right is where the carrot is; a good child becomes sicher in every skill
+//     of the garden, Rand included;
 //   - the hut (huette-welt.js), a loop: marbles roll into the empty glass, the child draws them until one colour is left, a
 //     question now and then, each answer read from the glass or the board as they are then; "kann" and "sicher"
 //     come with yes and with no; a good child becomes sicher in all four skills, and a sicher one comes rarer.
@@ -397,6 +401,9 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   /** One loop the way the screen plays it: a carrot, steering there by the shortest way, then the guesses. */
   const loop = (rec, world, right = () => true) => {
     for (const e of Garten.start(world.state)) check(world.send(e), "garten: the mole cannot come up");
+    for (const e of Garten.morning(rec, world.state, rnd, now)) check(world.send(e), `garten: the morning event ${e.type} cannot happen`);
+    check(world.state.zeit !== null && world.state.zeit < 3, "garten: a carrot grows at night");
+    check(world.state.blumen.length >= 2 * world.state.muster.length && world.state.blumen.length < Garten.LAENGE, "garten: the fence does not show the pattern twice");
     const c = Garten.carrot(rec, world.state, rnd);
     const d = Garten.dist(c, world.state.maul);
     const early = !rec.skills.pfeil?.wasSure && (rec.skills.pfeil ? rec.skills.pfeil.right + rec.skills.pfeil.wrong : 0) < 10;
@@ -412,6 +419,13 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       check(world.state.stufe === 3, "garten: the carrot did not grow up");
       S.answer(rec, grows.skill, right(grows), now);
     } else check(world.send(c), "garten: the carrot cannot grow");
+    const side = Garten.seite(rec, world.state, rnd, now);
+    if (side) {
+      const k = world.state.karotte;
+      const m = world.state.maul;
+      check(k.y === m.y && (side.answer === "ja") === ((k.x < m.x ? "links" : "rechts") === side.p.frage), "garten: left or right is not where the carrot is");
+      S.answer(rec, side.skill, right(side), now);
+    }
     for (const st of Garten.first(rec, world.state, rnd, now)) {
       const goal = Garten.key(world.state.karotte);
       check(S.isOpen(rec, st.skill, now), `garten: ${st.skill} asked before it was open`);
@@ -424,7 +438,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       }
       S.answer(rec, st.skill, right(st), now);
     }
-    const told = grows ? [grows] : [];
+    const told = [grows, side].filter(Boolean);
     if (!world.state.karotte) return told;
     const steps0 = Garten.dist(world.state.maul, world.state.karotte);
     while (Garten.key(world.state.maul) !== Garten.key(world.state.karotte)) {
@@ -447,7 +461,26 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       check(Garten.key(world.state.maul) === st.answer, "garten: the mole did not come out where the answer said");
       S.answer(rec, st.skill, right(st), now);
     }
-    return [...told, ...steps];
+    // The rest of the time of day: the fence, the owl's clapping, the sun, the night.
+    const z0 = world.state.zeit;
+    const rest = Garten.day(rec, world.state, rnd, now);
+    for (const st of rest) {
+      for (const e of st.events) check(world.send(e), `garten: the event ${e.type} of ${st.id} cannot happen`);
+      if (!st.plain) {
+        check(S.asks(rec, st.skill, now), `garten: ${st.skill} asked but not in the catalogue`);
+        const q = Garten.byId[st.id];
+        check(JSON.stringify(q.answer(world.state, st.p)) === JSON.stringify(st.answer), `garten: ${st.id} answer not read from the world`);
+        if (st.form === "blume") check(world.state.blumen.length >= 2 * world.state.muster.length, "garten: a pattern asked before it was seen twice");
+        if (st.id === "fehler") check(world.state.blumen.filter((d, i) => d !== Garten.nth(world.state.muster, i)).length === 1, "garten: not exactly one flower is wrong");
+        if (st.id === "luecke") check(world.state.blumen.filter((d) => d === null).length === 1, "garten: not one gap");
+        S.answer(rec, st.skill, right(st), now);
+      }
+      for (const e of st.after ?? []) check(world.send(e), `garten: the event ${e.type} after ${st.id} cannot happen`);
+    }
+    check(world.state.zeit === z0 + 1, `garten: the sun did not wander on once (${z0} to ${world.state.zeit})`);
+    check(!world.state.blumen.includes(null) && world.state.blumen.every((d, i) => d === Garten.nth(world.state.muster, i)), "garten: the fence is not right after the day");
+    check(!world.state.takt && !world.state.toepfe, "garten: clapping or pots left over");
+    return [...told, ...steps, ...rest.filter((st) => !st.plain)];
   };
   for (let e = 0; e < 200; e++) {
     const fresh = S.valid(null);
@@ -457,7 +490,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const world = Garten.create();
   const sureAt = {};
   const asked = {};
-  for (let e = 0; e < 600; e++) {
+  for (let e = 0; e < 900; e++) {
     const stands = Object.fromEntries(Garten.SKILLS.map((k) => [k, S.stand(rec, k, now)]));
     const steps = loop(rec, world, () => rnd() < 0.95);
     for (const k of Garten.SKILLS) {
@@ -472,7 +505,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   console.log("The garden, a good child, sicher after loop: " + Garten.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Garten.SKILLS) check(rec.skills[k]?.wasSure, `garten: ${k} never became sicher`);
   const rate = (a, i) => (a.at(i) ? a.at(i + 1) / a.at(i) : 0);
-  console.log("Guesses per loop while practised / once sicher: " + Garten.SKILLS.map((k) => `${k} ${rate(asked[k], 0).toFixed(2)}/${rate(asked[k], 2).toFixed(2)}`).join(", "));
+  console.log("Questions per loop while practised / once sicher: " + Garten.SKILLS.map((k) => `${k} ${rate(asked[k], 0).toFixed(2)}/${rate(asked[k], 2).toFixed(2)}`).join(", "));
   for (const k of Garten.SKILLS) {
     const a = asked[k];
     if (a.at(0) >= 5 && a.at(2) >= 20) check(rate(a, 2) < rate(a, 0), `garten: ${k} does not come rarer once sicher`);

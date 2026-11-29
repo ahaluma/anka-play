@@ -9,7 +9,7 @@
 import * as Weg from "../public/offen/weg.js";
 import { SKILLS_AT } from "../public/offen/tal.js";
 import { PLACES } from "../public/offen/places.js";
-import { valid, answer } from "../public/offen/skills.js";
+import { valid, answer, isRand, MERGED } from "../public/offen/skills.js";
 import { readFileSync } from "node:fs";
 
 let failed = 0;
@@ -32,14 +32,17 @@ check(Weg.growth(rec).find((g) => g.id === "garten").fresh, "pfeilweg opened: so
 check(Weg.tip(rec, "teich").why === "neu", "the owl points to what is new");
 sure(rec, "pfeilweg");
 check(!Weg.growth(rec).find((g) => g.id === "garten").done, "the garden is done before the growing carrot");
-sure(rec, "vorher");
+for (const id of ["vorher", "tageszeit", "dauer", "muster2", "muster3"]) sure(rec, id);
+check(!Weg.growth(rec).find((g) => g.id === "garten").done, "the garden is done before the clapping");
+sure(rec, "rhythmus");
 const garten = Weg.growth(rec).find((g) => g.id === "garten");
-check(garten.done && garten.learned === 3, "the garden is done");
+// Rand skills (yesterday and tomorrow, the week, …) do not count for the keepsake (decided 29.11.).
+check(garten.done && garten.learned === 8 && garten.total === 8, `the garden is done without its Rand skills (${garten.learned} of ${garten.total})`);
 check(Weg.doneWith(rec, "vorher").includes("garten"), "doneWith names the garden");
 for (let i = 0; i < 300; i++) check(Weg.tip(rec, PLACES[i % PLACES.length].id)?.place !== "garten", "no tip to a done place");
 // A wobble does not take the petal away.
 for (let i = 0; i < 6; i++) answer(rec, "pfeil", false);
-check(Weg.growth(rec).find((g) => g.id === "garten").learned === 3, "a petal stays when the skill wobbles");
+check(Weg.growth(rec).find((g) => g.id === "garten").learned === 8, "a petal stays when the skill wobbles");
 
 // Everything learned: every place done, no tip.
 rec = valid(null);
@@ -52,11 +55,22 @@ const week = Date.now() + 8 * DAY;
 check(!Weg.allMastered(rec), "sicher everywhere is not the end yet: the week's checks are still to come");
 const t2 = Weg.tip(rec, "teich", week);
 check(t2 && t2.why === "ueben", "a week later the owl leads to a week's check");
-for (const ids of Object.values(SKILLS_AT)) for (const id of ids) answer(rec, id, true, week), answer(rec, id, true, week);
-check(Weg.allMastered(rec), "every week's check passed: the end");
+for (const ids of Object.values(SKILLS_AT)) for (const id of ids) if (!isRand(id)) answer(rec, id, true, week), answer(rec, id, true, week);
+check(Weg.allMastered(rec), "every week's check passed, Rand left out: the end");
+// A week's check of a Rand skill that is due still leads there; once passed, nothing is due.
+for (const ids of Object.values(SKILLS_AT)) for (const id of ids) if (isRand(id)) answer(rec, id, true, week), answer(rec, id, true, week);
 check(Weg.tip(rec, "teich", week) === null, "nothing due: no tip");
 const late = week + 50 * DAY;
 check(Weg.tip(rec, "teich", late)?.why === "ueben", "a Stichprobe is due: the owl leads there");
+
+// Merged skills (29.11.): the old id's progress goes to the new one, the further of the two wins.
+{
+  const old = valid(null);
+  for (let i = 0; i < 20; i++) answer(old, "ablauf", true);
+  answer(old, "vorher", false);
+  const r = valid(JSON.parse(JSON.stringify(old)));
+  check(!r.skills.ablauf && r.skills.vorher?.wasSure && MERGED.ablauf === "vorher", "ablauf went into vorher, with its progress");
+}
 
 // The daily play time (public/engine/spielzeit.js), on a stand-in for the browser's storage.
 const mem = new Map();
