@@ -67,7 +67,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     dam, a bridge of the longer stick, a fence of sticks in order, a seesaw that tips;
   - the hare's house (time): `hasenhaus.js` the screen, `hasenhaus-welt.js` its world: one round is one day,
     the sun wanders from morning to night, the clock beside the house shows the full hour, the week row keeps
-    each day's weather;
+    each day's weather; its GameRun is the day (`RUN`: noon, evening, night, then the week), planned by the one
+    owl (`gamerun.js`, which plays a position's `pass` events, here the sun wandering on, also when no question
+    came there);
   - the playground (amounts at a glance): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child rolls, the owl shows fingers, the balls of every roll stay in the pit for estimating;
   - the workshop (solids, looking closely, copying, symmetry): `werkstatt.js` the screen, `werkstatt-welt.js`
