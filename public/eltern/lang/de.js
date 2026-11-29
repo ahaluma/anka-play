@@ -32,14 +32,14 @@ export default {
   // Was an jedem Ort geschieht
   about: {
     teich: "Kekse auf zwei Tellern, einer Schüssel und in einer Dose: zählen, vergleichen, einer mehr und einer weniger, gerecht verteilen, Zahlen zerlegen.",
-    wiese: "Ein Weg aus Zahlensteinen: Zahlen finden, was davor und danach kommt, weiter und zurück; Erster und Letzter in einer Reihe, vorher und nachher.",
+    wiese: "Ein Hüpfspiel mit Zahlenfeldern: Zahlen finden, was davor und danach kommt, weiter und zurück; Erster und Letzter in einer Reihe.",
     hasenhaus: "Ein Tag beim Hasen: Morgen, Mittag, Abend und Nacht, was als Nächstes kommt, die Uhr mit vollen Stunden, gestern und morgen, die Wochentage.",
     apfelbaum: "Äpfel wachsen lassen, pflücken und unter Hasen gerecht teilen, auch wenn etwas übrig bleibt.",
     waldrand: "Perlenketten und Klatsch-Rhythmen fortsetzen, Perlen in Schalen sortieren und die Regel dahinter finden.",
     huette: "Kugeln aus einem Kugelautomaten: was kommen kann, was sicher kommt, was eher kommt; dazu ein Säulenbild lesen.",
     huegel: "Wo ist es: auf, unter, neben, vor, hinter, zwischen. Dazu genau vergleichen und sich ein Bild merken.",
     werkstatt: "Körper, die rollen oder nicht, genau gleiche Bilder finden, Muster nachmalen und den halben Schmetterling ergänzen.",
-    garten: "Dem Maulwurf mit Pfeilen den Weg zeigen: Richtungen und erste Pläne, ein früher Schritt zum Programmieren.",
+    garten: "Dem Maulwurf mit Pfeilen den Weg zeigen: Richtungen und erste Pläne, ein früher Schritt zum Programmieren. Dazu wächst eine Karotte: vorher und nachher.",
     bach: "Formen erkennen und daraus bauen; länger, höher, schwerer, mehr Wasser; drei Dinge der Größe nach ordnen.",
     spielplatz: "Mengen auf einen Blick: Würfel- und Fingerbilder, schätzen, ob es wenige oder viele sind, gleich viele in jedem Eimer.",
     memory: "Paare finden, ohne Fragen und ohne Sterne: Zahlen und Punkte, Formen, Aufgaben und ihre Ergebnisse. Die Stufe passt sich nach jedem Spiel an.",

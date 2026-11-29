@@ -41,7 +41,7 @@ export default {
   },
   weg: {
     at: {
-      teich: "beim Picknick", wiese: "auf der Wiese", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "bei den Perlen",
+      teich: "beim Picknick", wiese: "beim Hüpfspiel", hasenhaus: "im Hasenhaus", apfelbaum: "am Apfelbaum", waldrand: "bei den Perlen",
       huette: "in der Hütte", huegel: "auf dem Hügel", werkstatt: "in der Werkstatt", garten: "im Garten", bach: "am Bach", spielplatz: "auf dem Spielplatz",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
@@ -90,7 +90,7 @@ export default {
 
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
-    home: "Zuhause", teich: "Picknick", apfelbaum: "Apfelbaum", wiese: "Wiese", waldrand: "Perlen",
+    home: "Zuhause", teich: "Picknick", apfelbaum: "Apfelbaum", wiese: "Hüpfspiel", waldrand: "Perlen",
     huegel: "Hügel", garten: "Garten", huette: "Hütte", bach: "Bach", hasenhaus: "Hasenhaus", spielplatz: "Spielplatz", werkstatt: "Werkstatt",
   },
   portals: "Wege zu anderen Orten",
@@ -116,37 +116,35 @@ export default {
     hares: (n) => (n === 3 ? "Jetzt kommen drei Hasen." : "Jetzt kommen zwei Hasen."),
   },
 
+  // Das Hüpfspiel (bis 29.11. die Wiese mit Steinen, Schmetterlingen, Schnecke und Igeln): Kästchen mit Kreide,
+  // ein Ball landet auf einem Feld, ein Blatt versteckt eine Zahl, die Eule hüpft, Kinder stellen sich an.
   wiese: {
-    title: "Wiese",
-    lay: "Tipp auf die Wiese! Dann liegt der Weg.",
-    call: "Tipp auf die Wiese! Dann kommen die Schmetterlinge.",
-    stone: (n) => `Stein ${n}`,
-    snail: "Schnecke",
+    title: "Hüpfspiel",
+    lay: "Tipp auf den Boden! Dann malt die Kreide die Felder.",
+    call: "Tipp auf den Boden! Dann springen die Bälle.",
+    stone: (n) => `Feld ${n}`,
+    snail: "Eule",
     // Wer dazukommt, wird vorher angekündigt (28.11.).
-    kommt: (f) => `Jetzt kommt der ${f} Schmetterling.`,
-    deckt: "Jetzt setzt sich ein Schmetterling auf eine Zahl.",
-    schnecke: "Jetzt kommt die Schnecke.",
-    anstellen: "Jetzt kommen die Igel. Sie laufen zur Blume.",
+    kommt: (f) => `Jetzt kommt der ${f} Ball.`,
+    deckt: "Jetzt fällt ein Blatt auf eine Zahl.",
+    schnecke: "Jetzt kommt die Eule.",
+    anstellen: "Jetzt kommen die Kinder. Sie stellen sich an.",
     farbe: { gelb: "gelbe", blau: "blaue", rot: "rote", lila: "lila", orange: "orange" },
-    wo: (f) => `Auf welchem Stein sitzt der ${f} Schmetterling?`,
-    tipp: (n) => `Der Schmetterling will auf die ${n}. Tipp auf den Stein mit der ${n}!`,
-    nach: (w) => `Der Schmetterling versteckt eine Zahl. Welche Zahl kommt nach ${w}?`,
-    vor: (w) => `Der Schmetterling versteckt eine Zahl. Welche Zahl kommt vor ${w}?`,
-    zwischen: (a, b) => `Welche Zahl versteckt der Schmetterling zwischen ${a} und ${b}?`,
-    weiter: (n, w) => (n === 1 ? "Die Schnecke will einen Stein weiter kriechen. Wo kommt sie an?" : `Die Schnecke will ${w} Steine weiter kriechen. Wo kommt sie an?`),
-    zurueck: (n, w) => (n === 1 ? "Die Schnecke will einen Stein zurück kriechen. Wo kommt sie an?" : `Die Schnecke will ${w} Steine zurück kriechen. Wo kommt sie an?`),
-    rang: ["Tipp auf den ersten Igel!", "Tipp auf den zweiten Igel!", "Tipp auf den dritten Igel!", "Tipp auf den vierten Igel!", "Tipp auf den fünften Igel!"],
-    erster: "Welcher Igel ist der Erste?",
-    letzter: "Welcher Igel ist der Letzte?",
-    wievielte: (d) => `Welchen Platz hat der Igel mit ${d}?`,
-    igel: "Igel",
-    dinge: { apfel: "den Apfel", pilz: "den Pilz", blatt: "das Blatt", beere: "die Beeren", zapfen: "den Zapfen" },
+    wo: (f) => `Auf welchem Feld liegt der ${f} Ball?`,
+    tipp: (n) => `Der Ball soll auf die ${n}. Tipp auf das Feld mit der ${n}!`,
+    nach: (w) => `Ein Blatt versteckt eine Zahl. Welche Zahl kommt nach ${w}?`,
+    vor: (w) => `Ein Blatt versteckt eine Zahl. Welche Zahl kommt vor ${w}?`,
+    zwischen: (a, b) => `Welche Zahl versteckt das Blatt zwischen ${a} und ${b}?`,
+    weiter: (n, w) => (n === 1 ? "Die Eule hüpft ein Feld weiter. Wo kommt sie an?" : `Die Eule hüpft ${w} Felder weiter. Wo kommt sie an?`),
+    zurueck: (n, w) => (n === 1 ? "Die Eule hüpft ein Feld zurück. Wo kommt sie an?" : `Die Eule hüpft ${w} Felder zurück. Wo kommt sie an?`),
+    rang: ["Tipp auf das erste Kind!", "Tipp auf das zweite Kind!", "Tipp auf das dritte Kind!", "Tipp auf das vierte Kind!", "Tipp auf das fünfte Kind!"],
+    erster: "Welches Kind ist das Erste?",
+    letzter: "Welches Kind ist das Letzte?",
+    wievielte: (d) => `Welchen Platz hat das Kind mit ${d}?`,
+    igel: "Kind",
+    dinge: { apfel: "dem Apfel", pilz: "dem Pilz", blatt: "dem Blatt", beere: "den Beeren", zapfen: "dem Zapfen" },
     plaetze: ["Erster", "Zweiter", "Dritter", "Vierter", "Fünfter"],
-    vorher: { blume: "Schau, eine Blume! Was war vorher da?", raupe: "Schau, ein Schmetterling! Was war vorher da?" },
-    danach: { blume: "Aus dem Samen ist ein Keim geworden. Was kommt danach?", raupe: "Die Raupe ist jetzt eine Puppe. Was kommt danach?" },
-    ordnen: "Leg die Bilder so hin, wie es passiert ist!",
-    butterfly: "Schmetterling",
-    pics: { samen: "Samen in der Erde", keim: "Keim", bluete: "Blume", raupe: "Raupe", puppe: "Puppe", falter: "Schmetterling" },
+    butterfly: "Ball",
   },
 
 
@@ -204,6 +202,11 @@ export default {
     dir: { hoch: "nach oben", runter: "nach unten", links: "nach links", rechts: "nach rechts" },
     wo: "In welchem Beet kommt der Maulwurf raus?",
     trifft: "Kommt der Maulwurf genau bei der Karotte raus?",
+    // Die Karotte wächst, wo das Kind zusieht (29.11., von der Wiese hierher): Samen, Keim, Karotte.
+    vorher: { keim: "Schau, ein Keim! Was war vorher da?", karotte: "Schau, eine Karotte! Was war vorher da?" },
+    danach: "Aus dem Samen ist ein Keim geworden. Was kommt danach?",
+    ordnen: "Leg die Bilder so hin, wie es passiert ist!",
+    pics: { samen: "Samen in der Erde", keim: "Keim", karotte: "Karotte" },
   },
 
   // Die Hütte: ein Kugelautomat. Kugeln rollen hinein (das zeigt das Bild), das Kind zieht eine nach der

@@ -18,10 +18,15 @@
 //   Then the next carrot, on another bed, from where the mole is now.
 // So every question's state comes from a change of the state before: the child's steering, or the owl's plan.
 //
+// Now and then the carrot grows where the child sees it (moved here from the meadow, 29.11.): a seed goes into the
+// bed, a sprout comes up, then the carrot. Right after a step: "Was war vorher?" or "Was kommt danach?" (three
+// pictures), or, once the carrot is grown, "Leg die Bilder so hin, wie es passiert ist!". Then the child steers.
+//
 // State:
 //   n        the garden is n × n beds (4)
 //   maul     where the mole is: { x, y } (x from the left, y from the top), or null before he came
 //   karotte  the bed of the carrot: { x, y }, or null
+//   stufe    how far the carrot has grown: 1 seed, 2 sprout, 3 carrot (only a grown carrot can be eaten)
 //   zettel   the mole's plan, a row of arrows: ["rechts", "hoch", …], or null
 //   spur     the arrows of the steps the child steered since the carrot grew (asked for 28.11.): steering →, →
 //            leaves the trail → → on the paper, so the child's own moves are written as arrows
@@ -30,7 +35,9 @@
 //   { type: "wachsen", x, y }       a carrot grows on a bed (not where the mole is; one at a time)
 //   { type: "graben", dir }         the mole digs one bed on: hoch | runter | links | rechts (refused at the edge);
 //                                   the step is written on the trail
-//   { type: "fressen" }             the mole is on the carrot's bed and eats it
+//   { type: "saeen", x, y }         a seed goes into a bed (where a carrot will grow)
+//   { type: "spriessen" }           the seed grows one step: sprout, then carrot
+//   { type: "fressen" }             the mole is on the carrot's bed and eats the grown carrot
 //   { type: "zettel", pfeile }      a plan of 1 to 6 arrows lies by the garden
 //   { type: "ablaufen" }            the mole digs the plan, arrow by arrow; an arrow over the edge: he bumps, stays
 //   { type: "weglegen" }            the plan is put away
@@ -42,7 +49,9 @@ export const DIRS = { hoch: [0, -1], runter: [0, 1], links: [-1, 0], rechts: [1,
 export const DIR_IDS = Object.keys(DIRS);
 const BACK = { hoch: "runter", runter: "hoch", links: "rechts", rechts: "links" };
 /** The skills of the garden, in the order the parents' page shows them. */
-export const SKILLS = ["pfeil", "pfeilweg"];
+export const SKILLS = ["pfeil", "pfeilweg", "vorher"];
+/** How a carrot grows, one picture per step. */
+export const STUFEN = ["samen", "keim", "karotte"];
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
 const pick = (rnd, list) => list[Math.floor(rnd() * list.length)];
@@ -67,17 +76,19 @@ export function walk(s, from, pfeile) {
   return way;
 }
 
-export const empty = () => ({ n: N, maul: null, karotte: null, zettel: null, spur: [] });
+export const empty = () => ({ n: N, maul: null, karotte: null, stufe: 0, zettel: null, spur: [] });
 
 const RULES = {
   auftauchen: (s, e) => (inside(s, e) && !s.maul ? { ...s, maul: { x: e.x, y: e.y } } : null),
-  wachsen: (s, e) => (inside(s, e) && !s.karotte && !same(s.maul, e) ? { ...s, karotte: { x: e.x, y: e.y }, spur: [] } : null),
+  wachsen: (s, e) => (inside(s, e) && !s.karotte && !same(s.maul, e) ? { ...s, karotte: { x: e.x, y: e.y }, stufe: 3, spur: [] } : null),
+  saeen: (s, e) => (inside(s, e) && !s.karotte && !same(s.maul, e) ? { ...s, karotte: { x: e.x, y: e.y }, stufe: 1, spur: [] } : null),
+  spriessen: (s) => (s.karotte && s.stufe < 3 ? { ...s, stufe: s.stufe + 1 } : null),
   graben: (s, e) => {
     if (!s.maul || !DIRS[e.dir]) return null;
     const c = step(s.maul, e.dir);
     return inside(s, c) ? { ...s, maul: c, spur: [...(s.spur ?? []), e.dir] } : null;
   },
-  fressen: (s) => (same(s.maul, s.karotte) ? { ...s, karotte: null } : null),
+  fressen: (s) => (same(s.maul, s.karotte) && (s.stufe ?? 3) === 3 ? { ...s, karotte: null, stufe: 0 } : null),
   zettel: (s, e) => (Array.isArray(e.pfeile) && e.pfeile.length >= 1 && e.pfeile.length <= 6 && e.pfeile.every((d) => DIRS[d]) ? { ...s, zettel: [...e.pfeile], spur: [] } : null),
   ablaufen: (s) => (s.maul && s.zettel ? { ...s, maul: walk(s, s.maul, s.zettel).at(-1) } : null),
   weglegen: (s) => (s.zettel ? { ...s, zettel: null } : null),
@@ -186,7 +197,21 @@ export const QUESTIONS = [
     form: "janein",
   },
 ];
-export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
+// The carrot grows (form pic: tap one of three pictures; order: tap the three in the order it happened). Each
+// starts with the seed going into the bed the carrot would have grown on; `after` lets it grow to the end.
+const sow = (s, p) => [{ type: "saeen", x: p.x, y: p.y }];
+const grow = (n) => Array.from({ length: n }, () => ({ type: "spriessen" }));
+const growUp = (s) => grow(3 - s.stufe);
+export const STORY = [
+  // "Was war vorher?": asked at the sprout or at the carrot.
+  { id: "vorher", skill: "vorher", params: (s, rnd, ctx, c) => ({ ...c, bis: rnd() < 0.5 ? 2 : 3 }), events: (s, p) => [...sow(s, p), ...grow(p.bis - 1)], answer: (s) => STUFEN[s.stufe - 2], after: growUp, form: "pic" },
+  // "Was kommt danach?": always asked at the sprout, so there is one after it.
+  { id: "danach", skill: "vorher", params: (s, rnd, ctx, c) => ({ ...c }), events: (s, p) => [...sow(s, p), ...grow(1)], answer: () => STUFEN[2], after: growUp, form: "pic" },
+  // "Leg die Bilder so hin, wie es passiert ist!": once the carrot is grown.
+  { id: "ordnen", skill: "vorher", params: (s, rnd, ctx, c) => (ctx.answers("vorher") >= 6 ? { ...c } : null), events: (s, p) => [...sow(s, p), ...grow(2)], answer: () => STUFEN.join(" "), after: growUp, form: "order" },
+];
+
+export const byId = Object.fromEntries([...QUESTIONS, ...STORY].map((q) => [q.id, q]));
 
 export const context = (rec) => ({ sure: (id) => wasSure(rec, id), answers: (id) => answers(rec, id), easy: rec.wrongRow >= 3 });
 
@@ -207,9 +232,29 @@ export function carrot(rec, state, rnd = Math.random, now = Date.now()) {
   return { type: "wachsen", x: c.x, y: c.y };
 }
 
-/** One of the open skills, drawn by how often each should come now (practised often, sicher rarely). */
+/**
+ * The carrot grows where the child sees it, as often as "vorher" should come now (practised often, sicher rarely):
+ * `c` is the carrot the loop would grow (carrot()); returns a step whose events sow it there and let it grow one
+ * or two steps, with its question and the rest of the growing after it. null: the carrot just grows.
+ */
+export function story(rec, state, c, rnd = Math.random, now = Date.now()) {
+  if (!asks(rec, "vorher", now) || rnd() >= often(rec, "vorher", now)) return null;
+  const ctx = context(rec);
+  const ids = ctx.answers("vorher") >= 6 && rnd() < 0.3 ? ["ordnen"] : [rnd() < 0.6 ? "vorher" : "danach"];
+  const q = byId[ids[0]];
+  const p = q.params(state, rnd, ctx, { x: c.x, y: c.y });
+  if (!p) return null;
+  const w = create(state);
+  const events = q.events(w.state, p);
+  if (!events.every((e) => w.send(e))) return null;
+  const answer = q.answer(w.state);
+  const after = q.after(w.state);
+  return { id: q.id, skill: q.skill, form: q.form, p, events, answer, after };
+}
+
+/** One of the open arrow skills, drawn by how often each should come now (practised often, sicher rarely). */
 function drawSkill(rec, ctx, rnd, now) {
-  const open = (ctx.easy ? ["pfeil"] : SKILLS).filter((k) => asks(rec, k, now)); // in the Fragenkatalog
+  const open = (ctx.easy ? ["pfeil"] : ["pfeil", "pfeilweg"]).filter((k) => asks(rec, k, now)); // in the Fragenkatalog
   if (!open.length) return null;
   const weights = open.map((k) => often(rec, k, now) + 0.05);
   let r = rnd() * weights.reduce((a, b) => a + b, 0);

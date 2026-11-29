@@ -29,14 +29,14 @@ export default {
 
   about: {
     teich: "Biscuits on two plates, in a bowl and in a tin: counting, comparing, one more and one fewer, sharing equally, splitting numbers.",
-    wiese: "A path of number stones: finding numbers, what comes before and after, forward and back; first and last in a row, before and after in a story.",
+    wiese: "A hopscotch with numbered boxes: finding numbers, what comes before and after, forward and back; first and last in a row.",
     hasenhaus: "A day at the hare's house: morning, midday, evening and night, what comes next, the clock with full hours, yesterday and tomorrow, the days of the week.",
     apfelbaum: "Growing apples, picking them and sharing them fairly among hares, also when some are left over.",
     waldrand: "Continuing bead necklaces and clapping rhythms, sorting beads into bowls and finding the rule behind it.",
     huette: "Balls from a ball machine: what can come, what comes for certain, what is more likely; and reading a bar chart.",
     huegel: "Where is it: on, under, next to, in front of, behind, between. And comparing carefully and remembering a picture.",
     werkstatt: "Solids that roll or not, finding exactly matching pictures, copying patterns and finishing half a butterfly.",
-    garten: "Showing the mole the way with arrows: directions and first plans, an early step towards programming.",
+    garten: "Showing the mole the way with arrows: directions and first plans, an early step towards programming. And a carrot grows: before and after.",
     bach: "Recognising shapes and building with them; longer, taller, heavier, more water; putting three things in order of size.",
     spielplatz: "Amounts at a glance: dice and finger patterns, estimating whether there are a few or many, the same number in each bucket.",
     memory: "Finding pairs, without questions and without stars: numbers and dots, shapes, sums and their results. The level adjusts after every game.",

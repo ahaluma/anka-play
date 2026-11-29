@@ -14,10 +14,12 @@
 //   gelegt      how many stones lie
 //   falter      butterflies on the path: [{ farbe, stein, deckt }] (deckt: it sits on the number and hides it)
 //   sucht       a butterfly looking for a stone: { farbe, stein } or null
-//   schnecke    the stone the snail sits on, 0 = not on the path
-//   reihe       hedgehogs walking one behind the other to the flower, the first one in front; each carries
-//               something on its back: [ding]. While they walk, the path is put away (no numbers to distract).
-//   geschichte  what grows beside the flower: { art: "blume" | "raupe", stufe: 1 to 3 }
+//   (The words are the meadow's from before 29.11.; on the screen it is a hopscotch since then: a stone is a
+//   field, a butterfly a ball, one that hides a number a leaf, the snail the owl that hops, the hedgehogs
+//   children.)
+//   schnecke    the field the owl stands on, 0 = not on the fields
+//   reihe       children standing one behind the other on the fields, the first on field 1; each holds
+//               something: [ding]. The owl makes room for them.
 // Events:
 //   { type: "verlaengern", laenge }   the path gets longer (new pale places)
 //   { type: "legen" }                 the next stone lies down (the child's free action)
@@ -27,10 +29,8 @@
 //   { type: "wegfliegen", stein }     the butterfly on that stone flies off
 //   { type: "schnecke", stein }       the snail comes onto a stone
 //   { type: "kriechen", n }           the snail crawls n stones on (back when n < 0)
-//   { type: "anstellen", dinge }      hedgehogs come and walk to the flower in a line, one after the other
-//   { type: "saeen", art }            a new story starts: a seed in the earth, a caterpillar on a leaf
-//   { type: "wachsen" }               the story grows one step
-//   { type: "wind" }                  the run ends: butterflies fly off, the snail and the hedgehogs go home
+//   { type: "anstellen", dinge }      children come and stand on the fields 1, 2, 3 …, one behind the other
+//   { type: "wind" }                  the run ends: the balls, leaves, the owl and the children go
 // An event that cannot happen is refused and changes nothing.
 
 import { isOpen, stand, asks } from "./skills.js";
@@ -39,11 +39,10 @@ import * as GameRun from "./gamerun.js";
 export const MIN_Q = 3;
 export const MAX_Q = 5;
 export const COLOURS = ["gelb", "blau", "rot", "lila", "orange"];
-/** What the hedgehogs carry on their backs, so the child can tell them apart. */
+/** What the children hold, so the child can tell them apart. */
 export const DINGE = ["apfel", "pilz", "blatt", "beere", "zapfen"];
-export const STORIES = { blume: ["samen", "keim", "bluete"], raupe: ["raupe", "puppe", "falter"] };
 /** The skills of the meadow, in the order the parents' page shows them. */
-export const SKILLS = ["stein", "reihe10", "reihe20", "weiter", "erster", "vorher"];
+export const SKILLS = ["stein", "reihe10", "reihe20", "weiter", "erster"];
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
 const pick = (rnd, list) => list[Math.floor(rnd() * list.length)];
@@ -61,7 +60,7 @@ const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills
 /** How long the path is for this child: 5 stones, 10 once finding numbers is sicher, 20 once 1 to 10 in order is. */
 export const laengeFor = (rec) => (wasSure(rec, "reihe10") ? 20 : wasSure(rec, "stein") ? 10 : 5);
 
-export const empty = () => ({ laenge: 5, gelegt: 0, falter: [], sucht: null, schnecke: 0, reihe: [], geschichte: { art: "blume", stufe: 1 } });
+export const empty = () => ({ laenge: 5, gelegt: 0, falter: [], sucht: null, schnecke: 0, reihe: [] });
 
 const onPath = (s, k) => Number.isInteger(k) && k >= 1 && k <= s.gelegt;
 const taken = (s, farbe) => s.falter.some((f) => f.farbe === farbe) || s.sucht?.farbe === farbe;
@@ -79,9 +78,7 @@ const RULES = {
   wegfliegen: (s, e) => (sitting(s, e.stein) ? { ...s, falter: s.falter.filter((f) => f.stein !== e.stein) } : null),
   schnecke: (s, e) => (onPath(s, e.stein) ? { ...s, schnecke: e.stein } : null),
   kriechen: (s, e) => (s.schnecke > 0 && e.n !== 0 && onPath(s, s.schnecke + e.n) ? { ...s, schnecke: s.schnecke + e.n } : null),
-  anstellen: (s, e) => (!s.reihe.length && e.dinge.length >= 2 && e.dinge.every((d) => DINGE.includes(d)) && new Set(e.dinge).size === e.dinge.length ? { ...s, reihe: [...e.dinge] } : null),
-  saeen: (s, e) => (STORIES[e.art] ? { ...s, geschichte: { art: e.art, stufe: 1 } } : null),
-  wachsen: (s) => (s.geschichte.stufe < 3 ? { ...s, geschichte: { ...s.geschichte, stufe: s.geschichte.stufe + 1 } } : null),
+  anstellen: (s, e) => (!s.reihe.length && e.dinge.length >= 2 && e.dinge.every((d) => DINGE.includes(d)) && new Set(e.dinge).size === e.dinge.length ? { ...s, reihe: [...e.dinge], schnecke: 0 } : null),
   wind: (s) => ({ ...s, falter: [], sucht: null, schnecke: 0, reihe: [] }),
 };
 
@@ -121,7 +118,7 @@ export function create(state = empty()) {
 //   answer    (s, p) => the right answer, read from the world after `events`
 //   after     (s, p) => what the world does once the question is answered
 //   form      how the screen asks: number | stone (tap a stone) |
-//             igel (tap a hedgehog in the line) | rank (tap a word: Erster …) | pic (tap one of three pictures) | order (tap three pictures in order)
+//             igel (tap a child in the line) | rank (tap a word: Erster …)
 
 const freeColour = (s, rnd) => pick(rnd, COLOURS.filter((f) => !taken(s, f)));
 /** A stone for a question about numbers of this skill: 1 to 10, or 11 to 20; small ones when the child is stuck. */
@@ -234,8 +231,8 @@ export const QUESTIONS = [
     after: (s, p) => [{ type: "kriechen", n: p.n }],
     form: "stone",
   },
-  // ---- Reihe: hedgehogs walk to the flower one behind the other (once per run; a second question asks the same
-// line). The path is put away meanwhile, so no number gives an answer away.
+  // ---- Reihe: children stand on the fields one behind the other (once per run; a second question asks the same
+// line). The first stands on field 1, so the place in the line and the number go together (29.11.).
   {
     id: "reihe-tipp",
     position: "reihe",
@@ -275,49 +272,9 @@ export const QUESTIONS = [
     answer: (s, p) => s.reihe.indexOf(p.ding) + 1,
     form: "rank",
   },
-  // ---- Geschichte: the story beside the flower grows one step, then "Was war vorher?" / "Was kommt danach?"
-  {
-    id: "vorher",
-    position: "geschichte",
-    skills: ["vorher"],
-    fits: () => true,
-    params: (s, rnd) => ({ art: s.geschichte.stufe < 3 ? s.geschichte.art : other(s.geschichte.art) }),
-    events: (s, p) => (s.geschichte.stufe < 3 ? [{ type: "wachsen" }] : [{ type: "saeen", art: p.art }, { type: "wachsen" }]),
-    answer: (s) => STORIES[s.geschichte.art].at(s.geschichte.stufe - 2),
-    form: "pic",
-  },
-  // Always asked at the middle picture, so there is one after it.
-  {
-    id: "danach",
-    position: "geschichte",
-    skills: ["vorher"],
-    fits: () => true,
-    params: (s) => ({ art: s.geschichte.stufe === 1 ? s.geschichte.art : other(s.geschichte.art) }),
-    events: (s, p) => (s.geschichte.stufe === 1 ? [{ type: "wachsen" }] : [{ type: "saeen", art: p.art }, { type: "wachsen" }]),
-    answer: (s) => STORIES[s.geschichte.art].at(s.geschichte.stufe),
-    form: "pic",
-  },
-  // The story grows to its end: "Leg die Bilder so hin, wie es passiert ist!"
-  {
-    id: "ordnen",
-    position: "geschichte",
-    skills: ["vorher"],
-    fits: (ctx) => ctx.answers("vorher") >= 6,
-    params: (s) => ({ art: s.geschichte.stufe < 3 ? s.geschichte.art : other(s.geschichte.art) }),
-    events: (s, p) => {
-      const from = s.geschichte.stufe < 3 ? s.geschichte.stufe : 0;
-      const grow = Array.from({ length: 3 - Math.max(from, 1) }, () => ({ type: "wachsen" }));
-      return from ? grow : [{ type: "saeen", art: p.art }, ...grow];
-    },
-    answer: (s) => STORIES[s.geschichte.art].join(" "),
-    form: "order",
-  },
 ];
 
-function other(art) {
-  return art === "blume" ? "raupe" : "blume";
-}
-/** The hedgehogs for the line: the line already walking, or 3 new ones (4 after 10 answers, 5 once sicher). */
+/** The children for the line: the line already standing, or 3 new ones (4 after 10 answers, 5 once sicher). */
 function queue(s, rnd, ctx) {
   if (s.reihe.length) return s.reihe;
   const n = ctx.easy ? 3 : ctx.sure("erster") ? 5 : ctx.answers("erster") >= 10 ? 4 : 3;
@@ -336,7 +293,6 @@ export const RUN = {
     { id: "nachbar", questions: ["nach", "vor", "zwischen"], most: 2 },
     { id: "weiter", questions: ["schnecke-weiter", "schnecke-zurueck"], most: 1 },
     { id: "reihe", questions: ["reihe-tipp", "reihe-erster", "reihe-wievielte"], most: 2 },
-    { id: "geschichte", questions: ["vorher", "danach", "ordnen"], most: 1 },
   ],
   min: MIN_Q,
   max: MAX_Q,

@@ -160,6 +160,20 @@ const SYMBOLS = {
       <circle cx="20" cy="7" r="4.5" class="f-petal"/><circle cx="26" cy="12" r="4.5" class="f-petal"/><circle cx="14" cy="12" r="4.5" class="f-petal"/>
       <circle cx="23" cy="18" r="4.5" class="f-petal"/><circle cx="17" cy="18" r="4.5" class="f-petal"/><circle cx="20" cy="13" r="3.6" class="f-heart"/></symbol>`,
   // A hedgehog walking to the right: spiky back, light face with a nose in front, little legs.
+  // The hopscotch's keepsake: three chalk fields 1, 2, 3 on grey ground, a ball in the last one.
+  huepf: `<symbol id="fig-huepf" viewBox="0 0 40 40"><rect x="2" y="9" width="36" height="22" rx="4" class="f-ground"/>
+      <path d="M5 13h10v14H5ZM15 13h10v14H15ZM25 13h10v14H25Z" class="f-chalk"/>
+      <path d="M10 16v8M18 17q2-2 3.5 0t-3.5 7h4M28 16.5q3-1.5 3.5 1t-2 2.5q3 0 2 3t-3.5 1" class="f-chalk-n"/>
+      <circle cx="31.5" cy="31" r="5" class="f-chalk-ball"/></symbol>`,
+  // A child of the hopscotch queue (29.11.): the shirt colour comes from the <use> (--shirt).
+  kind: `<symbol id="fig-kind" viewBox="0 0 40 40">
+      <path d="M15 38v-7M25 38v-7" class="f-kidleg"/>
+      <path d="M11 32Q11 19 20 19Q29 19 29 32Z" class="f-shirt"/>
+      <circle cx="20" cy="12" r="7" class="f-skin"/>
+      <path d="M13 11Q13 4 20 4Q27 4 27 11Q24 7 20 8Q16 7 13 11Z" class="f-hair"/>
+      <circle cx="17.5" cy="12.5" r="1.1" class="f-ink"/><circle cx="22.5" cy="12.5" r="1.1" class="f-ink"/>
+      <path d="M17.5 15.5q2.5 2 5 0" class="f-smile"/>
+    </symbol>`,
   igel: `<symbol id="fig-igel" viewBox="0 0 40 40">
       <path d="M3 32L4 26L1 22L6 20L4 14L10 14L10 8L16 10L18 4L22 9L27 6L28 12L33 13L31 19L30 32Z" class="f-spikes"/>
       <path d="M25 18Q33 18 39 28Q37 32 30 32L24 32Z" class="f-face"/>

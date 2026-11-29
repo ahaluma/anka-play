@@ -30,13 +30,15 @@ sure(rec, "pfeil");
 check(Weg.growth(rec).find((g) => g.id === "garten").fresh, "pfeilweg opened: something new in the garden");
 check(Weg.tip(rec, "teich").why === "neu", "the owl points to what is new");
 sure(rec, "pfeilweg");
+check(!Weg.growth(rec).find((g) => g.id === "garten").done, "the garden is done before the growing carrot");
+sure(rec, "vorher");
 const garten = Weg.growth(rec).find((g) => g.id === "garten");
-check(garten.done && garten.learned === 2, "the garden is done");
-check(Weg.doneWith(rec, "pfeilweg").includes("garten"), "doneWith names the garden");
+check(garten.done && garten.learned === 3, "the garden is done");
+check(Weg.doneWith(rec, "vorher").includes("garten"), "doneWith names the garden");
 for (let i = 0; i < 300; i++) check(Weg.tip(rec, PLACES[i % PLACES.length].id)?.place !== "garten", "no tip to a done place");
 // A wobble does not take the petal away.
 for (let i = 0; i < 6; i++) answer(rec, "pfeil", false);
-check(Weg.growth(rec).find((g) => g.id === "garten").learned === 2, "a petal stays when the skill wobbles");
+check(Weg.growth(rec).find((g) => g.id === "garten").learned === 3, "a petal stays when the skill wobbles");
 
 // Everything learned: every place done, no tip.
 rec = valid(null);

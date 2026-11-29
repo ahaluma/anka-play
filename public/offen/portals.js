@@ -18,10 +18,10 @@ const MINI = {
     <circle cx="22" cy="15" r="2.6" class="m-apple"/><circle cx="34" cy="11" r="2.6" class="m-apple"/>
     <circle cx="37" cy="20" r="2.6" class="m-apple"/><circle cx="27" cy="22" r="2.6" class="m-apple"/>
     <ellipse cx="30" cy="37" rx="22" ry="3" class="m-grass"/>`,
-  // A path of number stones in the grass, a butterfly above.
-  wiese: `<rect x="0" y="22" width="60" height="18" rx="4" class="m-grass"/>
-    <circle cx="10" cy="31" r="5" class="m-stone"/><circle cx="23" cy="31" r="5" class="m-stone"/><circle cx="36" cy="31" r="5" class="m-stone"/><circle cx="49" cy="31" r="5" class="m-stone"/>
-    <ellipse cx="27" cy="11" rx="5" ry="6" class="m-wing"/><ellipse cx="35" cy="11" rx="5" ry="6" class="m-wing"/>`,
+  // A hopscotch chalked on grey ground, a ball on a field (the meadow's stone path until 29.11.).
+  wiese: `<rect x="0" y="12" width="60" height="28" rx="4" class="m-ground"/>
+    <path d="M4 17h13v13H4ZM17 17h13v13H17ZM30 17h13v13H30ZM43 17h13v13H43Z" class="m-chalk"/>
+    <circle cx="36.5" cy="25" r="4" class="m-ball"/>`,
   // A bead necklace (red, blue, red, blue) and a bowl below (the edge of the wood until 29.11.).
   waldrand: `<path d="M4 8q26 26 52 0" class="m-string"/>
     <circle cx="12" cy="15" r="4.2" class="m-bead-r"/><rect x="19" y="17.5" width="8" height="8" rx="1.5" class="m-bead-b"/><circle cx="33" cy="21" r="4.2" class="m-bead-r"/><rect x="39.5" y="16" width="8" height="8" rx="1.5" class="m-bead-b"/>
