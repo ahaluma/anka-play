@@ -46,6 +46,7 @@
 //   { type: "still" }               the rhythm is over
 
 import { isOpen, often, stand, asks } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 /** The four kinds of bead: a red ball, a blue cube, a yellow flower, a green drop (colour and shape both tell them apart). */
 export const THINGS = ["rot", "blau", "gelb", "gruen"];
@@ -226,6 +227,56 @@ export function rhythmus(rec, rnd = Math.random) {
 /** How many the child hangs by tapping: the pattern twice, but the garland keeps room for two answers. */
 export const taps = (m) => Math.min(m.length * 2, LAENGE - 2);
 
+/** The skill a question counts for, read on the world right after its events (the bead the bird holds). */
+const skillAfter = (q, s, p) => {
+  const f = create(s);
+  q.events(f.state, p).forEach((e) => f.send(e));
+  return skillOf(q, f.state, p);
+};
+
+/** What each question of the run asks about, chosen on the world as it is then (null: it does not fit). */
+const PARAMS = {
+  naechstes: (s) => (s.girlande.length < LAENGE ? {} : null),
+  luecke: (s, rnd) => (s.girlande.length >= 4 ? { at: between(rnd, 2, s.girlande.length - 1) } : null),
+  nest: (s) => (s.girlande.length ? {} : null),
+  kuckuck: (s, rnd) => {
+    const ohne = s.nester.map((n, i) => ({ n, i })).filter(({ n }) => !n.schild && n.drin.length >= 2 && n.drin.every((d) => d === n.zeichen));
+    if (!ohne.length) return null;
+    const { n, i } = pick(rnd, ohne);
+    return { nest: i, ding: pick(rnd, THINGS.filter((d) => d !== n.zeichen)), at: between(rnd, 0, n.drin.length) };
+  },
+  // The owl's rhythm, a pattern to listen to; once it was heard four times, sometimes to clap back. With two kinds
+  // of bead it is the necklace's own pattern (the first kind a clap, the other a stamp), so the child hears the
+  // same pattern it just threaded (29.11.); while the rhythm is new, only when the necklace is AB.
+  takt: (s, rnd, rec, m) => {
+    const r = beats(rec, m, rnd);
+    return { ...r, n: r.muster.length * 2 + (answers(rec, "rhythmus") < 4 ? 0 : between(rnd, 0, r.muster.length - 1)) };
+  },
+  nachmachen: (s, rnd, rec, m) => beats(rec, m, rnd),
+};
+function beats(rec, m, rnd) {
+  const ks = kinds(m);
+  const fromKette = ks.length === 2 && (answers(rec, "rhythmus") >= 4 || m.length === 2);
+  return { muster: fromKette ? m.map((d) => (d === ks[0] ? "klatsch" : "stampf")) : rhythmus(rec, rnd), perlen: fromKette ? m : null };
+}
+
+/** The GameRun of the beads (review, 29.11.: planned by the one owl of every place, gamerun.js): the necklace goes
+ *  on (once or twice), a gap the wind made, the birds take beads into the bowls (once or twice), the cuckoo, the
+ *  owl's rhythm. A round is filled up only with skills being practised; a round with nothing else asks one. */
+export const RUN = {
+  positions: [
+    { id: "kette", questions: ["naechstes"], most: 1 },
+    { id: "kette2", questions: ["naechstes"], most: 1 },
+    { id: "luecke", questions: ["luecke"], most: 1 },
+    { id: "vogel", questions: ["nest"], most: 1 },
+    { id: "vogel2", questions: ["nest"], most: 1 },
+    { id: "kuckuck", questions: ["kuckuck"], most: 1 },
+    { id: "takt", questions: ["nachmachen", "takt"], most: 1 },
+  ],
+  min: 2,
+  max: 4,
+};
+
 /**
  * One round on the world as it is (the nests stay from the rounds before). Returns
  *   { before, taps, steps: [{ id, skill, form, p, events, answer, after }], end }
@@ -250,77 +301,78 @@ export function plan(rec, state = empty(), rnd = Math.random, now = Date.now()) 
   for (let i = 0; i < tapCount; i++) w.send({ type: "haengen", ding: nth(m, i) });
 
   const early = answers(rec, "muster2") < 6;
+  // Sorting by the sign is gemeistert but the rule is still to learn (found in the review, 29.11.): before the birds
+  // come, the owl sorts into nests with a sign herself, without a question, and a sign falls off once its nest
+  // holds two. Before, no nest ever filled once sorting had left the Fragenkatalog, so the rule never came again.
+  // The same while sorting is sicher and the rule is being practised: then the rule needs nests that fill, not
+  // more questions about the signs.
+  const owlSorts = asks(rec, "regel", now) && (!asks(rec, "sortieren", now) || (dran(rec, "regel", now) && !dran(rec, "sortieren", now)));
+  const nestSkill = (st) => (st.nester[nestOf(st, st.girlande.at(-1))]?.schild ? "sortieren" : "regel");
+  const sorting = (st) => {
+    const f = create(st);
+    const out = [];
+    for (let k = 0; owlSorts && k < 3 && f.state.girlande.length > 1 && nestSkill(f.state) === "sortieren"; k++) {
+      if (!f.send({ type: "abholen" })) break;
+      const nest = nestOf(f.state, f.state.vogel);
+      const ev = [{ type: "ablegen", nest }];
+      f.send(ev[0]);
+      const n = f.state.nester[nest];
+      if (n.schild && n.drin.length >= 2) (ev.push({ type: "schild", nest }), f.send(ev[1]));
+      out.push([{ type: "abholen" }], ev);
+    }
+    return out; // [events, after, events, after, ...]
+  };
+  const SORT = RUN.positions.findIndex((x) => x.id === "vogel") - 1;
+
+  // The round as a GameRun of the one owl of every place (gamerun.js, review 29.11.).
+  const memo = new Map();
+  const params = (id, st, at) => {
+    const k = `${id}@${at}:${JSON.stringify(st)}`;
+    if (!memo.has(k)) memo.set(k, PARAMS[id](st, rnd, rec, m));
+    return memo.get(k);
+  };
+  const offer = (q, st, chosen, at) => {
+    const pos = RUN.positions[at].id;
+    if (early) return (pos === "kette" && q.id === "naechstes") || (pos === "vogel" && q.id === "nest") ? [{ skill: skillAfter(q, st, {}), p: {}, always: true }] : [];
+    const p = params(q.id, st, at);
+    if (!p) return [];
+    const chance = pos === "kette2" || pos === "luecke" ? 0.5 : q.id === "nachmachen" ? (answers(rec, "rhythmus") >= 4 ? 0.4 : 0) : 1;
+    return chance ? [{ skill: skillAfter(q, st, p), p, chance }] : [];
+  };
+  const events = (q, st, p) => {
+    const f = create(st);
+    const ev = q.events(f.state, p);
+    ev.forEach((e) => f.send(e));
+    return [...ev, ...q.after(f.state, p, q.answer(f.state, p))];
+  };
+  const pass = (at, st) => (at === SORT ? sorting(st).flat() : []);
+  const chosen = GameRun.plan(RUN, { rec, rnd, now, world: w.fork(), byId, offer, events, pass });
+
+  // The round on the real necklace, in the order of the positions.
   const steps = [];
-  const add = (id, p = {}) => {
-    const q = byId[id];
-    const events = q.events(w.state, p);
-    const ahead = w.fork();
-    if (!events.every((e) => ahead.send(e))) return false;
-    // Only questions in the child's Fragenkatalog.
-    if (!asks(rec, skillOf(q, ahead.state, p), now)) return false;
-    for (const e of events) w.send(e);
-    const answer = q.answer(w.state, p);
-    const skill = skillOf(q, w.state, p);
-    const after = q.after(w.state, p, answer);
-    for (const e of after) w.send(e);
-    steps.push({ id, skill, form: q.form, p, events, answer, after });
-    return true;
+  let sorted = false;
+  const sortNow = () => {
+    sorted = true;
+    const ev = sorting(w.state);
+    for (let i = 0; i < ev.length; i += 2) {
+      for (const e of [...ev[i], ...ev[i + 1]]) w.send(e);
+      steps.push({ id: "sortiert", plain: true, events: ev[i], after: ev[i + 1] });
+    }
   };
-
-  // The garland: one or two "Was kommt als Nächstes?", later a gap the wind made.
-  const mSkill = kinds(m).length >= 3 ? "muster3" : "muster2";
-  const nexts = want(rec, mSkill, rnd, now) || early ? (early ? 1 : between(rnd, 1, 2)) : rnd() < 0.5 ? 1 : 0;
-  for (let i = 0; i < nexts; i++) add("naechstes");
-  if (!early && want(rec, mSkill, rnd, now) && rnd() < 0.5) add("luecke", { at: between(rnd, 2, w.state.girlande.length - 1) });
-
-  // The birds take the garland down: one or two things into the nests.
-  const nestSkill = (s) => (s.nester[nestOf(s, s.girlande.at(-1))]?.schild ? "sortieren" : "regel");
-  // Sorting by the sign is gemeistert but the rule is still to learn (found in the review, 29.11.): the owl sorts
-  // into nests with a sign herself, without a question, and a sign falls off once its nest holds two. Before, no
-  // nest ever filled once sorting had left the Fragenkatalog, so the rule never came again.
-  const owlSorts = !asks(rec, "sortieren", now) && asks(rec, "regel", now);
-  const plainSort = () => {
+  for (const c of [...chosen, null]) {
+    if (!sorted && (c === null || c.at > SORT)) sortNow();
+    if (!c) break;
+    const { q, p } = c;
+    const ev = q.events(w.state, p);
     const ahead = w.fork();
-    if (!ahead.send({ type: "abholen" })) return false;
-    const nest = nestOf(ahead.state, ahead.state.vogel);
-    if (nest < 0) return false;
-    const events = [{ type: "abholen" }];
-    const after = [{ type: "ablegen", nest }];
-    ahead.send(after[0]);
-    const n = ahead.state.nester[nest];
-    if (n.schild && n.drin.length >= 2) after.push({ type: "schild", nest });
-    for (const e of [...events, ...after]) w.send(e);
-    steps.push({ id: "sortiert", plain: true, events, after });
-    return true;
-  };
-  const birds = early ? 1 : Math.min(between(rnd, 1, 2), 4 - steps.filter((s) => !s.plain).length);
-  for (let i = 0; i < birds; i++) {
-    for (let k = 0; owlSorts && k < 3 && w.state.girlande.length > 1 && nestSkill(w.state) === "sortieren"; k++) if (!plainSort()) break;
-    const skill = nestSkill(w.state);
-    if (i > 0 && !want(rec, skill, rnd, now)) break;
-    add("nest");
+    if (!ev.every((e) => ahead.send(e))) continue;
+    const skill = skillOf(q, ahead.state, p);
+    if (!asks(rec, skill, now)) continue; // only questions in the child's Fragenkatalog
+    const answer = q.answer(ahead.state, p);
+    const after = q.after(ahead.state, p, answer);
+    if (!after.every((e) => ahead.send(e))) continue;
+    for (const e of [...ev, ...after]) w.send(e);
+    steps.push({ id: q.id, skill, form: q.form, p, events: ev, answer, after });
   }
-
-  // The cuckoo: into a nest without its sign that holds only its own kind, two or more.
-  const ohne = w.state.nester.map((n, i) => ({ n, i })).filter(({ n }) => !n.schild && n.drin.length >= 2 && n.drin.every((d) => d === n.zeichen));
-  if (ohne.length && want(rec, "regel", rnd, now)) {
-    const { n, i } = pick(rnd, ohne);
-    add("kuckuck", { nest: i, ding: pick(rnd, THINGS.filter((d) => d !== n.zeichen)), at: between(rnd, 0, n.drin.length) });
-  }
-  // The owl's rhythm, a pattern to listen to; once it was heard four times, sometimes to clap back. With two kinds
-  // of bead it is the necklace's own pattern (the first kind a clap, the other a stamp), so the child hears the
-  // same pattern it just threaded (29.11.); while the rhythm is new, only when the necklace is AB.
-  if (steps.filter((s) => !s.plain).length < 4 && want(rec, "rhythmus", rnd, now)) {
-    const ks = kinds(m);
-    const fromKette = ks.length === 2 && (answers(rec, "rhythmus") >= 4 || m.length === 2);
-    const r = fromKette ? m.map((d) => (d === ks[0] ? "klatsch" : "stampf")) : rhythmus(rec, rnd);
-    const perlen = fromKette ? m : null;
-    if (answers(rec, "rhythmus") >= 4 && rnd() < 0.4) add("nachmachen", { muster: r, perlen });
-    else add("takt", { muster: r, perlen, n: r.length * 2 + (answers(rec, "rhythmus") < 4 ? 0 : between(rnd, 0, r.length - 1)) });
-  }
-  // Very few questions this time (all sicher): one more "Was kommt als Nächstes?" keeps the round alive.
-  const asked = () => steps.filter((s) => !s.plain).length;
-  if (asked() < 2 && w.state.girlande.length < LAENGE && !steps.some((s) => s.id === "nest")) add("naechstes");
-  if (!asked()) add("naechstes");
   return { before, taps: tapCount, steps, end: [{ type: "abwehen" }] };
 }

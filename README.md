@@ -48,8 +48,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     a napkin; the frogs stay in the code as a skin): `teich.js` the screen, `world.js` the simulated world, `questions.js` the question catalogue,
     `owl.js` which question comes next, `runs.js`;
   - `gamerun.js` the one owl of every place: plans a run from a place's GameRun (positions as data) and its
-    Fragenkatalog with the same rules everywhere; a place only says how a question offers itself (the pond and the
-    meadow so far);
+    Fragenkatalog with the same rules everywhere; a place only says how a question offers itself (every place since
+    29.11.; the hut plans one moment of a round at a time, the garden each guess, since the child's draws and
+    steering come in between);
   - the apple tree left the map on 29.11.: its sharing among two or three and the rest are the picnic's now
     (a third, blue plate comes for sharing among three); `#/apfelbaum` leads to the picnic;
   - the hopscotch (id `wiese`, the meadow until 29.11.): `wiese.js` the screen, `wiese-welt.js` its world, question
