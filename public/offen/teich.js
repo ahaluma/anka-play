@@ -49,6 +49,7 @@ export async function render(root, route, skin = "picknick") {
 
   // ---- The screen: top bar with the stars, question, caption, the pond, the answers.
   mountFigures();
+  sound.place("teich"); // the place's own sound on arrival (engine/ui/sound.js MOTIFS)
   const starBox = el("span", "offen-stars");
   const starNum = el("b", "", num(rec.stars));
   starBox.append(figure("star"), starNum);
@@ -927,6 +928,7 @@ export async function render(root, route, skin = "picknick") {
     pond.classList.add("bye");
     await wait(900);
     if (rec.stars && rec.stars % 10 === 0) celebrate(40);
+    sound.place("teich");
     await track.play(pond);
     if (await bedtime(X)) return;
     offer(new Map([[nextBtn, "next"]])).then(() => event());

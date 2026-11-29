@@ -89,6 +89,10 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     Versuch es noch mal!", `scene.js`, `teich.js`, `zahlen.js` secondTry); only the first answer counts for the
     skill, so the second try makes rounds feel successful without making a skill look learnt; once the last place is done, every
     keepsake comes together and the owl lets the child go (the parents' page then offers a certificate to print).
+- Sound: `engine/ui/sound.js` makes every sound with Web Audio (no files). Every place of the open Tal has its own
+  short motif (`MOTIFS`: the lid of the biscuit tin, two hops, a cuckoo clock, clinking beads, the crank, a bird,
+  knocking, a drop of water, a splash, a bouncing ball), played on arrival and at the end of every round, never
+  waited for, so it costs no play time.
 - `public/memory/`: the memory world, its own door on Home: three tables in a ring (numbers and dots, shapes,
   sums and their results from plus up to divided). `deck.js` the boards and levels, `memory.js` the screen.
 - `public/datenschutz/`: the privacy policy.

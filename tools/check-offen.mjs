@@ -931,5 +931,11 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   check(secondTry([0, 1], 1, 0).length === 1, "second try with two numbers: nothing left to choose");
 }
 
+// Every place has its own short sound (engine/ui/sound.js MOTIFS, plan step 9, 29.11.).
+{
+  const { MOTIFS } = await import("../public/engine/ui/sound.js");
+  for (const p of PLACES) check(typeof MOTIFS[p.id] === "function", `${p.id}: no sound of its own`);
+}
+
 if (failed) process.exit(1);
 console.log("ok");
