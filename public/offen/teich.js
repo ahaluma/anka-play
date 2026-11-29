@@ -357,7 +357,7 @@ export async function render(root, route, skin = "picknick") {
     });
     setTimeout(land, 1250);
   }
-  // Changing praise, praise for keeping at it after misses, "Noch nicht." with the right number where there is
+  // Changing praise, praise for keeping at it after misses, "Falsch." with the right number where there is
   // one (meilenstein.js, 29.11.); the stars in the top bar show what was earned.
   const praise = () => voice.tell(track.said(true));
   const oops = (word) => voice.tell(track.said(false, word));
@@ -483,7 +483,7 @@ export async function render(root, route, skin = "picknick") {
     zone[pad].box.classList.remove("asked");
   }
 
-  /** After a miss at comparing: "Noch nicht.", then both numbers are shown and the right pad lights up (none when
+  /** After a miss at comparing: "Falsch.", then both numbers are shown and the right pad lights up (none when
    *  both hold the same). Seen, not told. */
   async function explain(word) {
     await oops();

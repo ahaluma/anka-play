@@ -5,7 +5,7 @@
 //   - the cards below wait only a few seconds after the owl has spoken, and a tap goes on at once (29.11.: as
 //     little play time as possible until everything is learned);
 //   - praise changes, so it does not wear off; after two or more misses in a row a right answer praises keeping
-//     at it; a miss is "Noch nicht.", with the right number named where there is one;
+//     at it; a miss is "Falsch.", with the right number named where there is one;
 //   - when a skill becomes sicher for the first time, the end of the round shows it: a flower grows over the
 //     scene and flies to the house (the map, where it now blooms beside the place);
 //   - when that was the last skill of a place, the place gives the child its keepsake (weg.js KEEPSAKES), which

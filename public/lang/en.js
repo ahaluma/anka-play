@@ -6,7 +6,7 @@ export default {
     "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
   ],
   praise: ["Super!", "Great!", "Yes!", "Well done!", "Right!", "Brilliant!", "Hooray!", "Good job!", "Wow!", "Perfect!"],
-  oops: ["Hmm.", "Almost!", "Not yet.", "Oh!", "Oops!"],
+  oops: ["Hmm.", "Almost!", "Wrong.", "Oh!", "Oops!"],
 
   app: "AnkaPlay",
 

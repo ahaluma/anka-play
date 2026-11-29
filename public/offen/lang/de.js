@@ -3,7 +3,7 @@
 // die Zahl auf dem Schild), wird nicht auch noch gesagt. Ausnahme (28.11.): Kommt vor einer Frage einer dazu
 // oder geht einer, wird das vorher angekündigt ("Jetzt kommt einer auf die rote Seerose."), damit das Kind an
 // die richtige Stelle schaut. Gesagt wird, was das Kind
-// zum Handeln braucht (Frage, Anweisung), Lob oder "Noch nicht.", und Wörter, die das Bild nicht trägt (mehr, übrig).
+// zum Handeln braucht (Frage, Anweisung), Lob oder "Falsch.", und Wörter, die das Bild nicht trägt (mehr, übrig).
 // Jede Frage nach einer Zahl nennt den Ort: auf der roten, auf beiden zusammen, auf jeder Seerose.
 // w = Zahlwort ("drei"), W = großgeschrieben ("Drei").
 const PAD = { rot: "roten", gruen: "grünen" }; // auf der roten Seerose
@@ -25,14 +25,15 @@ export default {
 
   right: "Richtig!",
   // Lob wechselt, damit es nicht abnutzt; nach Fehlern wird das Dranbleiben gelobt (29.11.). Ein Fehler heißt
-  // "Noch nicht." statt "Falsch.", und wo es geht, wird die richtige Antwort genannt.
+  // schlicht "Falsch." (nicht "Noch nicht.", das klingt, als würde die Antwort später richtig; 29.11.), und wo es
+  // geht, wird die richtige Antwort genannt.
   praise: ["Richtig!", "Genau!", "Super!", "Prima!", "Toll!", "Ja, genau!"],
   effort: ["Geschafft! Gut drangeblieben.", "Super, du hast nicht aufgegeben!"],
-  wrong: "Noch nicht.",
-  wrongIs: (w) => `Noch nicht. Richtig ist ${w}.`,
+  wrong: "Falsch.",
+  wrongIs: (w) => `Falsch. Richtig ist ${w}.`,
   // Nach einem Fehler ein zweiter Versuch mit nur zwei Möglichkeiten; er zählt nicht für den Lernstand (29.11.).
-  again: "Noch nicht. Versuch es noch mal!",
-  wrongLook: "Noch nicht. Schau mal, hier.",
+  again: "Falsch. Versuch es noch mal!",
+  wrongLook: "Falsch. Schau mal, hier.",
   // Der Weg des Kindes (weg.js): Blütenblätter und Schätze auf der Karte, der Tipp der Eule (29.11.).
   // Die tägliche Spielzeit (engine/spielzeit.js): Die Eule verabschiedet sich am Ende einer Runde (29.11.).
   zeit: {
