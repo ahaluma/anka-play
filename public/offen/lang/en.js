@@ -243,6 +243,7 @@ export default {
   bach: {
     title: "Stream",
     wash: "Tap the water! Then the stream brings stones.",
+    mauer: "The owl builds the other stones into the wall.",
     water: "Water",
     form: { kreis: "Put the round stone in the wall!", dreieck: "Put the triangle in the wall!", quadrat: "Put the square in the wall!", rechteck: "Put the rectangle in the wall!" },
     noch: { kreis: "Where is another round stone?", dreieck: "Where is another triangle?", quadrat: "Where is another square?", rechteck: "Where is another rectangle?" },

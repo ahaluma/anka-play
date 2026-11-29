@@ -277,6 +277,7 @@ export default {
   bach: {
     title: "Bach",
     wash: "Tipp ins Wasser! Dann bringt der Bach Steine.",
+    mauer: "Die Eule baut die übrigen Steine in die Mauer.",
     water: "Wasser",
     form: { kreis: "Leg den runden Stein in die Mauer!", dreieck: "Leg das Dreieck in die Mauer!", quadrat: "Leg das Quadrat in die Mauer!", rechteck: "Leg das Rechteck in die Mauer!" },
     noch: { kreis: "Wo ist noch ein runder Stein?", dreieck: "Wo ist noch ein Dreieck?", quadrat: "Wo ist noch ein Quadrat?", rechteck: "Wo ist noch ein Rechteck?" },
