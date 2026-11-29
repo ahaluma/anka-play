@@ -176,6 +176,8 @@ const SYMBOLS = {
       <path d="M10 16v8M18 17q2-2 3.5 0t-3.5 7h4M28 16.5q3-1.5 3.5 1t-2 2.5q3 0 2 3t-3.5 1" class="f-chalk-n"/>
       <circle cx="31.5" cy="31" r="5" class="f-chalk-ball"/></symbol>`,
   // A child of the hopscotch queue (29.11.): the shirt colour comes from the <use> (--shirt).
+  // The flag at the front of the line on the hopscotch (29.11.): a pole at field 1, the pennant waving.
+  fahne: `<symbol id="fig-fahne" viewBox="0 0 40 40"><path d="M8 3v37" class="f-pole"/><path d="M9 4 34 11 9 18Z" class="f-pennant"/></symbol>`,
   kind: `<symbol id="fig-kind" viewBox="0 0 40 40">
       <path d="M15 38v-7M25 38v-7" class="f-kidleg"/>
       <path d="M11 32Q11 19 20 19Q29 19 29 32Z" class="f-shirt"/>

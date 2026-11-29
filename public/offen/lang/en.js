@@ -91,7 +91,7 @@ export default {
     kommt: (f) => `Here comes the ${f} ball.`,
     deckt: "Now a leaf falls on a number.",
     schnecke: "Here comes the owl.",
-    anstellen: "Here come the children. They line up.",
+    anstellen: "Here come the children. They line up at the flag.",
     farbe: { gelb: "yellow", blau: "blue", rot: "red", lila: "purple", orange: "orange" },
     wo: (f) => `Which box is the ${f} ball in?`,
     tipp: (n) => `The ball should land on the ${n}. Tap the box with the ${n}!`,
