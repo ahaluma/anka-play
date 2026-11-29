@@ -28,10 +28,9 @@ export default {
   memoryLevel: (level, of) => `level ${level} of ${of}`,
 
   about: {
-    teich: "Biscuits on two plates, in a bowl and in a tin: counting, comparing, one more and one fewer, sharing equally, splitting numbers.",
+    teich: "Biscuits on two plates, in a bowl and in a tin: counting, comparing, one more and one fewer, sharing equally among two or three plates, what is left over, splitting numbers.",
     wiese: "A hopscotch with numbered boxes: finding numbers, what comes before and after, forward and back; first and last in a row.",
     hasenhaus: "A day at the hare's house: morning, midday, evening and night, what comes next, the clock with full hours, yesterday and tomorrow, the days of the week.",
-    apfelbaum: "Growing apples, picking them and sharing them fairly among hares, also when some are left over.",
     waldrand: "Continuing bead necklaces and clapping rhythms, sorting beads into bowls and finding the rule behind it.",
     huette: "Balls from a ball machine: what can come, what comes for certain, what is more likely; and reading a bar chart.",
     huegel: "Where is it: on, under, next to, in front of, behind, between. And comparing carefully and remembering a picture.",
@@ -108,10 +107,9 @@ export default {
   newPraise: "Praise your child for it in concrete words, for example: \"You can count to ten now!\" That works better than any star.",
   everyday: "In everyday life",
   alltag: {
-    teich: "Count the stairs; share biscuits fairly onto two plates.",
+    teich: "Count the stairs; share biscuits fairly onto two or three plates: is anything left over?",
     wiese: "Read house numbers: which one comes next? Who is first in the queue?",
     hasenhaus: "At dinner, talk about what happened this morning and what comes tomorrow.",
-    apfelbaum: "Share fruit fairly: does everyone get the same? Is anything left over?",
     waldrand: "Thread beads in a pattern; make up clapping rhythms together.",
     huette: "Pull socks out of the laundry basket: which colour is more likely?",
     huegel: "Hide a cuddly toy: is it under, beside or behind the chair?",
