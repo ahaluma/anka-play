@@ -563,6 +563,26 @@ export async function render(root, route, skin = "picknick") {
     zone[pad].box.classList.add("asked");
     await voice.tell(X.look(pad));
     await wait(1500);
+    if (P) {
+      // The picnic: a big paper napkin is laid over the whole plate. The biscuits stay underneath, only hidden,
+      // and the same biscuits are there again when it is lifted off (asked 29.11.).
+      const tuch = el("span", "picknick-tuch");
+      tuch.append(figure("tuch"));
+      zone[pad].frogs.setAttribute("aria-hidden", "true");
+      zone[pad].box.append(tuch);
+      sound.tap();
+      await wait(700);
+      zone[pad].box.classList.remove("asked");
+      const right = await askNumber(X.masked(pad), skillOf(q, at, pad), k, q.choices(at, pad));
+      tuch.classList.add("lift");
+      sound.tap();
+      await wait(650);
+      tuch.remove();
+      zone[pad].frogs.removeAttribute("aria-hidden");
+      if (!right) await countAlong(pad);
+      showSign(pad);
+      return;
+    }
     masked = { pad, on: false };
     sound.tap();
     draw();
@@ -723,6 +743,7 @@ export async function render(root, route, skin = "picknick") {
     idle();
     peek = false;
     masked = null;
+    root.querySelectorAll(".picknick-tuch").forEach((t) => t.remove());
     selected = null;
     world.send({ type: "platsch" });
     for (const p of ["rot", "gruen"]) {
