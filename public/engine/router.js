@@ -4,6 +4,7 @@
 //   #/eltern      for parents: what each child can, the children, the language, backup, privacy (eltern/eltern.js);
 //                 #/eltern?kind=<id> shows that child's progress ("guest": the guest's)
 //   #/teich       the pond (offen/teich.js)
+//   #/picknick    the pond's run on a picnic blanket (offen/picknick.js): a preview, not on the map
 //   #/apfelbaum   the apple tree (offen/apfelbaum.js)
 //   #/wiese, #/hasenhaus, #/waldrand, #/huette, #/huegel, #/werkstatt, #/garten, #/bach, #/spielplatz   the newer places (offen/<id>.js);
 //                 #/himmel, the sky that became part of the meadow, leads to #/wiese; #/bau, the burrow that
@@ -20,6 +21,7 @@ export function parse(hash = location.hash) {
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const q = Object.fromEntries(new URLSearchParams(query));
   if (TAL.includes(parts[0])) return { screen: parts[0], q };
+  if (parts[0] === "picknick") return { screen: "picknick", q };
   if (parts[0] === "eltern") return { screen: "eltern", q };
   if (parts[0] === "himmel") return { screen: "wiese", q };
   if (parts[0] === "bau") return { screen: "teich", q };

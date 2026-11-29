@@ -9,6 +9,7 @@
 const PAD = { rot: "roten", gruen: "grünen" }; // auf der roten Seerose
 const TO = { rot: "rote", gruen: "grüne" }; // auf die rote Seerose
 const OTHER = { rot: "gruen", gruen: "rot" };
+const DEN = { rot: "roten", gruen: "grünen" }; // auf den roten Teller, auf dem roten Teller
 const KUGEL = { rot: "Rote", blau: "Blaue", gelb: "Gelbe" }; // eine rote Kugel
 const sitzen = (k, w) => (k === 1 ? "sitzt einer" : k === 0 ? "sitzt keiner" : `sitzen ${w}`);
 
@@ -304,6 +305,35 @@ export default {
     ordnen: "Leg die Stöcke vom kurzen zum langen!",
     stick: "Stock",
     things: { kuerbis: "Kürbis", stein: "Stein", apfel: "Apfel", kiesel: "Kiesel" },
+  },
+
+  // Das Picknick (#/picknick, 29.11.): dieselbe Runde wie am Teich, mit Dingen aus dem Alltag. Zwei Teller statt
+  // zwei Seerosen, Kekse statt Fröschen, die Schüssel statt des Ufers, die Keksdose statt des Baus, eine Serviette
+  // statt der Masken. Einer mehr heißt: Die Eule legt einen Keks dazu; einer weniger: Die Eule isst einen.
+  picknick: {
+    title: "Picknick",
+    pads: { rot: "roter Teller", gruen: "grüner Teller", shore: "Schüssel", bau: "Keksdose" },
+    frog: "Keks",
+    place: "Leg die Kekse auf die Teller.",
+    make: (pad, k, w) => `Leg ${k === 1 ? "einen Keks" : `${w} Kekse`} auf den ${DEN[pad]} Teller!`,
+    rest: (pad) => `Leg die anderen Kekse auf den ${DEN[pad]} Teller!`,
+    shareOut: "Verteil die Kekse gleich auf beide Teller!",
+    shareOutRest: "Verteil die Kekse gleich auf beide Teller! Was übrig ist, bleibt in der Schüssel.",
+    leftIs: "Einer bleibt übrig.",
+    total: "Wie viele Kekse liegen auf beiden Tellern zusammen?",
+    now: (pad) => `Wie viele Kekse liegen jetzt auf dem ${DEN[pad]} Teller?`,
+    each: "Wie viele Kekse liegen auf jedem Teller?",
+    count: (pad) => `Wie viele Kekse liegen auf dem ${DEN[pad]} Teller?`,
+    comes: (pad) => `Jetzt legt die Eule einen Keks auf den ${DEN[pad]} Teller.`,
+    goes: (pad) => `Jetzt isst die Eule einen Keks vom ${DEN[pad]} Teller.`,
+    intoBau: (pad, k, w) => `Auf dem ${DEN[pad]} Teller ${k === 1 ? "liegt einer" : `liegen ${w}`}. Jetzt kommen ein paar in die Dose.`,
+    intoBauAll: (k, w, pad) => `Zusammen sind es ${w} Kekse. Jetzt kommen alle vom ${DEN[pad]} Teller in die Dose.`,
+    imBau: (both, w, pad) => `${both ? `Zusammen waren es ${w}.` : w === "eins" ? `Eben lag einer auf dem ${DEN[pad]} Teller.` : `Eben lagen ${w} auf dem ${DEN[pad]} Teller.`} Wie viele Kekse sind jetzt in der Dose?`,
+    same: "Liegen auf beiden Tellern gleich viele Kekse?",
+    point: (word) => `Tipp auf den Teller mit ${word} Keksen!`,
+    share: "Mach auf beiden Tellern gleich viele Kekse!",
+    look: (pad) => `Schau auf den ${DEN[pad]} Teller!`,
+    masked: (pad) => `Wie viele Kekse lagen auf dem ${DEN[pad]} Teller?`,
   },
 
   next: "Nochmal spielen",
