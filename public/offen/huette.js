@@ -93,13 +93,14 @@ export async function render(root) {
   }
 
   /** The child's draw: tap the machine. Free, cannot be wrong. "Dreh am Automaten!" only at the first
-   *  draw of a round; after that the nodding machine says it (28.11.: the same sentence every time is monotonous). */
+   *  draw of a round; after that the nodding machine says it (28.11.: the same sentence every time is monotonous).
+   *  The machine takes the tap even while the owl still says it (29.11.: a child taps as soon as it hears "Dreh",
+   *  and a tap that does nothing reads as a broken machine); nothing else on the board can be tapped then. */
   function pull(say) {
     glas.classList.add("offer");
     if (say) voice.ask(Y.draw, true, true);
     return new Promise((resolve) => {
       const f = async () => {
-        if (document.body.classList.contains("listening")) return;
         glas.removeEventListener("click", f);
         glas.classList.remove("offer");
         await act(Welt.draw(world.state));
@@ -139,14 +140,16 @@ export async function render(root) {
   async function round() {
     voice.newTask();
     await act(Welt.pour(rec));
-    for (const st of Welt.ask(rec, world.state, "anfang")) await question(st);
+    let asked = 0;
+    for (const st of Welt.ask(rec, world.state, "anfang")) asked++, await question(st);
     // Draw while two colours or more are in the machine; with one colour left nothing is left to chance.
     for (let first = true; Welt.open(world.state); first = false) {
       await pull(first);
       await wait(250);
-      for (const st of Welt.ask(rec, world.state, "zug")) await question(st);
+      for (const st of Welt.ask(rec, world.state, "zug")) asked++, await question(st);
     }
-    for (const st of Welt.ask(rec, world.state, "ende")) await question(st);
+    // A round never ends without a question: the draws were for something.
+    for (const st of Welt.ask(rec, world.state, "ende", Math.random, Date.now(), !asked)) await question(st);
     voice.newTask();
     await wait(500);
     await act({ type: "leeren" });

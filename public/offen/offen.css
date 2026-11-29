@@ -442,6 +442,8 @@ span.offen-frog { cursor: default; }
 .hu-ball.rolls { animation: rolls 0.45s ease-out both; }
 @keyframes rolls { from { transform: translate(-14px, -10px) scale(0.5); opacity: 0; } 60% { opacity: 1; } }
 .hu-glas.offer { cursor: pointer; animation: nudge 1.6s ease-in-out infinite; }
+/* The machine takes the tap while the owl still says "Dreh am Automaten!" (huette.js pull). */
+body.listening .board .hu-glas.offer { pointer-events: auto; }
 .hu-globe.shake { animation: jiggle 0.38s ease-in-out; }
 @keyframes jiggle { 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
 .hu-pile { position: absolute; inset: auto 6% 7%; display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 2px; }
