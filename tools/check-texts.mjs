@@ -5,7 +5,9 @@
 //     text with no German word in it, no "undefined", and in Nepali no Latin digits;
 //   - clear language for the child (offen, 29.11., the plan "Orte nach Fragenkatalog und GameRun"): at most one
 //     question per text, at most 14 words per sentence, no word that needs a picture to be understood ("eher",
-//     "der wievielte"), no "Zeig!" after a question, and "Wie viele" / "How many" always names what is counted.
+//     "der wievielte"), no "Zeig!" after a question, and "Wie viele" / "How many" always names what is counted;
+//   - in Nepali every question has a question word, so the read-aloud voice says it as a question: a yes/no
+//     question starts with "के" ("के दुवै थालमा उत्तिकै बिस्कुट छन्?"), the others have कति, कुन, कहाँ, को … (29.11.).
 // Run: node tools/check-texts.mjs
 import { LANGS } from "../public/engine/i18n.js";
 
@@ -75,6 +77,11 @@ const GERMAN = /[äöüßÄÖÜ]|\b(der|die|das|den|dem|ein|eine|einen|und|ist|s
 const VAGUE = { de: /\beher\b|wievielte|Zeig!|Was ist .* anders/i, en: /more likely|Show me|What is different/i, ne: /देखाऊ|प्रायः/ };
 const BARE = { de: /Wie viele [a-zäöü]/, en: /How many (are|were|is|does|do|did|have|has)\b/ };
 const WORDS = 14;
+// Nepali question words; a question without one is read like a statement.
+const NE_ASK = /(^|[\s:,;])(के|को|किन|कहाँ|कता|कसरी|कसको|कसले|कसलाई|कहिले|कति\S*|कुन\S*|कस्तो\S*)(?=$|[\s?,])/;
+function neAsks(s, p) {
+  for (const q of s.match(/[^.!?।]*\?/g) ?? []) if (!NE_ASK.test(q.trim())) fail(`ne: ${p} asks without a question word (start with "के"): "${q.trim()}"`);
+}
 function clear(s, l, p) {
   if ((s.match(/\?/g) ?? []).length > 1) fail(`${l}: ${p} asks more than one question: "${s}"`);
   if (VAGUE[l]?.test(s)) fail(`${l}: ${p} has a vague word: "${s}"`);
@@ -99,6 +106,7 @@ function walk(de, other, path, l, T, sample, dir) {
       else if (l !== "de" && GERMAN.test(s)) fail(`${l}: ${p} has German in it: "${s}"`);
       else if (l === "ne" && /[0-9A-Za-z]/.test(s.replace(/AnkaPlay/g, ""))) fail(`${l}: ${p} has Latin letters or digits: "${s}"`);
       if (dir === "offen" && typeof s === "string") clear(s, l, p);
+      if (l === "ne" && typeof s === "string") neAsks(s, `${dir}: ${p}`);
     }
     if (v && typeof v === "object" && !Array.isArray(v) && o && typeof o === "object") walk(v, o, p, l, T, sample, dir);
   }
@@ -126,6 +134,13 @@ for (const dir of Object.keys(SAMPLES)) {
     walk(de, T, "", l, T, SAMPLES[dir](l, T), dir);
   }
 }
+
+// The first world's texts (public/lang) are spoken too.
+(function older(o, p) {
+  if (typeof o === "string") neAsks(o, `lang: ${p}`);
+  else if (typeof o === "function") { try { const s = o("…", "…", "…"); if (typeof s === "string") neAsks(s, `lang: ${p}`); } catch {} }
+  else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) older(v, p ? `${p}.${k}` : k);
+})((await import("../public/lang/ne.js")).default, "");
 
 if (failed) {
   console.error(`${failed} text check(s) failed`);
