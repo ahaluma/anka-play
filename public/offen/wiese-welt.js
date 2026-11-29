@@ -33,7 +33,7 @@
 //   { type: "wind" }                  the run ends: butterflies fly off, the snail and the hedgehogs go home
 // An event that cannot happen is refused and changes nothing.
 
-import { isOpen, often, stand } from "./skills.js";
+import { isOpen, often, stand, asks } from "./skills.js";
 
 export const MIN_Q = 3;
 export const MAX_Q = 5;
@@ -385,7 +385,7 @@ export function plan(rec, state = empty(), rnd = Math.random, now = Date.now()) 
   RUN.positions.forEach((pos, at) => {
     for (const id of shuffled(rnd, pos.questions)) {
       const q = byId[id];
-      const skills = q.skills.filter((k) => isOpen(rec, k, now) && pathFits(w.state.laenge, k) && q.fits(ctx, k));
+      const skills = q.skills.filter((k) => asks(rec, k, now) && pathFits(w.state.laenge, k) && q.fits(ctx, k));
       if (!skills.length) continue;
       const skill = weighted(rec, skills, rnd, now);
       const c = { q, skill, at, need: often(rec, skill, now) + rnd() * 0.2 };

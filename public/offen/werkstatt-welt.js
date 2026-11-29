@@ -31,7 +31,7 @@
 //   { type: "spiegeln" }            the mouse puts the right half right
 //   { type: "abend" }               the bench, the basket and the boards are cleared
 
-import { isOpen, often } from "./skills.js";
+import { isOpen, often, asks } from "./skills.js";
 
 export const DINGE = ["kugel", "wuerfel", "rolle"];
 /** What rolls when the bench tips. */
@@ -220,7 +220,7 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   const steps = [];
   const add = (id) => {
     const q = byId[id];
-    if (!isOpen(rec, q.skill, now)) return false;
+    if (!asks(rec, q.skill, now)) return false; // only questions in the child's Fragenkatalog
     const p = q.params(w.state, rnd, rec);
     if (!p) return false;
     const events = q.events(w.state, p);

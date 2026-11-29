@@ -31,7 +31,7 @@
 //   { type: "leeren" }            the cloth off, the buckets back into the pit
 //   { type: "abend" }             a very full pit rolls empty
 
-import { isOpen, often } from "./skills.js";
+import { isOpen, often, asks } from "./skills.js";
 
 /** The skills of the playground, in the order the parents' page shows them. */
 export const SKILLS = ["wuerfelbild", "fingerbild", "schaetzen", "gruppen"];
@@ -190,7 +190,7 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   const steps = [];
   const add = (id) => {
     const q = byId[id];
-    if (!isOpen(rec, q.skill, now)) return false;
+    if (!asks(rec, q.skill, now)) return false; // only questions in the child's Fragenkatalog
     const p = q.params(w.state, rnd, rec);
     if (!p) return false;
     const events = q.events(w.state, p);

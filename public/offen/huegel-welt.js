@@ -33,7 +33,7 @@
 //   { type: "zurueck" }               it comes back to its place
 //   { type: "abend" }                 the animals go to sleep
 
-import { isOpen, often, stand } from "./skills.js";
+import { isOpen, often, stand, asks } from "./skills.js";
 
 export const LAGE1 = ["auf", "unter", "neben"];
 export const LAGE2 = ["vor", "hinter", "zwischen"];
@@ -204,7 +204,7 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   };
   const early = answers(rec, "lage1") < 6;
   // Where: one or two, the practised words first. "Setz …!" once the child knows "Wer sitzt …?" a little.
-  const lagen = ["lage1", "lage2"].filter((k) => isOpen(rec, k, now));
+  const lagen = ["lage1", "lage2"].filter((k) => asks(rec, k, now)); // in the Fragenkatalog
   const order = lagen.filter((k) => dran(rec, k, now)).concat(lagen.filter((k) => !dran(rec, k, now)));
   const wo = early ? 1 : between(rnd, 1, 2);
   for (let i = 0; i < wo; i++) {
@@ -218,6 +218,6 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   if (want(rec, "bildmerken", rnd, now)) add("weg");
   // Too few this time (all sicher, or no free place for the words): one more "Wer sitzt …?" with any open words.
   for (const skill of order) if (steps.length < 2 && !add("wer", skill)) add("setz", skill);
-  if (!steps.length) add("spiegel");
+  if (!steps.length && asks(rec, "vergleichen", now)) add("spiegel");
   return { steps, end: [{ type: "abend" }] };
 }

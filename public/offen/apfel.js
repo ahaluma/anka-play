@@ -13,7 +13,7 @@
 //   { type: "nimm", from }        one apple from hare `from` back into the basket
 // An event that cannot happen is refused and changes nothing.
 
-import { isOpen, isSure, often, stand } from "./skills.js";
+import { isOpen, isSure, often, stand, asks } from "./skills.js";
 
 const RULES = {
   wachsen: (s, e) => (e.n > 0 ? { tree: e.n, basket: 0, hares: [] } : null),
@@ -91,7 +91,7 @@ export function plan(rec, rnd = Math.random, now = Date.now()) {
   let pick;
   if (wantShare) {
     const hares = isSure(rec, "teilen", now) && big && rnd() < 0.5 ? 3 : 2;
-    const withRest = isOpen(rec, "rest", now) && rnd() < Math.max(often(rec, "rest", now), 0.3);
+    const withRest = asks(rec, "rest", now) && rnd() < Math.max(often(rec, "rest", now), 0.3);
     const rest = withRest ? between(rnd, 1, hares - 1) : 0;
     const most = Math.floor((top - rest) / hares);
     const each = between(rnd, 1, Math.max(1, Math.min(most, big ? 4 : 2)));
@@ -104,24 +104,25 @@ export function plan(rec, rnd = Math.random, now = Date.now()) {
   const skill = countSkill(left);
   // About every fifth time the apples fall into the basket by themselves (seen, not told): no picking, so the
   // owl always asks what still hangs.
-  const fall = rnd() < FALL;
-  const askLeft = isOpen(rec, skill, now) && (fall || rnd() < (DRAN.includes(stand(rec, skill, now)) ? 0.9 : often(rec, skill, now) + 0.15));
+  // Picking counts for "legen": once that left the Fragenkatalog, the apples always fall by themselves.
+  const fall = rnd() < FALL || !asks(rec, "legen", now);
+  const askLeft = asks(rec, skill, now) && (fall || rnd() < (DRAN.includes(stand(rec, skill, now)) ? 0.9 : often(rec, skill, now) + 0.15));
   // "Wie viele Äpfel hängen auf dem Baum?" first: every round while counting this many is practised, then about
   // every third round.
   const first = countSkill(n);
-  const askFirst = isOpen(rec, first, now) && (DRAN.includes(stand(rec, first, now)) || rnd() < 1 / 3);
+  const askFirst = asks(rec, first, now) && (DRAN.includes(stand(rec, first, now)) || rnd() < 1 / 3);
   // Fill up to MIN_Q questions: the basket, one more falling (not while sharing: the basket goes to the hares),
   // what still hangs, and the first question last, so it keeps its own rhythm (every third round once sure).
   // "Wie viele Äpfel sind im Korb?" only when they fell by themselves: after picking the owl's number it would ask
   // what the child just did (28.11.: no pointless steps).
   const p = { n, pick, share, askFirst, askBasket: fall && rnd() < 0.6, askLeft, oneFalls: false, fall };
   const basketSkill = countSkill(pick);
-  if (!isOpen(rec, basketSkill, now)) p.askBasket = false;
+  if (!asks(rec, basketSkill, now)) p.askBasket = false;
   const fill = [
-    () => fall && isOpen(rec, basketSkill, now) && !p.askBasket && (p.askBasket = true),
-    () => !share && !p.oneFalls && (p.oneFalls = true),
-    () => isOpen(rec, skill, now) && !p.askLeft && (p.askLeft = true),
-    () => isOpen(rec, first, now) && !p.askFirst && (p.askFirst = true),
+    () => fall && asks(rec, basketSkill, now) && !p.askBasket && (p.askBasket = true),
+    () => !share && !p.oneFalls && asks(rec, oneMoreSkill(rec, pick + 1, now), now) && (p.oneFalls = true),
+    () => asks(rec, skill, now) && !p.askLeft && (p.askLeft = true),
+    () => asks(rec, first, now) && !p.askFirst && (p.askFirst = true),
   ];
   for (const f of fill) if (questions(p) < MIN_Q) f();
   if (questions(p) > MAX_Q) p.askBasket = false;

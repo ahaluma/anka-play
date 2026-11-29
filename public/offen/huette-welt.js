@@ -31,7 +31,7 @@
 //   { type: "ziehen", farbe }        one marble of this colour comes out of the glass into its basket
 //   { type: "leeren" }               one colour or none is left in the glass: the glass and the baskets are emptied
 
-import { isOpen, often } from "./skills.js";
+import { isOpen, often, asks } from "./skills.js";
 
 export const FARBEN = ["rot", "blau", "gelb"];
 /** The skills of the hut, in the order the parents' page shows them. */
@@ -201,7 +201,7 @@ export function pour(rec, rnd = Math.random) {
 
 /** The open skills whose question fits the world now. */
 const fitting = (rec, state, ctx, rnd, now) => {
-  const ids = ctx.easy ? ["moeglich"] : SKILLS.filter((k) => isOpen(rec, k, now));
+  const ids = (ctx.easy ? ["moeglich"] : SKILLS).filter((k) => asks(rec, k, now)); // in the Fragenkatalog
   return QUESTIONS.filter((q) => ids.includes(q.skill))
     .map((q) => ({ q, p: q.params(state, rnd, ctx) }))
     .filter((x) => x.p);

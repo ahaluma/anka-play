@@ -23,7 +23,7 @@ export default {
   placeNotPlayed: "not played yet",
   lastOf: (right, n) => `lately ${right} of ${n} right`,
   total: (right, wrong) => `in all ${right} right, ${wrong} wrong`,
-  stands: { zu: "not yet", neu: "new", uebt: "practising", sicher: "secure", lange: "secure for a long time", wackelt: "a bit shaky" },
+  stands: { zu: "not yet", neu: "new", uebt: "practising", sicher: "secure", lange: "secure for a long time", gemeistert: "mastered", wackelt: "a bit shaky" },
   memoryTitle: "Memory",
   memoryLevel: (level, of) => `level ${level} of ${of}`,
 
@@ -153,7 +153,7 @@ export default {
   how: [
     "Each place is a small world. Your child does something there: lets frogs hop, picks apples, washes stones. Then the owl asks about what has just happened.",
     "Every question counts for one small skill. What your child is practising, the owl asks often. What is secure comes back only now and then, so it is not forgotten.",
-    "A skill is secure after at least 20 answers, once 18 of the last 20 were right, or after just 8 answers if all of them were right, so a child is not bored by what they already know. After a week it is \"secure for a long time\". If it gets shaky again, the owl practises it like a new one.",
+    "A skill is secure after at least 20 answers, once 18 of the last 20 were right, or after just 8 answers if all of them were right, so a child is not bored by what they already know. After a week it is \"secure for a long time\"; if the next two answers are then right, it is \"mastered\" and no longer asked. Now and then, every two to six weeks, the owl asks it once as a spot check, always at the highest level reached: a child who counts to 10 is checked at 10, not at 5. If that answer is wrong, the owl practises this level again and checks the level below. If a skill gets shaky again, the owl practises it like a new one.",
     "Some skills open only once another one is secure. Nothing is locked between the places: each place has paths to two others, and what your child learns at one place counts at every other.",
     "Every right answer earns a star. There is no time limit, no competition and no losing. The games show pictures instead of words, so your child can play alone. At the start it helps if you sit next to them.",
   ],

@@ -35,7 +35,7 @@
 //   { type: "ablaufen" }            the mole digs the plan, arrow by arrow; an arrow over the edge: he bumps, stays
 //   { type: "weglegen" }            the plan is put away
 
-import { isOpen, often } from "./skills.js";
+import { isOpen, often, asks } from "./skills.js";
 
 export const N = 4;
 export const DIRS = { hoch: [0, -1], runter: [0, 1], links: [-1, 0], rechts: [1, 0] };
@@ -209,7 +209,8 @@ export function carrot(rec, state, rnd = Math.random, now = Date.now()) {
 
 /** One of the open skills, drawn by how often each should come now (practised often, sicher rarely). */
 function drawSkill(rec, ctx, rnd, now) {
-  const open = ctx.easy ? ["pfeil"] : SKILLS.filter((k) => isOpen(rec, k, now));
+  const open = (ctx.easy ? ["pfeil"] : SKILLS).filter((k) => asks(rec, k, now)); // in the Fragenkatalog
+  if (!open.length) return null;
   const weights = open.map((k) => often(rec, k, now) + 0.05);
   let r = rnd() * weights.reduce((a, b) => a + b, 0);
   return open.find((k, j) => (r -= weights[j]) < 0) ?? open.at(-1);
@@ -242,6 +243,7 @@ export function first(rec, state, rnd = Math.random, now = Date.now()) {
   if (rnd() >= 0.5) return [];
   const w = create(state);
   const skill = drawSkill(rec, ctx, rnd, now);
+  if (!skill) return [];
   const ids = skill === "pfeil" ? ["ein-pfeil"] : rnd() < 0.6 ? ["trifft", "weg-wo"] : ["weg-wo"];
   for (const id of ids) {
     const st = ahead(byId[id], w, rnd, ctx);
@@ -262,6 +264,7 @@ export function guesses(rec, state, rnd = Math.random, now = Date.now()) {
   const steps = [];
   for (let i = 0; i < n; i++) {
     const skill = drawSkill(rec, ctx, rnd, now);
+    if (!skill) break;
     const st = ahead(skill === "pfeil" ? byId["ein-pfeil"] : byId["weg-wo"], w, rnd, ctx);
     if (st) steps.push(st);
   }

@@ -99,12 +99,52 @@ export const SURE = 18; // of the last 20: sicher (90 %)
  *  answers it stays sicher with at most 2 misses, as 18 of 20 allows; from 20 answers the usual rule. The check
  *  after a week (lange) catches anything shaky. */
 export const FAST = 8;
-export const LONG_DAYS = 7; // sicher for this many days: lange sicher
-
-/** How often the owl practises a skill of this stand, per chance (the concept's table). */
-export const HOW_OFTEN = { neu: 0.9, uebt: 0.9, wackelt: 0.9, sicher: 0.25, lange: 0.1, zu: 0 };
-
 const DAY = 864e5;
+export const LONG_DAYS = 7; // sicher for this many days: lange sicher
+/** Gemeistert (29.11., "Ausnehmen mit Auffrischung"): a skill that was sicher for a week (lange) and then got the
+ *  next CHECK answers right has passed the week's check. Its questions leave the Fragenkatalog for this child: no
+ *  GameRun asks them, and no run is filled up with them.
+ *  Stichproben (29.11., "Sporadische Check of latest level achievement for each skills"): every gemeistert skill
+ *  comes back now and then as one single question, on a day between SPOT_MIN and SPOT_MAX days later, different
+ *  for each skill and each time, so the checks are spread out and not all on one day. Where skills are levels of
+ *  one thing (LEVELS: counting to 5, then to 10), only the highest gemeistert level is checked: a right answer
+ *  there counts for the levels below too. Right: out until the next Stichprobe; wrong: back in the catalogue and
+ *  practised again (wackelt), and the level below is checked next, so the owl finds the level the child still
+ *  holds. A forgotten skill is sicher again after RELEARN answers right in a row. */
+export const CHECK = 2;
+export const SPOT_MIN = 14;
+export const SPOT_MAX = 42;
+export const RELEARN = 6;
+
+/** How often the owl practises a skill of this stand, per chance (the concept's table). A gemeistert skill: never,
+ *  but once when its Stichprobe is due (often()). */
+/** Skills that are levels of one thing, lowest first. */
+export const LEVELS = [
+  ["zaehlen5", "zaehlen10"],
+  ["zerlegen5", "zerlegen10"],
+  ["reihe10", "reihe20"],
+  ["muster2", "muster3"],
+  ["lage1", "lage2"],
+  ["formen", "formen2"],
+  ["pfeil", "pfeilweg"],
+  ["verteilen", "umverteilen"],
+  ["teilen", "rest"],
+  ["fuenfer", "zehner"],
+];
+const chainOf = (id) => LEVELS.find((c) => c.includes(id)) ?? [id];
+const above = (id) => chainOf(id).slice(chainOf(id).indexOf(id) + 1);
+const below = (id) => chainOf(id).slice(0, chainOf(id).indexOf(id));
+
+/** The day of the next Stichprobe: between SPOT_MIN and SPOT_MAX days after `now`, spread by skill and time
+ *  (no Math.random, so the rules stay pure and the checks can run them). */
+function nextSpot(id, now) {
+  let h = Math.floor(now / 6e4) >>> 0;
+  for (const c of id) h = (Math.imul(h ^ c.charCodeAt(0), 2654435761) + 0x9e3779b9) >>> 0;
+  return now + (SPOT_MIN + (h % (SPOT_MAX - SPOT_MIN + 1))) * DAY;
+}
+
+export const HOW_OFTEN = { neu: 0.9, uebt: 0.9, wackelt: 0.9, sicher: 0.25, lange: 0.25, gemeistert: 0, zu: 0 };
+
 
 /** An empty record, or the saved one made safe. */
 export function valid(rec) {
@@ -123,15 +163,47 @@ export function answer(rec, id, right, now = Date.now()) {
   if (s.last.length > WINDOW) s.last.splice(0, s.last.length - WINDOW);
   if (right) rec.stars++;
   rec.wrongRow = right ? 0 : rec.wrongRow + 1;
+  if (s.mastered) {
+    // A Stichprobe of a gemeistert skill: right, out until the next one, and the levels below are held too;
+    // wrong, back into the catalogue, and the level below is checked next.
+    if (right) {
+      for (const k of [...below(id), id]) {
+        const b = rec.skills[k];
+        if (b?.mastered) (b.mastered = now), (b.spot = nextSpot(k, now));
+      }
+    } else {
+      forgot(s);
+      const low = below(id).reverse().find((k) => rec.skills[k]?.mastered);
+      if (low) rec.skills[low].spot = now;
+    }
+    return rec;
+  }
   const st = stand(rec, id, now);
   if (st === "sicher" || st === "lange") {
     s.wasSure = true;
     s.sureSince ??= now;
-  } else if (st === "wackelt") s.sureSince = null;
+    // The week's check: after a week sicher, the next CHECK answers right make it gemeistert.
+    if (st === "lange") {
+      s.check = right ? (s.check ?? 0) + 1 : 0;
+      if (s.check >= CHECK) (s.mastered = now), (s.spot = nextSpot(id, now));
+    }
+  } else if (st === "wackelt") {
+    s.sureSince = null;
+    s.check = 0;
+  }
   return rec;
 }
 
 const rightOfLast = (s) => s.last.reduce((a, b) => a + b, 0);
+
+/** A gemeistert skill answered wrong at its Stichprobe: practised again from a short window. */
+function forgot(s) {
+  s.mastered = null;
+  s.spot = null;
+  s.sureSince = null;
+  s.check = 0;
+  s.last = [0];
+}
 
 /**
  * The stand of a skill:
@@ -139,7 +211,8 @@ const rightOfLast = (s) => s.last.reduce((a, b) => a + b, 0);
  *   neu      open, no answer yet
  *   uebt     fewer than 20 answers, or under 90 % of the last 20
  *   sicher   at least 20 answers and 18 of the last 20 right, or the first 8 all right (FAST)
- *   lange    sicher for a week or more
+ *   lange    sicher for a week or more: the week's check is running
+ *   gemeistert  the week's check passed: out of the Fragenkatalog, but for a Stichprobe now and then
  *   wackelt  was sicher, now under 18 of the last 20: practised again like a new one
  */
 export function stand(rec, id, now = Date.now()) {
@@ -148,19 +221,40 @@ export function stand(rec, id, now = Date.now()) {
   const n = s ? s.right + s.wrong : 0;
   if (!n && def?.after.some((id) => !rec.skills[id]?.wasSure)) return "zu"; // opens once the ones before were sicher
   if (!n) return "neu";
+  if (s.mastered) return "gemeistert";
   const r = rightOfLast(s);
   const fast = n >= FAST && n < MIN && s.wrong <= (s.wasSure ? WINDOW - SURE : 0);
-  if ((n >= MIN && r >= SURE) || fast) return s.sureSince && now - s.sureSince >= LONG_DAYS * DAY ? "lange" : "sicher";
+  // Forgotten at a Stichprobe: the window starts short; RELEARN right in a row is sicher again.
+  const relearn = s.wasSure && n >= MIN && s.last.length < WINDOW && s.last.length >= RELEARN && s.last.slice(-RELEARN).every(Boolean);
+  if ((n >= MIN && r >= SURE) || fast || relearn) return s.sureSince && now - s.sureSince >= LONG_DAYS * DAY ? "lange" : "sicher";
   return s.wasSure ? "wackelt" : "uebt";
 }
 
-export const isSure = (rec, id, now) => ["sicher", "lange"].includes(stand(rec, id, now));
+export const isSure = (rec, id, now) => ["sicher", "lange", "gemeistert"].includes(stand(rec, id, now));
 
 /** Is the skill open (practised or past)? */
 export const isOpen = (rec, id, now) => stand(rec, id, now) !== "zu";
 
+/** Is a Stichprobe of this gemeistert skill due? Never while a higher level of it is gemeistert: that one is
+ *  checked instead. (Records from before the Stichproben: four weeks after it was gemeistert.) */
+export const refreshDue = (rec, id, now = Date.now()) => {
+  const s = rec.skills[id];
+  if (!s?.mastered || above(id).some((k) => rec.skills[k]?.mastered)) return false;
+  return now >= (s.spot ?? s.mastered + 28 * DAY);
+};
+
 /** How often the owl asks for this skill now (0 to 1). */
-export const often = (rec, id, now) => HOW_OFTEN[stand(rec, id, now)];
+export const often = (rec, id, now) => {
+  const st = stand(rec, id, now);
+  return st === "gemeistert" ? (refreshDue(rec, id, now) ? 1 : 0) : HOW_OFTEN[st];
+};
+
+/** Is the skill in this child's Fragenkatalog: open, and not gemeistert (unless its Stichprobe is due)? Only
+ *  questions of such skills go into a GameRun, and a run is only filled up with them. */
+export const asks = (rec, id, now = Date.now()) => {
+  const st = stand(rec, id, now);
+  return st !== "zu" && (st !== "gemeistert" || refreshDue(rec, id, now));
+};
 
 /** One line per skill, for parents: right, wrong, right of the last 20, stand. */
 export const report = (rec, now = Date.now()) =>
