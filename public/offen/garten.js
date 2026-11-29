@@ -160,16 +160,9 @@ export async function render(root) {
     for (const e of st.events) await act(e);
     if (st.form === "janein") {
       // Tick or cross, signs instead of words.
-      const box = el("div", "answers words");
-      const nodes = ["ja", "nein"].map((v) => {
-        const b = S.signButton("btn word-btn", v === "ja" ? X.yes : X.no, v === "ja" ? "ok" : "no");
-        b.dataset.v = v;
-        box.append(b);
-        return b;
-      });
-      below.replaceChildren(box);
+      const nodes = S.yesNo();
       bed(Welt.key(world.state.karotte)).classList.add("asked");
-      await askTap(Y.trifft, st.skill, nodes, (b) => b.dataset.v === st.answer);
+      await askTap(Y.trifft, st.skill, nodes, (b) => b.dataset.item === st.answer);
       bed(Welt.key(world.state.karotte)).classList.remove("asked");
       below.replaceChildren();
     } else await askTap(Y.wo, st.skill, Object.values(beds), (b) => b.dataset.key === st.answer);

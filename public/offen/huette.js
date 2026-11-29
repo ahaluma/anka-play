@@ -99,15 +99,8 @@ export async function render(root) {
     if (st.form === "janein") {
       frage.replaceChildren(ball(st.p.farbe, "q"));
       frage.classList.add("on");
-      const box = el("div", "answers words");
-      const nodes = ["ja", "nein"].map((v) => {
-        const b = S.signButton("btn word-btn", v === "ja" ? X.yes : X.no, v === "ja" ? "ok" : "no");
-        b.dataset.v = v;
-        box.append(b);
-        return b;
-      });
-      below.replaceChildren(box);
-      await askTap(st.id === "kann" ? Y.kann(st.p.farbe) : Y.sicher(st.p.farbe), st.skill, nodes, (b) => b.dataset.v === st.answer);
+      const nodes = S.yesNo();
+      await askTap(st.id === "kann" ? Y.kann(st.p.farbe) : Y.sicher(st.p.farbe), st.skill, nodes, (b) => b.dataset.item === st.answer);
       frage.classList.remove("on");
       frage.replaceChildren();
     } else if (st.form === "farbe") {

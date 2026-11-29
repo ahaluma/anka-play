@@ -1,5 +1,9 @@
 // The frame every new place of the open Tal shares (apfelbaum.js, wiese.js, ...): the top bar with the stars, the
-// question and caption, the board, the answers below it, and the portals to the two neighbouring places. The
+// question and caption, the board, the answers below it, and the portals to the two neighbouring places.
+// Every answer has a fixed place (asked for 29.11., first at the pond): under the scene a slot of fixed height for
+// the place's picture cards and own controls, and under it the keys, always there: the place's numbers (if it asks
+// numbers) and ✗ (no), ✓ (yes, or done), → (next). A step only makes the keys it needs active; the others stay
+// where they are, faded. So nothing on the screen moves when a question changes. The
 // skill record is the same at every place (key "offen:<child>"), so a skill learnt at the pond counts at the tree
 // too. What the child can is shown to the parents on their own page (eltern/eltern.js), never on a place.
 
@@ -20,6 +24,11 @@ export const w = (n) => helpers.w(n);
 export const W = (n) => helpers.big(helpers.w(n));
 export const topFor = (n) => (n <= 5 ? 5 : 10);
 
+/** The numbers each place asks, as [first, how many]: fixed keys under its slot. Places not listed ask none. */
+const NUMBERS = { apfelbaum: [0, 11], spielplatz: [1, 10], wiese: [1, 10] };
+/** Places without picture cards or own controls under the scene: no slot. */
+const NO_SLOT = new Set(["apfelbaum", "bach"]);
+
 export function setup(root, { place, X, title }) {
   const key = `offen:${state.kid?.id ?? "guest"}`;
   const rec = S.valid(store.get(key, null));
@@ -32,13 +41,15 @@ export function setup(root, { place, X, title }) {
   starBox.append(figure("star"), starNum);
   starBox.setAttribute("aria-label", X.stars);
   root.append(topbar({ back: { href: href.home(), label: T.labels.home, kid: true }, middle: el("h1", "title", title), extra: [starBox] }));
-  const question = el("p", "question card");
+  const question = el("p", "question card keep"); // its place stays while it is empty (offen.css)
   question.hidden = true;
   const caption = el("p", "caption");
   caption.setAttribute("aria-live", "polite");
   const board = el("div", "board offen");
   const scene = el("div", `offen-scene scene-${place} card`);
-  const below = el("div", "offen-below");
+  const below = el("div", "offen-below fixed");
+  const slot = el("div", `offen-slot slot-${place}`);
+  if (!NO_SLOT.has(place)) below.append(slot);
   board.append(scene, below);
   root.append(question, caption, board, portals(place, X.places, X.portals));
   voice.mount({ caption, question });
@@ -82,26 +93,63 @@ export function setup(root, { place, X, title }) {
     return b;
   };
 
-  /** Number buttons from..top, each with its digit, and dots up to ten unless `plain` (read the number, not count). */
-  const choose = (top, from = 0, plain = false) =>
+  // ---- The fixed keys.
+  const [first, many] = NUMBERS[place] ?? [0, 0];
+  const numKeys = Array.from({ length: many }, () => button("btn num-btn key"));
+  const label = (b, n, plain) => {
+    b.setAttribute("aria-label", w(n));
+    b.replaceChildren(el("b", "", num(n)));
+    if (n <= 10 && !plain) b.append(dots(n));
+  };
+  numKeys.forEach((b, i) => label(b, first + i, place === "wiese"));
+  const noKey = signButton("btn word-btn key key-no", X.no, "no");
+  const okKey = signButton("btn ok key key-ok", X.yes, "ok");
+  const nextKey = signButton("btn go key key-next", X.next, "next");
+  noKey.dataset.item = "nein";
+  okKey.dataset.item = "ja";
+  const keys = el("div", `answers offen-keys${many ? " with-numbers" : ""}`);
+  keys.append(...numKeys, noKey, okKey, nextKey);
+  below.append(keys);
+  const allKeys = [...numKeys, noKey, okKey, nextKey];
+  const idle = () => allKeys.forEach((b) => (b.disabled = true));
+  idle();
+  /** Makes `nodes` (keys) active until one is tapped; resolves with it. */
+  const press = (nodes) =>
     new Promise((resolve) => {
-      below.replaceChildren();
-      const box = el("div", "answers strip");
-      for (let o = from; o <= top; o++) {
-        const b = button("btn num-btn", w(o));
-        b.append(el("b", "", num(o)));
-        if (top <= 10 && !plain) b.append(dots(o));
-        b.addEventListener("click", () => resolve({ value: o, node: b }));
-        box.append(b);
-      }
-      below.append(box);
+      idle();
+      const offs = nodes.map((b) => {
+        b.disabled = false;
+        const f = () => {
+          if (document.body.classList.contains("listening")) return;
+          offs.forEach((off) => off());
+          idle();
+          resolve(b);
+        };
+        b.addEventListener("click", f);
+        return () => b.removeEventListener("click", f);
+      });
     });
+  /** ✓ and ✗ as the answers of a yes/no question (for askTap); their data-item is "ja" / "nein". */
+  const yesNo = () => {
+    okKey.setAttribute("aria-label", X.yes);
+    return [okKey, noKey];
+  };
+
+  /** The number keys from..top active. When the place's keys do not reach that far (the meadow's 11 to 20),
+   *  the keys show from.. for this question and their own numbers again afterwards. */
+  const choose = async (top, from = 0, plain = false) => {
+    const shift = from < first || top >= first + many ? from - first : 0;
+    if (shift) numKeys.forEach((b, i) => label(b, first + shift + i, plain));
+    const active = numKeys.filter((_, i) => first + shift + i >= from && first + shift + i <= top);
+    const b = await press(active);
+    if (shift) numKeys.forEach((k, i) => label(k, first + i, place === "wiese"));
+    return { value: first + shift + numKeys.indexOf(b), node: b };
+  };
 
   /** Ask a number; counts the answer for the skill. Returns whether it was right. */
   async function askNumber(text, skill, truth, top = topFor(truth), from = 0, plain = false) {
     await voice.ask(text, true, true);
     const { value, node } = await choose(top, from, plain);
-    below.replaceChildren();
     const right = value === truth;
     if (right) sound.right();
     else {
@@ -128,10 +176,12 @@ export function setup(root, { place, X, title }) {
           resolve(n);
         };
         n.classList.add("choosable");
+        if (allKeys.includes(n)) n.disabled = false;
         n.addEventListener("click", f);
         return () => {
           n.removeEventListener("click", f);
           n.classList.remove("choosable");
+          if (allKeys.includes(n)) n.disabled = true;
         };
       });
     });
@@ -162,7 +212,7 @@ export function setup(root, { place, X, title }) {
       box.append(b);
       return b;
     });
-    below.replaceChildren(box);
+    slot.replaceChildren(box);
     return nodes;
   };
 
@@ -187,27 +237,16 @@ export function setup(root, { place, X, title }) {
     voice.newTask();
   };
 
-  /** The Fertig button (a tick); resolves when tapped. */
-  const done = () =>
-    new Promise((resolve) => {
-      const b = signButton("btn ok offen-done", X.done, "ok");
-      below.replaceChildren(b);
-      b.addEventListener("click", () => {
-        below.replaceChildren();
-        resolve();
-      });
-    });
+  /** Fertig: the ✓ key; resolves when tapped. */
+  const done = async () => {
+    okKey.setAttribute("aria-label", X.done);
+    await press([okKey]);
+  };
 
-  /** The Weiter button (an arrow); resolves when tapped. */
-  const onward = () =>
-    new Promise((resolve) => {
-      const b = signButton("btn go offen-next", X.next, "next");
-      below.replaceChildren(b);
-      b.addEventListener("click", () => {
-        below.replaceChildren();
-        resolve();
-      });
-    });
+  /** Weiter: the → key; resolves when tapped. */
+  const onward = async () => {
+    await press([nextKey]);
+  };
 
   /** The owl counts along: each node lights up with its number. */
   async function countAlong(nodes, pause = 500) {
@@ -219,19 +258,7 @@ export function setup(root, { place, X, title }) {
   }
 
   /** "Die Eule sagt: … Stimmt das?" Ja or Nein; `truth` says whether the owl is right. */
-  const askStimmt = async (claim, skill, truth) => {
-    const box = el("div", "answers words");
-    const nodes = ["ja", "nein"].map((v) => {
-      const b = signButton("btn word-btn", v === "ja" ? X.yes : X.no, v === "ja" ? "ok" : "no");
-      b.dataset.item = v;
-      box.append(b);
-      return b;
-    });
-    below.replaceChildren(box);
-    const right = await askTap(X.eule(claim), skill, nodes, (b) => (b.dataset.item === "ja") === truth);
-    below.replaceChildren();
-    return right;
-  };
+  const askStimmt = (claim, skill, truth) => askTap(X.eule(claim), skill, yesNo(), (b) => (b.dataset.item === "ja") === truth);
 
-  return { rec, count, scene, below, caption, askNumber, askTap, cards, tapTimes, done, onward, countAlong, signButton, askStimmt };
+  return { rec, count, scene, below: slot, caption, yesNo, askNumber, askTap, cards, tapTimes, done, onward, countAlong, signButton, askStimmt };
 }
