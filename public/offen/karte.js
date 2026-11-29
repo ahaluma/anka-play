@@ -1,0 +1,99 @@
+// The map on Home: one open meadow with every place of the open Tal on it, and the memory table in the middle
+// (asked for 29.11.: "eine offene Wiese und verschiedene Stationen auf der Karte zurück", as the Tal map of the
+// old game was, kept at commit 5bad194). The landscape is drawn once as an <svg>; each place is a round button
+// with the place's small picture (portals.js) and its name, at its spot in the landscape: the pond in the water,
+// the stream at the stream, the edge of the wood by the firs, the hill on the hill. A dotted trail joins the
+// places in the order of their portals (places.js), so the map and the portals tell the same way round.
+// The child's owl stands beside the place played last (store "lastPlace", written by engine/main.js).
+
+import { el, link } from "../engine/ui/parts.js";
+import { store } from "../engine/store.js";
+import { sound } from "../engine/ui/sound.js";
+import { miniScene } from "./portals.js";
+import { PLACES } from "./places.js";
+
+/** The map's picture is W × H; the places stand at these points in it. */
+const W = 360;
+const H = 540;
+export const SPOTS = {
+  waldrand: { x: 62, y: 92 },
+  huette: { x: 170, y: 114 },
+  huegel: { x: 286, y: 84 },
+  apfelbaum: { x: 70, y: 194 },
+  werkstatt: { x: 290, y: 184 },
+  hasenhaus: { x: 64, y: 292 },
+  garten: { x: 286, y: 280 },
+  wiese: { x: 78, y: 392 },
+  bach: { x: 290, y: 374 },
+  teich: { x: 168, y: 468 },
+  spielplatz: { x: 270, y: 468 },
+  memory: { x: 178, y: 284 },
+};
+
+/** The landscape: sky, sun, firs, the hill, the meadow, the stream from the hill down past the garden, the
+ *  pond, a few flowers. Quiet colours of the open Tal. */
+const LAND = `
+  <rect width="${W}" height="${H}" class="k-meadow"/>
+  <path d="M0 0H${W}V120Q270 92 180 108T0 116Z" class="k-sky"/>
+  <circle cx="200" cy="34" r="17" class="k-sun"/>
+  <path d="M206 120Q286 18 360 92V140H206Z" class="k-hill"/>
+  <path d="M0 150Q120 120 220 140T360 136V${H}H0Z" class="k-meadow"/>
+  <path d="M0 152Q120 122 220 142T360 138" class="k-ridge"/>
+  <g class="k-fir"><path d="M4 140 22 70 40 140Z"/><path d="M90 136 106 60 122 136Z"/><path d="M30 146 44 96 58 146Z"/></g>
+  <path d="M360 130C330 190 342 240 330 290S350 380 330 430S300 500 318 ${H}" class="k-stream-edge"/>
+  <path d="M360 130C330 190 342 240 330 290S350 380 330 430S300 500 318 ${H}" class="k-stream"/>
+  <ellipse cx="168" cy="472" rx="62" ry="30" class="k-pond"/>
+  <g class="k-flower"><circle cx="150" cy="186" r="3.5"/><circle cx="236" cy="216" r="3.5"/><circle cx="128" cy="330" r="3.5"/>
+    <circle cx="226" cy="356" r="3.5"/><circle cx="30" cy="452" r="3.5"/><circle cx="196" cy="320" r="3.5"/></g>
+  <g class="k-flower k-flower-y"><circle cx="122" cy="236" r="3.5"/><circle cx="246" cy="252" r="3.5"/><circle cx="160" cy="382" r="3.5"/>
+    <circle cx="20" cy="236" r="3.5"/><circle cx="252" cy="420" r="3.5"/></g>
+  <g class="k-grass"><path d="M140 290l3-7 3 7M232 330l3-7 3 7M40 380l3-7 3 7M200 160l3-7 3 7M110 470l3-7 3 7"/></g>`;
+
+/** The trail: a smooth closed curve through the places in the order of their portals. */
+function trail() {
+  const order = [PLACES[0].id];
+  while (order.length < PLACES.length) {
+    const here = PLACES.find((p) => p.id === order.at(-1));
+    order.push(here.links.find((id) => !order.includes(id)) ?? here.links[0]);
+  }
+  const pts = order.map((id) => SPOTS[id]);
+  const n = pts.length;
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < n; i++) {
+    const [p0, p1, p2, p3] = [pts[(i - 1 + n) % n], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]];
+    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+    d += ` C${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${p2.x} ${p2.y}`;
+  }
+  // A short side path from the trail to the memory table in the middle.
+  const m = SPOTS.memory;
+  return `<path d="${d}" class="k-trail"/><path d="M${m.x} ${m.y}Q150 210 ${SPOTS.huette.x} ${SPOTS.huette.y + 30}" class="k-trail"/>`;
+}
+
+/** The map. names: the places' names (offen/lang places, plus memory). owlOf(): the owl of the child playing. */
+export function karte(names, label, owlOf) {
+  const box = el("nav", "karte card");
+  box.setAttribute("aria-label", label);
+  const land = el("div", "karte-land");
+  land.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${LAND}${trail()}</svg>`;
+  box.append(land);
+
+  const last = store.get("lastPlace", null);
+  const at = (p) => {
+    const s = SPOTS[p];
+    return `left:${((s.x / W) * 100).toFixed(2)}%;top:${((s.y / H) * 100).toFixed(2)}%`;
+  };
+  for (const id of [...PLACES.map((p) => p.id), "memory"]) {
+    const href = id === "memory" ? "#/memory-zahlen" : `#/${id}`;
+    const a = link(`spot spot-${id}`, href);
+    a.style.cssText = at(id);
+    a.setAttribute("aria-label", names[id]);
+    const disc = el("span", "spot-disc");
+    disc.append(miniScene(id === "memory" ? "memory-rechnen" : id, "spot-mini"));
+    a.append(disc, el("span", "spot-name", names[id]));
+    a.addEventListener("click", () => sound.tap());
+    if (id === (SPOTS[last] ? last : "teich")) a.append(owlOf("spot-owl"));
+    box.append(a);
+  }
+  return box;
+}

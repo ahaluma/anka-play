@@ -1,10 +1,10 @@
-// Home, the child's start: who plays (each child taps their owl), the door to the pond and the door to the memory
-// world. Nothing here is for grown-ups but one small button at the bottom: held down for a moment, it opens the
+// Home, the child's start: who plays (each child taps their owl), and the map: the open meadow with every place on
+// it (offen/karte.js), the memory table in its middle. Nothing here is for grown-ups but one small button at the bottom: held down for a moment, it opens the
 // parents' page (eltern/eltern.js), where children are added and changed, the language is chosen and the
 // privacy policy is. A tap alone only shows how to open it, so a small child does not wander in.
 // A guest (no child chosen) plays with the owl without a hat.
 
-import { shared as T, num } from "../i18n.js";
+import { shared as T, num, textsIn } from "../i18n.js";
 import * as profiles from "../profiles.js";
 import { state, load } from "../app.js";
 import { href, go } from "../router.js";
@@ -12,12 +12,13 @@ import { el, button, link } from "./parts.js";
 import { sound } from "./sound.js";
 import { voice } from "./voice.js";
 import { owl } from "./owl.js";
-import { miniScene } from "../../offen/portals.js";
+import { karte } from "../../offen/karte.js";
 
 /** How long the parents' button is held down before the page opens. */
 export const HOLD_MS = 1500;
 
-export function render(root) {
+export async function render(root) {
+  const X = await textsIn(new URL("../../offen/lang/", import.meta.url));
   const top = el("div", "topbar");
   top.append(el("h1", "logo", T.app));
 
@@ -27,17 +28,12 @@ export function render(root) {
   const kids = el("div", "kids");
   who.append(kids);
 
-  // The door to the pond, with the owl of the child playing now.
+  // The map: the open meadow with the places on it, the child's owl beside the place played last.
   const doors = el("section", "doors");
   doors.append(el("h2", "", T.home.whereTo));
-  const door = link("door card door-teich", href.teich());
-  const art = el("span", "door-art", "");
-  door.append(art, el("strong", "", T.home.pond), el("small", "", T.home.pondNote));
-  doors.append(door);
-  // The memory world: its own door, the number table first.
-  const memDoor = link("door card door-memory", href.memory());
-  memDoor.append(miniScene("memory-rechnen", "door-art"), el("strong", "", T.home.memory), el("small", "", T.home.memoryNote));
-  doors.append(memDoor);
+  const mapBox = el("div", "karte-box");
+  doors.append(mapBox);
+  const drawMap = () => mapBox.replaceChildren(karte({ ...X.places, memory: T.home.memory }, T.home.whereTo, (cls) => owl(state.kid?.hat ?? null, cls)));
 
   root.append(top, who, doors, parentsButton());
 
@@ -57,7 +53,7 @@ export function render(root) {
       tile(owl(k.hat, "kid-animal"), k.name || "", T.home.years(num(profiles.age(k))), current?.id === k.id, () => pick(k.id));
     }
     tile(owl(null, "kid-animal"), T.home.guest, "", !current, () => pick(null));
-    art.replaceChildren(owl(state.kid?.hat ?? null, "door-owl"));
+    drawMap();
   }
 
   function pick(id) {
