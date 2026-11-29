@@ -6,7 +6,7 @@
 // skill wobbles and is practised again (the parents' page shows the stand of today).
 // Pure functions over the skill record: no screen, no storage (tools/check-offen.mjs runs them in Node).
 
-import { SKILLS, stand } from "./skills.js";
+import { SKILLS, stand, refreshDue, wasMastered } from "./skills.js";
 import { SKILLS_AT } from "./tal.js";
 import { PLACES } from "./places.js";
 
@@ -44,6 +44,9 @@ export function growth(rec, now = Date.now()) {
       played: skills.some((k) => answers(rec, k) > 0),
       fresh: skills.some((k) => fresh(rec, k, now)),
       practising: skills.some((k) => ["uebt", "wackelt"].includes(stand(rec, k, now))),
+      // A check is due here: the week's check of a skill sicher for a week, or a Stichprobe of a gemeistert one.
+      // The owl sends the child there too, also to a place that is done (review, 29.11.).
+      due: skills.some((k) => stand(rec, k, now) === "lange" || refreshDue(rec, k, now)),
     };
   });
 }
@@ -57,7 +60,8 @@ export const doneWith = (rec, skill) =>
  *   start   nothing played yet: the pond
  *   neu     something new opened at a place
  *   besuch  a place the child has not played yet
- *   ueben   a place with skills still being practised
+ *   ueben   a place with skills still being practised, or (once every place is done) a place where a check is
+ *           due: the week's check or a Stichprobe
  * Among places of the same kind the owl walks on round the ring from the place played last, and does not send the
  * child back to where it just was unless nothing else is left. The same record gives the same tip.
  */
@@ -67,7 +71,11 @@ export function tip(rec, last = null, now = Date.now()) {
   const from = Math.max(0, PLACES.findIndex((p) => p.id === last));
   const ring = [...g.slice(from + 1), ...g.slice(0, from + 1)]; // the place played last comes at the very end
   const first = (ok) => ring.find((p) => !p.done && ok(p));
-  const p = first((p) => p.fresh) ?? first((p) => !p.played) ?? first((p) => p.practising) ?? first(() => true);
+  const p = first((p) => p.fresh) ?? first((p) => !p.played) ?? first((p) => p.practising) ?? first(() => true) ?? ring.find((p) => p.due);
   if (!p) return null;
   return { place: p.id, why: p.fresh ? "neu" : !p.played ? "besuch" : "ueben" };
 }
+
+/** The end of the Tal (review, 29.11.): every skill was gemeistert once, so the week's check passed everywhere.
+ *  The keepsakes come when a place's skills were sicher; the finale and the certificate only now. */
+export const allMastered = (rec) => SKILLS.every(({ id }) => wasMastered(rec, id));

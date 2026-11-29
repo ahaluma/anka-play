@@ -29,6 +29,7 @@ export const pick = (list) => (Array.isArray(list) ? list[Math.floor(Math.random
 /** Counts answers like skills.js answer(), and remembers what just became sicher and how the child was doing. */
 export function tracker(rec, X) {
   const due = [];
+  let finaleDue = false;
   let missesBefore = 0;
   let earned = 0; // stars of this round
   return {
@@ -36,7 +37,9 @@ export function tracker(rec, X) {
     count(skill, right, answer) {
       const was = !!rec.skills[skill]?.wasSure;
       missesBefore = rec.wrongRow;
+      const allBefore = Weg.allMastered(rec);
       answer();
+      if (!allBefore && Weg.allMastered(rec)) finaleDue = true;
       if (right) earned++;
       if (!was && rec.skills[skill]?.wasSure && !due.includes(skill)) due.push(skill);
     },
@@ -49,13 +52,18 @@ export function tracker(rec, X) {
     async play(scene) {
       const stars = earned;
       earned = 0;
-      if (!due.length) return roundStars(scene, stars);
-      const skills = due.splice(0);
-      const places = [...new Set(skills.flatMap((k) => Weg.doneWith(rec, k)))];
-      await bloom(scene, X);
-      for (const p of places) await gift(p, X);
-      // That was the last place: every keepsake together, and the owl lets the child go.
-      if (places.length && Weg.growth(rec).every((g) => g.done)) await finale(X);
+      const end = finaleDue;
+      finaleDue = false;
+      if (!due.length && !end) return roundStars(scene, stars);
+      if (due.length) {
+        const skills = due.splice(0);
+        const places = [...new Set(skills.flatMap((k) => Weg.doneWith(rec, k)))];
+        await bloom(scene, X);
+        for (const p of places) await gift(p, X);
+      }
+      // The last week's check passed: every skill gemeistert, every keepsake together, and the owl lets the child
+      // go (review, 29.11.: before, this came when everything was only sicher once).
+      if (end) await finale(X);
     },
   };
 }

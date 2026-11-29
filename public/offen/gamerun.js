@@ -21,8 +21,8 @@ export const dran = (rec, id, now = Date.now()) => DRAN.includes(stand(rec, id, 
 
 /**
  * Plan one run.
- *   run     { positions: [{ id, questions: [id], most }], min, max, shuffle? }   shuffle: questions of a position
- *           in a new order each run (otherwise in the order given)
+ *   run     { positions: [{ id, questions: [id], most, shuffle? }], min, max, shuffle? }   shuffle: questions of a
+ *           position (of every position, or of this one) in a new order each run (otherwise in the order given)
  *   o.rec   the child's record; o.rnd, o.now
  *   o.world a world with `state`, `send(e)` and `fork()`; it is not changed (the plan runs on a fork)
  *   o.offer (q, state, chosen, at) => [{ skill, p, chance?, always?, last? }]: how the question would be asked
@@ -40,8 +40,8 @@ export function plan(run, o) {
   const ahead = o.world.fork();
   const chosen = [];
   const spare = [];
-  const order = (ids) => {
-    if (!run.shuffle) return ids;
+  const order = (ids, pos) => {
+    if (!run.shuffle && !pos.shuffle) return ids;
     const a = [...ids];
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(rnd() * (i + 1));
@@ -51,7 +51,7 @@ export function plan(run, o) {
   };
   run.positions.forEach((pos, at) => {
     let here = 0;
-    for (const id of order(pos.questions)) {
+    for (const id of order(pos.questions, pos)) {
       if (here >= pos.most) break;
       const q = o.byId[id];
       const offered = (o.offer(q, ahead.state, chosen, at) ?? []).filter((c) => c.skill && asks(rec, c.skill, now));

@@ -185,7 +185,7 @@ export function answer(rec, id, right, now = Date.now()) {
     // The week's check: after a week sicher, the next CHECK answers right make it gemeistert.
     if (st === "lange") {
       s.check = right ? (s.check ?? 0) + 1 : 0;
-      if (s.check >= CHECK) (s.mastered = now), (s.spot = nextSpot(id, now));
+      if (s.check >= CHECK) (s.mastered = now), (s.spot = nextSpot(id, now)), (s.wasMastered = true);
     }
   } else if (st === "wackelt") {
     s.sureSince = null;
@@ -229,6 +229,10 @@ export function stand(rec, id, now = Date.now()) {
   if ((n >= MIN && r >= SURE) || fast || relearn) return s.sureSince && now - s.sureSince >= LONG_DAYS * DAY ? "lange" : "sicher";
   return s.wasSure ? "wackelt" : "uebt";
 }
+
+/** Was the skill ever gemeistert (the week's check passed once)? Like wasSure, it never goes away again: the end
+ *  of the Tal (weg.js) counts it. (Records from before it was kept: gemeistert now.) */
+export const wasMastered = (rec, id) => !!(rec.skills[id]?.wasMastered || rec.skills[id]?.mastered);
 
 export const isSure = (rec, id, now) => ["sicher", "lange", "gemeistert"].includes(stand(rec, id, now));
 

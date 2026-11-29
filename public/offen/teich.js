@@ -463,11 +463,11 @@ export async function render(root, route, skin = "picknick") {
     // One frog hops from one pad over to the other: it leaves the first and pops up on the second. Both together
     // stay the same (28.11.).
     // At the picnic the owl brings a biscuit or eats one: the total changes.
-    const [from, to] = P ? (more ? [null, pad] : [pad, null]) : more ? [OTHER[pad], pad] : [pad, OTHER[pad]];
+    const [from, to] = more ? [null, pad] : [pad, null];
     if (from) kids(from).at(-1)?.classList.add("leave");
     if (P && !more) sound.crunch();
     await wait(500);
-    for (const e of P ? [{ type: more ? "dazu" : "weg", pad }] : q.events(at, pad)) world.send(e);
+    for (const e of q.events(at, pad)) world.send(e);
     signs[pad].textContent = "?";
     signs[pad].classList.remove("known");
     sound.tap();

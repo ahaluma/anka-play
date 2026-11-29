@@ -275,8 +275,27 @@ export function plan(rec, state = empty(), rnd = Math.random, now = Date.now()) 
 
   // The birds take the garland down: one or two things into the nests.
   const nestSkill = (s) => (s.nester[nestOf(s, s.girlande.at(-1))]?.schild ? "sortieren" : "regel");
-  const birds = early ? 1 : Math.min(between(rnd, 1, 2), 4 - steps.length);
+  // Sorting by the sign is gemeistert but the rule is still to learn (found in the review, 29.11.): the owl sorts
+  // into nests with a sign herself, without a question, and a sign falls off once its nest holds two. Before, no
+  // nest ever filled once sorting had left the Fragenkatalog, so the rule never came again.
+  const owlSorts = !asks(rec, "sortieren", now) && asks(rec, "regel", now);
+  const plainSort = () => {
+    const ahead = w.fork();
+    if (!ahead.send({ type: "abholen" })) return false;
+    const nest = nestOf(ahead.state, ahead.state.vogel);
+    if (nest < 0) return false;
+    const events = [{ type: "abholen" }];
+    const after = [{ type: "ablegen", nest }];
+    ahead.send(after[0]);
+    const n = ahead.state.nester[nest];
+    if (n.schild && n.drin.length >= 2) after.push({ type: "schild", nest });
+    for (const e of [...events, ...after]) w.send(e);
+    steps.push({ id: "sortiert", plain: true, events, after });
+    return true;
+  };
+  const birds = early ? 1 : Math.min(between(rnd, 1, 2), 4 - steps.filter((s) => !s.plain).length);
   for (let i = 0; i < birds; i++) {
+    for (let k = 0; owlSorts && k < 3 && w.state.girlande.length > 1 && nestSkill(w.state) === "sortieren"; k++) if (!plainSort()) break;
     const skill = nestSkill(w.state);
     if (i > 0 && !want(rec, skill, rnd, now)) break;
     add("nest");
@@ -291,7 +310,7 @@ export function plan(rec, state = empty(), rnd = Math.random, now = Date.now()) 
   // The owl's rhythm, a pattern to listen to; once it was heard four times, sometimes to clap back. With two kinds
   // of bead it is the necklace's own pattern (the first kind a clap, the other a stamp), so the child hears the
   // same pattern it just threaded (29.11.); while the rhythm is new, only when the necklace is AB.
-  if (steps.length < 4 && want(rec, "rhythmus", rnd, now)) {
+  if (steps.filter((s) => !s.plain).length < 4 && want(rec, "rhythmus", rnd, now)) {
     const ks = kinds(m);
     const fromKette = ks.length === 2 && (answers(rec, "rhythmus") >= 4 || m.length === 2);
     const r = fromKette ? m.map((d) => (d === ks[0] ? "klatsch" : "stampf")) : rhythmus(rec, rnd);
@@ -300,7 +319,8 @@ export function plan(rec, state = empty(), rnd = Math.random, now = Date.now()) 
     else add("takt", { muster: r, perlen, n: r.length * 2 + (answers(rec, "rhythmus") < 4 ? 0 : between(rnd, 0, r.length - 1)) });
   }
   // Very few questions this time (all sicher): one more "Was kommt als Nächstes?" keeps the round alive.
-  if (steps.length < 2 && w.state.girlande.length < LAENGE && !steps.some((s) => s.id === "nest")) add("naechstes");
-  if (!steps.length) add("naechstes");
+  const asked = () => steps.filter((s) => !s.plain).length;
+  if (asked() < 2 && w.state.girlande.length < LAENGE && !steps.some((s) => s.id === "nest")) add("naechstes");
+  if (!asked()) add("naechstes");
   return { before, taps: tapCount, steps, end: [{ type: "abwehen" }] };
 }
