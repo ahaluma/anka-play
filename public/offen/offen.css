@@ -601,3 +601,32 @@ button.apfel-apple { cursor: pointer; }
 .spot-name { max-width: 100%; padding: 0 6px; border-radius: 999px; background: rgba(251, 252, 254, 0.88); font-weight: 900; font-size: clamp(11px, 3.4vw, 15px); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .spot-memory .spot-disc { background: #ece6fb; }
 .spot-owl { position: absolute; top: -6px; right: 2%; font-size: clamp(26px, 8vw, 36px); pointer-events: none; }
+
+/* ---- Fixed places at every place of the frame (offen/scene.js): a slot of fixed height for the picture cards and
+   the place's own controls, then the keys, always there, only active or faded. Nothing moves when a question
+   changes. */
+.offen-below.fixed { flex-direction: column; justify-content: flex-start; gap: 10px; }
+.offen-slot { display: flex; flex-direction: column; justify-content: center; gap: 8px; height: var(--slot, 100px); }
+.offen-slot > * { width: 100%; }
+.slot-wiese { --slot: 200px; }
+.slot-garten { --slot: 172px; }
+.slot-werkstatt { --slot: 112px; }
+/* The garden's trail of arrows stays one row: with many arrows they get narrower instead of a new row. */
+.board.offen .gt-zettel { flex-wrap: nowrap; height: 48px; min-height: 0; overflow: hidden; }
+.board.offen .gt-tile { flex: 0 1 auto; min-width: 12px; }
+/* The caption has room for two lines from the start. */
+.app:has(.board.offen):not(:has(.scene-garten, .scene-huette)) > .caption { min-height: 2.7em; }
+/* The meadow's scene is a path of stones or a row of hedgehogs: room for the taller one from the start. */
+.board.offen .scene-wiese { min-height: 272px; }
+@media (max-height: 820px) { .slot-garten { --slot: 112px; } }
+.offen-slot .gt-pad { width: auto; align-self: center; }
+.offen-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.offen-keys.with-numbers { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.offen-keys .btn { min-height: 54px; padding: 0; }
+.offen-keys .num-btn { gap: 3px; font-size: clamp(18px, 5.6vw, 24px); }
+.offen-keys .num-dots { grid-template-columns: repeat(5, 4px); gap: 1.5px; }
+.offen-keys .num-dots i { width: 4px; height: 4px; }
+.offen-keys .btn-sign { width: 26px; height: 26px; }
+.offen-below.fixed .key:disabled { opacity: 0.25; box-shadow: 0 2px 0 var(--ink); }
+/* Ten numbers and three signs: the signs take the last three of fourteen places. */
+.offen-keys.with-numbers .key-no:nth-child(11) { grid-column: 5; }

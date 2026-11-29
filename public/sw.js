@@ -7,7 +7,7 @@
 //
 // VERSION and FILES are written by tools/check-offline.mjs --write (run it after changing any file).
 
-const VERSION = "6829752992f4";
+const VERSION = "a7ab69d6d4f9";
 const CACHE = `anka-${VERSION}`;
 
 const FILES = [
