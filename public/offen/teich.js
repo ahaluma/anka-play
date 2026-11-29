@@ -698,8 +698,8 @@ export async function render(root) {
     if (withRest) await voice.tell(X.leftIs);
   }
 
-  // ---- One event, then the next. The first event after coming here starts with free placing: the first thing
-  // the child does has no wrong answer.
+  // ---- One event, then the next. The first event after coming here starts with free placing (the very first
+  // time ever by the child, later the frogs hop on by themselves).
   let first = true;
   async function event() {
     voice.newTask();
@@ -724,9 +724,20 @@ export async function render(root) {
     draw();
     if (plan.kind === "make") await makeAmount(plan);
     else if (plan.kind === "share" || plan.kind === "rest") await shareOut(plan.kind === "rest");
-    else {
+    else if (!Object.keys(rec.skills).length) {
+      // The very first time ever: the child places freely, the first thing it does has no wrong answer.
       await voice.ask(X.place, true, true);
+    } else {
+      // Placing is no task now: the frogs hop onto the pads by themselves, quickly (the main goal: no play time
+      // that does not help learning, 29.11.).
+      mode = "wait";
+      while (at.shore) {
+        world.send({ type: "huepf", from: "shore", to: Math.random() < 0.5 ? "rot" : "gruen" });
+        sound.tap();
+        draw();
+        await wait(180);
       }
+    }
     if (at.shore && plan.kind !== "rest") await new Promise((resolve) => (onMoved = () => at.shore === 0 && resolve()));
     onMoved = () => {};
     mode = "wait";

@@ -10,6 +10,14 @@ place. The map on Home (an open meadow) leads to every place; the house at the t
 Each place fits on one screen without scrolling, and every button has a fixed place (`offen/fit.js`, `offen/scene.js`).
 The old game (maps, stations, Berg, the old Eltern area) is kept in the git history at commit `5bad194`.
 
+## The main goal
+
+**As little play time as possible until every skill is mastered** (decided 29.11.). AnkaPlay is not made to keep a
+child playing: engagement is only there to carry the child to the end, and then the child may leave. Every design
+choice is judged by this: fewer questions and fewer minutes until all is gemeistert is better; anything that only
+adds play time goes. A change that affects the way to mastery says how many questions and minutes it costs or saves
+(the simulated child of the checks).
+
 ## Try it
 
 ```sh
@@ -36,6 +44,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   `skills.js` what a child can (shared by all places), `figures.js` the drawn figures.
   - the pond: `teich.js` the screen, `world.js` the simulated frogs, `questions.js` the question catalogue,
     `owl.js` which question comes next, `runs.js`;
+  - `gamerun.js` the one owl of every place: plans a run from a place's GameRun (positions as data) and its
+    Fragenkatalog with the same rules everywhere; a place only says how a question offers itself (the pond and the
+    meadow so far);
   - the apple tree: `apfelbaum.js` the screen, `apfel.js` its world and plan, in the shared frame `scene.js`;
   - the meadow (with the sky folded in): `wiese.js` the screen, `wiese-welt.js` its world, question catalogue
     and run (every question right after the event that makes its state);
@@ -73,6 +84,7 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
 
 ```sh
 node tools/check-offen.mjs     # simulated children at all places, the owl's choices, the portals, the texts
+node tools/check-gamerun.mjs   # the one owl: catalogue only, order, most, min and max, planned ahead
 node tools/check-katalog.mjs   # gemeisterte Skills leave the Fragenkatalog, the Stichproben at the highest level
 node tools/check-weg.mjs       # the child's way: keepsakes, petals that stay, the owl's tips
 node tools/check-memory.mjs    # the memory boards: one partner per card, right sums, levels
