@@ -31,7 +31,8 @@
 //   { type: "ziehen", farbe }        one marble of this colour comes out of the glass into its basket
 //   { type: "leeren" }               one colour or none is left in the glass: the glass and the baskets are emptied
 
-import { isOpen, often, asks } from "./skills.js";
+import { isOpen } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 export const FARBEN = ["rot", "blau", "gelb"];
 /** The skills of the hut, in the order the parents' page shows them. */
@@ -199,23 +200,11 @@ export function pour(rec, rnd = Math.random) {
   return { type: "einfuellen", kugeln };
 }
 
-/** The open skills whose question fits the world now. */
-const fitting = (rec, state, ctx, rnd, now) => {
-  const ids = (ctx.easy ? ["moeglich"] : SKILLS).filter((k) => asks(rec, k, now)); // in the Fragenkatalog
-  return QUESTIONS.filter((q) => ids.includes(q.skill))
-    .map((q) => ({ q, p: q.params(state, rnd, ctx) }))
-    .filter((x) => x.p);
-};
-
-/** One question, drawn among those that fit by how often each skill should come now (practised often, sicher rarely). */
-function choose(rec, state, ctx, rnd, now) {
-  const fit = fitting(rec, state, ctx, rnd, now);
-  if (!fit.length) return null;
-  const weights = fit.map(({ q }) => often(rec, q.skill, now) + 0.05);
-  let r = rnd() * weights.reduce((a, b) => a + b, 0);
-  const { q, p } = fit.find((x, j) => (r -= weights[j]) < 0) ?? fit.at(-1);
-  return { id: q.id, skill: q.skill, form: q.form, p, answer: q.answer(state, p), options: q.options?.(state, p) ?? null };
-}
+// The questions of the hut, planned by the one owl of every place (gamerun.js, review 29.11.): a run here is one
+// moment of the round (right after the marbles rolled in, after a draw, at the end), with at most one question;
+// the catalogue's questions in a new order each time, each with the chance of its skill's stand. Nothing is filled
+// up: a moment without a question is fine, the next draw comes.
+const MOMENT = { anfang: 0.5, zug: 0.6, ende: 0.6 };
 
 /**
  * What comes now, as [] or [step]:
@@ -226,14 +215,16 @@ function choose(rec, state, ctx, rnd, now) {
  */
 export function ask(rec, state, when, rnd = Math.random, now = Date.now()) {
   const ctx = context(rec);
-  if (when === "anfang") {
-    if (!ctx.sure("moeglich") && ctx.answers("moeglich") < 8) return [];
-    if (rnd() >= 0.5) return [];
-  } else if (when === "zug") {
-    if (!open(state) || rnd() >= 0.6) return [];
-  } else if (when === "ende") {
-    if (open(state) || rnd() >= 0.6) return [];
-  }
-  const st = choose(rec, state, ctx, rnd, now);
-  return st ? [st] : [];
+  if (when === "anfang" && !ctx.sure("moeglich") && ctx.answers("moeglich") < 8) return [];
+  if (when === "zug" && !open(state)) return [];
+  if (when === "ende" && open(state)) return [];
+  const ids = ctx.easy ? ["moeglich"] : SKILLS;
+  const run = { positions: [{ id: when, questions: QUESTIONS.map((q) => q.id), most: 1 }], min: 0, max: 1, shuffle: true };
+  const offer = (q, s) => {
+    if (!ids.includes(q.skill)) return [];
+    const p = q.params(s, rnd, ctx);
+    return p ? [{ skill: q.skill, p, chance: MOMENT[when] }] : [];
+  };
+  const world = { state, fork: () => ({ state, send: () => true }) };
+  return GameRun.plan(run, { rec, rnd, now, world, byId, offer }).map(({ q, skill, p }) => ({ id: q.id, skill, form: q.form, p, answer: q.answer(state, p), options: q.options?.(state, p) ?? null }));
 }
