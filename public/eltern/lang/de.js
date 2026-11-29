@@ -34,7 +34,7 @@ export default {
     teich: "Kekse auf zwei Tellern, einer Schüssel und in einer Dose: zählen, vergleichen, einer mehr und einer weniger, gerecht verteilen und auf drei Teller teilen, was übrig bleibt, Zahlen zerlegen.",
     huette: "Ein Leiterrennen gegen die Eule aus dem Kugelautomaten: was kommen kann, was sicher kommt, wer eher gewinnt; dazu ein Säulenbild lesen.",
     garten: "Dem Maulwurf mit Pfeilen den Weg zeigen: Richtungen und erste Pläne, ein früher Schritt zum Programmieren. Dazu wächst eine Karotte: vorher und nachher.",
-    spielplatz: "Ein Wettlauf zur Rutsche gegen die Eule: Würfel- und Fingerbilder auf einen Blick, wohin man kommt, wer mehr gewürfelt hat, wie viele Felder dazwischen liegen.",
+    spielplatz: "Ein Wettlauf zur Rutsche gegen die Eule: Würfel- und Fingerbilder auf einen Blick, Zahlen auf dem Spielfeld finden, wohin man kommt, wer mehr gewürfelt hat, wie viele Felder dazwischen liegen. Danach stellen sich Kinder an der Rutsche an: Erster, Zweiter, Letzter.",
     memory: "Paare finden, ohne Fragen und ohne Sterne: Zahlen und Punkte, Formen, Aufgaben und ihre Ergebnisse. Die Stufe passt sich nach jedem Spiel an.",
   },
 
@@ -58,6 +58,8 @@ export default {
     teilen: "gerecht teilen",
     rest: "teilen mit Rest",
     weiter: "auf dem Zahlenweg weiter und zurück",
+    stein: "eine Zahl auf dem Spielfeld finden",
+    erster: "Erster, Zweiter, Letzter",
     vorher: "vorher und nachher",
     wuerfelbild: "Würfelbilder auf einen Blick",
     fingerbild: "Fingerbilder auf einen Blick",
@@ -79,7 +81,7 @@ export default {
     teich: "Beim Treppensteigen zählen; Kekse gerecht auf zwei oder drei Teller verteilen: Bleibt etwas übrig?",
     huette: "Socken aus dem Wäschekorb ziehen: Welche Farbe kommt eher?",
     garten: "Einen Weg ansagen: zwei Schritte vor, einmal nach links.",
-    spielplatz: "Würfelspiele spielen; Finger zeigen und schnell sagen, wie viele es sind.",
+    spielplatz: "Würfelspiele spielen; Finger zeigen und schnell sagen, wie viele es sind. Hausnummern lesen; wer ist Erster in der Schlange?",
   },
   doneTitle: (name) => `${name} hat alles gelernt!`,
   doneNote:

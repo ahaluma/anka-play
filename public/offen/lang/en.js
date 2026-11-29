@@ -82,9 +82,6 @@ export default {
   },
   portals: "Ways to other places",
 
-
-
-
   garten: {
     title: "Garden",
     steer: "Help the mole get to the carrot!",
@@ -137,7 +134,6 @@ export default {
     neu: "After every turn, new marbles go into the machine.",
   },
 
-
   spielplatz: {
     title: "Playground",
     wuerfelLabel: "Dice",
@@ -167,9 +163,15 @@ export default {
     zuvielEule: "Too many! The owl stays where she is.",
     gewonnen: "You reached the slide first!",
     verloren: "The owl reached the slide first. Maybe you next time!",
+    zeigFeld: (n) => `I am hopping to field ${n}. Tap field ${n}!`,
+    anstellen: "Here come the other children. They line up at the slide.",
+    rang: ["Tap the first child!", "Tap the second child!", "Tap the third child!", "Tap the fourth child!", "Tap the fifth child!"],
+    erster: "Which child is first?",
+    letzter: "Which child is last?",
+    wievielte: (d) => `Which place has the child with ${d}?`,
+    dinge: { apfel: "the apple", pilz: "the mushroom", blatt: "the leaf", beere: "the berries", zapfen: "the pine cone" },
+    plaetze: ["First", "Second", "Third", "Fourth", "Fifth"],
   },
-
-
 
   // The picnic (#/picknick): the pond's run with everyday things. See de.js.
   picknick: {

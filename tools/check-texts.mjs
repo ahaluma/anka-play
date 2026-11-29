@@ -48,6 +48,7 @@ const calls = (W, T) => ({
   "huette.leiter": [["rot"], ["blau"]], "huette.farben": [["rot", "blau"], ["blau", "rot"]], "huette.regelDu": [["rot"], ["blau"]], "huette.regelEule": [["rot"], ["blau"]],
   "spielplatz.sagt": [["1"], ["5"]],
   "spielplatz.brauchst": [["8"]], "spielplatz.eulesagt": [["6"]],
+  "spielplatz.zeigFeld": [["7"]], "spielplatz.wievielte": Object.values(T.spielplatz.dinge).map((d) => [d]),
   wrongIs: [[W[4]]],
   "weg.start": Object.values(T.weg.at).map((a) => [a]), "weg.neu": Object.values(T.weg.at).map((a) => [a]),
   "weg.besuch": Object.values(T.weg.at).map((a) => [a]), "weg.ueben": Object.values(T.weg.at).map((a) => [a]),
