@@ -92,16 +92,20 @@ export async function render(root, route, skin = "picknick") {
     } else shoreBox.append(box);
     zone[z] = { box, frogs };
   }
-  // The picnic's guests: an animal at the edge of each plate, three new ones every round.
+  // The picnic's guests: an animal at the edge of each plate, new ones every time. Only in the rounds of fair
+  // sharing (29.11.): in the other rounds the plates get different amounts on purpose, and a guest who gets
+  // less, or whose cookie the owl eats, would make the child think of fairness instead of numbers.
   const gast = {};
   if (P)
     for (const z of ["rot", "gruen", "blau"]) {
       gast[z] = el("span", "picknick-gast");
       zone[z].box.append(gast[z]);
     }
-  const newGuests = () => {
+  const newGuests = (come) => {
     const pick = [...GAESTE].sort(() => Math.random() - 0.5);
     for (const [i, z] of Object.keys(gast).entries()) {
+      gast[z].hidden = !come;
+      if (!come) continue;
       gast[z].replaceChildren(figure(pick[i]));
       gast[z].classList.remove("kommt");
       void gast[z].offsetWidth;
@@ -853,7 +857,7 @@ export async function render(root, route, skin = "picknick") {
     const plan = first ? { kind: "free", n: owlPlan.n } : owlPlan;
     first = false;
     world.send({ type: "kommen", n: plan.n });
-    newGuests();
+    newGuests(plan.kind === "teilen");
     board.classList.toggle("drei", plan.kind === "teilen" && plan.plates === 3);
     mode = "wait";
     draw();
