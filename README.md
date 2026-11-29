@@ -69,3 +69,10 @@ node tools/check-offline.mjs   # sw.js lists every file (after a change: --write
 
 Plain HTML, CSS and JavaScript. No libraries, no build step, no tracking. Served as static files by the
 Cloudflare Worker `anka-play` (`wrangler.jsonc`); every branch gets a preview link.
+
+To set the Worker up in the Cloudflare dashboard (Workers & Pages → Create → Import a repository):
+
+- Name `anka-play` (must match `wrangler.jsonc`), repository `ahaluma/anka-play`, production branch `main`.
+- Root directory and build command: empty. Deploy command: `npx wrangler deploy`.
+- Non-production branch deploy command: `npx wrangler versions upload` (the preview links).
+- Settings → Domains & Routes: workers.dev and Preview URLs enabled. No variables or secrets.
