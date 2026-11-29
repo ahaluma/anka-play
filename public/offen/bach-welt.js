@@ -4,7 +4,7 @@
 //
 // The stream brings things, and the child builds with them on the bank. What is built stays while the child is
 // here: a dam of stones, a bridge of a stick across the water, a little fence of sticks, a seesaw. A round:
-//   1. "Tipp ins Wasser!" at the start of each round: every tap washes a stone ashore.
+//   1. "Tipp ins Wasser!" at the start of each round: one tap washes all the stones ashore.
 //      Free, nothing to get wrong. The stones on the bank are what the next questions ask about.
 //   2. Shapes: "Leg das Dreieck in die Mauer!" The stone goes into the dam (the owl puts the right one in after a
 //      miss), so the dam grows. Later the stream brings stones turned and big or small, one of them the shape of
