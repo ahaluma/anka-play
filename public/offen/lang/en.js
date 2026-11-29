@@ -255,6 +255,8 @@ export default {
     tower: "Tower",
     glass: "Glass",
     laenger: "Which stick is longer?",
+    kurz: "The shorter stick does not reach the other bank.",
+    lang: "The longer one reaches across. Now it is a bridge.",
     schwerer: "Which one is heavier?",
     ordnen: "Put the sticks in order from short to long!",
     stick: "Stick",

@@ -2,8 +2,8 @@
 // in bach-welt.js; this screen only draws it and plays its events. A round: the child taps the water and the
 // stream washes stones ashore, one per tap (nothing to get wrong; "Tipp ins Wasser!" only once a visit). "Leg das
 // Dreieck in die Mauer!": the stone goes into the wall (the dam) in the water. "Jetzt bringt der Bach neue Steine." "Wo ist
-// noch ein Dreieck?" "Jetzt bringt der Bach zwei Stöcke." "Welcher Stock ist länger?": it is laid across the
-// water. Three sticks, laid from short to long, stand as a fence; two things go onto the seesaw and it tips. In
+// noch ein Dreieck?" "Jetzt bringt der Bach zwei Stöcke." "Welcher Stock ist länger?": first the shorter one
+// is tried and does not reach the other bank, then the longer one is laid across the water as a bridge. Three sticks, laid from short to long, stand as a fence; two things go onto the seesaw and it tips. In
 // the evening the stream takes what lies loose; the dam, the bridge and the fence stay. Two towers of pebbles:
 // "Welcher Turm ist höher?" (it stands in the yard). Two glasses: "In welchem Glas ist mehr Wasser?" (it waters
 // the flower, which grows).
@@ -118,10 +118,11 @@ export async function render(root) {
       }),
     );
   };
-  const drawBruecke = () => {
-    bruecke.classList.toggle("on", world.state.bruecke !== null);
-    if (world.state.bruecke !== null) bruecke.style.setProperty("--len", world.state.bruecke);
-  };
+  const drawBruecke = () => bruecke.classList.toggle("on", world.state.bruecke !== null);
+  /** A stick laid across the water, from the sand towards the grass on the other side (29.11.). The longer one
+   *  reaches just into the grass; the shorter one is drawn in proportion to it, so it ends in the water. */
+  const gap = () => water.getBoundingClientRect().height - 20 + 8; // from the sand to the far bank
+  const across = (len, long) => `${((gap() + 12) * len) / long}px`;
   const drawZaun = () => {
     zaun.replaceChildren(
       ...world.state.zaun.map((len) => {
@@ -180,12 +181,37 @@ export async function render(root) {
       sound.tap();
       await wait(500);
     } else if (e.type === "bruecke") {
+      // The old bridge floats away first. Then the shorter stick of the pair is tried: it does not reach the
+      // other bank, and it is put back.
+      const len = s.bruecke;
+      if (before.bruecke !== null) {
+        bruecke.classList.add("away");
+        await wait(500);
+        bruecke.classList.remove("on", "away");
+      }
+      const short = before.ufer.filter((x) => x.art === "stock" && x.id !== e.id).at(-1);
+      if (short && short.len < len) {
+        const probe = el("span", "bach-bruecke probe on");
+        probe.style.height = across(short.len, len);
+        water.append(probe);
+        const told = voice.tell(Y.kurz);
+        await wait(900);
+        probe.classList.add("sinks");
+        await wait(700);
+        probe.classList.add("back");
+        await wait(400);
+        probe.remove();
+        await told;
+      }
       await leave([e.id]);
+      bruecke.style.height = across(len, len);
       drawBruecke();
       bruecke.classList.add("wash");
       sound.tap();
+      const told = short && short.len < len ? voice.tell(Y.lang) : null;
       await wait(600);
       bruecke.classList.remove("wash");
+      await told;
     } else if (e.type === "zaun") {
       await leave(e.ids);
       sticks.querySelectorAll(".bach-line").forEach((l) => l.remove());
