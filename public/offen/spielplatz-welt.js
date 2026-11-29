@@ -13,8 +13,13 @@
 //      rolls the die ("Wie viele Punkte hat der Würfel?"). She hops; "Die Eule sagt: Ich bin auf Feld 6. Stimmt
 //      das?" (her figure covers the field's number).
 //   5. Both rolls side by side: "Wer hat mehr Punkte gewürfelt?" (or fewer, or the same).
+//   4b. Before the owl hops (since 29.11., from the hopscotch): "Ich hüpfe auf Feld 7. Tipp auf Feld 7!" The
+//      child finds the number on the path (stein).
 //   6. "Wie viele Felder ist die Eule vor dir?" (Estimating how far the slide still is went, 29.11.: while the child
 //      can see and count the fields, estimating makes no sense; it gets its own game later.)
+//   7. After the race (since 29.11., from the hopscotch): the other children come and line up at the slide, the
+//      first one at the ladder. "Tipp auf das dritte Kind!", "Welches Kind ist das Letzte?", "Welchen Platz hat das
+//      Kind mit dem Apfel?" (erster).
 // The slide needs the exact number: a roll that goes past it leaves the figure where it is. Whoever reaches the
 // slide first slides down; the race is over. The game decides every roll in advance (wuerfe()): the race stays
 // close and the child wins most races, the owl about one in five once the dice are known.
@@ -33,6 +38,8 @@
 //   stehen   null, or who rolled too much and stays where they are
 //   sieger   null, or who reached the slide first
 //   gerutscht  the winner has slid down: the race is over
+//   reihe    the children lined up at the slide after the race, the first at the ladder: [ding, ...] (each holds
+//            a thing, so the owl can name it)
 // Events:
 //   { type: "start", ziel }      a new race: both at the start, the child begins
 //   { type: "wuerfeln", augen }  the one whose turn it is rolls the die
@@ -43,6 +50,7 @@
 //   { type: "ziehen" }           the figure hops as many fields as rolled (or stays, if that goes past the slide);
 //                                the die is put away, the hands go down, it is the other's turn
 //   { type: "rutschen" }         the winner slides down
+//   { type: "anstellen", dinge }  after the slide: children line up at it, the first at the ladder
 
 import { asks } from "./skills.js";
 import * as GameRun from "./gamerun.js";
@@ -50,7 +58,9 @@ import * as GameRun from "./gamerun.js";
 /** The skills of the playground, in the order the parents' page shows them. (The ball pit and the buckets went
  *  with the race, 29.11.: "gruppen", the same number in each bucket, is what the picnic's sharing practises.)
  *  Walking on and back on the number path is the playground's since the hopscotch left the map, 29.11. */
-export const SKILLS = ["wuerfelbild", "fingerbild", "weiter"];
+export const SKILLS = ["wuerfelbild", "fingerbild", "weiter", "stein", "erster"];
+/** What the children in the line hold (the hopscotch's, 29.11.). */
+export const DINGE = ["apfel", "pilz", "blatt", "beere", "zapfen"];
 export const OTHER = { kind: "eule", eule: "kind" };
 
 const between = (rnd, lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
@@ -66,7 +76,7 @@ export function shuffled(rnd, list) {
 const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
 const countSkill = (k) => (k <= 5 ? "zaehlen5" : "zaehlen10");
 
-export const empty = (ziel = 10) => ({ ziel, kind: 0, eule: 0, dran: "kind", wurf: null, finger: null, letzte: { kind: null, eule: null }, stehen: null, sieger: null, gerutscht: false });
+export const empty = (ziel = 10) => ({ ziel, kind: 0, eule: 0, dran: "kind", wurf: null, finger: null, letzte: { kind: null, eule: null }, stehen: null, sieger: null, gerutscht: false, reihe: [] });
 
 const RULES = {
   start: (s, e) => (!s.wurf && !s.finger && (e.ziel === 10 || e.ziel === 20) ? empty(e.ziel) : null),
@@ -93,6 +103,10 @@ const RULES = {
     };
   },
   rutschen: (s) => (s.sieger && !s.gerutscht ? { ...s, gerutscht: true } : null),
+  anstellen: (s, e) =>
+    s.gerutscht && !s.reihe.length && Array.isArray(e.dinge) && e.dinge.length >= 2 && e.dinge.every((d) => DINGE.includes(d)) && new Set(e.dinge).size === e.dinge.length
+      ? { ...s, reihe: [...e.dinge] }
+      : null,
 };
 
 /** The state after an event, or null when it cannot happen. Pure. */
@@ -221,6 +235,20 @@ export const QUESTIONS = [
     after: () => [],
     form: "zahl",
   },
+  // "Ich hüpfe auf Feld 7. Tipp auf Feld 7!" After the owl's roll (or her fingers), before she hops: the child
+  // finds the number she says on the path. Not when she rolled past the slide.
+  {
+    id: "zeigFeld",
+    skill: "stein",
+    params: (s) => {
+      const n = s.wurf?.augen ?? s.finger?.n;
+      return s.dran === "eule" && !s.sieger && n && s.eule + n <= s.ziel && s.eule + n !== s.kind ? {} : null;
+    },
+    events: () => [],
+    answer: (s) => s.eule + (s.wurf?.augen ?? s.finger.n),
+    after: () => [],
+    form: "feld",
+  },
   // "Die Eule sagt: Ich bin auf Feld 6. Stimmt das?" Her figure covers the number.
   {
     id: "eulesagt",
@@ -274,7 +302,51 @@ export const QUESTIONS = [
     after: () => [],
     form: "zahl",
   },
+  // ---- The line at the slide, after the race: the first stands at the ladder. "Tipp auf das dritte Kind!"
+  {
+    id: "reihe-tipp",
+    skill: "erster",
+    params: (s, rnd, rec) => line(s, rnd, rec, (d) => ({ rank: easyLine(rec) ? 0 : between(rnd, 0, d.length - 1) })),
+    events: lineUp,
+    answer: (s, p) => s.reihe[p.rank],
+    after: () => [],
+    form: "kind",
+  },
+  // "Welches Kind ist das Erste?" or "… das Letzte?"
+  {
+    id: "reihe-erster",
+    skill: "erster",
+    params: (s, rnd, rec) => line(s, rnd, rec, (d) => ({ rank: easyLine(rec) || rnd() < 0.5 ? 0 : d.length - 1 })),
+    events: lineUp,
+    answer: (s, p) => s.reihe[p.rank],
+    after: () => [],
+    form: "kind",
+  },
+  // "Welchen Platz hat das Kind mit dem Apfel?" The places as words (Erster, Zweiter, …), after 10 answers.
+  {
+    id: "reihe-wievielte",
+    skill: "erster",
+    params: (s, rnd, rec) => (answers(rec, "erster") >= 10 ? line(s, rnd, rec, (d) => ({ ding: pick(rnd, d) })) : null),
+    events: lineUp,
+    answer: (s, p) => s.reihe.indexOf(p.ding) + 1,
+    after: () => [],
+    form: "platz",
+  },
 ];
+
+/** A new child at the line: only the first child is asked for. */
+const easyLine = (rec) => answers(rec, "erster") < 4;
+/** The line at the slide: the one standing, or 3 new children (4 after 10 answers, 5 once erster is sicher). Only
+ *  once the race is over. `more` adds the question's own parameters. */
+function line(s, rnd, rec, more) {
+  if (!s.gerutscht) return null;
+  const n = rec.skills.erster?.wasSure ? 5 : answers(rec, "erster") >= 10 ? 4 : 3;
+  const dinge = s.reihe.length ? s.reihe : shuffled(rnd, DINGE).slice(0, n);
+  return { dinge, ...more(dinge) };
+}
+function lineUp(s, p) {
+  return s.reihe.length ? [] : [{ type: "anstellen", dinge: p.dinge }];
+}
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 export const skillOf = (q, s) => (typeof q.skill === "function" ? q.skill(s) : q.skill);
 
@@ -285,11 +357,14 @@ const TURN = [
   { id: "k-wohin", questions: ["wohin"], most: 1, after: "move" },
   { id: "k-brauchst", questions: ["brauchst"], most: 1 },
   { id: "e-hand", questions: ["finger"], most: 1, after: "rollEule" },
+  { id: "e-zeig", questions: ["zeigFeld"], most: 1 },
   { id: "e-wurf", questions: ["wuerfel"], most: 1, after: "move" },
   { id: "e-sagt", questions: ["eulesagt"], most: 1 },
   { id: "vergleich", questions: ["mehr", "weniger", "gleich"], most: 1, shuffle: true },
   { id: "abstand", questions: ["abstand"], most: 1 },
 ];
+/** After the race: the line at the slide (the slide comes before it, a plain event). */
+const LINE = { id: "reihe", questions: ["reihe-tipp", "reihe-erster", "reihe-wievielte"], most: 2, shuffle: true };
 export const MIN = 3;
 export const MAX = 8;
 
@@ -310,11 +385,17 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
       positions.push({ id: `${pos.id}@${t}`, questions: pos.questions, most: pos.most, shuffle: pos.shuffle });
       meta.push({ ...pos, t, a: rolls.kind[t], b: rolls.eule[t] });
     }
+  const lineAt = positions.length;
+  positions.push({ id: LINE.id, questions: LINE.questions, most: LINE.most, shuffle: LINE.shuffle });
+  meta.push({ ...LINE, before: "slide" });
   const run = { positions, min: MIN, max: MAX };
   const memo = new Map();
   const once = (key, f) => (memo.has(key) ? memo.get(key) : (memo.set(key, f()), memo.get(key)));
   /** The plain events before a position (the child's roll) and after it (the owl's roll, a hop). */
-  const plainBefore = (at, s) => (meta[at].before === "rollKind" && !s.sieger && s.dran === "kind" ? [{ type: "wuerfeln", augen: meta[at].a }] : []);
+  const plainBefore = (at, s) => {
+    if (meta[at].before === "slide") return s.sieger && !s.gerutscht ? [{ type: "rutschen" }] : [];
+    return meta[at].before === "rollKind" && !s.sieger && s.dran === "kind" ? [{ type: "wuerfeln", augen: meta[at].a }] : [];
+  };
   const plainAfter = (at, s) => {
     const m = meta[at];
     if (s.sieger) return [];
@@ -324,6 +405,8 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   };
   const offer = (q, s, chosen, at) => {
     const m = meta[at];
+    // Once someone reached the slide, only the line comes.
+    if (s.sieger && m.id !== "reihe") return [];
     // The child's die: either the owl's claim (a quarter of the time, once the dice are known a little) or the die.
     if (m.id === "k-wurf") {
       if (q.id !== once(`way@${m.t}`, () => (n >= 6 && rnd() < 0.25 ? "wuerfelSagt" : "wuerfel"))) return [];
@@ -375,7 +458,8 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
       steps.push({ id: q.id, skill, form: q.form, p: c.p, events: ev, answer, after });
     }
     for (const e of plainAfter(at, w.state)) plain(e);
-    if (w.state.sieger) break;
+    // Someone reached the slide: on to the line.
+    if (w.state.sieger && at < lineAt) at = lineAt - 1;
   }
-  return { steps, end: w.state.sieger ? [{ type: "rutschen" }] : [] };
+  return { steps, end: w.state.sieger && !w.state.gerutscht ? [{ type: "rutschen" }] : [] };
 }

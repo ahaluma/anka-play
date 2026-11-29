@@ -31,7 +31,7 @@ export default {
     teich: "Biscuits on two plates, in a bowl and in a tin: counting, comparing, one more and one fewer, sharing equally among two or three plates, what is left over, splitting numbers.",
     huette: "A ladder race against the owl out of a ball machine: what can come, what comes for certain, who is more likely to win; and reading a bar chart.",
     garten: "Showing the mole the way with arrows: directions and first plans, an early step towards programming. And a carrot grows: before and after.",
-    spielplatz: "A race to the slide against the owl: dice and finger patterns at a glance, where you land, who rolled more, how many fields lie between.",
+    spielplatz: "A race to the slide against the owl: dice and finger patterns at a glance, finding numbers on the path, where you land, who rolled more, how many fields lie between. Then children line up at the slide: first, second, last.",
     memory: "Finding pairs, without questions and without stars: numbers and dots, shapes, sums and their results. The level adjusts after every game.",
   },
 
@@ -54,6 +54,8 @@ export default {
     teilen: "sharing equally",
     rest: "sharing with a remainder",
     weiter: "forward and back on the number path",
+    stein: "finding a number on the path",
+    erster: "first, second, last",
     vorher: "before and after",
     wuerfelbild: "dice patterns at a glance",
     fingerbild: "finger patterns at a glance",
@@ -72,7 +74,7 @@ export default {
     teich: "Count the stairs; share biscuits fairly onto two or three plates: is anything left over?",
     huette: "Pull socks out of the laundry basket: which colour is more likely?",
     garten: "Give directions for a walk: two steps forward, one turn to the left.",
-    spielplatz: "Play dice games; show fingers and quickly say how many.",
+    spielplatz: "Play dice games; show fingers and quickly say how many. Read house numbers; who is first in the queue?",
   },
   doneTitle: (name) => `${name} has learned everything!`,
   doneNote:

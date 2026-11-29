@@ -98,10 +98,6 @@ export default {
   },
   portals: "Wege zu anderen Orten",
 
-
-
-
-
   // Der Garten: eine Schleife. Eine Karotte wächst, das Kind lenkt den Maulwurf hin, dann ein- oder zweimal raten,
   // wo er nach den Pfeilen auf dem Zettel rauskommt. Die Pfeile sagen die Richtung; gesagt wird nur, was das Bild
   // nicht trägt: die Anweisung beim Lenken und die Frage. Dass die Karotte wächst, zeigt das Bild.
@@ -163,7 +159,6 @@ export default {
     neu: "Nach jeder Drehung kommen neue Kugeln in den Automaten.",
   },
 
-
   spielplatz: {
     title: "Spielplatz",
     wuerfelLabel: "Würfel",
@@ -195,9 +190,16 @@ export default {
     zuvielEule: "Zu viel! Die Eule bleibt stehen.",
     gewonnen: "Du bist zuerst an der Rutsche!",
     verloren: "Die Eule ist zuerst an der Rutsche. Nächstes Mal vielleicht du!",
+    zeigFeld: (n) => `Ich hüpfe auf Feld ${n}. Tipp auf Feld ${n}!`,
+    // Nach dem Rennen stellen sich die anderen Kinder an der Rutsche an (vom Hüpfspiel, 29.11.).
+    anstellen: "Jetzt kommen die anderen Kinder. Sie stellen sich an der Rutsche an.",
+    rang: ["Tipp auf das erste Kind!", "Tipp auf das zweite Kind!", "Tipp auf das dritte Kind!", "Tipp auf das vierte Kind!", "Tipp auf das fünfte Kind!"],
+    erster: "Welches Kind ist das Erste?",
+    letzter: "Welches Kind ist das Letzte?",
+    wievielte: (d) => `Welchen Platz hat das Kind mit ${d}?`,
+    dinge: { apfel: "dem Apfel", pilz: "dem Pilz", blatt: "dem Blatt", beere: "den Beeren", zapfen: "dem Zapfen" },
+    plaetze: ["Erster", "Zweiter", "Dritter", "Vierter", "Fünfter"],
   },
-
-
 
   // Das Picknick (#/picknick, 29.11.): dieselbe Runde wie am Teich, mit Dingen aus dem Alltag. Zwei Teller statt
   // zwei Seerosen, Kekse statt Fröschen, die Schüssel statt des Ufers, die Keksdose statt des Baus, eine Serviette

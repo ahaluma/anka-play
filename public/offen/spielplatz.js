@@ -2,7 +2,8 @@
 // simulated in spielplatz-welt.js; this screen only draws it and plays its events. A round is one race: the child
 // rolls ("Tipp auf den Würfel!"), its figure hops along the numbered fields, then the owl rolls (or shows her roll
 // with her fingers) and hops. Between the hops the owl asks what the race makes possible: the dots of the die, the
-// field the child lands on, who rolled more, how many fields lie between the two.
+// field the child lands on, who rolled more, how many fields lie between the two, the field the owl hops to. After
+// the race the other children line up at the slide: first, second, last.
 
 import { textsIn, num } from "../engine/i18n.js";
 import { el, button, wait } from "../engine/ui/parts.js";
@@ -75,6 +76,9 @@ export async function render(root) {
   const world = Welt.create();
   /** The fields of the path: 0 is the start, ziel + 1 the slide. */
   let fields = [];
+  let endRow = null;
+  /** The children in the line at the slide, the first at the ladder. */
+  let line = [];
   function drawPath() {
     const { ziel } = world.state;
     weg.replaceChildren();
@@ -91,7 +95,8 @@ export async function render(root) {
       grid.append(f);
       fields.push(f);
     }
-    const endRow = el("div", "sp-endrow");
+    endRow = el("div", "sp-endrow");
+    line = [];
     const rutsche = el("span", "sp-rutsche");
     rutsche.setAttribute("aria-label", Y.rutsche);
     rutsche.append(el("span", "sp-leiter"), el("span", "sp-bahn"));
@@ -184,6 +189,22 @@ export async function render(root) {
       drawDie();
       drawHands();
       place();
+    } else if (e.type === "anstellen") {
+      // The children come and line up at the ladder, the first next to it.
+      const box = el("div", "sp-reihe");
+      line = s.reihe.map((ding) => {
+        const k = el("span", `sp-anst s-${ding}`);
+        k.dataset.item = ding;
+        k.setAttribute("aria-label", Y.dinge[ding]);
+        const d = el("span", "sp-ding");
+        d.append(figure(ding === "apfel" ? "apple" : ding));
+        k.append(figure("kind"), d);
+        box.append(k);
+        return k;
+      });
+      endRow.append(box);
+      await voice.tell(Y.anstellen);
+      await wait(300);
     } else if (e.type === "rutschen") {
       const node = s.sieger === "kind" ? kid : eule;
       fields.at(-1).append(node);
@@ -245,6 +266,22 @@ export async function render(root) {
       below.replaceChildren();
       return right;
     }
+    if (st.id === "reihe-tipp" || st.id === "reihe-erster") {
+      const text = st.id === "reihe-tipp" ? Y.rang[st.p.rank] : st.p.rank === 0 ? Y.erster : Y.letzter;
+      return askTap(text, st.skill, line, (n) => n.dataset.item === st.answer);
+    }
+    if (st.id === "reihe-wievielte") {
+      const nodes = cards(
+        s.reihe.map((_, i) => String(i + 1)),
+        (i) => el("b", "sp-platz", Y.plaetze[Number(i) - 1]),
+        (i) => Y.plaetze[Number(i) - 1],
+      );
+      const right = await askTap(Y.wievielte(Y.dinge[st.p.ding]), st.skill, nodes, (n) => Number(n.dataset.item) === st.answer);
+      below.replaceChildren();
+      return right;
+    }
+    // zeigFeld: the owl says where she hops; the child finds that field.
+    if (st.id === "zeigFeld") return askTap(Y.zeigFeld(String(st.answer)), st.skill, fields.slice(1, s.ziel + 1), (n) => Number(n.dataset.item) === st.answer);
     // wohin: the child taps the field where it will land.
     const can = fields.slice(s.kind + 1, s.ziel + 1);
     return askTap(Y.wohin, st.skill, can, (n) => Number(n.dataset.item) === st.answer);

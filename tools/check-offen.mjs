@@ -296,14 +296,19 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Spiel.SKILLS.every((k) => Tal.SKILLS_AT.spielplatz.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("spielplatz")) && E.skills[k]), "spielplatz: its skills are not all listed in skills.js and the texts");
-  for (const k of ["wuerfel", "schnell", "dran", "dranSchnell", "euleDran", "punkte", "punkteZu", "fingerAn", "finger", "wohin", "brauchst", "eulesagt", "mehr", "weniger", "gleich", "vorDir", "vorEule", "zuviel", "zuvielEule", "gewonnen", "verloren"]) check(T.spielplatz[k], `spielplatz: no text ${k}`);
+  for (const k of ["wuerfel", "schnell", "dran", "dranSchnell", "euleDran", "punkte", "punkteZu", "fingerAn", "finger", "wohin", "brauchst", "eulesagt", "mehr", "weniger", "gleich", "vorDir", "vorEule", "zuviel", "zuvielEule", "gewonnen", "verloren", "zeigFeld", "anstellen", "erster", "letzter", "wievielte"]) check(T.spielplatz[k], `spielplatz: no text ${k}`);
+  for (const d of Spiel.DINGE) check(T.spielplatz.dinge[d], `spielplatz: no word for ${d}`);
+  check(T.spielplatz.rang.length >= 5 && T.spielplatz.plaetze.length >= 5, "spielplatz: not five places in the line");
   const w0 = Spiel.create();
   check(w0.send({ type: "start", ziel: 10 }) && !w0.send({ type: "ziehen" }) && w0.send({ type: "wuerfeln", augen: 3 }) && !w0.send({ type: "wuerfeln", augen: 2 }) && !w0.send({ type: "zeigen", n: 2 }) && w0.send({ type: "ziehen" }) && w0.state.kind === 3 && w0.state.dran === "eule", "spielplatz: one die at a time, the child hops, then the owl");
   check(w0.send({ type: "zeigen", n: 4 }) && w0.send({ type: "zu" }) && w0.send({ type: "ziehen" }) && w0.state.eule === 4 && w0.state.letzte.eule === 4 && !w0.state.finger, "spielplatz: the owl's roll with her fingers");
   const w1 = Spiel.create({ ...Spiel.empty(10), kind: 8 });
   check(w1.send({ type: "wuerfeln", augen: 3 }) && w1.send({ type: "ziehen" }) && w1.state.kind === 8 && w1.state.stehen === "kind" && !w1.state.sieger, "spielplatz: too much, the figure stays");
   const w2 = Spiel.create({ ...Spiel.empty(10), kind: 8 });
+  check(!w2.send({ type: "anstellen", dinge: ["apfel", "pilz"] }), "spielplatz: children line up before the race is over");
   check(w2.send({ type: "wuerfeln", augen: 2 }) && w2.send({ type: "ziehen" }) && w2.state.sieger === "kind" && !w2.send({ type: "wuerfeln", augen: 1 }) && w2.send({ type: "rutschen" }), "spielplatz: the exact number reaches the slide");
+  check(w2.send({ type: "anstellen", dinge: ["apfel", "pilz", "blatt"] }) && w2.state.reihe.length === 3 && !w2.send({ type: "anstellen", dinge: ["beere", "zapfen"] }), "spielplatz: one line at the slide after the race");
+  check(w2.send({ type: "start", ziel: 10 }) && !w2.state.reihe.length, "spielplatz: the line goes with a new race");
   let won = 0;
   let races = 0;
   const race = (rec, right) => {
@@ -330,11 +335,15 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       if (st.id === "eulesagt") check(Math.abs(st.p.sagt - s.eule) <= 1, "spielplatz: the owl's claim about her field");
       if (st.id === "mehr" || st.id === "weniger") check(Math.abs(s.letzte.kind - s.letzte.eule) >= 2, "spielplatz: comparing rolls that look alike");
       if (st.id === "abstand") check(st.answer >= 1 && st.answer <= 10, "spielplatz: the distance");
+      if (st.id === "zeigFeld") check(s.dran === "eule" && st.answer > s.eule && st.answer <= s.ziel && st.answer !== s.kind, "spielplatz: the field the owl hops to");
+      if (st.id.startsWith("reihe-")) check(s.gerutscht && s.reihe.length >= 3 && s.reihe.length <= 5, "spielplatz: the line comes after the slide, 3 to 5 children");
+      if (st.id === "reihe-wievielte") check(st.answer >= 1 && st.answer <= s.reihe.length, "spielplatz: a place in the line");
       S.answer(rec, st.skill, right(st), now);
       for (const e of st.after) check(world.send(e), `spielplatz: the world refused ${e.type} after ${st.id}`);
     }
     check(world.state.sieger && !world.state.wurf && !world.state.finger, "spielplatz: the race ends without a winner");
     for (const e of p.end) check(world.send(e), "spielplatz: the winner cannot slide");
+    check(world.state.gerutscht, "spielplatz: the winner did not slide");
     races++;
     if (world.state.sieger === "kind") won++;
     return p;
@@ -358,7 +367,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const again = S.valid(null);
   for (const id of ["reihe10", "fuenfer", "zaehlen5"]) for (let i = 0; i < 8; i++) S.answer(again, id, true, now);
   for (let r = 0; r < 60; r++) race(again, () => true).steps.forEach((s) => kinds.add(s.id));
-  for (const id of ["wuerfel", "finger", "wohin", "eulesagt", "mehr", "abstand"]) check(kinds.has(id), `spielplatz: ${id} never asked in a race`);
+  for (const id of ["wuerfel", "finger", "wohin", "eulesagt", "mehr", "abstand", "zeigFeld", "reihe-tipp", "reihe-erster"]) check(kinds.has(id), `spielplatz: ${id} never asked in a race`);
   console.log(`The playground, a good child, sicher after race: ${Spiel.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", ")}; questions per race ${(per.reduce((a, b) => a + b, 0) / per.length).toFixed(1)}; the child won ${won} of ${races} races`);
   for (const k of Spiel.SKILLS) check(rec.skills[k]?.wasSure, `spielplatz: ${k} never became sicher`);
   check(won >= races * 0.7, `spielplatz: the child won only ${won} of ${races} races`);

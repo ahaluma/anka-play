@@ -41,6 +41,10 @@ export const SKILLS = [
   // workshop); their skills that are meant for preschool children move into the four places, each with its own id
   // as before, so a child's progress carries over. Walking on and back on the number path stays at the playground.
   { id: "weiter", strand: "zahlen", after: [], places: ["spielplatz"] },
+  // Finding a number on the path ("Tipp auf Feld 7!") and first, second, last in the line at the slide: the
+  // hopscotch's, at the playground since 29.11.
+  { id: "stein", strand: "zahlen", after: [], places: ["spielplatz"] },
+  { id: "erster", strand: "ordnen", after: [], places: ["spielplatz"] },
   // The playground (spielplatz-welt.js): a race to the slide against the owl. Dice patterns first; fingers beside
   // it. (The race also asks counting, more and fewer, the number path and the friends of ten, which are the skills
   // of the pond.) Estimating left on 29.11.: while the child can see and count, it makes no
