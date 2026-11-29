@@ -295,10 +295,20 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const w0 = Bach.create();
   check(w0.send({ type: "bringen", sachen: [{ art: "stein", form: "kreis", dreh: 0, gross: false }] }) && !w0.send({ type: "bruecke", id: 1 }) && w0.send({ type: "damm", id: 1 }) && !w0.send({ type: "damm", id: 1 }), "bach: a stone goes into the dam once, not across the water");
   const round = (rec, world, right, asked = {}) => {
-    for (const x of Bach.steine(rec, rnd)) check(world.send({ type: "bringen", sachen: [x] }), "bach: the stream cannot wash a stone ashore");
-    const p = Bach.plan(rec, world.state, rnd, now);
-    check(p.steps.length >= ((rec.skills.formen?.right ?? 0) + (rec.skills.formen?.wrong ?? 0) < 4 ? 1 : 2) && p.steps.length <= 5, `bach: ${p.steps.length} questions in a round`);
+    const area = Bach.bereich(rec, rnd, now);
+    if (area === "formen") for (const x of Bach.steine(rec, rnd, now)) check(world.send({ type: "bringen", sachen: [x] }), "bach: the stream cannot wash a stone ashore");
+    const p = Bach.plan(rec, world.state, rnd, now, area);
+    // One area per round: only questions of that area.
+    check(p.steps.every((st) => st.plain || Bach.BEREICHE[area].skills.includes(st.skill)), `bach: ${p.steps.map((st) => st.id)} in a round of ${area}`);
+    const nq = p.steps.filter((st) => !st.plain).length;
+    check(nq >= 1 && nq <= 4, `bach: ${nq} questions in a round`);
     for (const st of p.steps) {
+      if (st.plain) {
+        // The owl builds the stones left on the bank into the wall.
+        for (const e of st.events) check(world.send(e), `bach: the world refused ${e.type} (wall)`);
+        check(!world.state.ufer.some((x) => x.art === "stein"), "bach: stones still on the bank after the wall");
+        continue;
+      }
       check(S.isOpen(rec, st.skill, now), `bach: ${st.skill} asked before it was open`);
       const from = world.state.id;
       for (const e of st.events) check(world.send(e), `bach: the world refused ${e.type}`);
@@ -334,7 +344,20 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   for (let e = 0; e < 100; e++) {
     const fresh = S.valid(null);
     const p = round(fresh, Bach.create(), () => true);
-    check(Bach.steine(S.valid(null), rnd).length === 2 && p.steps.length === 2 && p.steps[0].id === "form" && p.steps[1].id === "stock", `bach: a new child gets ${p.steps.map((s) => s.id)}`);
+    check(Bach.steine(S.valid(null), rnd).length === 2 && p.steps.filter((st) => !st.plain).length === 1 && p.steps[0].id === "form", `bach: a new child gets ${p.steps.map((s) => s.id)}`);
+  }
+  {
+    // A new child after a few shapes: one shape or one stick per round, both areas come.
+    const seen = new Set();
+    for (let e = 0; e < 200; e++) {
+      const rec = S.valid(null);
+      S.answer(rec, "formen", true, now);
+      const p = round(rec, Bach.create(), () => true);
+      const qs = p.steps.filter((st) => !st.plain);
+      check(qs.length === 1 && ["form", "stock"].includes(qs[0].id), `bach: an early child gets ${p.steps.map((s) => s.id)}`);
+      seen.add(p.area);
+    }
+    check(seen.size === 2, "bach: an early child does not get both areas");
   }
   const rec = S.valid(null);
   const world = Bach.create(); // one visit: the dam, the bridge and the fence stay

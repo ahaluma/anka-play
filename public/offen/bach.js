@@ -274,7 +274,7 @@ export async function render(root) {
 
   /** The free action: every tap on the water washes the next stone ashore. Said at each round's start (28.11.). */
   function washAll(say) {
-    const list = Welt.steine(rec);
+    const list = Welt.steine(rec, Math.random, Date.now());
     water.classList.add("offer");
     const asked = say ? voice.ask(Y.wash, true, true) : Promise.resolve();
     return new Promise((resolve) => {
@@ -409,12 +409,22 @@ export async function render(root) {
 
   async function round() {
     voice.newTask();
-    await washAll(true);
-    voice.newTask();
-    await wait(400);
-    const p = Welt.plan(rec, world.state);
+    // One area per round (bach-welt.js BEREICHE): stones to wash ashore only when the round is about shapes.
+    const area = Welt.bereich(rec);
+    if (area === "formen") {
+      await washAll(true);
+      voice.newTask();
+      await wait(400);
+    }
+    const p = Welt.plan(rec, world.state, Math.random, Date.now(), area);
     for (const st of p.steps) {
       voice.newTask();
+      if (st.plain) {
+        // The owl builds the stones left on the bank into the wall.
+        await voice.tell(Y.mauer);
+        for (const e of st.events) await act(e);
+        continue;
+      }
       await announce(st);
       const from = world.state.id;
       for (const e of st.events) await act(e);

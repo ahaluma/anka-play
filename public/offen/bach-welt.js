@@ -44,7 +44,8 @@
 //   { type: "abend" }               the stream takes what lies loose and the picture in the sand; the seesaw is
 //                                   emptied
 
-import { isOpen, often, stand, asks } from "./skills.js";
+import { often, asks } from "./skills.js";
+import * as GameRun from "./gamerun.js";
 
 export const FORMEN = ["kreis", "dreieck", "quadrat", "rechteck"];
 /** The things the stream brings for the seesaw, and how heavy each is (only the order matters). */
@@ -67,7 +68,6 @@ export function shuffled(rnd, list) {
   return a;
 }
 const answers = (rec, id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0);
-const DRAN = ["neu", "uebt", "wackelt"];
 
 export const empty = () => ({ ufer: [], damm: [], bruecke: null, zaun: [], wippe: null, turm: null, blume: 0, bild: null, id: 1 });
 /** How tall the flower in the yard can grow from watering (it starts again with a new visit). */
@@ -263,54 +263,116 @@ export const QUESTIONS = [
 ];
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
-const dran = (rec, id, now) => DRAN.includes(stand(rec, id, now));
-const want = (rec, id, rnd, now) => isOpen(rec, id, now) && rnd() < often(rec, id, now);
 
 /** The stones the child washes ashore: two shapes at first, three, then all four once "formen" is sicher. */
-export function steine(rec, rnd = Math.random) {
-  const n = rec.skills.formen?.wasSure ? 4 : answers(rec, "formen") >= 4 ? 3 : 2;
+export function steine(rec, rnd = Math.random, now = Date.now()) {
+  // Once the shapes themselves are learnt (out of the Fragenkatalog), two stones are enough: they are only built
+  // into the wall (or the picture), so "Wo ist noch ein …?" has shapes in the wall to ask about.
+  const n = !asks(rec, "formen", now) ? 2 : rec.skills.formen?.wasSure ? 4 : answers(rec, "formen") >= 4 ? 3 : 2;
   return shuffled(rnd, FORMEN).slice(0, n).map((form) => ({ art: "stein", form, dreh: 0, gross: false }));
 }
 
+// The GameRuns of the stream (plan step 5, 29.11.): one area per round, so a round tells one story. Either the
+// wall of shapes (the child washes stones ashore, then building, shapes, "noch ein …") or measuring (the stream
+// brings sticks, towers, glasses, things for the seesaw; no stones to wash). The one owl of every place
+// (gamerun.js) picks the questions of the area; which area comes is weighted by how much its skills still need.
+export const BEREICHE = {
+  formen: {
+    skills: ["formen", "formen2", "bauen"],
+    run: {
+      positions: [
+        { id: "bild", questions: ["bild"], most: 1 },
+        { id: "form", questions: ["form"], most: 1 },
+        { id: "form2", questions: ["form"], most: 1 },
+        { id: "noch", questions: ["noch"], most: 1 },
+      ],
+      min: 2,
+      max: 4,
+    },
+  },
+  messen: {
+    skills: ["laenger", "ordnen3", "hoeher", "wasser", "schwerer"],
+    run: {
+      positions: ["stock", "ordnen", "turm", "glas", "waage"].map((id) => ({ id, questions: [id], most: 1 })),
+      min: 2,
+      max: 3,
+      shuffle: true,
+    },
+  },
+};
+
+/** The area of the next round: weighted by how often its skills should come now; only areas with a skill in the
+ *  child's Fragenkatalog. A new child starts with the shapes. */
+export function bereich(rec, rnd = Math.random, now = Date.now()) {
+  if (!answers(rec, "formen")) return "formen";
+  const weight = (b) => BEREICHE[b].skills.filter((k) => asks(rec, k, now)).reduce((a, k) => a + often(rec, k, now), 0);
+  const [f, m] = [weight("formen"), weight("messen")];
+  if (!f && !m) return rnd() < 0.5 ? "formen" : "messen";
+  return rnd() * (f + m) < f ? "formen" : "messen";
+}
+
 /**
- * One round, after the child washed `steine` ashore. Returns { steps: [{ id, skill, form, p, events, answer,
- * after }], end }. Very easy at first: one shape and one stick question.
+ * One round of `area` (bereich()): for the shapes after the child washed `steine` ashore. Returns { steps: [{ id,
+ * skill, form, p, events, answer, after }], end }. Very easy at first: one shape, or one stick question.
  */
-export function plan(rec, state, rnd = Math.random, now = Date.now()) {
+export function plan(rec, state, rnd = Math.random, now = Date.now(), area = bereich(rec, rnd, now)) {
+  const early = answers(rec, "formen") < 4;
+  const { run } = BEREICHE[area];
+  const memo = new Map();
+  const once = (key, f) => (memo.has(key) ? memo.get(key) : (memo.set(key, f()), memo.get(key)));
+  const offer = (q, s, chosen, at) => {
+    if (early && !["form", "stock"].includes(q.id)) return []; // a new child: one shape or one stick
+    if (early && run.positions[at].id === "form2") return [];
+    const p = once(`${q.id}@${at}:${JSON.stringify(s.ufer)}:${s.damm.length}`, () => q.params(s, rnd, rec));
+    if (!p) return [];
+    // The second shape only half the time; a new child always gets its one question.
+    return [{ skill: q.skill, p, always: early, chance: run.positions[at].id === "form2" ? 0.5 : 1 }];
+  };
+  /** The events of a question and what happens after it, so the owl plans on the bank as it will be. */
+  const events = (q, s, p) => {
+    const f = create(s);
+    const ev = q.events(s, p);
+    ev.forEach((e) => f.send(e));
+    return [...ev, ...q.after(f.state, p, q.answer(f.state, p))];
+  };
+  // After the shapes (before "Wo ist noch ein …?") the owl builds the stones still on the bank into the wall
+  // herself: the bank is clear, and the wall has shapes to ask about. Without this, "noch" could never come once
+  // the shapes are learnt and no longer asked (the washed stones stayed on the bank, 29.11.).
+  const MAUER = run.positions.findIndex((x) => x.id === "noch") - 1;
+  const mauer = (s) => s.ufer.filter((x) => x.art === "stein").map((x) => ({ type: "damm", id: x.id }));
+  const pass = (at, s) => (at === MAUER ? mauer(s) : []);
+  const chosen = GameRun.plan({ ...run, min: early ? 1 : run.min, max: early ? 1 : run.max }, { rec, rnd, now, world: create(state), byId, offer, events, pass });
+  // The round on the real bank, in the order of the positions.
   const w = create(state);
   const steps = [];
-  const add = (id) => {
-    const q = byId[id];
-    if (!asks(rec, q.skill, now)) return false; // only questions in the child's Fragenkatalog
-    const p = q.params(w.state, rnd, rec);
-    if (!p) return false;
-    const events = q.events(w.state, p);
-    const ahead = w.fork();
-    if (!events.every((e) => ahead.send(e))) return false;
-    const answer = q.answer(ahead.state, p);
-    const after = q.after(ahead.state, p, answer);
-    if (!after.every((e) => ahead.send(e))) return false;
-    for (const e of [...events, ...after]) w.send(e);
-    steps.push({ id, skill: q.skill, form: q.form, p, events, answer, after });
-    return true;
+  const wall = () => {
+    const ev = mauer(w.state);
+    if (!ev.length) return;
+    for (const e of ev) w.send(e);
+    steps.push({ id: "mauer", plain: true, events: ev, after: [] });
   };
-  const early = answers(rec, "formen") < 4;
-  // Building first, while the washed stones still all lie on the bank.
-  if (want(rec, "bauen", rnd, now)) add("bild");
-  // Shapes: one, or two with more stones on the bank; the turned ones once "formen" is sicher.
-  const forms = early ? 1 : want(rec, "formen", rnd, now) ? between(rnd, 1, 2) : rnd() < 0.4 ? 1 : 0;
-  for (let i = 0; i < forms; i++) add("form");
-  if (want(rec, "formen2", rnd, now)) add("noch");
-  // Lengths and weight: by how much each is practised; at most three of them, so a round stays short.
-  const more = shuffled(rnd, [
-    ["stock", "laenger"],
-    ["ordnen", "ordnen3"],
-    ["turm", "hoeher"],
-    ["glas", "wasser"],
-    ["waage", "schwerer"],
-  ]).filter(([, k]) => want(rec, k, rnd, now) || (early && k === "laenger"));
-  for (const [id] of more.slice(0, early ? 1 : 3)) if (steps.length < 5) add(id);
-  // Never an empty round, never a round of one once the child is no longer new.
-  for (const id of ["form", "stock", "turm", "glas", "waage", "ordnen"]) if (steps.length < (early ? 1 : 2)) add(id);
-  return { steps, end: [{ type: "abend" }] };
+  for (const c of [...chosen, null]) {
+    if (MAUER >= 0 && (c === null || c.at > MAUER) && !steps.some((x) => x.id === "mauer")) wall();
+    if (!c) break;
+    const q = c.q;
+    const p = q.params(w.state, () => 0.5, rec) === null ? null : c.p;
+    if (!p) continue;
+    const ahead = w.fork();
+    const ev = q.events(w.state, p);
+    if (!ev.every((e) => ahead.send(e))) continue;
+    // A question filled up later (gamerun.js) was planned on the bank of its own position; skip it when the bank
+    // has changed so that it no longer fits (the stone of its shape went into the dam already).
+    let answer;
+    try {
+      answer = q.answer(ahead.state, p);
+    } catch {
+      continue;
+    }
+    if (answer === undefined) continue;
+    const after = q.after(ahead.state, p, answer);
+    if (!after.every((e) => ahead.send(e))) continue;
+    for (const e of [...ev, ...after]) w.send(e);
+    steps.push({ id: q.id, skill: q.skill, form: q.form, p, events: ev, answer, after });
+  }
+  return { area, steps, end: [{ type: "abend" }] };
 }
