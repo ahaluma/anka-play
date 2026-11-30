@@ -9,8 +9,7 @@ const BEAD = { rot: "red", blau: "blue", gelb: "yellow", gruen: "green" };
 const big = (s) => s[0].toUpperCase() + s.slice(1);
 const was = (w) => (w === "one" ? "one was" : `${w} were`);
 
-const BLUME = { rot: "red flower", blau: "blue flower", gelb: "yellow flower", lila: "purple flower" };
-const DAUER = { schlafen: "sleeping all night", fruehstueck: "eating a carrot", baden: "having a bath", wachsen: "growing a carrot" };
+const GT_STUFE = { samen: "seed", keim: "sprout", karotte: "carrot" };
 export default {
   title: "Pond",
   open: "Play at the pond",
@@ -97,40 +96,8 @@ export default {
     danach: "The seed has become a sprout. What comes next?",
     ordnen: "Put the pictures in the order it happened!",
     pics: { samen: "Seed in the soil", keim: "Sprout", karotte: "Carrot" },
-    neu: (tag) => `A new day. Today is ${tag}.`,
-    weiter: "Now the sun moves on.",
-    jetzt: "Is it morning, midday, evening or night now?",
-    sagt: { morgen: "It is morning now.", mittag: "It is midday now.", abend: "It is evening now.", nacht: "It is night now." },
-    tunNext: "What does the mole do next?",
-    tun: { fruehstueck: "have breakfast", spielen: "play", baden: "have a bath", schlafen: "sleep" },
-    zeiten: { morgen: "Morning", mittag: "Midday", abend: "Evening", nacht: "Night" },
-    sky: "Sky",
-    dauer: (a, b) => `What takes longer: ${DAUER[a]} or ${DAUER[b]}?`,
-    dauerName: { schlafen: "sleeping all night", fruehstueck: "eating a carrot", baden: "having a bath", wachsen: "growing a carrot" },
-    heute: (tag) => `Today is ${tag}.`,
-    gestern: "Tap yesterday, the day before today!",
-    morgen: "Tap tomorrow, the day after today!",
-    wetter: "What was the weather like yesterday?",
-    wochentag: (tag) => `Tap ${tag}!`,
-    tage: { montag: "Monday", dienstag: "Tuesday", mittwoch: "Wednesday", donnerstag: "Thursday", freitag: "Friday", samstag: "Saturday", sonntag: "Sunday" },
-    wetterName: { sonne: "Sun", wolke: "Clouds", regen: "Rain" },
-    zaun: "Flowers by the fence",
-    blumen: { rot: "red flower", blau: "blue flower", gelb: "yellow flower", lila: "purple flower" },
-    next: "Which flower comes next?",
-    dann: "And which flower comes after that?",
-    graben: "Oh, the mole digs up a flower!",
-    luecke: "Which flower is missing?",
-    falsch: "The owl plants a flower too.",
-    fehler: "One flower does not fit. Tap it!",
-    hoer: "Listen carefully! The owl claps and stamps.",
-    klangJetzt: "What comes now: clap or stamp?",
-    nachHoer: "Listen carefully! Then do it the same way.",
-    nach: "Your turn! Clap and stamp like the owl.",
-    klaenge: { klatsch: "clap", stampf: "stamp" },
-    uebertragen: (a, b) => `The ${BLUME[a]} means clap, the ${BLUME[b]} means stamp. Clap and stamp the flowers by the fence!`,
-    toepfe: "How many flowers go in the next pot?",
-    topf: "Pot",
     seite: { links: "Is the carrot to the left of the mole?", rechts: "Is the carrot to the right of the mole?" },
+    erstDann: (a, b) => `First comes the ${GT_STUFE[a]}, then the ${GT_STUFE[b]}.`,
   },
 
   huette: {

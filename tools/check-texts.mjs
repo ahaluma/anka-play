@@ -50,11 +50,8 @@ const calls = (W, T) => ({
   "spielplatz.brauchst": [["8"]], "spielplatz.eulesagt": [["6"]],
   "spielplatz.zeigFeld": [["7"]], "spielplatz.wievielte": Object.values(T.spielplatz.dinge).map((d) => [d]),
   wrongIs: [[W[4]]],
-  // The garden's day and fence (offen/garten.js, 29.11.).
-  "garten.neu": Object.values(T.garten.tage).map((t) => [t]), "garten.heute": Object.values(T.garten.tage).map((t) => [t]),
-  "garten.wochentag": Object.values(T.garten.tage).map((t) => [t]),
-  "garten.dauer": [["schlafen", "fruehstueck"], ["baden", "schlafen"], ["wachsen", "baden"], ["fruehstueck", "wachsen"]],
-  "garten.uebertragen": [["rot", "gelb"], ["blau", "lila"], ["lila", "rot"]],
+  // The garden (offen/garten.js, 29.11.): the order of the carrot's pictures, as the owl says it.
+  "garten.erstDann": [["samen", "keim"], ["karotte", "keim"], ["samen", "karotte"]],
   "weg.start": Object.values(T.weg.at).map((a) => [a]), "weg.neu": Object.values(T.weg.at).map((a) => [a]),
   "weg.besuch": Object.values(T.weg.at).map((a) => [a]), "weg.ueben": Object.values(T.weg.at).map((a) => [a]),
   "weg.placeDone": Object.values(T.weg.at).map((a) => [a]),

@@ -60,12 +60,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     (a third, blue plate comes for sharing among three); `#/apfelbaum` leads to the picnic;
   - the garden: `garten.js` the screen, `garten-welt.js` its world: the child steers a mole to a carrot with
     arrows and guesses where a plan of arrows leads him; now and then the carrot grows where the child sees it
-    (seed, sprout, carrot) with "what was before, what comes next" (from the meadow since 29.11.). Since the plan
-    `docs/ORTE.md` (29.11.) every carrot is one time of the garden's day (the sky over the garden: morning, noon,
-    evening, night; what the mole does next, the time of day, what takes longer) and flowers grow in a pattern at
-    the fence (what comes next, the gap the mole dug, the owl's wrong flower, her clapping and stamping); Rand: left
-    or right of the mole, the week row at night, the flowers clapped, pots that grow by one. What a child has
-    learned, the owl does herself;
+    (seed, sprout, carrot) with "what was before, what comes next" (from the meadow since 29.11.), and the owl says an order of
+    two pictures: does it fit? Rand: is the carrot left or right of the mole? (the plan `docs/ORTE.md`: only
+    questions the garden's picture carries);
   - the hut (chance and data, a ladder race against the owl, 29.11.): `huette.js` the screen, `huette-welt.js` its
     world: the child climbs red or blue, the owl the other; new balls roll into the ball machine before every turn
     (so the race stays open), the crank brings one by honest chance, a rung on the ladder of its colour (yellow is

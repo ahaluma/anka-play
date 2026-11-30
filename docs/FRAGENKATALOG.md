@@ -153,18 +153,18 @@ Nur wo das Kind nicht einfach hinschauen und zählen kann: zu viele Dinge, nur k
 
 ## 7. Muster und Reihenfolgen
 
-Eine Regel erkennen und fortsetzen. Seit 29.11. an den Blumen am Zaun im Garten, mit Klatschen und Stampfen.
+Eine Regel erkennen und fortsetzen. Seit Perlen und Wiese weg sind, gibt es keine Musterfrage im Spiel. Geplant ist ein eigener Ort dafür (Vorschlag vom 30.11., [ORTE.md](ORTE.md)).
 
 | Frage | Beispiel | Stand |
 | --- | --- | --- |
-| Was kommt als Nächstes? | Rot, blau, rot, blau, … | im Spiel (Garten) |
-| Und was kommt dann? (zwei weiter) | Rot, rot, blau, rot, rot, …, … | im Spiel (Garten) |
-| Was fehlt? | Der Maulwurf hat eine Blume am Zaun ausgegraben | im Spiel (Garten) |
-| Mach es nach! | Klatschen, stampfen, klatschen | im Spiel (Garten) |
-| Was kommt jetzt: klatschen oder stampfen? | Ein gehörtes Muster fortsetzen | im Spiel (Garten) |
-| Wo ist der Fehler? | Rot, blau, rot, rot, rot, blau | im Spiel (Garten) |
-| Mach das gleiche Muster mit etwas anderem! | Rot-blau wird klatschen-stampfen | im Spiel (Garten), Rand |
-| Wie geht es weiter? (wachsendes Muster) | 1 Blume, 2 Blumen, 3 Blumen im Topf, … | im Spiel (Garten), Rand |
+| Was kommt als Nächstes? | Rot, blau, rot, blau, … | früher (Perlen) |
+| Und was kommt dann? (zwei weiter) | Rot, rot, blau, rot, rot, …, … | früher (Perlen) |
+| Was fehlt? | Eine Perle ist aus der Kette gefallen | früher (Perlen) |
+| Mach es nach! | Klatschen, stampfen, klatschen | früher (Perlen) |
+| Was kommt jetzt: klatschen oder stampfen? | Ein gehörtes Muster fortsetzen | früher (Perlen) |
+| Wo ist der Fehler? | Rot, blau, rot, rot, rot, blau | neu |
+| Mach das gleiche Muster mit etwas anderem! | Rot-blau wird klatschen-stampfen | neu, Rand |
+| Wie geht es weiter? (wachsendes Muster) | 1 Stein, 2 Steine, 3 Steine, … | neu, Rand |
 
 ## 8. Sortieren und Zuordnen
 
@@ -236,11 +236,11 @@ Vorher und nachher ist Vorschule. Wochentage sind Rand, die Uhr ist Schule.
 | Was war vorher? | Ein Keim: was war vorher da? | im Spiel |
 | Was kommt danach? | Aus dem Samen wurde ein Keim | im Spiel |
 | Leg es der Reihe nach! | Samen, Keim, Karotte | im Spiel |
-| Morgen, Mittag, Abend oder Nacht? | Die Sonne steht tief | im Spiel (Garten) |
-| Was machst du als Nächstes? (Tagesablauf) | Was macht der Maulwurf nach dem Baden? | im Spiel (Garten) |
-| Was dauert länger? | Baden oder eine Nacht schlafen | im Spiel (Garten) |
-| Gestern, heute, morgen | Wie war das Wetter gestern? | im Spiel (Garten), Rand |
-| Welcher Tag kommt nach …? | Nach Montag | im Spiel (Garten), Rand |
+| Morgen, Mittag, Abend oder Nacht? | Die Sonne steht tief | früher (Hasenhaus) |
+| Was machst du als Nächstes? (Tagesablauf) | Nach dem Frühstück | früher (Hasenhaus) |
+| Was dauert länger? | Zähne putzen oder schlafen | neu |
+| Gestern, heute, morgen | Wie war das Wetter gestern? | früher (Hasenhaus), Rand |
+| Welcher Tag kommt nach …? | Nach Montag | früher (Hasenhaus), Rand |
 | Wie spät ist es? (volle Stunde) | Welche Uhr zeigt 3 Uhr? | früher (Hasenhaus), Schule |
 
 ## 13. Daten und Zufall
@@ -259,9 +259,9 @@ Zählen, was passiert ist, und sagen, was passieren kann. „Kann“ und „sich
 
 ## Was daraus folgt
 
-Der Katalog hat 109 Fragen: 50 gibt es heute im Spiel (14 davon seit dem Garten-Pull-Request vom 29.11.), 25 gab es in den sechs entfernten Orten, 34 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
+Der Katalog hat 109 Fragen: 37 gibt es heute im Spiel (links oder rechts seit dem Garten-Pull-Request vom 29.11.), 34 gab es in den sechs entfernten Orten, 38 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
 
-- **Ganz leer im Spiel:** Schätzen (6), Größen (11). Formen (10) gibt es nur noch im Memory.
+- **Ganz leer im Spiel:** Muster (7), Schätzen (6), Größen (11). Formen (10) gibt es nur noch im Memory.
 - **Fast leer:** Lage (9) hat nur den Weg des Maulwurfs und links oder rechts; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.
 - **Gut abgedeckt:** Zählen, Vergleichen, Zerlegen, Dazu und Weg, Teilen, Zufall.
 

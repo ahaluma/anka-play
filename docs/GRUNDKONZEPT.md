@@ -21,7 +21,7 @@ Wenige Spiele statt vieler: **vier Orte plus das Memory**. So steht es seit 29.1
 | --- | --- | --- |
 | Picknick (früher Teich) | Kekse auf zwei Teller (Zehnerfelder), Schüssel und Keksdose; Verteilen auf zwei oder drei Teller | Zählen bis 5 und 10, mehr/weniger/gleich, Menge legen, merken, dazu, weg, verteilen, Fünfer und Zehner, Zerlegen, Teilen, Rest |
 | Spielplatz | Wettlauf gegen die Eule zur Rutsche, mit Würfel und Fingern | Würfelbild, Fingerbild, weiter und zurück auf dem Zahlenweg, genanntes Feld antippen, Erster/Zweiter/Letzter in der Reihe |
-| Garten | Maulwurf mit Pfeilen zur Karotte lenken; die Karotte wächst (Samen, Keim, Karotte); jede Karotte ist eine Tageszeit (seit 29.11.); Blumen am Zaun als Muster | Ein Pfeil, ein Weg aus Pfeilen, „Was war vorher, was kommt danach?“, was der Maulwurf als Nächstes tut, Tageszeit, was länger dauert, Muster mit zwei und drei Dingen, Klatschen und Stampfen; Rand: links oder rechts, gestern und morgen, Wochentage, Muster mit Klatschen, wachsende Muster |
+| Garten | Maulwurf mit Pfeilen zur Karotte lenken; die Karotte wächst (Samen, Keim, Karotte) | Ein Pfeil, ein Weg aus Pfeilen, „Was war vorher, was kommt danach?“, „Erst …, dann … Stimmt das?“; Rand: Ist die Karotte links oder rechts vom Maulwurf? |
 | Hütte | Leiter-Wettlauf gegen die Eule am Kugelautomaten | Kann die Farbe kommen? Kommt sie sicher? Was kommt eher? Säulen lesen |
 | Memory | Eigene Tür auf der Startseite, mehrere Tische | Zahl und Punkte, Formen, Rechnungen (plus, minus, später mal und geteilt), das alte Zahlen-Memory |
 
@@ -31,7 +31,7 @@ Wenige Spiele statt vieler: **vier Orte plus das Memory**. So steht es seit 29.1
 - **Verworfen:** ein einziges endloses Picknick-Spiel für alles.
 - **Behalten, obwohl über Vorschule hinaus:** „Was kommt eher?“, Teilen mit Rest, mal und geteilt im Memory.
 
-- **Plan vom 29.11. ([ORTE.md](ORTE.md)):** Die vier Orte behalten je ein Spiel und bekommen neue Stellen im Ablauf. Dazu kommt ein fünfter Ort, die **Baustelle** (Lage, Formen, Größen). Der Garten ist gebaut; Baustelle, Spielplatz, Picknick und Hütte folgen, je ein Pull Request.
+- **Plan vom 29.11. ([ORTE.md](ORTE.md)):** Die vier Orte behalten je ein Spiel und bekommen neue Stellen im Ablauf. Dazu kommt ein fünfter Ort, die **Baustelle** (Lage, Formen, Größen). Seit 30.11. bleibt der Garten, wie er war (siehe die Regel unten); Muster und Zeit bekommen eigene neue Orte (Vorschlag in [ORTE.md](ORTE.md), wartet auf OK). Baustelle, Spielplatz, Picknick und Hütte folgen, je ein Pull Request.
 
 ## Grundrezept für jedes Spiel
 
@@ -113,14 +113,15 @@ Kind und Eule sind abwechselnd dran. Der Ausgang muss offen bleiben: Ein Spiel m
 - **Das Bild erklärt die Lage, die Stimme ergänzt** (29.11.). Gesagt wird nur, was das Bild nicht tragen kann.
 - **Jede Anweisung ist klar und eindeutig** (29.11.): genau eine richtige Antwort, und das Bild lässt keine zweite zu (zum Beispiel ein Muster erst fragen, wenn es zweimal zu sehen ist).
 - **Jeder Text wird gesprochen** (29.11.), in drei Sprachen, so wie Eltern mit einem kleinen Kind sprechen.
+- **Szenen nicht mischen** (30.11.): Ein Ort bekommt eine neue Frage nur, wenn seine Szene sie von selbst trägt. Braucht eine Frage ein anderes Bild, kommt sie an einen neuen Ort, statt einen vorhandenen zu erweitern. Ein Ausbau, der das bisherige Spiel eng macht oder verändert, ist falsch.
 
 ## Entschieden am 29.11. (früher „Offene Punkte“)
 
 Mit dem OK zum Plan [ORTE.md](ORTE.md):
 
-1. **Inhalte der sechs entfernten Orte:** Garten bekommt Muster und Zeit, Picknick Sortieren und Wasser, Spielplatz die Zahlenreihe, die neue Baustelle Lage, Formen, Größen und Bilder.
+1. **Inhalte der sechs entfernten Orte:** Picknick bekommt Sortieren und Wasser, Spielplatz die Zahlenreihe, die neue Baustelle Lage, Formen, Größen und Bilder.
 2. **Was Vorschule ist:** Die Spalte „Stand“ im Katalog gilt. Die Uhr ist Schule; Woche, gestern/morgen, Symmetrie, zwischen sind Rand.
-3. **Garten:** Muster (Blumen am Zaun, Klatschen) und Zeit (der Gartentag). Gebaut.
+3. **Garten:** bleibt, wie er war (30.11., der Gartentag und die Blumen am Zaun waren zu eng und machten das Spiel kaputt). Nur links oder rechts und „Stimmt das?“ zur Reihenfolge kommen dazu. Muster und Zeit bekommen neue Orte.
 4. **Spielplatz:** ehrliche Würfel wie in der Hütte, der Ausgang bleibt offen.
 5. **Schätzen:** kein eigenes Spiel, Stellen in Hütte, Picknick und Baustelle.
 6. **„Noch nicht“ im README:** auf „Falsch.“ nachgezogen.
