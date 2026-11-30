@@ -19,6 +19,7 @@ const GT_STUFE = { samen: "der Samen", keim: "der Keim", karotte: "die Karotte" 
 const BK_AKK = { kreis: "den Kreis", dreieck: "das Dreieck", quadrat: "das Quadrat", rechteck: "das Rechteck" };
 const BK_NOM = { kreis: "ein Kreis", dreieck: "ein Dreieck", quadrat: "ein Quadrat", rechteck: "ein Rechteck" };
 const BK_BILD = { haus: "das Haus", baum: "den Baum", boot: "das Boot", auto: "das Auto" };
+const PE_NAME = { rot: "Rot", blau: "Blau", gelb: "Gelb", gruen: "Grün" };
 const TH_AKK = { hare: "den Hasen", frog: "den Frosch", maus: "die Maus", igel: "den Igel", vogel: "den Vogel", katze: "die Katze" };
 const TH_NOM = { hare: "Der Hase", frog: "Der Frosch", maus: "Die Maus", igel: "Der Igel", vogel: "Der Vogel", katze: "Die Katze" };
 const TH_HIN = { auf: "auf das Dach", unter: "unter das Haus", neben: "neben das Haus", vor: "vor das Haus", hinter: "hinter das Haus", zwischen: "zwischen das Haus und den Baum" };
@@ -55,7 +56,7 @@ export default {
   weg: {
     at: {
       teich: "beim Picknick",
-      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus",
+      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus", perlen: "an der Perlenkette",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
     neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
@@ -104,7 +105,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Picknick",
-    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus",
+    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus", perlen: "Perlenkette",
   },
   portals: "Wege zu anderen Orten",
 
@@ -160,6 +161,28 @@ export default {
     tierName: { hare: "Hase", frog: "Frosch", maus: "Maus", igel: "Igel", vogel: "Vogel", katze: "Katze" },
     platzName: TH_WO,
     haus: "Tierhaus",
+  },
+  // Die Perlenkette (perlen.js, 30.11.): eine Schnur, eine Schale mit Perlen, ein Haken. Jede Farbe klingt anders.
+  perlen: {
+    title: "Perlenkette",
+    start: "Die Eule fädelt eine Perlenkette. Machst du mit?",
+    weiter: "Welche Perle kommt als Nächstes?",
+    faedeln: "Fädel noch drei Perlen auf!",
+    danach: "Eine Perle ist zugedeckt. Welche kommt danach?",
+    fehler: "Die Eule hat eine Perle falsch aufgefädelt. Welche?",
+    loch: "Eine Perle ist herausgefallen. Welche fehlt?",
+    jetzt: "Was kommt jetzt: klatschen oder stampfen?",
+    nach: "Mach es nach!",
+    taktDanach: "Ein Bild ist zugedeckt. Was kommt danach?",
+    taktSagt: { klatsch: "Jetzt kommt klatschen.", stampf: "Jetzt kommt stampfen." },
+    uebertragen: (a, b) => `${PE_NAME[a]} heißt klatschen, ${PE_NAME[b].toLowerCase()} heißt stampfen. Klatsch und stampf die Kette!`,
+    wachsend: (a) => `Wie viele ${PERLE[a]} Perlen kommen jetzt?`,
+    ende: "Die Kette kommt an den Haken.",
+    farbe: PE_NAME,
+    schlag: { klatsch: "Klatschen", stampf: "Stampfen" },
+    versteckt: "Versteckte Perle",
+    haken: "Haken",
+    schale: "Schale",
   },
 
 

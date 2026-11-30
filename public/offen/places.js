@@ -7,8 +7,10 @@ export const PLACES = [
   // Four places since 29.11. (decided: every maths skill meant for preschool children at one of them; the hopscotch,
   // the beads, the hill, the stream, the hare's house and the workshop left the map, their skills move into these
   // four). The ring goes round the memory table in the middle of the map.
-  { id: "teich", links: ["bach", "spielplatz"] },
-  { id: "spielplatz", links: ["teich", "tierhaus"] },
+  { id: "teich", links: ["bach", "perlen"] },
+  // The bead string since 30.11., between the picnic and the playground.
+  { id: "perlen", links: ["teich", "spielplatz"] },
+  { id: "spielplatz", links: ["perlen", "tierhaus"] },
   // The animal house since 30.11., between the playground and the hut.
   { id: "tierhaus", links: ["spielplatz", "huette"] },
   // The building blocks since 30.11. (the plan "Orte nach Fragenkatalog": many small places with an easy setup).

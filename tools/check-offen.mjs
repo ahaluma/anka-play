@@ -12,6 +12,8 @@
 //     good child becomes sicher in both skills, and a sicher one comes rarer;
 //     since 29.11. also "Erst …, dann …. Stimmt das?" at the growing carrot and, Rand, left or right of the mole
 //     (where the carrot is); a good child becomes sicher in every skill of the garden, Rand included;
+//   - the bead string (perlen-welt.js, 30.11.): a rule is shown twice before it is asked, the owl's mistake comes
+//     after the first round of the pattern, the chain is on the hook at the end, a good child becomes sicher
 //   - the animal house (tierhaus-welt.js, 30.11.): the house and the tree stay; every animal has a place at the end,
 //     never neben and zwischen in one round, the word asked fits the skill counted, a good child becomes sicher
 //   - the sticks by the stream (bach-welt.js, 30.11.): the stream and the pebbles stay; the bridge always stands,
@@ -39,6 +41,7 @@ import * as Huette from "../public/offen/huette-welt.js";
 import * as Bauklotz from "../public/offen/bauklotz-welt.js";
 import * as Bach from "../public/offen/bach-welt.js";
 import * as Tierhaus from "../public/offen/tierhaus-welt.js";
+import * as Perlen from "../public/offen/perlen-welt.js";
 import { numbersFor, secondTry } from "../public/offen/zahlen.js";
 import E from "../public/eltern/lang/de.js";
 
@@ -796,6 +799,64 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   for (const k of Tierhaus.SKILLS) check(rec.skills[k]?.wasSure, `tierhaus: ${k} never became sicher`);
   for (const p of Tierhaus.PLAETZE) check((seen[`setz:${p}`] ?? 0) > 3, `tierhaus: "${p}" to seat came only ${seen[`setz:${p}`] ?? 0} times`);
   for (const k of ["wo", "stimmt:ja", "stimmt:nein", "tausch:ja", "tausch:nein", "grund:unter", "grund:hinter"]) check((seen[k] ?? 0) > 3, `tierhaus: ${k} came only ${seen[k] ?? 0} times`);
+}
+
+// ---- The bead string (perlen-welt.js, 30.11.): a string, a bowl of beads, a hook; the owl claps and stamps.
+{
+  const E = (await import("../public/eltern/lang/de.js")).default;
+  const T = (await import("../public/offen/lang/de.js")).default;
+  check(Perlen.SKILLS.every((k) => Tal.SKILLS_AT.perlen.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("perlen")) && E.skills[k]), "perlen: its skills are not all listed in skills.js and the texts");
+  for (const k of ["title", "start", "weiter", "faedeln", "danach", "fehler", "loch", "jetzt", "nach", "taktDanach", "taktSagt", "uebertragen", "wachsend", "ende", "farbe", "schlag", "versteckt", "haken", "schale"]) check(T.perlen[k], `perlen: no text ${k}`);
+  const w0 = Perlen.create();
+  check(w0.send({ type: "start", art: "muster3", einheit: ["rot", "rot", "blau"] }) && !w0.send({ type: "faedeln", farben: ["rot", "blau"] }), "perlen: a bead against the pattern");
+  check(w0.send({ type: "faedeln", farben: ["rot", "rot", "blau", "rot"] }) && w0.send({ type: "fallen", at: 2 }) && !w0.send({ type: "faedeln", farben: ["rot"] }), "perlen: threaded with a gap");
+  check(w0.send({ type: "einsetzen" }) && w0.send({ type: "vertauschen", at: 3, farbe: "blau" }) && w0.send({ type: "richten" }) && w0.state.kette[3] === "rot", "perlen: the owl's mistake not put right");
+  check(w0.send({ type: "aufhaengen" }) && !w0.state.kette.length && w0.state.haken === 1, "perlen: the chain is not on the hook");
+  check(w0.send({ type: "wachsen", a: "gelb", b: "gruen" }) && w0.send({ type: "faedeln", farben: ["gelb", "gruen", "gelb", "gelb", "gruen"] }) && !w0.send({ type: "faedeln", farben: ["gruen"] }), "perlen: the growing chain");
+  check(w0.send({ type: "takt", einheit: ["klatsch", "stampf"] }) && w0.send({ type: "spielen", n: 3 }) && w0.state.takt.schlaege.join() === "klatsch,stampf,klatsch", "perlen: the rhythm");
+  const rnd = seeded(43);
+  const now = Date.now();
+  const seen = {};
+  const round = (rec, right) => {
+    const world = Perlen.create();
+    check(world.send(Perlen.start(rec, rnd, now)) && world.send(Perlen.anfang(world.state)), "perlen: no chain");
+    const p = Perlen.plan(rec, world.state, rnd, now);
+    for (const st of p.steps) {
+      if (st.plain) {
+        for (const e of st.events) check(world.send(e), `perlen: the owl's ${e.type} cannot happen`);
+        continue;
+      }
+      for (const e of st.events) check(world.send(e), `perlen: the event ${e.type} before ${st.id} cannot happen`);
+      const s = world.state;
+      check(S.asks(rec, st.skill, now), `perlen: ${st.skill} asked but not in the catalogue`);
+      check(JSON.stringify(Perlen.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `perlen: ${st.id} answer not read from the string`);
+      // The rule must be seen before it is asked: the pattern twice on the string, or the rhythm played twice.
+      if (["weiter", "faedeln", "danach", "fehler", "loch"].includes(st.id)) check(s.kette.length >= s.einheit.length * 2, `perlen: ${st.id} before the pattern was shown twice`);
+      if (st.id === "fehler") check(s.falsch >= s.einheit.length, "perlen: the mistake in the first round of the pattern");
+      if (["jetzt", "nach", "taktDanach", "taktStimmt"].includes(st.id)) check(s.takt.schlaege.length === s.takt.einheit.length * 2, `perlen: ${st.id} before the rhythm was played twice`);
+      seen[st.id] = (seen[st.id] ?? 0) + 1;
+      seen[`${st.id}:${st.skill}`] = (seen[`${st.id}:${st.skill}`] ?? 0) + 1;
+      if (st.form === "janein") seen[`${st.id}:${st.answer}`] = (seen[`${st.id}:${st.answer}`] ?? 0) + 1;
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `perlen: the event ${e.type} after ${st.id} cannot happen`);
+    }
+    check(!world.state.kette.length, "perlen: the chain is not on the hook at the end of the round");
+    return p.steps.filter((st) => !st.plain);
+  };
+  for (let i = 0; i < 200; i++) {
+    const asked = round(S.valid(null), () => true);
+    check(asked.length === 1 && asked[0].id === "weiter" && asked[0].skill === "muster2", "perlen: a new child gets more than one bead to choose");
+  }
+  const rec = S.valid(null);
+  const sureAt = {};
+  let n = 0;
+  for (let r = 0; r < 600; r++) {
+    n += round(rec, () => rnd() < 0.95).length;
+    for (const k of Perlen.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = n;
+  }
+  console.log("The bead string, a good child, sicher after question: " + Perlen.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Perlen.SKILLS) check(rec.skills[k]?.wasSure, `perlen: ${k} never became sicher`);
+  for (const k of ["weiter:muster2", "weiter:muster3", "faedeln", "danach", "fehler", "loch", "jetzt", "nach", "taktDanach", "taktStimmt:ja", "taktStimmt:nein", "uebertragen", "wachsend"]) check((seen[k] ?? 0) > 3, `perlen: ${k} came only ${seen[k] ?? 0} times`);
 }
 
 // The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other

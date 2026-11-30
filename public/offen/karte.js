@@ -24,6 +24,7 @@ export const SPOTS = {
   bach: { x: 282, y: 418 },
   spielplatz: { x: 64, y: 296 },
   tierhaus: { x: 62, y: 190 },
+  perlen: { x: 62, y: 402 },
   teich: { x: 168, y: 468 },
   memory: { x: 178, y: 284 },
 };

@@ -83,6 +83,8 @@ export const MOTIFS = {
   bach: () => [0, 110, 230].forEach((ms, i) => setTimeout(() => glide(700 - i * 120, 380, 0, 0.12, "sine", 0.14), ms)),
   // The animal house: a little door creaks open.
   tierhaus: () => glide(300, 520, 0, 0.25, "triangle", 0.12),
+  // The bead string: three beads, three notes.
+  perlen: () => [523, 659, 784].forEach((f, i) => setTimeout(() => sound.perle(["rot", "blau", "gelb"][i]), i * 140)),
   spielplatz: () => [0, 180, 300, 380].forEach((ms, i) => setTimeout(() => tone(196, 0, 0.08, "sine", 0.3 - i * 0.06), ms)),
 };
 
@@ -100,6 +102,11 @@ export const sound = {
     if (icon === "👏") return noise(0.09, 0.5, 1800);
     if (icon === "🦶") return tone(80, 0, 0.22, "sine", 0.45);
     if (icon === "🦵") return noise(0.07, 0.35, 500);
+  },
+  /** A bead of the bead string (offen/perlen.js): each colour its own note, so a pattern can be heard. */
+  perle(farbe) {
+    const f = { rot: 523, blau: 659, gelb: 784, gruen: 1047 }[farbe];
+    if (f) tone(f, 0, 0.22, "triangle", 0.18);
   },
   /** Applause: many claps, close together, for about a second. */
   applause() {

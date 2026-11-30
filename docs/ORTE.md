@@ -5,7 +5,7 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 | Pull Request | Stand |
 | --- | --- |
 | 1 Garten | zurückgebaut (30.11.): bleibt wie vorher, dazu nur links/rechts und „Stimmt das?“ |
-| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | Bauklötze, Hölzer am Bach und Tierhaus gebaut, die anderen offen |
+| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | Bauklötze, Hölzer am Bach, Tierhaus und Perlenkette gebaut, die anderen offen |
 | 3 Spielplatz | offen |
 | 4 Picknick | offen |
 | 5 Hütte | offen |
@@ -21,7 +21,7 @@ Der Garten-Ausbau (Gartentag mit Himmel, Blumen am Zaun, Klatschen, Töpfe) war 
 | Bauklötze | Tisch, Kiste mit Formsteinen, Bildkarte an der Wand | `formen`, `formen2`, `bauen`; Rand `ecken` | gebaut |
 | Hölzer am Bach | Sandplatz mit Stöcken, ein Bach, eine Reihe Steine | `laenger` (auch höher), `ordnen3`; Rand `messen` | gebaut |
 | Tierhaus | Haus auf Stelzen und ein Baum, Tiere kommen | `lage1`; Rand `lage2` | gebaut |
-| Perlenkette | Schnur, Schale mit Perlen, jede Farbe klingt | `muster2`, `muster3`, `rhythmus`; Rand `uebertragen`, `wachsend` | offen |
+| Perlenkette | Schnur, Schale mit Perlen, jede Farbe klingt | `muster2`, `muster3`, `rhythmus`; Rand `uebertragen`, `wachsend` | gebaut |
 | Eulenzimmer | Fenster mit Himmel, Zimmer der Eule, Kalender | `tageszeit`, `dauer`, Tagesablauf als `vorher`; Rand `gestern`, `woche` | offen |
 | Malbrett | zwei Tafeln | `genau`, `vergleichen`; Rand `symmetrie` | offen |
 | Rampe | Brett, Kiste mit Körpern | `koerper`; Rand `vonoben` | offen |
@@ -331,9 +331,12 @@ Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „al
 | --- | --- | --- | --- | --- | --- |
 | Hölzer am Bach | Welcher Stock ist länger, höher? | Leg die Stöcke vom kurzen zum langen! | Reicht der Stock über den Bach? (vor dem Legen) | Dieser Stock ist länger. / Der Zaun geht vom kurzen zum langen. Stimmt das? | Welcher Stock reicht über den Bach? Welcher passt in die Lücke im Zaun? |
 | Tierhaus | Wer sitzt unter dem Haus? | Setz den Hasen auf das Dach! | Hase und Maus tauschen gleich: Sitzt der Hase dann unter dem Haus? | Der Igel sitzt neben dem Haus. Stimmt das? | Gleich regnet es: Wo bleibt der Frosch trocken? (Rand: Wo sieht man die Katze nicht?) |
+| Perlenkette | Welche Perle kommt als Nächstes? / Was kommt jetzt: klatschen oder stampfen? | Fädel noch drei Perlen auf! / Mach es nach! | Eine Perle ist zugedeckt: welche kommt danach? (auch beim Klatschen) | Die Eule hat eine Perle falsch aufgefädelt: welche? / Jetzt kommt stampfen. Stimmt das? | Eine Perle ist herausgefallen: welche fehlt? Rand: die Kette klatschen und stampfen |
 | Bauklötze | Tipp auf das Dreieck! Wo ist noch eins? | Bau das Haus nach! | Gleich dreht die Eule den Stein. Ist er dann ein Dreieck? | Das ist ein Kreis. Stimmt das? | Welcher passt in die Lücke? |
 
 **Hölzer am Bach (30.11.).** Fester Aufbau: Sand, ein Bach (3 bis 5 Steine breit), eine Reihe Steine. Die Eule bringt Stöcke; der längere wird die Brücke, ein zu kurzer fällt ins Wasser, auf den höheren von zwei aufgestellten Stöcken kommt die Fahne, drei der Reihe nach werden ein Zaun, einer liegt an den Steinen zum Messen. Fehlt die Brücke, legt die Eule sie selbst. Stöcke zum Vergleichen sind immer mindestens zwei Steine verschieden lang. Simuliertes Kind, fünf Läufe, bis `laenger` und `ordnen3` sicher sind (mit allen fünf Perspektiven): 95 % richtig etwa 52 Fragen (31–71), 90 % richtig etwa 64 Fragen (39–105), also etwa 9 bis 11 Minuten. Die zusätzlichen Perspektiven kosten keine Zeit: Sie ersetzen eine Frage derselben Fähigkeit. Eine Runde hat 1 bis 3 Fragen.
+
+**Perlenkette (30.11.).** Fester Aufbau: eine Schnur an der Wand, eine Schale mit Perlen in vier Farben (jede Farbe ein eigener Ton), ein Haken für fertige Ketten. Die Eule fädelt ein Muster zweimal, bevor gefragt wird; am Ende fädelt sie fertig und hängt die Kette auf. Danach klatscht und stampft sie einen Takt zweimal. Simuliertes Kind, fünf Läufe, bis `muster2`, `muster3` und `rhythmus` sicher sind: 95 % richtig etwa 55 Fragen (48–60), 90 % richtig etwa 78 Fragen (48–112), also etwa 9 bis 13 Minuten. Rand danach: `wachsend` und `uebertragen` mit zusammen etwa 30 bis 50 Fragen.
 
 **Tierhaus (30.11.).** Fester Aufbau: ein Haus auf Stelzen, ein Baum, ein Weg. Drei Tiere kommen nacheinander (vier, wenn `lage2` offen ist); was das Kind nicht setzt, setzt die Eule. „Neben“ und „zwischen“ gibt es nie in derselben Runde, so passt zu jedem Platz genau ein Wort. Hinter dem Haus schauen nur die Ohren über das Dach. Simuliertes Kind, fünf Läufe, bis `lage1` sicher ist: 95 % und 90 % richtig etwa 11 Fragen (8–21), also etwa 2 bis 4 Minuten. `lage2` (Rand) braucht danach noch 9 bis 39 Fragen.
 

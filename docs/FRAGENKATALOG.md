@@ -153,18 +153,18 @@ Nur wo das Kind nicht einfach hinschauen und zählen kann: zu viele Dinge, nur k
 
 ## 7. Muster und Reihenfolgen
 
-Eine Regel erkennen und fortsetzen. Seit Perlen und Wiese weg sind, gibt es keine Musterfrage im Spiel. Geplant ist ein eigener Ort dafür (Vorschlag vom 30.11., [ORTE.md](ORTE.md)).
+Eine Regel erkennen und fortsetzen. Seit 30.11. gibt es alle Musterfragen an der Perlenkette ([ORTE.md](ORTE.md)).
 
 | Frage | Beispiel | Stand |
 | --- | --- | --- |
-| Was kommt als Nächstes? | Rot, blau, rot, blau, … | früher (Perlen) |
-| Und was kommt dann? (zwei weiter) | Rot, rot, blau, rot, rot, …, … | früher (Perlen) |
-| Was fehlt? | Eine Perle ist aus der Kette gefallen | früher (Perlen) |
-| Mach es nach! | Klatschen, stampfen, klatschen | früher (Perlen) |
-| Was kommt jetzt: klatschen oder stampfen? | Ein gehörtes Muster fortsetzen | früher (Perlen) |
-| Wo ist der Fehler? | Rot, blau, rot, rot, rot, blau | neu |
-| Mach das gleiche Muster mit etwas anderem! | Rot-blau wird klatschen-stampfen | neu, Rand |
-| Wie geht es weiter? (wachsendes Muster) | 1 Stein, 2 Steine, 3 Steine, … | neu, Rand |
+| Was kommt als Nächstes? | Rot, blau, rot, blau, … | im Spiel (Perlenkette) |
+| Und was kommt dann? (zwei weiter) | Eine Perle ist zugedeckt: welche kommt danach? | im Spiel (Perlenkette) |
+| Was fehlt? | Eine Perle ist aus der Kette gefallen | im Spiel (Perlenkette) |
+| Mach es nach! | Klatschen, stampfen, klatschen | im Spiel (Perlenkette) |
+| Was kommt jetzt: klatschen oder stampfen? | Ein gehörtes Muster fortsetzen | im Spiel (Perlenkette) |
+| Wo ist der Fehler? | Rot, blau, rot, rot, rot, blau | im Spiel (Perlenkette) |
+| Mach das gleiche Muster mit etwas anderem! | Rot-blau wird klatschen-stampfen | im Spiel (Perlenkette), Rand |
+| Wie geht es weiter? (wachsendes Muster) | 1 rote Perle, 1 blaue, 2 rote, 1 blaue, … | im Spiel (Perlenkette), Rand |
 
 ## 8. Sortieren und Zuordnen
 
@@ -259,9 +259,9 @@ Zählen, was passiert ist, und sagen, was passieren kann. „Kann“ und „sich
 
 ## Was daraus folgt
 
-Der Katalog hat 109 Fragen: 50 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11., fünf Formfragen seit den Bauklötzen, fünf Größenfragen seit den Hölzern am Bach und drei Lagefragen seit dem Tierhaus vom 30.11.), 24 gab es in den sechs entfernten Orten, 35 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
+Der Katalog hat 109 Fragen: 58 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11.; seit 30.11. fünf Formfragen bei den Bauklötzen, fünf Größenfragen am Bach, drei Lagefragen am Tierhaus und acht Musterfragen an der Perlenkette), 19 gab es in den sechs entfernten Orten, 32 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
 
-- **Ganz leer im Spiel:** Muster (7), Schätzen (6). Größen (11) gibt es seit 30.11. am Bach; offen sind dort noch „mehr drin“ und „schwerer“ (Wippe). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen sind dort noch „Wie heißt die Form?“ und Formen im Alltag.
+- **Ganz leer im Spiel:** Schätzen (6). Muster (7) gibt es seit 30.11. ganz an der Perlenkette. Größen (11) gibt es seit 30.11. am Bach; offen sind dort noch „mehr drin“ und „schwerer“ (Wippe). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen sind dort noch „Wie heißt die Form?“ und Formen im Alltag.
 - **Fast leer:** Lage (9) hat den Weg des Maulwurfs, links oder rechts und seit 30.11. auf, unter, neben (Rand: vor, hinter, zwischen) am Tierhaus; offen sind noch „Was ist anders?“ und „Wer ist weg?“; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.
 - **Gut abgedeckt:** Zählen, Vergleichen, Zerlegen, Dazu und Weg, Teilen, Zufall.
 

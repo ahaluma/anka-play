@@ -19,6 +19,7 @@ const screens = {
   bauklotz: () => import("../offen/bauklotz.js"),
   bach: () => import("../offen/bach.js"),
   tierhaus: () => import("../offen/tierhaus.js"),
+  perlen: () => import("../offen/perlen.js"),
   memory: () => import("../memory/memory.js"),
   eltern: () => import("../eltern/eltern.js"),
 };

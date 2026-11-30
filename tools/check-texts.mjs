@@ -56,6 +56,7 @@ const calls = (W, T) => ({
   "tierhaus.setz": [["hare", "auf"], ["frog", "unter"], ["maus", "neben"], ["igel", "vor"], ["vogel", "hinter"], ["katze", "zwischen"]], "tierhaus.ist": [["hare", "auf"], ["frog", "unter"], ["maus", "neben"], ["igel", "vor"], ["vogel", "hinter"], ["katze", "zwischen"]],
   "tierhaus.trocken": [["hare"], ["frog"], ["maus"], ["igel"], ["vogel"], ["katze"]], "tierhaus.versteck": [["hare"], ["maus"], ["katze"]],
   "tierhaus.tausch": [["hare", "maus", "unter"], ["katze", "igel", "zwischen"], ["frog", "vogel", "auf"]],
+  "perlen.uebertragen": [["rot", "blau"], ["gelb", "gruen"]], "perlen.wachsend": [["rot"], ["blau"], ["gelb"], ["gruen"]],
   "tierhaus.wo": [["auf"], ["unter"], ["neben"], ["vor"], ["hinter"], ["zwischen"]],
   // The building blocks (offen/bauklotz.js, 30.11.).
   "bauklotz.form": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.ist": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]],
@@ -70,7 +71,8 @@ const GERMAN = /[äöüßÄÖÜ]|\b(der|die|das|den|dem|ein|eine|einen|und|ist|s
 
 // Clear language: words that are vague without a picture, and "how many" without what is counted.
 const VAGUE = { de: /\beher\b|wievielte|Zeig!|Was ist .* anders/i, en: /more likely|Show me|What is different/i, ne: /देखाऊ|प्रायः/ };
-const BARE = { de: /Wie viele [a-zäöü]/, en: /How many (are|were|is|does|do|did|have|has)\b/ };
+// "Wie viele rote Perlen" names what is counted: an adjective before a noun is fine (30.11.).
+const BARE = { de: /Wie viele (?![a-zäöü]+e [A-ZÄÖÜ])[a-zäöü]/, en: /How many (are|were|is|does|do|did|have|has)\b/ };
 const WORDS = 14;
 // Nepali question words; a question without one is read like a statement.
 const NE_ASK = /(^|[\s:,;])(के|को|किन|कहाँ|कता|कसरी|कसको|कसले|कसलाई|कहिले|कति\S*|कुन\S*|कस्तो\S*)(?=$|[\s?,])/;
