@@ -136,6 +136,10 @@ const SYMBOLS = {
   kugel: `<symbol id="fig-kugel" viewBox="0 0 40 40"><circle cx="20" cy="21" r="15" class="f-solid"/><ellipse cx="15" cy="15" rx="5" ry="3.5" class="f-shine"/></symbol>`,
   wuerfel: `<symbol id="fig-wuerfel" viewBox="0 0 40 40"><path d="M6 14 20 7 34 14 20 21Z" class="f-solid wf top"/><path d="M6 14v15l14 7V21Z" class="f-solid wf"/><path d="M34 14v15l-14 7V21Z" class="f-solid wf side"/></symbol>`,
   rolle: `<symbol id="fig-rolle" viewBox="0 0 40 40"><path d="M10 10h20v20H10Z" class="f-solid ro"/><ellipse cx="10" cy="20" rx="5" ry="10" class="f-solid ro side"/><ellipse cx="30" cy="20" rx="5" ry="10" class="f-solid ro top"/></symbol>`,
+  // The ramp (rampe.js, 30.11.): a brick that does not roll; a tin and a parcel at home that look like a roll and a cube.
+  quader: `<symbol id="fig-quader" viewBox="0 0 40 40"><path d="M3 18 12 11H37L28 18Z" class="f-solid qd top"/><path d="M3 18H28V32H3Z" class="f-solid qd"/><path d="M28 18 37 11V25L28 32Z" class="f-solid qd side"/></symbol>`,
+  dose: `<symbol id="fig-dose" viewBox="0 0 40 40"><path d="M10 9v23a10 4 0 0 0 20 0V9Z" class="f-tin"/><path d="M10 15h20v11H10Z" class="f-tin label"/><ellipse cx="20" cy="9" rx="10" ry="4" class="f-tin top"/></symbol>`,
+  paket: `<symbol id="fig-paket" viewBox="0 0 40 40"><path d="M6 14 20 7 34 14 20 21Z" class="f-box top"/><path d="M6 14v15l14 7V21Z" class="f-box"/><path d="M34 14v15l-14 7V21Z" class="f-box side"/><path d="M13 10.5 27 17.5V33M20 21v15" class="f-tape"/></symbol>`,
   // ---- The hare's house (hasenhaus.js): the weather and what the hare does through the day.
   sonne: `<symbol id="fig-sonne" viewBox="0 0 40 40"><path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4 4M28 28l4 4M8 32l4-4M28 12l4-4" class="f-ray"/>
       <circle cx="20" cy="20" r="8.5" class="f-sun"/></symbol>`,

@@ -16,6 +16,8 @@
 //     the curtain is open at the end, a good child becomes sicher
 //   - the drawing boards (malbrett-welt.js, 30.11.): the cards hold the answer once, the boards are alike after each
 //     copy and comparison, the half is mirrored, the boards are clean at the end, a good child becomes sicher
+//   - the ramp (rampe-welt.js, 30.11.): what is round rolls down, exactly one of the kind asked is on the ramp, the
+//     crate is full at the end, a good child becomes sicher
 //   - the bead string (perlen-welt.js, 30.11.): a rule is shown twice before it is asked, the owl's mistake comes
 //     after the first round of the pattern, the chain is on the hook at the end, a good child becomes sicher
 //   - the animal house (tierhaus-welt.js, 30.11.): the house and the tree stay; every animal has a place at the end,
@@ -48,6 +50,7 @@ import * as Tierhaus from "../public/offen/tierhaus-welt.js";
 import * as Perlen from "../public/offen/perlen-welt.js";
 import * as Zimmer from "../public/offen/zimmer-welt.js";
 import * as Malbrett from "../public/offen/malbrett-welt.js";
+import * as Rampe from "../public/offen/rampe-welt.js";
 import { numbersFor, secondTry } from "../public/offen/zahlen.js";
 import E from "../public/eltern/lang/de.js";
 
@@ -981,6 +984,61 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   for (const k of Malbrett.SKILLS) check(rec.skills[k]?.wasSure, `malbrett: ${k} never became sicher`);
   for (const q of Malbrett.QUESTIONS) check((seen[q.id] ?? 0) > 3, `malbrett: ${q.id} came only ${seen[q.id] ?? 0} times`);
   for (const k of ["genauStimmt", "zeigStimmt"]) check((seen[`${k}:ja`] ?? 0) > 3 && (seen[`${k}:nein`] ?? 0) > 3, `malbrett: ${k} not both yes and no`);
+}
+
+// ---- The ramp (rampe-welt.js, 30.11.): a board from a box to a basket, a crate with four solids.
+{
+  const E = (await import("../public/eltern/lang/de.js")).default;
+  const T = (await import("../public/offen/lang/de.js")).default;
+  check(Rampe.SKILLS.every((k) => Tal.SKILLS_AT.rampe.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("rampe")) && E.skills[k]), "rampe: its skills are not all listed in skills.js and the texts");
+  const TEXT = { stimmt: "sagt" };
+  for (const q of Rampe.QUESTIONS) check(T.rampe[TEXT[q.id] ?? q.id], `rampe: no text for ${q.id}`);
+  for (const d of Rampe.KOERPER) check(T.rampe.zeig[d] && T.rampe.sagt[d] && T.rampe.vonoben[d] && T.rampe.name[d], `rampe: a text for ${d} is missing`);
+  const w0 = Rampe.create();
+  check(w0.send({ type: "legen", ding: "kugel" }) && w0.send({ type: "legen", ding: "wuerfel" }) && w0.send({ type: "rollen" }) && w0.state.korb.join() === "kugel" && w0.state.oben.join() === "wuerfel", "rampe: the ball rolls, the cube stays");
+  check(!w0.send({ type: "legen", ding: "kugel" }) && w0.send({ type: "zurueck" }) && w0.state.kiste.length === 4, "rampe: back into the crate");
+  const rnd = seeded(59);
+  const now = Date.now();
+  const seen = {};
+  const sure = { right: 20, wrong: 0, last: Array(20).fill(1), sureSince: now - 864e5, wasSure: true };
+  const round = (rec, right) => {
+    const world = Rampe.create();
+    const p = Rampe.plan(rec, world.state, rnd, now);
+    for (const st of p.steps) {
+      for (const e of st.events) check(world.send(e), `rampe: the event ${e.type} before ${st.id} cannot happen`);
+      const s = world.state;
+      check(S.asks(rec, st.skill, now), `rampe: ${st.skill} asked but not in the catalogue`);
+      check(JSON.stringify(Rampe.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `rampe: ${st.id} answer not read from the ramp`);
+      if (st.form === "kiste") check([st.answer].flat().every((d) => s.kiste.includes(d)), `rampe: ${st.id} answer not in the crate`);
+      if (st.id === "leg") check(s.kiste.some((d) => !st.answer.includes(d)), "rampe: every solid is right");
+      if (st.id === "rollt") check(s.oben.length === 3 && s.oben.filter((d) => Rampe.ROLLT[d] === st.p.rollt).length === 1, "rampe: not exactly one of the kind on the ramp");
+      if (st.form === "bild") check(st.p.wahl.includes(st.answer) && new Set(st.p.wahl).size === st.p.wahl.length && st.p.wahl.length >= 3, `rampe: ${st.id} cards do not hold the answer once`);
+      seen[st.id] = (seen[st.id] ?? 0) + 1;
+      if (st.form === "janein") seen[`${st.id}:${st.answer}`] = (seen[`${st.id}:${st.answer}`] ?? 0) + 1;
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `rampe: the event ${e.type} after ${st.id} cannot happen`);
+      check(!world.state.oben.some((d) => Rampe.ROLLT[d]), `rampe: something round stays on top after ${st.id}`);
+    }
+    for (const e of p.end) check(world.send(e), "rampe: the solids cannot go back");
+    check(world.state.kiste.length === 4, "rampe: the crate is not full at the end");
+    return p.steps;
+  };
+  for (let i = 0; i < 200; i++) {
+    const asked = round(S.valid(null), () => true);
+    check(asked.length === 1 && asked[0].id === "zeig", "rampe: a new child gets more than one easy question");
+  }
+  const rec = S.valid(null);
+  rec.skills.formen = { ...sure };
+  const sureAt = {};
+  let n = 0;
+  for (let r = 0; r < 600; r++) {
+    n += round(rec, () => rnd() < 0.95).length;
+    for (const k of Rampe.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = n;
+  }
+  console.log("The ramp, a good child, sicher after question: " + Rampe.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Rampe.SKILLS) check(rec.skills[k]?.wasSure, `rampe: ${k} never became sicher`);
+  for (const q of Rampe.QUESTIONS) check((seen[q.id] ?? 0) > 3, `rampe: ${q.id} came only ${seen[q.id] ?? 0} times`);
+  check((seen["stimmt:ja"] ?? 0) > 3 && (seen["stimmt:nein"] ?? 0) > 3, "rampe: stimmt not both yes and no");
 }
 
 // The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other

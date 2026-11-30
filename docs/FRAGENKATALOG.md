@@ -195,7 +195,7 @@ Wo etwas ist, wohin es geht, wie es von woanders aussieht.
 | Ist es genau gleich? / Mal es nach! | Punkte auf der Tafel der Eule | im Spiel (Malbrett) |
 | Mal die andere Hälfte! (Symmetrie) | Eine halbe Tafel mit Strich in der Mitte | im Spiel (Malbrett), Rand |
 | Passt es hinein? | Welches Teil passt in die Lücke? | im Spiel (Bauklötze) |
-| Wie sieht es von oben aus? | Ein Becher von oben ist ein Kreis | neu, Rand |
+| Wie sieht es von oben aus? | Ein Würfel von oben ist ein Quadrat | im Spiel (Rampe), Rand |
 
 ## 10. Formen
 
@@ -207,8 +207,8 @@ Flächen (Kreis, Dreieck, Quadrat, Rechteck) und Körper (Kugel, Würfel, Rolle)
 | Wo ist noch ein …? (gedreht, anders groß) | Noch ein Quadrat, auf der Spitze | im Spiel (Bauklötze), Memory |
 | Wie heißt die Form? | Das ist ein … Kreis | neu |
 | Bau es nach! | Ein Haus aus Dreieck und Quadrat | im Spiel (Bauklötze) |
-| Was rollt, was bleibt liegen? | Kugel, Würfel und Rolle auf der Rampe | früher (Werkstatt) |
-| Was sieht aus wie …? (Formen im Alltag) | Ein Ball ist eine Kugel, ein Fenster ein Rechteck | neu |
+| Was rollt, was bleibt liegen? | Kugel, Würfel, Rolle und Quader auf der Rampe | im Spiel (Rampe) |
+| Was sieht aus wie …? (Formen im Alltag) | Ein Ball ist eine Kugel, eine Dose eine Rolle | im Spiel (Rampe, die Körper) |
 | Wie viele Ecken? | Dreieck: drei | im Spiel (Bauklötze), Rand |
 
 ## 11. Größen und Messen
@@ -259,9 +259,9 @@ Zählen, was passiert ist, und sagen, was passieren kann. „Kann“ und „sich
 
 ## Was daraus folgt
 
-Der Katalog hat 109 Fragen: 66 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11.; seit 30.11. fünf Formfragen bei den Bauklötzen, fünf Größenfragen am Bach, drei Lagefragen am Tierhaus, acht Musterfragen an der Perlenkette fünf Zeitfragen im Eulenzimmer und drei Fragen zum genauen Hinsehen am Malbrett), 12 gab es in den sechs entfernten Orten, 31 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
+Der Katalog hat 109 Fragen: 69 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11.; seit 30.11. fünf Formfragen bei den Bauklötzen, fünf Größenfragen am Bach, drei Lagefragen am Tierhaus, acht Musterfragen an der Perlenkette fünf Zeitfragen im Eulenzimmer und drei Fragen zum genauen Hinsehen am Malbrett und drei Fragen zu Körpern an der Rampe), 11 gab es in den sechs entfernten Orten, 29 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
 
-- **Ganz leer im Spiel:** Schätzen (6). Muster (7) gibt es seit 30.11. ganz an der Perlenkette. Größen (11) gibt es seit 30.11. am Bach; offen sind dort noch „mehr drin“ und „schwerer“ (Wippe). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen sind dort noch „Wie heißt die Form?“ und Formen im Alltag.
+- **Ganz leer im Spiel:** Schätzen (6). Muster (7) gibt es seit 30.11. ganz an der Perlenkette. Größen (11) gibt es seit 30.11. am Bach; offen sind dort noch „mehr drin“ und „schwerer“ (Wippe). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen ist dort noch „Wie heißt die Form?“. Die Körper (Kugel, Würfel, Rolle, Quader), was rollt und Körper im Alltag gibt es seit 30.11. an der Rampe.
 - **Fast leer:** Lage (9) hat den Weg des Maulwurfs, links oder rechts und seit 30.11. auf, unter, neben (Rand: vor, hinter, zwischen) am Tierhaus; offen sind noch „Was ist anders?“ und „Wer ist weg?“; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.
 - **Gut abgedeckt:** Zählen, Vergleichen, Zerlegen, Dazu und Weg, Teilen, Zufall.
 

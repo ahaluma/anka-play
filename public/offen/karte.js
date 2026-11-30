@@ -21,6 +21,7 @@ export const SPOTS = {
   huette: { x: 170, y: 114 },
   zimmer: { x: 300, y: 92 },
   malbrett: { x: 236, y: 52 },
+  rampe: { x: 318, y: 256 },
   bauklotz: { x: 290, y: 196 },
   garten: { x: 286, y: 316 },
   bach: { x: 282, y: 418 },

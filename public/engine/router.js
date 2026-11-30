@@ -15,7 +15,7 @@
 /** The places of the open Tal, each its own screen (offen/places.js links them in a ring). */
 // Every maths skill meant for preschool children is learned at one of the places. Since 30.11. new places come one by
 // one, each with an easy setup that does not change, like the picnic (docs/ORTE.md): the building blocks first, then the sticks by the stream, the animal house, the bead string, the owl's room.
-export const TAL = ["teich", "huette", "garten", "spielplatz", "bauklotz", "bach", "tierhaus", "perlen", "zimmer", "malbrett"];
+export const TAL = ["teich", "huette", "garten", "spielplatz", "bauklotz", "bach", "tierhaus", "perlen", "zimmer", "malbrett", "rampe"];
 
 export function parse(hash = location.hash) {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");

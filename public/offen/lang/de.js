@@ -59,7 +59,7 @@ export default {
   weg: {
     at: {
       teich: "beim Picknick",
-      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus", perlen: "an der Perlenkette", zimmer: "im Eulenzimmer", malbrett: "am Malbrett",
+      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus", perlen: "an der Perlenkette", zimmer: "im Eulenzimmer", malbrett: "am Malbrett", rampe: "an der Rampe",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
     neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
@@ -108,7 +108,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Picknick",
-    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus", perlen: "Perlenkette", zimmer: "Eulenzimmer", malbrett: "Malbrett",
+    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus", perlen: "Perlenkette", zimmer: "Eulenzimmer", malbrett: "Malbrett", rampe: "Rampe",
   },
   portals: "Wege zu anderen Orten",
 
@@ -242,6 +242,30 @@ export default {
     feld: (i) => `Feld ${i + 1}`,
     karte: (i) => `Bild ${i + 1}`,
   },
+
+  // Die Rampe (rampe.js, 30.11.): ein Brett vom Kasten zum Korb, eine Kiste mit Kugel, Würfel, Rolle und Quader.
+  rampe: {
+    title: "Rampe",
+    start: "Das ist die Rampe. Schau mal in die Kiste!",
+    zeig: { kugel: "Tipp auf die Kugel!", wuerfel: "Tipp auf den Würfel!", rolle: "Tipp auf die Rolle!", quader: "Tipp auf den Quader!" },
+    leg: { rollt: "Leg etwas auf die Rampe, das rollt!", bleibt: "Leg etwas auf die Rampe, das liegen bleibt!" },
+    rollt: { rollt: "Gleich lässt die Eule los. Was rollt herunter?", bleibt: "Gleich lässt die Eule los. Was bleibt oben liegen?" },
+    sagt: { kugel: "Die Kugel rollt.", wuerfel: "Der Würfel rollt.", rolle: "Die Rolle rollt.", quader: "Der Quader rollt." },
+    alltag: { kugel: "Was sieht aus wie eine Kugel?", rolle: "Was sieht aus wie eine Rolle?", wuerfel: "Was sieht aus wie ein Würfel?" },
+    vonoben: {
+      kugel: "Die Eule schaut von oben auf die Kugel. Was sieht sie?",
+      wuerfel: "Die Eule schaut von oben auf den Würfel. Was sieht sie?",
+      rolle: "Die Eule schaut von oben auf die Rolle. Was sieht sie?",
+      quader: "Die Eule schaut von oben auf den Quader. Was sieht sie?",
+    },
+    ende: "Die Eule räumt alles in die Kiste.",
+    name: { kugel: "Kugel", wuerfel: "Würfel", rolle: "Rolle", quader: "Quader" },
+    ding: { ball: "Ball", dose: "Dose", paket: "Paket" },
+    form: { kreis: "Kreis", dreieck: "Dreieck", quadrat: "Quadrat", rechteck: "Rechteck" },
+    kiste: "Kiste",
+    korb: "Korb",
+  },
+
 
 
 

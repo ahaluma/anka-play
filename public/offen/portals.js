@@ -48,6 +48,9 @@ const MINI = {
   // The drawing boards: two little boards with dots of chalk.
   malbrett: `<rect x="3" y="8" width="25" height="22" rx="2" class="m-trunk"/><rect x="32" y="8" width="25" height="22" rx="2" class="m-trunk"/>
     <circle cx="10" cy="15" r="3" class="m-apple"/><circle cx="21" cy="23" r="3" class="m-blue"/><circle cx="39" cy="15" r="3" class="m-apple"/><circle cx="50" cy="23" r="3" class="m-blue"/>`,
+  // The ramp: a board from a box down to the ground, a ball rolling down.
+  rampe: `<rect x="3" y="14" width="18" height="22" rx="1" class="m-trunk"/><path d="M21 14 57 34" class="m-string"/>
+    <circle cx="40" cy="19" r="5" class="m-apple"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

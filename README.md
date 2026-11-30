@@ -91,6 +91,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the drawing boards (30.11.): `malbrett.js` the screen, `malbrett-welt.js` its world: two boards of nine fields,
     the owl's and the child's. Copy a picture exactly, which little picture is the same, the same only in blue; what
     differs, make the boards alike again, how many fields differ; Rand: the other half like in a mirror;
+  - the ramp (30.11.): `rampe.js` the screen, `rampe-welt.js` its world: a board down to a basket and a crate with a
+    ball, a cube, a roll and a brick. Which solid, what rolls and what stays, what looks like it at home; Rand: what
+    a solid looks like from above;
   - the playground (a race to the slide, 29.11.): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child and the owl take turns on a path of 10 numbered fields (20 once counting to 10 is sicher); each roll
     makes the next questions (the dots of the die, the owl's roll shown with her fingers, the field the child lands

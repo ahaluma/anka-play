@@ -42,7 +42,7 @@ export default {
   weg: {
     at: {
       teich: "at the picnic",
-      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house", perlen: "at the bead string", zimmer: "in the owl's room", malbrett: "at the drawing boards",
+      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house", perlen: "at the bead string", zimmer: "in the owl's room", malbrett: "at the drawing boards", rampe: "at the ramp",
     },
     start: (at) => `Come, let's start ${at}!`,
     neu: (at) => `There is something new ${at}!`,
@@ -86,7 +86,7 @@ export default {
 
   places: {
     home: "Home", teich: "Picnic",
-    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house", perlen: "Bead string", zimmer: "Owl's room", malbrett: "Drawing boards",
+    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house", perlen: "Bead string", zimmer: "Owl's room", malbrett: "Drawing boards", rampe: "Ramp",
   },
   portals: "Ways to other places",
 
@@ -210,6 +210,28 @@ export default {
     feld: (i) => `Square ${i + 1}`,
     karte: (i) => `Picture ${i + 1}`,
   },
+  rampe: {
+    title: "Ramp",
+    start: "This is the ramp. Look in the crate!",
+    zeig: { kugel: "Tap the ball!", wuerfel: "Tap the cube!", rolle: "Tap the roll!", quader: "Tap the brick!" },
+    leg: { rollt: "Put something on the ramp that rolls!", bleibt: "Put something on the ramp that stays put!" },
+    rollt: { rollt: "The owl lets go soon. What rolls down?", bleibt: "The owl lets go soon. What stays at the top?" },
+    sagt: { kugel: "The ball rolls.", wuerfel: "The cube rolls.", rolle: "The roll rolls.", quader: "The brick rolls." },
+    alltag: { kugel: "What looks like a ball?", rolle: "What looks like a roll?", wuerfel: "What looks like a cube?" },
+    vonoben: {
+      kugel: "The owl looks down on the ball from above. What does she see?",
+      wuerfel: "The owl looks down on the cube from above. What does she see?",
+      rolle: "The owl looks down on the roll from above. What does she see?",
+      quader: "The owl looks down on the brick from above. What does she see?",
+    },
+    ende: "The owl puts everything back in the crate.",
+    name: { kugel: "Ball", wuerfel: "Cube", rolle: "Roll", quader: "Brick" },
+    ding: { ball: "Ball", dose: "Tin", paket: "Parcel" },
+    form: { kreis: "Circle", dreieck: "Triangle", quadrat: "Square", rechteck: "Rectangle" },
+    kiste: "Crate",
+    korb: "Basket",
+  },
+
 
 
 
