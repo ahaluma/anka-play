@@ -4,11 +4,25 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 
 | Pull Request | Stand |
 | --- | --- |
-| 1 Garten (Muster, Gartentag) | gebaut |
-| 2 Baustelle | offen |
+| 1 Garten | zurückgebaut (30.11.): bleibt wie vorher, dazu nur links/rechts und „Stimmt das?“ |
+| 2 Baustelle | angehalten, wird schlanker (Vorschlag unten) |
 | 3 Spielplatz | offen |
 | 4 Picknick | offen |
 | 5 Hütte | offen |
+
+## Änderung vom 30.11.: Szenen nicht mischen
+
+Der Garten-Ausbau (Gartentag mit Himmel, Blumen am Zaun, Klatschen, Töpfe) war zu eng und hat das bisherige Spiel kaputt gemacht. Neue Regel: **Ein Ort bekommt eine neue Frage nur, wenn seine Szene sie von selbst trägt. Sonst kommt sie an einen neuen Ort.** Der Garten bleibt deshalb, wie er war. Dazu kommen nur „Ist die Karotte links oder rechts vom Maulwurf?“ (Rand) und „Erst kommt der Samen, dann der Keim. Stimmt das?“ (✅ zu `vorher`).
+
+Vorschlag für die Inhalte ohne Ort (wartet auf OK):
+
+| Ort (neu) | Szene | Fähigkeiten |
+| --- | --- | --- |
+| Perlen-Werkstatt | Die Eule fädelt eine Kette, jede Perlenfarbe klingt anders | `muster2`, `muster3`, `rhythmus`; Rand `uebertragen`, `wachsend` |
+| Eulenhaus | Ein Tag bei der Eule: die Sonne wandert am Fenster, ein Kalender an der Wand | `tageszeit`, `dauer`, Tagesablauf als `vorher`; Rand `gestern`, `woche` |
+| Baustelle (schlanker) | Nur das Haus: Formen, Bretter, Plan, Fenster, Kran, Rampe, die Tiere drin und drumherum | wie unten, ohne Pfütze (`vergleichen`) und Staubwolke (`bildmerken`) |
+
+`bildmerken` gilt als abgedeckt durch das Merken unter der Serviette im Picknick und durch das Memory (entschieden am 30.11.). Es bekommt keine eigene Frage.
 
 ## Ergebnis in Kürze
 
@@ -28,7 +42,7 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 | --- | --- | --- | --- |
 | Picknick | Teller, Kekse, Schüssel, Dose; Gäste kommen und gehen; am Ende Aufräumen | 1 Zählen, 2 Vergleichen, 4 Zerlegen, 5 Dazu/weg/teilen, 8 Sortieren, Wasser aus 11 | Gäste und Becher, Saft, Aufräumen |
 | Spielplatz | Wettlauf gegen die Eule zur Rutsche | 3 Zahlenreihe, Würfel- und Fingerbild | Countdown am Start, Blatt auf dem Weg, Pfütze „zurück“, Ball auf einem Feld |
-| Garten | Maulwurf lenken; Karotte wächst; **ein Gartentag** von Morgen bis Nacht; **Blumenreihe am Zaun** | 9 Wege, 12 Zeit, 7 Muster | Sonne wandert, Tagesablauf des Maulwurfs, Blumen pflanzen und gießen (Töne) |
+| Garten | Maulwurf lenken; Karotte wächst (bleibt wie vorher, 30.11.) | 9 Wege, „vorher“ aus 12 | nur Fragen, die das Bild schon trägt: links oder rechts vom Maulwurf, „Erst …, dann … Stimmt das?“ |
 | Hütte | Leiter-Wettlauf am Kugelautomaten | 13 Daten und Zufall, Schätzen (wenn so entschieden) | Kugelsack vor dem Rennen, Strichliste (Rand) |
 | **Baustelle (neu)** | Kind und Eule bauen den Tieren ein Haus, Schritt für Schritt | 9 Lage und Bild, 10 Formen, 11 Größen | ganzer Ablauf neu |
 
@@ -52,13 +66,13 @@ Was ein Kind schon gemeistert hat, baut die Eule selbst (Regel unten gilt für a
 | --- | --- |
 | Picknick | Kekse hinlegen (`legen`), gerecht verteilen (`verteilen`, `umverteilen`), aufteilen (`teilen`; das gibt es heute schon für `rest`), aufräumen (`sortieren`), Becher hinstellen (`reicht`) |
 | Spielplatz | die Figur hüpfen lassen (`weiter`), das Feld zeigen (`stein`), den Countdown sprechen (`rueckwaerts`), die Würfelaugen sagen (`wuerfelbild`) |
-| Garten | die Blumenreihe weiterpflanzen (`muster2/3`), die Tonfolge gießen (`rhythmus`), die Karottenbilder ordnen (`vorher`). Das Lenken des Maulwurfs bleibt beim Kind, weil es keine Fähigkeit zählt und das Spiel trägt |
+| Garten | die Karottenbilder ordnen (`vorher`). Das Lenken des Maulwurfs bleibt beim Kind, weil es keine Fähigkeit zählt und das Spiel trägt |
 | Hütte | die Säulen lesen (`saeulen`), eintragen (`eintragen`). Das Kurbeln bleibt beim Kind, es ist der Zug im Wettlauf |
 | Baustelle | Bretter ordnen (`ordnen3`), nach Plan bauen (`bauen`, `nachmalen`), Tiere setzen (`lage1`), Formen einsetzen (`formen`) |
 
 *Kosten:* keine zusätzlichen Fragen. *Ersparnis:* Heute macht das Kind gemeisterte Handlungen oft weiter selbst (zum Beispiel Kekse legen und verteilen am Start jedes Picknicks, etwa 10 bis 20 Sekunden). Pro Lauf spart das schätzungsweise 10 bis 30 Sekunden, sobald die ersten Fähigkeiten gemeistert sind. Die Checks messen es im Bau.
 
-**2. Das Bild erklärt die Lage, die Stimme ergänzt.** Jede Frage ist so gezeichnet, dass ein Kind sie auch ohne Ton fast versteht: Das Gefragte leuchtet oder bewegt sich (der leere Platz in der Blumenreihe, das Brett über dem Graben, das Blatt auf dem Feld), und die Antwortmöglichkeiten sind die Dinge selbst oder Bilder davon, keine Wörter. Die Stimme sagt nur, was das Bild nicht tragen kann (mehr, vorher, sicher, unter).
+**2. Das Bild erklärt die Lage, die Stimme ergänzt.** Jede Frage ist so gezeichnet, dass ein Kind sie auch ohne Ton fast versteht: Das Gefragte leuchtet oder bewegt sich (die fehlende Perle in der Kette, das Brett über dem Graben, das Blatt auf dem Feld), und die Antwortmöglichkeiten sind die Dinge selbst oder Bilder davon, keine Wörter. Die Stimme sagt nur, was das Bild nicht tragen kann (mehr, vorher, sicher, unter).
 
 **3. Jede Anweisung ist eindeutig.** Es gibt genau eine richtige Antwort, und das Bild lässt keine zweite zu. Für den Bau heißt das:
 - Lage: Ein Tier steht nur so, dass genau ein Lagewort passt (nicht zugleich „neben“ und „vor“).
@@ -159,7 +173,9 @@ Ein Check prüft für jede Frage mit Auswahl, dass in der Szene genau eine Mögl
 | Wie viele Schritte ungefähr? | neu, Rand | Baustelle · „Wie viele Bretter bis zum Dach, eher 3 oder 20?“, dann legen | 🔑 | neu `schaetzzahl` |
 | Wie viele ungefähr? (Zahl) | neu, Rand | Picknick · Kekse in der Dose, dann nachzählen | 🔑 ✅ | `schaetzzahl` |
 
-### 7 Muster und Reihenfolgen (Garten · Blumenreihe am Zaun)
+### 7 Muster und Reihenfolgen (neuer Ort, Vorschlag vom 30.11.: Perlen-Werkstatt)
+
+Die Zeilen unten beschreiben den zurückgebauten Garten-Ausbau. Sie gelten sinngemäß für die Perlenkette: Jede Perlenfarbe klingt anders.
 
 Jede Blume klingt beim Gießen anders. So wird aus der Farbreihe eine Tonreihe, und Rhythmus braucht kein eigenes Spiel.
 
@@ -230,7 +246,9 @@ Jede Blume klingt beim Gießen anders. So wird aus der Farbreihe eine Tonreihe, 
 | Wie viele … lang? | neu, Rand | Baustelle · Wie viele Steine lang ist das Brett? | 🔑 | neu `messen` |
 | Geld | Schule | nicht im Kernspiel | – | – |
 
-### 12 Zeit (Garten · ein Gartentag)
+### 12 Zeit (neuer Ort, Vorschlag vom 30.11.: Eulenhaus)
+
+Die Zeilen mit Tageszeit, Tagesablauf, Dauer, gestern und Woche beschreiben den zurückgebauten Garten-Ausbau. Sie kommen ins Eulenhaus. „Was war vorher?“ bleibt im Garten bei der Karotte.
 
 Mit jeder Karotte wandert die Sonne weiter: Morgen, Mittag, Abend, Nacht. Dann schläft der Maulwurf, und ein neuer Tag beginnt.
 
@@ -264,14 +282,14 @@ Mit jeder Karotte wandert die Sonne weiter: Morgen, Mittag, Abend, Nacht. Dann s
 
 | Bereich | heute im Spiel | nach dem Plan | Ort |
 | --- | --- | --- | --- |
-| 7 Muster | 0 Fragen | 8 | Garten |
+| 7 Muster | 0 Fragen | 8 | neuer Ort (Vorschlag) |
 | 6 Schätzen | 0 | 6 | Hütte, Picknick, Baustelle |
 | 11 Größen | 0 | 8 (+ Geld Schule) | Baustelle, Picknick |
 | 10 Formen | nur Memory | 7 | Baustelle |
 | 9 Raum und Lage | 2 (Maulwurf) | 12 | Baustelle, Garten |
 | 8 Sortieren | nur Memory | 5 | Picknick |
 | 3 Zahlenreihe | 5 | 12 | Spielplatz |
-| 12 Zeit | 3 | 8 (+ Uhr Schule) | Garten |
+| 12 Zeit | 3 | 8 (+ Uhr Schule) | Garten (vorher), neuer Ort (Vorschlag) |
 | 1, 2, 4, 5, 13 | gut abgedeckt | ergänzt um Null, Reicht es, mehrere, anders aufteilen, nie | Picknick, Hütte |
 
 **Lernmethoden pro Fähigkeit:** Heute hat fast jede Fähigkeit 1 Methode (👁️ oder ✋). Nach dem Plan hat jede Kern-Fähigkeit mindestens 2, die meisten 3 bis 4. ✅ Prüfen kommt überall über eine Form: „Die Eule sagt: … Stimmt das?“ (gibt es auf dem Spielplatz schon, wird allgemein). 🔍 und 🔑 kommen als „vorher sagen“ (vor einem Ereignis der Szene) und „rückwärts denken“ (nach dem Ereignis). Was digital nicht geht („Woher weißt du das?“, echte Dinge, der eigene Körper), bekommt einen Tipp auf der Elternseite.
@@ -282,7 +300,7 @@ Mit jeder Karotte wandert die Sonne weiter: Morgen, Mittag, Abend, Nacht. Dann s
 
 | Pull Request | Neue Kern-Fähigkeiten | Kostet (Fragen / Minuten pro Kind) | Spart |
 | --- | --- | --- | --- |
-| 1 Garten: Muster und Gartentag | `muster2`, `muster3`, `rhythmus`, `tageszeit` (alt), `dauer` (neu); `ablauf` geht in `vorher` auf | 72–150 / 12–25 | Muster und Zeit ohne eigenen Ort: kein Ortswechsel, keine eigene Einführung. 3 gefaltete Fragen: 36–75 / 6–12 |
+| 1 Garten (nach dem Rückbau) | `linksrechts` (Rand, zählt nicht zum Ziel); `ablauf` geht in `vorher` auf | 0 bis zum Ziel | Muster und Zeit kommen an neue Orte (Kosten dort) |
 | 2 Baustelle (neuer Ort) | `lage1`, `vergleichen`, `bildmerken`, `genau`, `nachmalen`, `formen`, `formen2`, `bauen`, `koerper`, `laenger`, `hoeher`, `schwerer`, `ordnen3` (alle alt) | 156–325 / 26–54 | Ersetzt drei frühere Orte (Bach, Hügel, Werkstatt) durch einen Ablauf. 6 gefaltete Fragen: 72–150 / 12–25 |
 | 3 Spielplatz | `reihe10` (alt), `rueckwaerts` (neu) | 24–50 / 4–8 | 5 gefaltete Fragen: 60–125 / 10–21 |
 | 4 Picknick | `reicht`, `mehrere` (neu), `sortieren`, `regel`, `wasser` (alt) | 60–125 / 10–21 | 9 gefaltete Fragen: 108–225 / 18–38 |
@@ -295,22 +313,13 @@ Rand-Fähigkeiten (21: `invarianz`, `zaehlen20`, `fehlen`, `groesser`, `reihe20`
 
 ## Gemessen nach dem Bau
 
-**Garten (Pull Request 1).** Simuliertes Kind, alle Fragen des Gartens, Mittel aus fünf Läufen (`tools/check-offen.mjs` spielt dieselben Schleifen):
+**Garten (Pull Request 1, nach dem Rückbau am 30.11.).** Simuliertes Kind mit 95 % richtig (`tools/check-offen.mjs`): `pfeil` sicher nach 6 Schleifen, `vorher` nach 8, `pfeilweg` nach 13, `linksrechts` (Rand) nach 22. Die Kern-Fähigkeiten des Gartens bleiben dieselben drei wie vorher; links oder rechts kommt nur dazu, wenn `pfeil` sicher ist, und zählt nicht zu „alles gemeistert“. Mehrzeit für das Ziel: keine.
 
-| Kind | vorher: 3 Fähigkeiten sicher | jetzt: 8 Kern-Fähigkeiten sicher | mehr |
-| --- | --- | --- | --- |
-| 95 % richtig | 39 Fragen (26–65), etwa 7 Minuten | 171 Fragen (155–198), etwa 29 Minuten | +132 Fragen, etwa +22 Minuten |
-| 90 % richtig | 82 Fragen (56–130), etwa 14 Minuten | 353 Fragen (248–458), etwa 59 Minuten | +271 Fragen, etwa +45 Minuten |
-
-Minuten bei etwa 10 Sekunden pro Frage (Annahme). Die Fragen zu Fähigkeiten, die schon sicher sind (die Eule fragt sie etwa jedes vierte Mal), sind darin enthalten, ebenso Rand-Fragen, sobald ihre Grundlage sicher ist. Ein Kind mit weniger als 90 % richtig wird in keinem Ort „sicher“ (18 von 20), das gilt schon heute; dafür sagt die Simulation nichts. Gegenüber dem Plan (12–25 Fragen pro neuer Fähigkeit) kostet der Garten mehr, etwa 26 (95 %) bis 54 (90 %) Fragen pro neuer Fähigkeit: Ein Ort mit vielen Fähigkeiten stellt pro Schleife höchstens drei Fragen nach der Karotte, also wartet eine Fähigkeit länger auf ihre Fragen.
-
-Ersparnis im Bau: Fragen zu Fähigkeiten, die gerade geübt werden, kommen immer, sobald sie passen; nur sichere Fähigkeiten werden ausgedünnt. „Was dauert länger?“ hat in der Nacht den Vorrang vor der Woche (Rand). Ohne diese zwei Regeln brauchte das 95-%-Kind 228–585 Fragen.
-
-Abweichungen vom Plan: Muster mit drei Dingen nur als ABC (AABC und Ähnliche passen nicht zweimal an den Zaun mit acht Plätzen, „eindeutig“ verlangt zweimal). „Links oder rechts?“ fragt die Lage der Karotte in der Reihe des Maulwurfs (ja oder nein), weil Pfeile als Antwort die Wörter verraten würden.
+Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „alles sicher“ im Garten gebraucht (etwa +22 Minuten). Diese Fragen kommen an den neuen Orten wieder, dann aber ohne das Gedränge im Garten.
 
 ## Reihenfolge der Pull Requests
 
-1. **Garten** (Muster, Gartentag): größte Lücke an einem bestehenden Ort, klärt Offenen Punkt 3.
+1. **Garten**: zurückgebaut am 30.11., nur links oder rechts und „Stimmt das?“ zur Reihenfolge.
 2. **Baustelle**: größte Lücke überhaupt (25 Fragen). Ring der Karte wird 5 Orte (jeder Ort weiter mit genau zwei Nachbarn).
 3. **Spielplatz**: Zahlenreihe vor, nach, dazwischen, zurück, Countdown.
 4. **Picknick**: Gäste, Becher, Saft, Aufräumen, die Varianten 🔍 🔑 ✅.
@@ -320,7 +329,7 @@ Jeder Pull Request: die Regeln 1 bis 4 oben für alle Schritte des Ortes, Fähig
 
 ## Entschieden am 29.11. (die Offenen Punkte des Grundkonzepts)
 
-1. **(Punkte 1 und 3) Wohin die alten Inhalte kommen:** wie oben (Garten: Muster und Zeit; Picknick: Sortieren, Wasser; Spielplatz: Zahlenreihe; Baustelle: Lage, Formen, Größen, Bild). *Entschieden: so.*
+1. **(Punkte 1 und 3) Wohin die alten Inhalte kommen:** wie oben (Picknick: Sortieren, Wasser; Spielplatz: Zahlenreihe; Baustelle: Lage, Formen, Größen, Bild). *Entschieden: so.*
 2. **Neuer Ort Baustelle?** Alternative: ein zweites Spiel in der Hütte („die Hütte bauen“). *Entschieden: eigener Ort.* Die Hütte ist Zufall und Wettlauf; ein Bauspiel dort wäre ein zweites Spiel an einem Ort und mischt die Themen.
 3. **(Punkt 2) Was ist wirklich Vorschule?** *Entschieden: die Spalte „Stand“ im Katalog gilt.* Uhr ist Schule und kommt nicht ins Kernspiel; Woche, gestern/morgen, Symmetrie, zwischen sind Rand.
 4. **(Punkt 5) Schätzen:** *Entschieden: kein eigenes Spiel*, sondern dort, wo man nicht zählen kann (Kugelsack in der Hütte, Dose im Picknick, Kran auf der Baustelle). Spart ein ganzes Spiel. Alternative: eigenes Spiel, kostet einen Ort und seine Einführung.

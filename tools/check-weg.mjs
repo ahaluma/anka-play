@@ -32,17 +32,15 @@ check(Weg.growth(rec).find((g) => g.id === "garten").fresh, "pfeilweg opened: so
 check(Weg.tip(rec, "teich").why === "neu", "the owl points to what is new");
 sure(rec, "pfeilweg");
 check(!Weg.growth(rec).find((g) => g.id === "garten").done, "the garden is done before the growing carrot");
-for (const id of ["vorher", "tageszeit", "dauer", "muster2", "muster3"]) sure(rec, id);
-check(!Weg.growth(rec).find((g) => g.id === "garten").done, "the garden is done before the clapping");
-sure(rec, "rhythmus");
+sure(rec, "vorher");
 const garten = Weg.growth(rec).find((g) => g.id === "garten");
-// Rand skills (yesterday and tomorrow, the week, …) do not count for the keepsake (decided 29.11.).
-check(garten.done && garten.learned === 8 && garten.total === 8, `the garden is done without its Rand skills (${garten.learned} of ${garten.total})`);
+// Rand skills (left and right) do not count for the keepsake (decided 29.11.).
+check(garten.done && garten.learned === 3 && garten.total === 3, `the garden is done without its Rand skills (${garten.learned} of ${garten.total})`);
 check(Weg.doneWith(rec, "vorher").includes("garten"), "doneWith names the garden");
 for (let i = 0; i < 300; i++) check(Weg.tip(rec, PLACES[i % PLACES.length].id)?.place !== "garten", "no tip to a done place");
 // A wobble does not take the petal away.
 for (let i = 0; i < 6; i++) answer(rec, "pfeil", false);
-check(Weg.growth(rec).find((g) => g.id === "garten").learned === 8, "a petal stays when the skill wobbles");
+check(Weg.growth(rec).find((g) => g.id === "garten").learned === 3, "a petal stays when the skill wobbles");
 
 // Everything learned: every place done, no tip.
 rec = valid(null);

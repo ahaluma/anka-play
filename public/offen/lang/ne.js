@@ -10,8 +10,7 @@ const OTHER = { rot: "gruen", gruen: "rot" };
 const MOTI = { rot: "रातो", blau: "निलो", gelb: "पहेँलो", gruen: "हरियो" };
 const RANG = { rot: "रातो", blau: "निलो", gelb: "पहेँलो" };
 
-const BLUME = { rot: "रातो फूल", blau: "निलो फूल", gelb: "पहेँलो फूल", lila: "बैजनी फूल" };
-const DAUER = { schlafen: "रातभरि सुत्न", fruehstueck: "एउटा गाजर खान", baden: "नुहाउन", wachsen: "गाजर हुर्कन" };
+const GT_STUFE = { samen: "बीउ", keim: "टुसा", karotte: "गाजर" };
 export default {
   title: "पोखरी",
   open: "पोखरीमा खेल",
@@ -98,40 +97,8 @@ export default {
     danach: "बीउबाट टुसा पलायो। अब के हुन्छ?",
     ordnen: "पहिले के भयो, पछि के भयो? चित्र मिलाऊ!",
     pics: { samen: "माटोमा बीउ", keim: "टुसा", karotte: "गाजर" },
-    neu: (tag) => `नयाँ दिन सुरु भयो। आज ${tag} हो।`,
-    weiter: "अब घाम अलि अघि बढ्छ।",
-    jetzt: "के अहिले बिहान हो, दिउँसो, साँझ कि राति?",
-    sagt: { morgen: "अहिले बिहान हो।", mittag: "अहिले दिउँसो हो।", abend: "अहिले साँझ हो।", nacht: "अहिले राति हो।" },
-    tunNext: "अब छुचुन्द्रो के गर्छ?",
-    tun: { fruehstueck: "नास्ता गर्ने", spielen: "खेल्ने", baden: "नुहाउने", schlafen: "सुत्ने" },
-    zeiten: { morgen: "बिहान", mittag: "दिउँसो", abend: "साँझ", nacht: "राति" },
-    sky: "आकाश",
-    dauer: (a, b) => `कुनमा धेरै समय लाग्छ: ${DAUER[a]} कि ${DAUER[b]}?`,
-    dauerName: { schlafen: "रातभरि सुत्न", fruehstueck: "एउटा गाजर खान", baden: "नुहाउन", wachsen: "गाजर हुर्कन" },
-    heute: (tag) => `आज ${tag} हो।`,
-    gestern: "हिजो कुन बार थियो? थिच!",
-    morgen: "भोलि कुन बार हो? थिच!",
-    wetter: "हिजो मौसम कस्तो थियो?",
-    wochentag: (tag) => `${tag} खोजेर थिच!`,
-    tage: { montag: "सोमबार", dienstag: "मङ्गलबार", mittwoch: "बुधबार", donnerstag: "बिहीबार", freitag: "शुक्रबार", samstag: "शनिबार", sonntag: "आइतबार" },
-    wetterName: { sonne: "घाम", wolke: "बादल", regen: "पानी" },
-    zaun: "बारका फूलहरू",
-    blumen: { rot: "रातो फूल", blau: "निलो फूल", gelb: "पहेँलो फूल", lila: "बैजनी फूल" },
-    next: "अब कुन फूल आउँछ?",
-    dann: "अनि त्यसपछि कुन फूल आउँछ?",
-    graben: "ए, छुचुन्द्रोले एउटा फूल खन्यो!",
-    luecke: "कुन फूल छुट्यो?",
-    falsch: "लाटोकोसेरोले पनि एउटा फूल रोप्छ।",
-    fehler: "एउटा फूल मिलेन। त्यो फूल थिच!",
-    hoer: "राम्ररी सुन! लाटोकोसेरो ताली बजाउँछ र खुट्टा बजार्छ।",
-    klangJetzt: "अब के आउँछ: ताली कि खुट्टा?",
-    nachHoer: "राम्ररी सुन, अनि उस्तै गर!",
-    nach: "अब तिम्रो पालो! लाटोकोसेरोजस्तै ताली र खुट्टा बजाऊ।",
-    klaenge: { klatsch: "ताली", stampf: "खुट्टा" },
-    uebertragen: (a, b) => `${BLUME[a]} भनेको ताली, ${BLUME[b]} भनेको खुट्टा। बारका फूलजस्तै ताली र खुट्टा बजाऊ!`,
-    toepfe: "अर्को गमलामा कतिवटा फूल आउँछन्?",
-    topf: "गमला",
     seite: { links: "के गाजर छुचुन्द्रोको बायाँपट्टि छ?", rechts: "के गाजर छुचुन्द्रोको दायाँपट्टि छ?" },
+    erstDann: (a, b) => `पहिले ${GT_STUFE[a]} आउँछ, त्यसपछि ${GT_STUFE[b]}।`,
   },
 
   huette: {
