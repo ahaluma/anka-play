@@ -834,3 +834,40 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .pe-schale { left: 14cqw; right: 14cqw; top: 70cqw; height: 22cqw; border-radius: 4cqw 4cqw 36cqw 36cqw / 4cqw 4cqw 18cqw 18cqw; background: #9fc3dd; display: flex; justify-content: center; align-items: flex-start; gap: 3cqw; padding-top: 3cqw; box-sizing: border-box; }
 .pe-schale .pe-perle { width: 11cqw; height: 11cqw; }
 .offen-slot .pe-zahl { font-size: 30px; }
+
+/* ---- The owl's room (zimmer.js, 30.11.): a window, a calendar, the day plan, a table; 100cqw square. */
+.zi-stage { position: relative; container-type: inline-size; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; overflow: hidden; border-radius: 14px; }
+.zi-stage > * { position: absolute; }
+.zi-wand { left: 0; right: 0; top: 0; height: 66cqw; background: #f3e6cf; }
+.zi-tisch { left: 0; right: 0; top: 66cqw; bottom: 0; background: linear-gradient(#c79a68, #b0834f); box-shadow: inset 0 1.2cqw 0 #d9b083; }
+.zi-fenster { left: 5cqw; top: 5cqw; width: 42cqw; height: 34cqw; border: 1.6cqw solid #8a6d4f; border-radius: 2cqw; overflow: hidden; background: #8a6d4f; }
+.zi-fenster > .zi-himmel { position: absolute; inset: 0; }
+.zi-himmel { display: block; position: relative; overflow: hidden; transition: background 0.6s; }
+.zi-himmel.klein { width: 64px; height: 52px; border-radius: 8px; }
+.z-morgen { background: linear-gradient(#ffd1a8, #fdeccf); } .z-mittag { background: linear-gradient(#6fb6ea, #bfe2f7); }
+.z-abend { background: linear-gradient(#e7865f, #f5c08a); } .z-nacht { background: linear-gradient(#1e2a4a, #34456e); } .z-zu { background: #d9c3a0; }
+.zi-sonne { position: absolute; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #ffd23f; box-shadow: 0 0 0 4% rgba(255, 210, 63, 0.35); transition: left 0.6s, top 0.6s; }
+.z-morgen .zi-sonne { left: 8%; top: 58%; } .z-mittag .zi-sonne { left: 37%; top: 10%; } .z-abend .zi-sonne { left: 66%; top: 58%; background: #ff9a3c; }
+.z-nacht .zi-sonne { left: 62%; top: 14%; background: #f4f1d0; box-shadow: inset -0.25em -0.1em 0 0 #c9c49a; } .z-zu .zi-sonne { display: none; }
+.zi-sterne { position: absolute; inset: 0; background: radial-gradient(circle at 18% 30%, #fff 0 1.5%, transparent 2%), radial-gradient(circle at 40% 62%, #fff 0 1.2%, transparent 1.8%), radial-gradient(circle at 30% 14%, #fff 0 1%, transparent 1.6%), radial-gradient(circle at 82% 70%, #fff 0 1.4%, transparent 2%); }
+.zi-vorhang { position: absolute; top: 0; bottom: 0; left: 0; width: 18%; background: repeating-linear-gradient(90deg, #c9534a 0 2cqw, #b8463e 2cqw 4cqw); transition: width 0.6s; }
+.zi-vorhang.zu { width: 100%; }
+.zi-kalender { left: 52cqw; top: 5cqw; width: 44cqw; height: 26cqw; background: #fff; border-radius: 1.6cqw; border-top: 3cqw solid #d0675f; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5cqw; padding: 1cqw; box-sizing: border-box; box-shadow: 0 0.6cqw 0 rgba(0, 0, 0, 0.1); }
+.zi-tag { border: 0; padding: 0.4cqw 0; border-radius: 1cqw; background: #f7f1e6; display: flex; flex-direction: column; align-items: center; gap: 0.6cqw; font-size: 2.4cqw; color: #6b5440; }
+.zi-tag svg { width: 4.6cqw; height: 4.6cqw; }
+.zi-tag.heute { background: #ffe7a6; box-shadow: 0 0 0 0.5cqw #f2b632; }
+.zi-tag.spaeter { opacity: 0.7; }
+.zi-tag.choosable { outline: 0.5cqw solid #5b8fe0; }
+.zi-plan { left: 5cqw; right: 5cqw; top: 44cqw; height: 16cqw; display: flex; gap: 2cqw; }
+.zi-slot { flex: 1; border-radius: 2cqw; background: rgba(255, 255, 255, 0.7); display: grid; place-items: center; }
+.zi-slot svg { width: 75%; height: 75%; }
+.zi-slot.luecke { background: none; border: 0.6cqw dashed #b99d63; }
+.zi-slot.jetzt { box-shadow: 0 0 0 0.7cqw #f2b632; }
+.zi-slot.neu { animation: pe-auf 0.35s ease-out; }
+.zi-jetzt { left: 8cqw; top: 70cqw; width: 24cqw; height: 24cqw; }
+.zi-bild svg { width: 24cqw; height: 24cqw; }
+.zi-karten { left: 40cqw; right: 4cqw; top: 71cqw; height: 22cqw; display: flex; gap: 3cqw; justify-content: center; }
+.zi-karte { width: 16cqw; height: 20cqw; border-radius: 2cqw; background: #fffaf0; display: grid; place-items: center; box-shadow: 0 0.6cqw 0 rgba(0, 0, 0, 0.15); }
+.zi-karte svg { width: 80%; height: 80%; }
+.zi-karte.neu { animation: pe-auf 0.35s ease-out; }
+.tal-card.gelegt { opacity: 0.35; }

@@ -20,6 +20,7 @@ const screens = {
   bach: () => import("../offen/bach.js"),
   tierhaus: () => import("../offen/tierhaus.js"),
   perlen: () => import("../offen/perlen.js"),
+  zimmer: () => import("../offen/zimmer.js"),
   memory: () => import("../memory/memory.js"),
   eltern: () => import("../eltern/eltern.js"),
 };

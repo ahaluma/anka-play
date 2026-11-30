@@ -13,6 +13,9 @@ const RANG = { rot: "रातो", blau: "निलो", gelb: "पहेँल
 const GT_STUFE = { samen: "बीउ", keim: "टुसा", karotte: "गाजर" };
 const BK_FORM = { kreis: "गोलो", dreieck: "त्रिभुज", quadrat: "वर्ग", rechteck: "आयत" };
 const BK_BILD = { haus: "घर", baum: "रूख", boot: "डुङ्गा", auto: "गाडी" };
+const ZI_TUN = { fruehstueck: "बिहानको खाना", spielen: "खेल्ने", mittagessen: "दिउँसोको खाना", baden: "नुहाउने", schlafen: "सुत्ने" };
+const ZI_DING = { klatschen: "एकपटक ताली बजाउने", keks: "बिस्कुट खाने", baden: "नुहाउने", schlafen: "सुत्ने" };
+const ZI_TAG = ["सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार", "आइतबार"];
 const TH_TIER = { hare: "खरायो", frog: "भ्यागुतो", maus: "मुसा", igel: "दुम्सी", vogel: "चरा", katze: "बिरालो" };
 const TH_WO = { auf: "छानामाथि", unter: "घरमुनि", neben: "घरको छेउमा", vor: "घरको अगाडि", hinter: "घरको पछाडि", zwischen: "घर र रूखको बीचमा" };
 export default {
@@ -40,7 +43,7 @@ export default {
   weg: {
     at: {
       teich: "पिकनिकमा",
-      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग", bach: "खोलामा", tierhaus: "जनावर घरमा", perlen: "मोतीको मालामा",
+      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग", bach: "खोलामा", tierhaus: "जनावर घरमा", perlen: "मोतीको मालामा", zimmer: "लाटोकोसेरोको कोठामा",
     },
     start: (at) => `आऊ, ${at} सुरु गरौँ!`,
     neu: (at) => `${at} केही नयाँ छ!`,
@@ -84,7 +87,7 @@ export default {
 
   places: {
     home: "घर", teich: "पिकनिक",
-    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू", bach: "खोला", tierhaus: "जनावर घर", perlen: "मोतीको माला",
+    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू", bach: "खोला", tierhaus: "जनावर घर", perlen: "मोतीको माला", zimmer: "लाटोकोसेरोको कोठा",
   },
   portals: "अरू ठाउँ जाने बाटो",
 
@@ -155,6 +158,37 @@ export default {
     versteckt: "लुकेको मोती",
     haken: "हुक",
     schale: "कचौरा",
+  },
+  zimmer: {
+    title: "लाटोकोसेरोको कोठा",
+    start: "यो लाटोकोसेरोको कोठा हो। झ्यालबाट हेर त!",
+    zeit: "के अहिले बिहान, दिउँसो, साँझ कि राति हो?",
+    machZeit: { morgen: "झ्यालमा बिहान बनाऊ!", mittag: "झ्यालमा दिउँसो बनाऊ!", abend: "झ्यालमा साँझ बनाऊ!", nacht: "झ्यालमा राति बनाऊ!" },
+    zeitDanach: "घाम अगाडि सर्छ। अब आकाश कस्तो देखिन्छ?",
+    zeitSagt: { morgen: "अहिले बिहान हो।", mittag: "अहिले दिउँसो हो।", abend: "अहिले साँझ हो।", nacht: "अहिले राति हो।" },
+    zeitTun: "लाटोकोसेरो अहिले के गर्दैछ?",
+    vorher: "लाटोकोसेरोले पहिले के गर्‍यो?",
+    naechstes: "लाटोकोसेरो अब के गर्छ?",
+    tagOrdnen: "दिनलाई क्रमैसँग मिलाऊ!",
+    erstDann: (a, b) => `पहिले ${ZI_TUN[a]}, त्यसपछि ${ZI_TUN[b]}।`,
+    tagLuecke: "दिनको तालिकामा एउटा चित्र छैन। कुन चित्र?",
+    dauer: (a, b) => `कुनमा धेरै समय लाग्छ: ${ZI_DING[a]} कि ${ZI_DING[b]}?`,
+    dauerOrdnen: "छोटोदेखि लामोसम्म मिलाऊ!",
+    zuerst: "लाटोकोसेरोले दुवै एकैपटक सुरु गर्छ। कुन पहिले सकिन्छ?",
+    laenger: (a, b) => `${ZI_DING[a]}मा ${ZI_DING[b]}भन्दा धेरै समय लाग्छ।`,
+    kurz: "लाटोकोसेरोसँग थोरै मात्र समय छ। ऊ अझै के गर्न सक्छ?",
+    gestern: "हिजो मौसम कस्तो थियो?",
+    woche: (h) => `आज ${ZI_TAG[h]} हो। भोलि कुन दिन हो?`,
+    ende: "लाटोकोसेरोले झ्यालबाट हात हल्लायो।",
+    zeitName: { morgen: "बिहान", mittag: "दिउँसो", abend: "साँझ", nacht: "राति" },
+    tun: { fruehstueck: "बिहानको खाना", spielen: "खेल्ने", mittagessen: "दिउँसोको खाना", baden: "नुहाउने", schlafen: "सुत्ने" },
+    ding: { klatschen: "एकपटक ताली", keks: "बिस्कुट खाने", baden: "नुहाउने", schlafen: "सुत्ने" },
+    wetter: { sonne: "घाम", regen: "पानी", wolke: "बादल" },
+    tage: ["सोम", "मङ्गल", "बुध", "बिही", "शुक्र", "शनि", "आइत"],
+    tagName: ZI_TAG,
+    fenster: "झ्याल",
+    kalender: "पात्रो",
+    plan: "दिनको तालिका",
   },
 
 

@@ -92,6 +92,8 @@ const FILES = [
   "/offen/weg.js",
   "/offen/world.js",
   "/offen/zahlen.js",
+  "/offen/zimmer-welt.js",
+  "/offen/zimmer.js",
 ];
 
 /** Copies every file of the site, asking the server only whether each one changed. */

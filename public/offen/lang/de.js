@@ -19,6 +19,9 @@ const GT_STUFE = { samen: "der Samen", keim: "der Keim", karotte: "die Karotte" 
 const BK_AKK = { kreis: "den Kreis", dreieck: "das Dreieck", quadrat: "das Quadrat", rechteck: "das Rechteck" };
 const BK_NOM = { kreis: "ein Kreis", dreieck: "ein Dreieck", quadrat: "ein Quadrat", rechteck: "ein Rechteck" };
 const BK_BILD = { haus: "das Haus", baum: "den Baum", boot: "das Boot", auto: "das Auto" };
+const ZI_TUN = { fruehstueck: "das Frühstück", spielen: "das Spielen", mittagessen: "das Mittagessen", baden: "das Baden", schlafen: "das Schlafen" };
+const ZI_DING = { klatschen: "einmal klatschen", keks: "einen Keks essen", baden: "baden", schlafen: "schlafen" };
+const ZI_TAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 const PE_NAME = { rot: "Rot", blau: "Blau", gelb: "Gelb", gruen: "Grün" };
 const TH_AKK = { hare: "den Hasen", frog: "den Frosch", maus: "die Maus", igel: "den Igel", vogel: "den Vogel", katze: "die Katze" };
 const TH_NOM = { hare: "Der Hase", frog: "Der Frosch", maus: "Die Maus", igel: "Der Igel", vogel: "Der Vogel", katze: "Die Katze" };
@@ -56,7 +59,7 @@ export default {
   weg: {
     at: {
       teich: "beim Picknick",
-      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus", perlen: "an der Perlenkette",
+      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus", perlen: "an der Perlenkette", zimmer: "im Eulenzimmer",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
     neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
@@ -105,7 +108,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Picknick",
-    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus", perlen: "Perlenkette",
+    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus", perlen: "Perlenkette", zimmer: "Eulenzimmer",
   },
   portals: "Wege zu anderen Orten",
 
@@ -183,6 +186,38 @@ export default {
     versteckt: "Versteckte Perle",
     haken: "Haken",
     schale: "Schale",
+  },
+  // Das Eulenzimmer (zimmer.js, 30.11.): Fenster, Kalender, Tagesplan, Tisch.
+  zimmer: {
+    title: "Eulenzimmer",
+    start: "Das ist das Zimmer der Eule. Schau mal aus dem Fenster!",
+    zeit: "Ist es Morgen, Mittag, Abend oder Nacht?",
+    machZeit: { morgen: "Mach es Morgen im Fenster!", mittag: "Mach es Mittag im Fenster!", abend: "Mach es Abend im Fenster!", nacht: "Mach es Nacht im Fenster!" },
+    zeitDanach: "Die Sonne wandert weiter. Wie sieht der Himmel gleich aus?",
+    zeitSagt: { morgen: "Es ist Morgen.", mittag: "Es ist Mittag.", abend: "Es ist Abend.", nacht: "Es ist Nacht." },
+    zeitTun: "Was macht die Eule jetzt?",
+    vorher: "Was hat die Eule vorher gemacht?",
+    naechstes: "Was macht die Eule als Nächstes?",
+    tagOrdnen: "Leg den Tag der Reihe nach!",
+    erstDann: (a, b) => `Erst kommt ${ZI_TUN[a]}, dann ${ZI_TUN[b]}.`,
+    tagLuecke: "Im Tagesplan fehlt ein Bild. Welches?",
+    dauer: (a, b) => `Was dauert länger: ${ZI_DING[a]} oder ${ZI_DING[b]}?`,
+    dauerOrdnen: "Leg vom kurzen zum langen!",
+    zuerst: "Die Eule fängt beides zugleich an. Was ist zuerst fertig?",
+    laenger: (a, b) => `${ZI_DING[a][0].toUpperCase()}${ZI_DING[a].slice(1)} dauert länger als ${ZI_DING[b]}.`,
+    kurz: "Die Eule hat nur ganz kurz Zeit. Was kann sie noch machen?",
+    gestern: "Wie war das Wetter gestern?",
+    woche: (h) => `Heute ist ${ZI_TAG[h]}. Welcher Tag ist morgen?`,
+    ende: "Die Eule winkt aus dem Fenster.",
+    zeitName: { morgen: "Morgen", mittag: "Mittag", abend: "Abend", nacht: "Nacht" },
+    tun: { fruehstueck: "Frühstück", spielen: "Spielen", mittagessen: "Mittagessen", baden: "Baden", schlafen: "Schlafen" },
+    ding: { klatschen: "Einmal klatschen", keks: "Einen Keks essen", baden: "Baden", schlafen: "Schlafen" },
+    wetter: { sonne: "Sonne", regen: "Regen", wolke: "Wolken" },
+    tage: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+    tagName: ZI_TAG,
+    fenster: "Fenster",
+    kalender: "Kalender",
+    plan: "Tagesplan",
   },
 
 

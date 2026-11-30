@@ -19,7 +19,8 @@ const W = 360;
 const H = 540;
 export const SPOTS = {
   huette: { x: 170, y: 114 },
-  bauklotz: { x: 290, y: 176 },
+  zimmer: { x: 300, y: 92 },
+  bauklotz: { x: 290, y: 196 },
   garten: { x: 286, y: 316 },
   bach: { x: 282, y: 418 },
   spielplatz: { x: 64, y: 296 },

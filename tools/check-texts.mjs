@@ -57,6 +57,8 @@ const calls = (W, T) => ({
   "tierhaus.trocken": [["hare"], ["frog"], ["maus"], ["igel"], ["vogel"], ["katze"]], "tierhaus.versteck": [["hare"], ["maus"], ["katze"]],
   "tierhaus.tausch": [["hare", "maus", "unter"], ["katze", "igel", "zwischen"], ["frog", "vogel", "auf"]],
   "perlen.uebertragen": [["rot", "blau"], ["gelb", "gruen"]], "perlen.wachsend": [["rot"], ["blau"], ["gelb"], ["gruen"]],
+  "zimmer.erstDann": [["fruehstueck", "schlafen"], ["baden", "spielen"]], "zimmer.dauer": [["klatschen", "baden"], ["keks", "schlafen"]],
+  "zimmer.laenger": [["baden", "schlafen"], ["klatschen", "keks"]], "zimmer.woche": [[1], [3], [5]],
   "tierhaus.wo": [["auf"], ["unter"], ["neben"], ["vor"], ["hinter"], ["zwischen"]],
   // The building blocks (offen/bauklotz.js, 30.11.).
   "bauklotz.form": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.ist": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]],

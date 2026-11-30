@@ -12,6 +12,9 @@ const was = (w) => (w === "one" ? "one was" : `${w} were`);
 const GT_STUFE = { samen: "seed", keim: "sprout", karotte: "carrot" };
 const BK_FORM = { kreis: "circle", dreieck: "triangle", quadrat: "square", rechteck: "rectangle" };
 const BK_BILD = { haus: "house", baum: "tree", boot: "boat", auto: "car" };
+const ZI_TUN = { fruehstueck: "breakfast", spielen: "playing", mittagessen: "lunch", baden: "the bath", schlafen: "sleep" };
+const ZI_DING = { klatschen: "clapping once", keks: "eating a biscuit", baden: "having a bath", schlafen: "sleeping" };
+const ZI_TAG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const TH_TIER = { hare: "hare", frog: "frog", maus: "mouse", igel: "hedgehog", vogel: "bird", katze: "cat" };
 const TH_WO = { auf: "on the roof", unter: "under the house", neben: "next to the house", vor: "in front of the house", hinter: "behind the house", zwischen: "between the house and the tree" };
 export default {
@@ -39,7 +42,7 @@ export default {
   weg: {
     at: {
       teich: "at the picnic",
-      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house", perlen: "at the bead string",
+      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house", perlen: "at the bead string", zimmer: "in the owl's room",
     },
     start: (at) => `Come, let's start ${at}!`,
     neu: (at) => `There is something new ${at}!`,
@@ -83,7 +86,7 @@ export default {
 
   places: {
     home: "Home", teich: "Picnic",
-    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house", perlen: "Bead string",
+    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house", perlen: "Bead string", zimmer: "Owl's room",
   },
   portals: "Ways to other places",
 
@@ -154,6 +157,37 @@ export default {
     versteckt: "Hidden bead",
     haken: "Hook",
     schale: "Bowl",
+  },
+  zimmer: {
+    title: "Owl's room",
+    start: "This is the owl's room. Look out of the window!",
+    zeit: "Is it morning, noon, evening or night?",
+    machZeit: { morgen: "Make it morning in the window!", mittag: "Make it noon in the window!", abend: "Make it evening in the window!", nacht: "Make it night in the window!" },
+    zeitDanach: "The sun moves on. What will the sky look like soon?",
+    zeitSagt: { morgen: "It is morning.", mittag: "It is noon.", abend: "It is evening.", nacht: "It is night." },
+    zeitTun: "What is the owl doing now?",
+    vorher: "What did the owl do before?",
+    naechstes: "What will the owl do next?",
+    tagOrdnen: "Put the day in order!",
+    erstDann: (a, b) => `First comes ${ZI_TUN[a]}, then ${ZI_TUN[b]}.`,
+    tagLuecke: "A picture is missing in the day plan. Which one?",
+    dauer: (a, b) => `What takes longer: ${ZI_DING[a]} or ${ZI_DING[b]}?`,
+    dauerOrdnen: "Put them in order, from short to long!",
+    zuerst: "The owl starts both at the same time. Which is finished first?",
+    laenger: (a, b) => `${big(ZI_DING[a])} takes longer than ${ZI_DING[b]}.`,
+    kurz: "The owl has only a very short time. What can she still do?",
+    gestern: "What was the weather like yesterday?",
+    woche: (h) => `Today is ${ZI_TAG[h]}. Which day is tomorrow?`,
+    ende: "The owl waves from the window.",
+    zeitName: { morgen: "Morning", mittag: "Noon", abend: "Evening", nacht: "Night" },
+    tun: { fruehstueck: "Breakfast", spielen: "Playing", mittagessen: "Lunch", baden: "Bath", schlafen: "Sleep" },
+    ding: { klatschen: "Clapping once", keks: "Eating a biscuit", baden: "Having a bath", schlafen: "Sleeping" },
+    wetter: { sonne: "Sun", regen: "Rain", wolke: "Clouds" },
+    tage: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    tagName: ZI_TAG,
+    fenster: "Window",
+    kalender: "Calendar",
+    plan: "Day plan",
   },
 
 

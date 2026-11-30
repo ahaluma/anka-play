@@ -12,6 +12,8 @@
 //     good child becomes sicher in both skills, and a sicher one comes rarer;
 //     since 29.11. also "Erst …, dann …. Stimmt das?" at the growing carrot and, Rand, left or right of the mole
 //     (where the carrot is); a good child becomes sicher in every skill of the garden, Rand included;
+//   - the owl's room (zimmer-welt.js, 30.11.): the sky to make is not shown before, the cards hold the answer once,
+//     the curtain is open at the end, a good child becomes sicher
 //   - the bead string (perlen-welt.js, 30.11.): a rule is shown twice before it is asked, the owl's mistake comes
 //     after the first round of the pattern, the chain is on the hook at the end, a good child becomes sicher
 //   - the animal house (tierhaus-welt.js, 30.11.): the house and the tree stay; every animal has a place at the end,
@@ -42,6 +44,7 @@ import * as Bauklotz from "../public/offen/bauklotz-welt.js";
 import * as Bach from "../public/offen/bach-welt.js";
 import * as Tierhaus from "../public/offen/tierhaus-welt.js";
 import * as Perlen from "../public/offen/perlen-welt.js";
+import * as Zimmer from "../public/offen/zimmer-welt.js";
 import { numbersFor, secondTry } from "../public/offen/zahlen.js";
 import E from "../public/eltern/lang/de.js";
 
@@ -857,6 +860,62 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   console.log("The bead string, a good child, sicher after question: " + Perlen.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Perlen.SKILLS) check(rec.skills[k]?.wasSure, `perlen: ${k} never became sicher`);
   for (const k of ["weiter:muster2", "weiter:muster3", "faedeln", "danach", "fehler", "loch", "jetzt", "nach", "taktDanach", "taktStimmt:ja", "taktStimmt:nein", "uebertragen", "wachsend"]) check((seen[k] ?? 0) > 3, `perlen: ${k} came only ${seen[k] ?? 0} times`);
+}
+
+// ---- The owl's room (zimmer-welt.js, 30.11.): a window, a calendar, the day plan and a table.
+{
+  const E = (await import("../public/eltern/lang/de.js")).default;
+  const T = (await import("../public/offen/lang/de.js")).default;
+  check(Zimmer.SKILLS.every((k) => Tal.SKILLS_AT.zimmer.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("zimmer")) && E.skills[k]), "zimmer: its skills are not all listed in skills.js and the texts");
+  for (const q of Zimmer.QUESTIONS) check(T.zimmer[q.id] || ["zeitStimmt", "tagStimmt", "dauerStimmt"].includes(q.id), `zimmer: no text for ${q.id}`);
+  const w0 = Zimmer.create();
+  check(w0.send({ type: "start", heute: 2, wetter: ["sonne", "regen", "wolke"] }) && !w0.send({ type: "start", heute: 0, wetter: ["sonne"] }), "zimmer: a Monday has no yesterday in this week");
+  check(w0.send({ type: "tun", i: 3 }) && w0.state.plan.length === 4 && w0.send({ type: "luecke", at: 2 }) && w0.state.plan[2] === null && w0.send({ type: "fuellen" }) && w0.state.plan[2] === 2, "zimmer: the gap in the day plan");
+  check(w0.send({ type: "karten", dinge: ["schlafen", "klatschen", "baden"] }) && w0.send({ type: "ordnen" }) && w0.state.karten.join() === "klatschen,baden,schlafen", "zimmer: from short to long");
+  check(w0.send({ type: "zeit", zeit: "abend" }) && w0.send({ type: "vorhang" }) && w0.state.zeit === null, "zimmer: the curtain");
+  for (const [a, b] of [["klatschen", "keks"], ["keks", "baden"], ["baden", "schlafen"]]) check(Zimmer.DAUER[b] >= Zimmer.DAUER[a] * 2, `zimmer: ${a} and ${b} take too alike a time`);
+  const rnd = seeded(47);
+  const now = Date.now();
+  const seen = {};
+  const round = (rec, right) => {
+    const world = Zimmer.create();
+    check(world.send(Zimmer.start(rnd)), "zimmer: no day");
+    const p = Zimmer.plan(rec, world.state, rnd, now);
+    for (const st of p.steps) {
+      if (st.plain) {
+        for (const e of st.events) check(world.send(e), `zimmer: the owl's ${e.type} cannot happen`);
+        continue;
+      }
+      for (const e of st.events) check(world.send(e), `zimmer: the event ${e.type} before ${st.id} cannot happen`);
+      const s = world.state;
+      check(S.asks(rec, st.skill, now), `zimmer: ${st.skill} asked but not in the catalogue`);
+      check(JSON.stringify(Zimmer.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `zimmer: ${st.id} answer not read from the room`);
+      if (st.p.wahl && st.form === "bild") check(st.p.wahl.includes(st.answer) && new Set(st.p.wahl).size === st.p.wahl.length && st.p.wahl.length >= 3, `zimmer: ${st.id} cards do not hold the answer once`);
+      if (st.id === "machZeit") check(s.zeit === null, "zimmer: the sky to make is already in the window");
+      if (["zeit", "zeitStimmt", "zeitDanach", "zeitTun"].includes(st.id)) check(s.zeit !== null, `zimmer: ${st.id} with the curtain closed`);
+      seen[st.id] = (seen[st.id] ?? 0) + 1;
+      if (st.form === "janein") seen[`${st.id}:${st.answer}`] = (seen[`${st.id}:${st.answer}`] ?? 0) + 1;
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `zimmer: the event ${e.type} after ${st.id} cannot happen`);
+    }
+    check(world.state.zeit !== null, "zimmer: the curtain stays closed at the end of the round");
+    return p.steps.filter((st) => !st.plain);
+  };
+  for (let i = 0; i < 200; i++) {
+    const asked = round(S.valid(null), () => true);
+    check(asked.length === 1 && ["zeit", "vorher", "dauer"].includes(asked[0].id), "zimmer: a new child gets more than one easy question");
+  }
+  const rec = S.valid(null);
+  const sureAt = {};
+  let n = 0;
+  for (let r = 0; r < 600; r++) {
+    n += round(rec, () => rnd() < 0.95).length;
+    for (const k of Zimmer.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = n;
+  }
+  console.log("The owl's room, a good child, sicher after question: " + Zimmer.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Zimmer.SKILLS) check(rec.skills[k]?.wasSure, `zimmer: ${k} never became sicher`);
+  for (const q of Zimmer.QUESTIONS) check((seen[q.id] ?? 0) > 3, `zimmer: ${q.id} came only ${seen[q.id] ?? 0} times`);
+  for (const k of ["zeitStimmt", "tagStimmt", "dauerStimmt"]) check((seen[`${k}:ja`] ?? 0) > 3 && (seen[`${k}:nein`] ?? 0) > 3, `zimmer: ${k} not both yes and no`);
 }
 
 // The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other
