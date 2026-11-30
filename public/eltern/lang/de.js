@@ -39,6 +39,7 @@ export default {
     bach: "Am Bach liegen Stöcke: länger und kürzer, höher, drei der Reihe nach, mit Steinen messen. Eine Brücke über den Bach, eine Fahne, ein kleiner Zaun.",
     tierhaus: "Ein Haus auf Stelzen und ein Baum: Tiere auf, unter oder neben das Haus setzen und sagen, wer wo sitzt; vor, hinter und zwischen als Ausblick.",
     perlen: "Eine Schnur und eine Schale mit Perlen, jede Farbe klingt anders: Muster erkennen und fortsetzen (rot, blau, rot, blau; dann auch rot, rot, blau), den Fehler und die Lücke finden, klatschen und stampfen im Takt; wachsende Muster und ein Muster mit Klatschen als Ausblick.",
+    zimmer: "Das Zimmer der Eule mit Fenster, Kalender und Tagesplan: Morgen, Mittag, Abend und Nacht am Himmel erkennen, den Tag der Reihe nach, was länger dauert; gestern und die Wochentage als Ausblick.",
     memory: "Paare finden, ohne Fragen und ohne Sterne: Zahlen und Punkte, Formen, Aufgaben und ihre Ergebnisse. Die Stufe passt sich nach jedem Spiel an.",
   },
 
@@ -88,6 +89,10 @@ export default {
     rhythmus: "einen Klatsch-Stampf-Rhythmus fortsetzen und nachmachen",
     uebertragen: "ein Muster mit Klatschen und Stampfen zeigen (Ausblick)",
     wachsend: "wachsende Muster (Ausblick)",
+    tageszeit: "Morgen, Mittag, Abend, Nacht",
+    dauer: "was länger dauert",
+    gestern: "gestern, heute, morgen (Ausblick)",
+    woche: "die Wochentage der Reihe nach (Ausblick)",
   },
 
   // Einstellungen pro Kind
@@ -105,6 +110,7 @@ export default {
     bach: "Stöcke vergleichen: Welcher ist länger? Beim Spaziergang drei Stöcke der Länge nach hinlegen.",
     tierhaus: "Beim Aufräumen sagen, wo etwas liegt: Der Ball ist unter dem Tisch, das Buch neben dem Bett.",
     perlen: "Beim Tischdecken ein Muster legen: Teller, Becher, Teller, Becher. Einen Rhythmus klatschen und das Kind macht ihn nach.",
+    zimmer: "Beim Zubettgehen über den Tag sprechen: Was haben wir zuerst gemacht, was danach? Was dauert länger, Zähne putzen oder schlafen?",
   },
   doneTitle: (name) => `${name} hat alles gelernt!`,
   doneNote:

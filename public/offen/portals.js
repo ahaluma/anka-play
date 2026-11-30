@@ -41,6 +41,10 @@ const MINI = {
   // The bead string: a string with beads of four colours.
   perlen: `<path d="M3 14q27 14 54 0" class="m-string"/><circle cx="10" cy="17.5" r="5" class="m-apple"/><circle cx="21" cy="20.5" r="5" class="m-blue"/>
     <circle cx="32" cy="21" r="5" class="m-yellow"/><circle cx="43" cy="20" r="5" class="m-grass"/><circle cx="52" cy="17" r="4" class="m-apple"/>`,
+  // The owl's room: a window with the evening sun, a calendar beside it.
+  zimmer: `<rect x="4" y="5" width="28" height="26" rx="2" class="m-sky"/><circle cx="18" cy="24" r="6" class="m-sun"/>
+    <rect x="4" y="5" width="28" height="26" rx="2" class="m-string"/><path d="M18 5v26M4 18h28" class="m-string"/>
+    <rect x="38" y="8" width="18" height="22" rx="2" class="m-card"/><path d="M38 14h18" class="m-string"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

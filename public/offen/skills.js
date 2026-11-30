@@ -40,7 +40,7 @@ export const SKILLS = [
   // Before and after in a story: the carrot that grows in the garden (from the meadow, 29.11.); the hare's house's
   // "ablauf" went into it (MERGED below). Left or right of the mole is Rand (the plan "Orte nach Fragenkatalog",
   // 29.11.: a question the garden's picture carries already).
-  { id: "vorher", strand: "ordnen", after: [], places: ["garten"] },
+  { id: "vorher", strand: "ordnen", after: [], places: ["garten", "zimmer"] },
   { id: "linksrechts", strand: "wege", after: ["pfeil"], places: ["garten"], rand: true },
   // Six places left the map on 29.11. (the hopscotch, the beads, the hill, the stream, the hare's house, the
   // workshop); their skills that are meant for preschool children move into the four places, each with its own id
@@ -81,6 +81,12 @@ export const SKILLS = [
   { id: "rhythmus", strand: "muster", after: [], places: ["perlen"] },
   { id: "uebertragen", strand: "muster", after: ["muster2", "rhythmus"], places: ["perlen"], rand: true },
   { id: "wachsend", strand: "muster", after: ["muster3"], places: ["perlen"], rand: true },
+  // The owl's room (zimmer-welt.js, 30.11.): the time of day in the window, what takes longer; the order of the day is
+  // "vorher" (above), like the carrot growing in the garden. Rand: yesterday and the days of the week.
+  { id: "tageszeit", strand: "zeit", after: [], places: ["zimmer"] },
+  { id: "dauer", strand: "zeit", after: [], places: ["zimmer"] },
+  { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["zimmer"], rand: true },
+  { id: "woche", strand: "zeit", after: ["gestern"], places: ["zimmer"], rand: true },
   // The hut (huette-welt.js): chance and data. What can come out of the glass first; what comes for sure, what
   // comes more likely and reading the board's columns once that is sicher.
   { id: "moeglich", strand: "daten", after: [], places: ["huette"] },

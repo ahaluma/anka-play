@@ -236,11 +236,11 @@ Vorher und nachher ist Vorschule. Wochentage sind Rand, die Uhr ist Schule.
 | Was war vorher? | Ein Keim: was war vorher da? | im Spiel |
 | Was kommt danach? | Aus dem Samen wurde ein Keim | im Spiel |
 | Leg es der Reihe nach! | Samen, Keim, Karotte | im Spiel |
-| Morgen, Mittag, Abend oder Nacht? | Die Sonne steht tief | früher (Hasenhaus) |
-| Was machst du als Nächstes? (Tagesablauf) | Nach dem Frühstück | früher (Hasenhaus) |
-| Was dauert länger? | Zähne putzen oder schlafen | neu |
-| Gestern, heute, morgen | Wie war das Wetter gestern? | früher (Hasenhaus), Rand |
-| Welcher Tag kommt nach …? | Nach Montag | früher (Hasenhaus), Rand |
+| Morgen, Mittag, Abend oder Nacht? | Die Sonne steht tief | im Spiel (Eulenzimmer) |
+| Was machst du als Nächstes? (Tagesablauf) | Nach dem Frühstück | im Spiel (Eulenzimmer) |
+| Was dauert länger? | Einen Keks essen oder schlafen | im Spiel (Eulenzimmer) |
+| Gestern, heute, morgen | Wie war das Wetter gestern? | im Spiel (Eulenzimmer), Rand |
+| Welcher Tag kommt nach …? | Heute ist Dienstag: welcher Tag ist morgen? | im Spiel (Eulenzimmer), Rand |
 | Wie spät ist es? (volle Stunde) | Welche Uhr zeigt 3 Uhr? | früher (Hasenhaus), Schule |
 
 ## 13. Daten und Zufall
@@ -259,7 +259,7 @@ Zählen, was passiert ist, und sagen, was passieren kann. „Kann“ und „sich
 
 ## Was daraus folgt
 
-Der Katalog hat 109 Fragen: 58 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11.; seit 30.11. fünf Formfragen bei den Bauklötzen, fünf Größenfragen am Bach, drei Lagefragen am Tierhaus und acht Musterfragen an der Perlenkette), 19 gab es in den sechs entfernten Orten, 32 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
+Der Katalog hat 109 Fragen: 63 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11.; seit 30.11. fünf Formfragen bei den Bauklötzen, fünf Größenfragen am Bach, drei Lagefragen am Tierhaus, acht Musterfragen an der Perlenkette und fünf Zeitfragen im Eulenzimmer), 15 gab es in den sechs entfernten Orten, 31 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
 
 - **Ganz leer im Spiel:** Schätzen (6). Muster (7) gibt es seit 30.11. ganz an der Perlenkette. Größen (11) gibt es seit 30.11. am Bach; offen sind dort noch „mehr drin“ und „schwerer“ (Wippe). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen sind dort noch „Wie heißt die Form?“ und Formen im Alltag.
 - **Fast leer:** Lage (9) hat den Weg des Maulwurfs, links oder rechts und seit 30.11. auf, unter, neben (Rand: vor, hinter, zwischen) am Tierhaus; offen sind noch „Was ist anders?“ und „Wer ist weg?“; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.

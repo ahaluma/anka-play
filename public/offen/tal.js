@@ -12,6 +12,7 @@ import { SKILLS as BAUKLOTZ_SKILLS } from "./bauklotz-welt.js";
 import { SKILLS as BACH_SKILLS } from "./bach-welt.js";
 import { SKILLS as TIERHAUS_SKILLS } from "./tierhaus-welt.js";
 import { SKILLS as PERLEN_SKILLS } from "./perlen-welt.js";
+import { SKILLS as ZIMMER_SKILLS } from "./zimmer-welt.js";
 
 export const SKILLS_AT = {
   teich: skillsAt("teich").map((k) => k.id),
@@ -22,4 +23,5 @@ export const SKILLS_AT = {
   bach: BACH_SKILLS,
   tierhaus: TIERHAUS_SKILLS,
   perlen: PERLEN_SKILLS,
+  zimmer: ZIMMER_SKILLS,
 };
