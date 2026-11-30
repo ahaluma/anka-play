@@ -21,6 +21,7 @@ const screens = {
   tierhaus: () => import("../offen/tierhaus.js"),
   perlen: () => import("../offen/perlen.js"),
   zimmer: () => import("../offen/zimmer.js"),
+  malbrett: () => import("../offen/malbrett.js"),
   memory: () => import("../memory/memory.js"),
   eltern: () => import("../eltern/eltern.js"),
 };

@@ -14,6 +14,8 @@
 //     (where the carrot is); a good child becomes sicher in every skill of the garden, Rand included;
 //   - the owl's room (zimmer-welt.js, 30.11.): the sky to make is not shown before, the cards hold the answer once,
 //     the curtain is open at the end, a good child becomes sicher
+//   - the drawing boards (malbrett-welt.js, 30.11.): the cards hold the answer once, the boards are alike after each
+//     copy and comparison, the half is mirrored, the boards are clean at the end, a good child becomes sicher
 //   - the bead string (perlen-welt.js, 30.11.): a rule is shown twice before it is asked, the owl's mistake comes
 //     after the first round of the pattern, the chain is on the hook at the end, a good child becomes sicher
 //   - the animal house (tierhaus-welt.js, 30.11.): the house and the tree stay; every animal has a place at the end,
@@ -45,6 +47,7 @@ import * as Bach from "../public/offen/bach-welt.js";
 import * as Tierhaus from "../public/offen/tierhaus-welt.js";
 import * as Perlen from "../public/offen/perlen-welt.js";
 import * as Zimmer from "../public/offen/zimmer-welt.js";
+import * as Malbrett from "../public/offen/malbrett-welt.js";
 import { numbersFor, secondTry } from "../public/offen/zahlen.js";
 import E from "../public/eltern/lang/de.js";
 
@@ -916,6 +919,68 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   for (const k of Zimmer.SKILLS) check(rec.skills[k]?.wasSure, `zimmer: ${k} never became sicher`);
   for (const q of Zimmer.QUESTIONS) check((seen[q.id] ?? 0) > 3, `zimmer: ${q.id} came only ${seen[q.id] ?? 0} times`);
   for (const k of ["zeitStimmt", "tagStimmt", "dauerStimmt"]) check((seen[`${k}:ja`] ?? 0) > 3 && (seen[`${k}:nein`] ?? 0) > 3, `zimmer: ${k} not both yes and no`);
+}
+
+// ---- The drawing boards (malbrett-welt.js, 30.11.): two boards of nine fields, the owl's and the child's.
+{
+  const E = (await import("../public/eltern/lang/de.js")).default;
+  const T = (await import("../public/offen/lang/de.js")).default;
+  check(Malbrett.SKILLS.every((k) => Tal.SKILLS_AT.malbrett.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("malbrett")) && E.skills[k]), "malbrett: its skills are not all listed in skills.js and the texts");
+  const TEXT = { genauStimmt: "genauSagt", zeigStimmt: "hierAnders" };
+  for (const q of Malbrett.QUESTIONS) check(T.malbrett[TEXT[q.id] ?? q.id], `malbrett: no text for ${q.id}`);
+  const w0 = Malbrett.create();
+  check(w0.send({ type: "links", felder: ["rot", null, null, null, "blau", null, null, null, null] }) && w0.send({ type: "zudecken" }) && !w0.send({ type: "links", felder: Array(9).fill(null) }), "malbrett: the owl draws under the cloth");
+  check(w0.send({ type: "aendern", at: 4, farbe: null }) && w0.send({ type: "aufdecken" }) && w0.state.links[4] === null, "malbrett: the change under the cloth");
+  check([0, 3, 6].map(Malbrett.spiegelt).join() === "2,5,8" && Malbrett.spiegelt(4) === 4, "malbrett: the mirror");
+  const rnd = seeded(53);
+  const now = Date.now();
+  const seen = {};
+  const same = (a, b) => !Malbrett.anders(a, b).length;
+  const round = (rec, right) => {
+    const world = Malbrett.create();
+    const p = Malbrett.plan(rec, world.state, rnd, now);
+    for (const st of p.steps) {
+      for (const e of st.events) check(world.send(e), `malbrett: the event ${e.type} before ${st.id} cannot happen`);
+      const s = world.state;
+      check(S.asks(rec, st.skill, now), `malbrett: ${st.skill} asked but not in the catalogue`);
+      check(JSON.stringify(Malbrett.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `malbrett: ${st.id} answer not read from the boards`);
+      check(!s.zu, `malbrett: ${st.id} with the owl's board covered`);
+      if (st.form === "karte") {
+        const want = st.id === "blau" ? s.links.map((x) => (x ? st.p.farbe : null)) : s.links;
+        check(st.p.karten.filter((k) => same(k, want)).length === 1 && st.p.karten.every((k, i) => st.p.karten.findIndex((o) => same(o, k)) === i), `malbrett: ${st.id} cards do not hold the answer once`);
+      }
+      if (st.form === "felder") check(st.answer.length > 0 && new Set(st.answer).size === st.answer.length, `malbrett: ${st.id} asks no fields`);
+      if (st.id === "anders") check(Malbrett.anders(s.links, s.rechts).length === 1, "malbrett: more than one field differs");
+      if (st.id === "richten") check(st.answer.length === 2, "malbrett: not two fields to fix");
+      if (st.id === "naechstes") check(st.answer.length > 0 && st.answer.every((i) => s.links[i] && !s.rechts[i]), "malbrett: no dot missing in the copy");
+      if (st.id === "wieviele") check(st.p.zahlen.includes(st.answer), "malbrett: the number is not on the cards");
+      if (st.id === "haelfte") check(s.spiegel && [2, 5, 8].every((i) => !s.rechts[i]), "malbrett: the half to draw is drawn already");
+      seen[st.id] = (seen[st.id] ?? 0) + 1;
+      if (st.form === "janein") seen[`${st.id}:${st.answer}`] = (seen[`${st.id}:${st.answer}`] ?? 0) + 1;
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `malbrett: the event ${e.type} after ${st.id} cannot happen`);
+      if (["nach", "richten", "genauStimmt", "anders", "wieviele", "zeigStimmt", "waehle", "naechstes"].includes(st.id)) check(same(world.state.links, world.state.rechts), `malbrett: the boards differ after ${st.id}`);
+      if (st.id === "haelfte") check([0, 3, 6].every((i) => world.state.rechts[i] === world.state.rechts[Malbrett.spiegelt(i)]), "malbrett: the picture is not mirrored after haelfte");
+    }
+    for (const e of p.end) check(world.send(e), "malbrett: the boards cannot be wiped");
+    check(world.state.links.every((x) => !x) && world.state.rechts.every((x) => !x), "malbrett: the boards are not clean at the end");
+    return p.steps;
+  };
+  for (let i = 0; i < 200; i++) {
+    const asked = round(S.valid(null), () => true);
+    check(asked.length === 1 && ["waehle", "anders"].includes(asked[0].id), "malbrett: a new child gets more than one easy question");
+  }
+  const rec = S.valid(null);
+  const sureAt = {};
+  let n = 0;
+  for (let r = 0; r < 600; r++) {
+    n += round(rec, () => rnd() < 0.95).length;
+    for (const k of Malbrett.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = n;
+  }
+  console.log("The drawing boards, a good child, sicher after question: " + Malbrett.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Malbrett.SKILLS) check(rec.skills[k]?.wasSure, `malbrett: ${k} never became sicher`);
+  for (const q of Malbrett.QUESTIONS) check((seen[q.id] ?? 0) > 3, `malbrett: ${q.id} came only ${seen[q.id] ?? 0} times`);
+  for (const k of ["genauStimmt", "zeigStimmt"]) check((seen[`${k}:ja`] ?? 0) > 3 && (seen[`${k}:nein`] ?? 0) > 3, `malbrett: ${k} not both yes and no`);
 }
 
 // The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other

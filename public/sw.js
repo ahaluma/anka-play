@@ -72,6 +72,8 @@ const FILES = [
   "/offen/lang/de.js",
   "/offen/lang/en.js",
   "/offen/lang/ne.js",
+  "/offen/malbrett-welt.js",
+  "/offen/malbrett.js",
   "/offen/meilenstein.js",
   "/offen/offen.css",
   "/offen/owl.js",

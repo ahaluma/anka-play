@@ -45,6 +45,9 @@ const MINI = {
   zimmer: `<rect x="4" y="5" width="28" height="26" rx="2" class="m-sky"/><circle cx="18" cy="24" r="6" class="m-sun"/>
     <rect x="4" y="5" width="28" height="26" rx="2" class="m-string"/><path d="M18 5v26M4 18h28" class="m-string"/>
     <rect x="38" y="8" width="18" height="22" rx="2" class="m-card"/><path d="M38 14h18" class="m-string"/>`,
+  // The drawing boards: two little boards with dots of chalk.
+  malbrett: `<rect x="3" y="8" width="25" height="22" rx="2" class="m-trunk"/><rect x="32" y="8" width="25" height="22" rx="2" class="m-trunk"/>
+    <circle cx="10" cy="15" r="3" class="m-apple"/><circle cx="21" cy="23" r="3" class="m-blue"/><circle cx="39" cy="15" r="3" class="m-apple"/><circle cx="50" cy="23" r="3" class="m-blue"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

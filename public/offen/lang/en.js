@@ -42,7 +42,7 @@ export default {
   weg: {
     at: {
       teich: "at the picnic",
-      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house", perlen: "at the bead string", zimmer: "in the owl's room",
+      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house", perlen: "at the bead string", zimmer: "in the owl's room", malbrett: "at the drawing boards",
     },
     start: (at) => `Come, let's start ${at}!`,
     neu: (at) => `There is something new ${at}!`,
@@ -86,7 +86,7 @@ export default {
 
   places: {
     home: "Home", teich: "Picnic",
-    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house", perlen: "Bead string", zimmer: "Owl's room",
+    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house", perlen: "Bead string", zimmer: "Owl's room", malbrett: "Drawing boards",
   },
   portals: "Ways to other places",
 
@@ -189,6 +189,28 @@ export default {
     kalender: "Calendar",
     plan: "Day plan",
   },
+  malbrett: {
+    title: "Drawing boards",
+    start: "Here are two boards. The owl draws on the left, you draw on the right.",
+    waehle: "Which little picture is exactly the same as the owl's board?",
+    nach: "Copy the owl's picture exactly!",
+    naechstes: "The owl copies her picture. Where is a dot still missing?",
+    genauSagt: "I drew it exactly the same.",
+    blau: { blau: "Which picture is the same, only in blue?", rot: "Which picture is the same, only in red?" },
+    anders: "One square is different. Tap on it!",
+    richten: "Two squares are different. Make your board the same again!",
+    wieviele: "How many squares are different?",
+    hierAnders: "This one is different.",
+    schau: "Look closely! The owl will cover her board soon.",
+    merken: "The owl changed something. Which square is different now?",
+    haelfte: "Draw the other half, like in a mirror!",
+    ende: "The owl wipes the boards clean.",
+    eule: "Owl's board",
+    kind: "Your board",
+    feld: (i) => `Square ${i + 1}`,
+    karte: (i) => `Picture ${i + 1}`,
+  },
+
 
 
   garten: {

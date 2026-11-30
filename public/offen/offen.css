@@ -871,3 +871,29 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .zi-karte svg { width: 80%; height: 80%; }
 .zi-karte.neu { animation: pe-auf 0.35s ease-out; }
 .tal-card.gelegt { opacity: 0.35; }
+/* ---- The drawing boards (malbrett.js, 30.11.): two boards of nine fields side by side, chalk below; 100cqw wide. */
+.mb-stage { position: relative; container-type: inline-size; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; overflow: hidden; border-radius: 14px; }
+.mb-stage > * { position: absolute; }
+.mb-wand { inset: 0; background: linear-gradient(#f3e6cf 0 76%, #c79a68 76%); }
+.mb-name { top: 14cqw; width: 44cqw; text-align: center; font-size: 3.6cqw; font-weight: 700; color: #6b5440; }
+.mb-name.links { left: 3cqw; } .mb-name.rechts { left: 53cqw; } .mb-name { width: 44cqw; }
+.mb-tafel { top: 21cqw; width: 45cqw; height: 45cqw; box-sizing: border-box; padding: 1.6cqw; border: 1.6cqw solid #8a6d4f; border-radius: 2cqw; background: #2f5244; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; }
+.mb-tafel.links { left: 2.5cqw; } .mb-tafel.rechts { left: 52.5cqw; }
+.mb-feld { border: 0; padding: 0; border-radius: 1.4cqw; background: rgba(255, 255, 255, 0.1); display: grid; place-items: center; position: relative; }
+.mb-feld.choosable { outline: 0.5cqw solid rgba(255, 255, 255, 0.55); cursor: pointer; }
+.mb-feld.answer { box-shadow: 0 0 0 0.9cqw #ffd23f; }
+.mb-feld.zeig { box-shadow: 0 0 0 0.9cqw #ffd23f; }
+.mb-feld.neu .mb-punkt { animation: pe-auf 0.3s ease-out; }
+.mb-punkt { display: block; width: 62%; aspect-ratio: 1; border-radius: 50%; }
+.mb-punkt.rot { background: #ef6a5e; box-shadow: inset 0 0 0 0.5cqw #ffb1a8; } .mb-punkt.blau { background: #5b95ef; box-shadow: inset 0 0 0 0.5cqw #b6d1fb; }
+.mb-tuch { position: absolute; inset: -0.4cqw; border-radius: 1cqw; background: repeating-linear-gradient(45deg, #d0675f 0 3cqw, #c45a52 3cqw 6cqw); transform: translateY(-110%); transition: transform 0.6s; pointer-events: none; }
+.mb-tuch.zu { transform: none; pointer-events: auto; }
+.mb-tafel.links { overflow: hidden; }
+.mb-strich { position: absolute; top: 1cqw; bottom: 1cqw; left: calc(50% - 0.3cqw); width: 0; border-left: 0.6cqw dashed #fff; opacity: 0; pointer-events: none; }
+.mb-strich.an { opacity: 0.8; }
+.mb-kreide { left: 30cqw; right: 30cqw; top: 84cqw; height: 4cqw; display: flex; gap: 5cqw; justify-content: center; }
+.mb-stift { width: 14cqw; height: 3cqw; border-radius: 1.5cqw; } .mb-stift.rot { background: #ef6a5e; } .mb-stift.blau { background: #5b95ef; }
+.mb-klein { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 64px; height: 64px; padding: 4px; box-sizing: border-box; border-radius: 6px; background: #2f5244; }
+.mb-kfeld { border-radius: 3px; background: rgba(255, 255, 255, 0.1); display: grid; place-items: center; }
+.mb-kfeld .mb-punkt { width: 72%; }
+.mb-zahl { font-size: 1.6rem; }

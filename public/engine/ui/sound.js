@@ -86,6 +86,8 @@ export const MOTIFS = {
   // The bead string: three beads, three notes.
   perlen: () => [523, 659, 784].forEach((f, i) => setTimeout(() => sound.perle(["rot", "blau", "gelb"][i]), i * 140)),
   // The owl's room: a little clock ticks twice.
+  // The drawing boards: chalk squeaks twice.
+  malbrett: () => [0, 200].forEach((ms) => setTimeout(() => glide(1900, 2300, 0, 0.09, "triangle", 0.05), ms)),
   zimmer: () => [0, 260].forEach((ms) => setTimeout(() => noise(0.03, 0.3, 3000), ms)),
   spielplatz: () => [0, 180, 300, 380].forEach((ms, i) => setTimeout(() => tone(196, 0, 0.08, "sine", 0.3 - i * 0.06), ms)),
 };
