@@ -18,6 +18,7 @@ export const KEEPSAKES = {
   spielplatz: "ball",
   bauklotz: "wuerfel",
   bach: "fahne",
+  tierhaus: "hare",
 };
 
 const learned = (rec, id) => !!rec.skills[id]?.wasSure;

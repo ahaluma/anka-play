@@ -21,7 +21,7 @@ export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.bach;
   const S = setup(root, { place: "bach", X, title: Y.title });
-  const { rec, scene, below, askTap, cards, yesNo } = S;
+  const { rec, scene, below, askTap, cards, yesNo, askStimmt } = S;
 
   const stage = el("div", "ba-stage");
   const layer = (cls) => {
@@ -94,7 +94,8 @@ export async function render(root) {
     mass.replaceChildren();
     if (s.mass !== null) mass.append(stock(s.mass, fresh.mass ? "neu" : ""));
     const fence = s.zaun.length ? s.zaun : teil;
-    zaun.replaceChildren(...fence.map((len, i) => steh(len, fresh.zaun || i === teil.length - 1 ? "neu" : "")));
+    // A missing stick of the owl's fence: a dashed place as high as the stick between its neighbours would be.
+    zaun.replaceChildren(...fence.map((len, i) => (len === null ? steh((fence[0] + fence[2]) / 2, "luecke") : steh(len, fresh.zaun || fresh.ein || i === teil.length - 1 ? "neu" : ""))));
     posts = {};
     pfaehle.replaceChildren();
     if (s.pfaehle) {
@@ -152,6 +153,18 @@ export async function render(root) {
       teil = [];
       draw();
       await wait(300);
+    } else if (e.type === "sortieren") {
+      draw({ zaun: true });
+      sound.tap();
+      await wait(600);
+    } else if (e.type === "zaunLuecke") {
+      draw({ zaun: true });
+      sound.tap();
+      await wait(500);
+    } else if (e.type === "einsetzen") {
+      draw({ ein: true });
+      sound.tap();
+      await wait(450);
     } else if (e.type === "anlegen") {
       draw({ mass: true });
       sound.tap();
@@ -223,6 +236,14 @@ export async function render(root) {
     const is = (n) => String(n.dataset.item) === String(st.answer);
     if (st.id === "laenger") await askTap(Y.laenger, st.skill, Object.values(nodes), is);
     else if (st.id === "reicht") await askTap(Y.reicht, st.skill, yesNo(), is);
+    else if (st.id === "pruefen") {
+      const n = nodes[world.state.haufen[st.p.zeigt].id];
+      n.classList.add("gehoben");
+      await askStimmt(Y.dieser, st.skill, st.answer === "ja");
+      n.classList.remove("gehoben");
+    } else if (st.id === "welcher") await askTap(Y.welcher, st.skill, Object.values(nodes), is);
+    else if (st.id === "zaunpruefen") await askStimmt(Y.zaunStimmt, st.skill, st.answer === "ja");
+    else if (st.id === "luecke") await askTap(Y.luecke, st.skill, Object.values(nodes), is);
     else if (st.id === "hoeher") await askTap(Y.hoeher, st.skill, Object.values(posts), is);
     else if (st.id === "ordnen") await ordnen(st);
     else if (st.id === "messen") await askTap(Y.messen, st.skill, cards(st.p.zahlen.map(String), (n) => el("b", "ba-zahl", num(Number(n))), (n) => n), is);

@@ -5,7 +5,7 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 | Pull Request | Stand |
 | --- | --- |
 | 1 Garten | zurückgebaut (30.11.): bleibt wie vorher, dazu nur links/rechts und „Stimmt das?“ |
-| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | Bauklötze und Hölzer am Bach gebaut, die anderen offen |
+| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | Bauklötze, Hölzer am Bach und Tierhaus gebaut, die anderen offen |
 | 3 Spielplatz | offen |
 | 4 Picknick | offen |
 | 5 Hütte | offen |
@@ -20,7 +20,7 @@ Der Garten-Ausbau (Gartentag mit Himmel, Blumen am Zaun, Klatschen, Töpfe) war 
 | --- | --- | --- | --- |
 | Bauklötze | Tisch, Kiste mit Formsteinen, Bildkarte an der Wand | `formen`, `formen2`, `bauen`; Rand `ecken` | gebaut |
 | Hölzer am Bach | Sandplatz mit Stöcken, ein Bach, eine Reihe Steine | `laenger` (auch höher), `ordnen3`; Rand `messen` | gebaut |
-| Tierhaus | Häuschen und Baum, Tiere kommen | `lage1`; Rand `lage2` | offen |
+| Tierhaus | Haus auf Stelzen und ein Baum, Tiere kommen | `lage1`; Rand `lage2` | gebaut |
 | Perlenkette | Schnur, Schale mit Perlen, jede Farbe klingt | `muster2`, `muster3`, `rhythmus`; Rand `uebertragen`, `wachsend` | offen |
 | Eulenzimmer | Fenster mit Himmel, Zimmer der Eule, Kalender | `tageszeit`, `dauer`, Tagesablauf als `vorher`; Rand `gestern`, `woche` | offen |
 | Malbrett | zwei Tafeln | `genau`, `vergleichen`; Rand `symmetrie` | offen |
@@ -325,7 +325,17 @@ Rand-Fähigkeiten (21: `invarianz`, `zaehlen20`, `fehlen`, `groesser`, `reihe20`
 Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „alles sicher“ im Garten gebraucht (etwa +22 Minuten). Diese Fragen kommen an den neuen Orten wieder, dann aber ohne das Gedränge im Garten.
 
 **Bauklötze (30.11.).** Simuliertes Kind, fünf Läufe, bis `formen`, `formen2` und `bauen` sicher sind: 95 % richtig etwa 53 Fragen (30–93), 90 % richtig etwa 67 Fragen (30–100), also etwa 9 bis 11 Minuten, rund 18 bis 22 Fragen pro Fähigkeit. Das liegt im Plan (12–25) und deutlich unter dem Garten-Versuch mit vielen Fähigkeiten an einem Ort (26–54). Eine Runde hat 1 bis 3 Fragen.
-**Hölzer am Bach (30.11.).** Fester Aufbau: Sand, ein Bach (3 bis 5 Steine breit), eine Reihe Steine. Die Eule bringt Stöcke; der längere wird die Brücke, ein zu kurzer fällt ins Wasser, auf den höheren von zwei aufgestellten Stöcken kommt die Fahne, drei der Reihe nach werden ein Zaun, einer liegt an den Steinen zum Messen. Fehlt die Brücke, legt die Eule sie selbst. Stöcke zum Vergleichen sind immer mindestens zwei Steine verschieden lang. Simuliertes Kind, fünf Läufe, bis `laenger` und `ordnen3` sicher sind: 95 % richtig etwa 62 Fragen (26–102), 90 % richtig etwa 67 Fragen (42–87), also etwa 10 bis 11 Minuten, 8 bis 41 Fragen pro Fähigkeit. `messen` (Rand) ist danach mit 0 bis 8 Fragen auch sicher. Eine Runde hat 1 bis 3 Fragen.
+**Fünf Perspektiven an jedem Ort (30.11., gewünscht):** Was gelernt ist, soll bleiben. Darum übt jeder Ort dieselbe Sache aus möglichst allen fünf Perspektiven: sehen 👁️, mitmachen ✋, analysieren 🔍, prüfen ✅, anwenden 🔑.
+
+| Ort | 👁️ Sehen | ✋ Mitmachen | 🔍 Analysieren | ✅ Prüfen | 🔑 Anwenden |
+| --- | --- | --- | --- | --- | --- |
+| Hölzer am Bach | Welcher Stock ist länger, höher? | Leg die Stöcke vom kurzen zum langen! | Reicht der Stock über den Bach? (vor dem Legen) | Dieser Stock ist länger. / Der Zaun geht vom kurzen zum langen. Stimmt das? | Welcher Stock reicht über den Bach? Welcher passt in die Lücke im Zaun? |
+| Tierhaus | Wer sitzt unter dem Haus? | Setz den Hasen auf das Dach! | Hase und Maus tauschen gleich: Sitzt der Hase dann unter dem Haus? | Der Igel sitzt neben dem Haus. Stimmt das? | Gleich regnet es: Wo bleibt der Frosch trocken? (Rand: Wo sieht man die Katze nicht?) |
+| Bauklötze | Tipp auf das Dreieck! Wo ist noch eins? | Bau das Haus nach! | fehlt noch | Das ist ein Kreis. Stimmt das? | Welcher passt in die Lücke? |
+
+**Hölzer am Bach (30.11.).** Fester Aufbau: Sand, ein Bach (3 bis 5 Steine breit), eine Reihe Steine. Die Eule bringt Stöcke; der längere wird die Brücke, ein zu kurzer fällt ins Wasser, auf den höheren von zwei aufgestellten Stöcken kommt die Fahne, drei der Reihe nach werden ein Zaun, einer liegt an den Steinen zum Messen. Fehlt die Brücke, legt die Eule sie selbst. Stöcke zum Vergleichen sind immer mindestens zwei Steine verschieden lang. Simuliertes Kind, fünf Läufe, bis `laenger` und `ordnen3` sicher sind (mit allen fünf Perspektiven): 95 % richtig etwa 52 Fragen (31–71), 90 % richtig etwa 64 Fragen (39–105), also etwa 9 bis 11 Minuten. Die zusätzlichen Perspektiven kosten keine Zeit: Sie ersetzen eine Frage derselben Fähigkeit. Eine Runde hat 1 bis 3 Fragen.
+
+**Tierhaus (30.11.).** Fester Aufbau: ein Haus auf Stelzen, ein Baum, ein Weg. Drei Tiere kommen nacheinander (vier, wenn `lage2` offen ist); was das Kind nicht setzt, setzt die Eule. „Neben“ und „zwischen“ gibt es nie in derselben Runde, so passt zu jedem Platz genau ein Wort. Hinter dem Haus schauen nur die Ohren über das Dach. Simuliertes Kind, fünf Läufe, bis `lage1` sicher ist: 95 % und 90 % richtig etwa 11 Fragen (8–21), also etwa 2 bis 4 Minuten. `lage2` (Rand) braucht danach noch 9 bis 39 Fragen.
 
 ## Reihenfolge der Pull Requests
 

@@ -18,6 +18,7 @@ const screens = {
   spielplatz: () => import("../offen/spielplatz.js"),
   bauklotz: () => import("../offen/bauklotz.js"),
   bach: () => import("../offen/bach.js"),
+  tierhaus: () => import("../offen/tierhaus.js"),
   memory: () => import("../memory/memory.js"),
   eltern: () => import("../eltern/eltern.js"),
 };

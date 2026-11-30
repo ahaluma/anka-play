@@ -12,6 +12,8 @@
 //     good child becomes sicher in both skills, and a sicher one comes rarer;
 //     since 29.11. also "Erst …, dann …. Stimmt das?" at the growing carrot and, Rand, left or right of the mole
 //     (where the carrot is); a good child becomes sicher in every skill of the garden, Rand included;
+//   - the animal house (tierhaus-welt.js, 30.11.): the house and the tree stay; every animal has a place at the end,
+//     never neben and zwischen in one round, the word asked fits the skill counted, a good child becomes sicher
 //   - the sticks by the stream (bach-welt.js, 30.11.): the stream and the pebbles stay; the bridge always stands,
 //     sticks to compare at least two pebbles apart, a new child gets one question, a good child becomes sicher
 //   - the building blocks (bauklotz-welt.js, 30.11.): the table, the box and the card stay; every question right
@@ -36,6 +38,7 @@ import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
 import * as Bauklotz from "../public/offen/bauklotz-welt.js";
 import * as Bach from "../public/offen/bach-welt.js";
+import * as Tierhaus from "../public/offen/tierhaus-welt.js";
 import { numbersFor, secondTry } from "../public/offen/zahlen.js";
 import E from "../public/eltern/lang/de.js";
 
@@ -671,7 +674,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const E = (await import("../public/eltern/lang/de.js")).default;
   const T = (await import("../public/offen/lang/de.js")).default;
   check(Bach.SKILLS.every((k) => Tal.SKILLS_AT.bach.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bach")) && E.skills[k]), "bach: its skills are not all listed in skills.js and the texts");
-  for (const k of ["title", "start", "laenger", "reicht", "zuKurz", "hoeher", "ordnen", "messen", "ende", "stockName", "bach", "steine"]) check(T.bach[k], `bach: no text ${k}`);
+  for (const k of ["title", "start", "laenger", "reicht", "zuKurz", "hoeher", "ordnen", "messen", "ende", "stockName", "bach", "steine", "dieser", "luecke", "welcher", "zaunStimmt"]) check(T.bach[k], `bach: no text ${k}`);
   const w0 = Bach.create();
   check(w0.send({ type: "start", bach: 4 }) && w0.send({ type: "bringen", len: [3, 6] }), "bach: no sticks");
   check(!w0.send({ type: "bruecke", id: 1 }) && !w0.send({ type: "versinkt", id: 2 }), "bach: a short stick reached across, or a long one fell in");
@@ -697,7 +700,9 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       check(S.asks(rec, st.skill, now), `bach: ${st.skill} asked but not in the catalogue`);
       check(JSON.stringify(Bach.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `bach: ${st.id} answer not read from the site`);
       // Comparing by eye: lengths at least two pebbles apart, a stick for "reicht" two longer or shorter than the stream.
-      if (st.id === "laenger" || st.id === "ordnen") {
+      if (st.id === "luecke") check(s.haufen.filter((x) => x.len > s.zaun[0] && x.len < s.zaun[2]).length === 1, "bach: not exactly one stick fits the gap");
+      if (st.id === "welcher") check(s.haufen.filter((x) => x.len > s.bach).length === 1 && s.haufen.every((x) => Math.abs(x.len - s.bach) >= 2), "bach: welcher: not exactly one stick clearly reaches");
+      if (st.id === "laenger" || st.id === "ordnen" || st.id === "pruefen" || st.id === "zaunpruefen") {
         const l = s.haufen.map((x) => x.len).sort((a, b) => a - b);
         check(l.every((x, i) => i === 0 || x - l[i - 1] >= 2), `bach: ${st.id} sticks too alike: ${l}`);
       }
@@ -727,7 +732,69 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   }
   console.log("The stream, a good child, sicher after question: " + Bach.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Bach.SKILLS) check(rec.skills[k]?.wasSure, `bach: ${k} never became sicher`);
-  for (const k of ["laenger", "reicht:ja", "reicht:nein", "hoeher:links", "hoeher:rechts", "ordnen", "messen"]) check((seen[k] ?? 0) > 3, `bach: ${k} came only ${seen[k] ?? 0} times`);
+  for (const k of ["laenger", "reicht:ja", "reicht:nein", "pruefen:ja", "pruefen:nein", "welcher", "zaunpruefen:ja", "zaunpruefen:nein", "hoeher:links", "hoeher:rechts", "ordnen", "luecke", "messen"]) check((seen[k] ?? 0) > 3, `bach: ${k} came only ${seen[k] ?? 0} times`);
+}
+
+// ---- The animal house (tierhaus-welt.js, 30.11.): a house on stilts and a tree; animals come and look for a place.
+{
+  const E = (await import("../public/eltern/lang/de.js")).default;
+  const T = (await import("../public/offen/lang/de.js")).default;
+  check(Tierhaus.SKILLS.every((k) => Tal.SKILLS_AT.tierhaus.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("tierhaus")) && E.skills[k]), "tierhaus: its skills are not all listed in skills.js and the texts");
+  for (const k of ["title", "start", "setz", "wo", "ist", "ende", "tierName", "platzName", "haus", "trocken", "versteck", "tausch"]) check(T.tierhaus[k], `tierhaus: no text ${k}`);
+  const w0 = Tierhaus.create();
+  check(!w0.send({ type: "start", arten: ["hare", "frog"], plaetze: ["auf", "zwischen"], ohne: "zwischen" }), "tierhaus: a place that is not there this round");
+  check(w0.send({ type: "start", arten: ["hare", "frog"], plaetze: ["auf", "neben"], ohne: "zwischen" }), "tierhaus: no round");
+  check(!w0.send({ type: "setzen", platz: "auf" }) && w0.send({ type: "kommen" }) && !w0.send({ type: "kommen" }), "tierhaus: seated without coming, or two waiting");
+  check(!w0.send({ type: "setzen", platz: "zwischen" }) && w0.send({ type: "setzen", platz: "auf" }) && Tierhaus.auf(w0.state, "auf") === "hare", "tierhaus: the hare is not on the roof");
+  check(w0.send({ type: "kommen" }) && !w0.send({ type: "setzen", platz: "auf" }), "tierhaus: two animals on one place");
+  check(w0.send({ type: "setzen", platz: "vor" }) && !w0.send({ type: "kommen" }), "tierhaus: a third animal came");
+  check(w0.send({ type: "schlafen" }) && !w0.state.tiere.length, "tierhaus: the animals did not go to sleep");
+  const rnd = seeded(41);
+  const now = Date.now();
+  const seen = {};
+  const round = (rec, right) => {
+    const world = Tierhaus.create();
+    check(world.send(Tierhaus.start(rec, rnd, now)), "tierhaus: no round");
+    check(!(Tierhaus.spots(world.state).includes("neben") && Tierhaus.spots(world.state).includes("zwischen")), "tierhaus: neben and zwischen in one round");
+    const p = Tierhaus.plan(rec, world.state, rnd, now);
+    for (const st of p.steps) {
+      if (st.plain) {
+        for (const e of st.events) check(world.send(e), `tierhaus: the owl's ${e.type} cannot happen`);
+        continue;
+      }
+      for (const e of st.events) check(world.send(e), `tierhaus: the event ${e.type} before ${st.id} cannot happen`);
+      const s = world.state;
+      check(S.asks(rec, st.skill, now), `tierhaus: ${st.skill} asked but not in the catalogue`);
+      check(JSON.stringify(Tierhaus.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `tierhaus: ${st.id} answer not read from the house`);
+      const word = st.id === "stimmt" || st.id === "tausch" ? st.p.sagt : st.p.platz;
+      if (st.id === "grund") check(st.p.wahl.every((x) => Tierhaus.spots(s).includes(x) && !Tierhaus.auf(s, x)) && st.p.wahl.includes(st.answer), "tierhaus: a reason question without its two free places");
+      check(Tierhaus.lageSkill(word) === st.skill, `tierhaus: ${st.id} asks "${word}" for ${st.skill}`);
+      if (st.id === "setz") check(Tierhaus.spots(s).filter((x) => !Tierhaus.auf(s, x)).length >= 2, "tierhaus: only one free place to put the animal");
+      seen[`${st.id}:${word}`] = (seen[`${st.id}:${word}`] ?? 0) + 1;
+      seen[st.id] = (seen[st.id] ?? 0) + 1;
+      if (st.form === "janein") seen[`${st.id}:${st.answer}`] = (seen[`stimmt:${st.answer}`] ?? 0) + 1;
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `tierhaus: the event ${e.type} after ${st.id} cannot happen`);
+    }
+    check(world.state.tiere.length === world.state.reihe.length && !world.state.wartet, "tierhaus: an animal has no place at the end of the round");
+    for (const e of p.end) check(world.send(e), "tierhaus: the animals cannot go to sleep");
+    return p.steps.filter((st) => !st.plain);
+  };
+  for (let i = 0; i < 200; i++) {
+    const asked = round(S.valid(null), () => true);
+    check(asked.length === 1 && asked[0].id === "setz" && asked[0].skill === "lage1", "tierhaus: a new child gets more than one animal to seat");
+  }
+  const rec = S.valid(null);
+  const sureAt = {};
+  let n = 0;
+  for (let r = 0; r < 400; r++) {
+    n += round(rec, () => rnd() < 0.95).length;
+    for (const k of Tierhaus.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = n;
+  }
+  console.log("The animal house, a good child, sicher after question: " + Tierhaus.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Tierhaus.SKILLS) check(rec.skills[k]?.wasSure, `tierhaus: ${k} never became sicher`);
+  for (const p of Tierhaus.PLAETZE) check((seen[`setz:${p}`] ?? 0) > 3, `tierhaus: "${p}" to seat came only ${seen[`setz:${p}`] ?? 0} times`);
+  for (const k of ["wo", "stimmt:ja", "stimmt:nein", "tausch:ja", "tausch:nein", "grund:unter", "grund:hinter"]) check((seen[k] ?? 0) > 3, `tierhaus: ${k} came only ${seen[k] ?? 0} times`);
 }
 
 // The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other

@@ -11,6 +11,11 @@
 //   2. Two sticks stuck upright into the sand: "Welcher Stock ist höher?" The flag goes up on the higher one.
 //   3. Three sticks: "Leg die Stöcke vom kurzen zum langen!" They stand as a little fence.
 //   4. Rand: a stick along the pebbles: "Wie viele Steine lang ist der Stock?"
+// The five perspectives (docs/FRAGENKATALOG.md): 👁️ which is longer or higher, 🔍 does it reach (said before it is
+// laid), ✋ lay them in order, ✅ "Die Eule sagt: Dieser Stock ist länger. Stimmt das?", 🔑 the fence has a gap in the
+// middle: which stick fits (the order used in a new way), and "Welcher Stock reicht über den Bach?" (longer used
+// against the stream). ✅ also for the order: the owl lays the fence herself, "Der Zaun geht vom kurzen zum langen.
+// Stimmt das?"
 // What the child did not do (the question did not come, or the skill is gemeistert), the owl does herself, shortly:
 // so the bridge always stands. At the end the stream takes the sticks.
 //
@@ -19,7 +24,7 @@
 //   haufen   the sticks the owl brought, lying in the sand: [{ id, len }] (three at most)
 //   bruecke  the length of the stick across the stream, or null
 //   pfaehle  null, or { links, rechts, fahne }: the two upright sticks and where the flag is ("links", "rechts", null)
-//   zaun     the lengths of the fence, left to right
+//   zaun     the lengths of the fence, left to right; null where a stick is missing
 //   mass     the length of the stick lying along the pebbles, or null
 //   id       the next id
 // Events:
@@ -28,6 +33,8 @@
 //   { type: "bruecke", id }              a stick that reaches across the stream     { type: "versinkt", id }   one that does not
 //   { type: "aufstellen", links, rechts } two sticks upright           { type: "fahne", seite }   the flag up on one
 //   { type: "zaun", ids }                three sticks as a fence, in this order
+//   { type: "sortieren" }                the fence put in order, short to long
+//   { type: "zaunLuecke", len }          the owl's fence with a gap: [short, null, long]   { type: "einsetzen", id }   a stick into it
 //   { type: "anlegen", id } / { type: "weg" }   a stick along the pebbles / taken away
 //   { type: "aufraeumen" }               the sticks left in the sand go back on the heap
 //   { type: "fertig" }                   the stream takes everything
@@ -62,6 +69,12 @@ const RULES = {
   aufstellen: (s, e) => (!s.pfaehle && e.links !== e.rechts && stock(s, e.links) && stock(s, e.rechts) ? { ...s, haufen: ohne(s, [e.links, e.rechts]), pfaehle: { links: len(s, e.links), rechts: len(s, e.rechts), fahne: null } } : null),
   fahne: (s, e) => (s.pfaehle && !s.pfaehle.fahne && ["links", "rechts"].includes(e.seite) ? { ...s, pfaehle: { ...s.pfaehle, fahne: e.seite } } : null),
   zaun: (s, e) => (!s.zaun.length && e.ids?.length === 3 && new Set(e.ids).size === 3 && e.ids.every((id) => stock(s, id)) ? { ...s, haufen: ohne(s, e.ids), zaun: e.ids.map((id) => len(s, id)) } : null),
+  sortieren: (s) => (s.zaun.length === 3 && s.zaun.every((x) => x !== null) ? { ...s, zaun: [...s.zaun].sort((a, b) => a - b) } : null),
+  zaunLuecke: (s, e) => (!s.zaun.length && e.len?.length === 3 && e.len[1] === null && e.len[0] + 2 <= e.len[2] - 2 ? { ...s, zaun: [...e.len] } : null),
+  einsetzen: (s, e) => {
+    const l = len(s, e.id);
+    return s.zaun[1] === null && l > s.zaun[0] && l < s.zaun[2] ? { ...s, haufen: ohne(s, [e.id]), zaun: [s.zaun[0], l, s.zaun[2]] } : null;
+  },
   anlegen: (s, e) => (s.mass === null && stock(s, e.id) ? { ...s, haufen: ohne(s, [e.id]), mass: len(s, e.id) } : null),
   weg: (s) => (s.mass !== null ? { ...s, mass: null } : null),
   aufraeumen: (s) => ({ ...s, haufen: [] }),
@@ -136,6 +149,35 @@ export const QUESTIONS = [
     },
     form: "janein",
   },
+  // ✅ "Die Eule sagt: Dieser Stock ist länger. Stimmt das?" Two sticks like above; the owl lifts one of them. Then
+  // the longer one goes across. Once the child has answered six times.
+  {
+    id: "pruefen",
+    skill: "laenger",
+    params: (s, rnd, ctx) => {
+      if (s.bruecke !== null || ctx.answers("laenger") < 6) return null;
+      const short = between(rnd, 1, s.bach - 1);
+      const long = between(rnd, Math.max(s.bach + 1, short + 2), Math.max(s.bach + 1, short + 2) + 2);
+      return { len: shuffled(rnd, [short, long]), zeigt: rnd() < 0.5 ? 0 : 1 };
+    },
+    events: (s, p) => [{ type: "bringen", len: p.len }],
+    answer: (s, p) => (s.haufen[p.zeigt].len === Math.max(...s.haufen.map((x) => x.len)) ? "ja" : "nein"),
+    after: (s) => [{ type: "bruecke", id: s.haufen.reduce((a, b) => (b.len > a.len ? b : a)).id }, { type: "aufraeumen" }],
+    form: "janein",
+  },
+  // 🔑 "Welcher Stock reicht über den Bach?" Three sticks: two clearly too short, one clearly long enough.
+  {
+    id: "welcher",
+    skill: "laenger",
+    params: (s, rnd, ctx) => {
+      if (s.bruecke !== null || ctx.answers("laenger") < 6) return null;
+      return { len: shuffled(rnd, [between(rnd, 1, s.bach - 2), between(rnd, 1, s.bach - 2), s.bach + between(rnd, 2, 3)]) };
+    },
+    events: (s, p) => [{ type: "bringen", len: p.len }],
+    answer: (s) => s.haufen.find((x) => x.len > s.bach).id,
+    after: (s, p, answer) => [{ type: "bruecke", id: answer }, { type: "aufraeumen" }],
+    form: "tap",
+  },
   // "Welcher Stock ist höher?" Two sticks upright in the sand, two apart; the flag goes up on the higher one.
   {
     id: "hoeher",
@@ -164,6 +206,42 @@ export const QUESTIONS = [
     after: (s, p, answer) => [{ type: "zaun", ids: answer }],
     form: "reihe",
   },
+  // ✅ "Die Eule sagt: Der Zaun geht vom kurzen zum langen. Stimmt das?" The owl lays three sticks herself, in order
+  // or with two swapped; when not, she puts them right.
+  {
+    id: "zaunpruefen",
+    skill: "ordnen3",
+    params: (s, rnd, ctx) => {
+      if (s.zaun.length || ctx.answers("ordnen3") < 2) return null;
+      const b = between(rnd, 2, 3);
+      const l = [b, b + 2, b + 4];
+      if (rnd() < 0.5) {
+        const i = between(rnd, 0, 1);
+        [l[i], l[i + 1]] = [l[i + 1], l[i]];
+      }
+      return { len: l };
+    },
+    events: (s, p) => [{ type: "bringen", len: p.len }, { type: "zaun", ids: [s.id, s.id + 1, s.id + 2] }],
+    answer: (s) => (s.zaun.every((x, i) => i === 0 || x > s.zaun[i - 1]) ? "ja" : "nein"),
+    after: (s, p, answer) => (answer === "ja" ? [] : [{ type: "sortieren" }]),
+    form: "janein",
+  },
+  // 🔑 "Im Zaun fehlt ein Stock. Welcher passt in die Lücke?" The owl's fence, short and long, the middle missing;
+  // two sticks: the one between, and one shorter or longer than both. Once the child has laid three in order twice.
+  {
+    id: "luecke",
+    skill: "ordnen3",
+    params: (s, rnd, ctx) => {
+      if (s.zaun.length || ctx.answers("ordnen3") < 2) return null;
+      const b = between(rnd, 2, 3);
+      const falsch = b - 2 >= 1 && rnd() < 0.5 ? b - 2 : b + 6;
+      return { zaun: [b, null, b + 4], len: shuffled(rnd, [b + 2, falsch]) };
+    },
+    events: (s, p) => [{ type: "zaunLuecke", len: p.zaun }, { type: "bringen", len: p.len }],
+    answer: (s) => s.haufen.find((x) => x.len > s.zaun[0] && x.len < s.zaun[2]).id,
+    after: (s, p, answer) => [{ type: "einsetzen", id: answer }, { type: "aufraeumen" }],
+    form: "tap",
+  },
   // Rand: "Wie viele Steine lang ist der Stock?" A stick two to seven pebbles long along the row of pebbles.
   {
     id: "messen",
@@ -184,9 +262,9 @@ export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 /** The run of one round: the bridge, the upright sticks, the fence, the pebbles. */
 export const RUN = {
   positions: [
-    { id: "bruecke", questions: ["laenger", "reicht"], most: 1, shuffle: true },
+    { id: "bruecke", questions: ["laenger", "reicht", "pruefen", "welcher"], most: 1, shuffle: true },
     { id: "pfaehle", questions: ["hoeher"], most: 1 },
-    { id: "zaun", questions: ["ordnen"], most: 1 },
+    { id: "zaun", questions: ["ordnen", "luecke", "zaunpruefen"], most: 1, shuffle: true },
     { id: "mass", questions: ["messen"], most: 1 },
   ],
   min: 1,

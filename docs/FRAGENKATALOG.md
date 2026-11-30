@@ -184,9 +184,9 @@ Wo etwas ist, wohin es geht, wie es von woanders aussieht.
 
 | Frage | Beispiel | Stand |
 | --- | --- | --- |
-| Wo ist …? (auf, unter, neben, vor, hinter) | Wer sitzt unter der Bank? | früher (Hügel) |
-| Setz es …! | Setz den Hasen hinter den Stein! | früher (Hügel) |
-| Wo ist …? (zwischen) | Zwischen der Bank und dem Stein | früher (Hügel), Rand |
+| Wo ist …? (auf, unter, neben, vor, hinter) | Wer sitzt unter dem Haus? | im Spiel (Tierhaus) |
+| Setz es …! | Setz den Hasen auf das Dach! | im Spiel (Tierhaus) |
+| Wo ist …? (zwischen) | Zwischen dem Haus und dem Baum | im Spiel (Tierhaus), Rand |
 | Wohin muss er gehen? | Hilf dem Maulwurf zur Karotte! | im Spiel |
 | Wo kommt er raus? (Pfeilen folgen) | Drei Pfeile auf dem Zettel | im Spiel |
 | Links oder rechts? (von sich aus) | Ist die Karotte rechts vom Maulwurf? | im Spiel (Garten), Rand |
@@ -259,10 +259,10 @@ Zählen, was passiert ist, und sagen, was passieren kann. „Kann“ und „sich
 
 ## Was daraus folgt
 
-Der Katalog hat 109 Fragen: 47 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11., fünf Formfragen seit den Bauklötzen und fünf Größenfragen seit den Hölzern am Bach vom 30.11.), 27 gab es in den sechs entfernten Orten, 35 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
+Der Katalog hat 109 Fragen: 50 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11., fünf Formfragen seit den Bauklötzen, fünf Größenfragen seit den Hölzern am Bach und drei Lagefragen seit dem Tierhaus vom 30.11.), 24 gab es in den sechs entfernten Orten, 35 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
 
 - **Ganz leer im Spiel:** Muster (7), Schätzen (6). Größen (11) gibt es seit 30.11. am Bach; offen sind dort noch „mehr drin“ und „schwerer“ (Wippe). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen sind dort noch „Wie heißt die Form?“ und Formen im Alltag.
-- **Fast leer:** Lage (9) hat nur den Weg des Maulwurfs und links oder rechts; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.
+- **Fast leer:** Lage (9) hat den Weg des Maulwurfs, links oder rechts und seit 30.11. auf, unter, neben (Rand: vor, hinter, zwischen) am Tierhaus; offen sind noch „Was ist anders?“ und „Wer ist weg?“; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.
 - **Gut abgedeckt:** Zählen, Vergleichen, Zerlegen, Dazu und Weg, Teilen, Zufall.
 
 **✅ Prüfen passt überall:** „Die Eule sagt: … Stimmt das?“ gibt es schon im Spiel und lässt sich aus jeder Frage oben machen. „Woher weißt du das?“ gehört auch in die Vorschule, die App kann die Antwort aber nicht hören.
