@@ -49,6 +49,7 @@ const calls = (W, T) => ({
   "spielplatz.sagt": [["1"], ["5"]],
   "spielplatz.brauchst": [["8"]], "spielplatz.eulesagt": [["6"]],
   "spielplatz.zeigFeld": [["7"]], "spielplatz.wievielte": Object.values(T.spielplatz.dinge).map((d) => [d]),
+  "spielplatz.vorher": [["1"], ["3"]], "spielplatz.runter": [["6, 5, 4"]], "spielplatz.runterSagt": [["7, 6, 4"]], "spielplatz.runterTipp": [["5"]],
   wrongIs: [[W[4]]],
   // The garden (offen/garten.js, 29.11.): the order of the carrot's pictures, as the owl says it.
   "garten.erstDann": [["samen", "keim"], ["karotte", "keim"], ["samen", "karotte"]],

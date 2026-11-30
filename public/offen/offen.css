@@ -402,6 +402,7 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .sp-feld.choosable { cursor: pointer; box-shadow: inset 0 -4px 0 #ecc65e, 0 0 0 3px #ffc21a; }
 .sp-feld.choosable:active { transform: scale(0.95); }
 .sp-feld.answer { box-shadow: 0 0 0 4px #ffc21a; }
+.sp-feld.gezaehlt { background: #ffe7a6; }
 .sp-feld.out { opacity: 0.35; }
 .sp-fig { position: absolute; inset: 2px; display: grid; place-items: center; pointer-events: none; }
 .sp-fig > svg, .sp-fig > .mascot { width: 100%; height: 100%; max-width: 54px; max-height: 54px; }

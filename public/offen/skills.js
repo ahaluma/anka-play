@@ -50,6 +50,10 @@ export const SKILLS = [
   // hopscotch's, at the playground since 29.11.
   { id: "stein", strand: "zahlen", after: [], places: ["spielplatz"] },
   { id: "erster", strand: "ordnen", after: [], places: ["spielplatz"] },
+  // The number path in the race (30.11., the plan "Orte nach Fragenkatalog"): the field under the owl, the field
+  // after hers (the old id of the number path to 10), and counting down to the start.
+  { id: "reihe10", strand: "zahlen", after: [], places: ["spielplatz"] },
+  { id: "rueckwaerts", strand: "zahlen", after: [], places: ["spielplatz"] },
   // The playground (spielplatz-welt.js): a race to the slide against the owl. Dice patterns first; fingers beside
   // it. (The race also asks counting, more and fewer, the number path and the friends of ten, which are the skills
   // of the pond.) Estimating left on 29.11.: while the child can see and count, it makes no

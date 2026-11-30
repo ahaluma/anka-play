@@ -102,6 +102,8 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     makes the next questions (the dots of the die, the owl's roll shown with her fingers, the field the child lands
     on, who rolled more, how many fields lie between, the friends of ten near the end);
     the slide needs the exact number; the game decides the rolls so the race stays close and the child wins most;
+    since 30.11. also the field under the owl (her figure covers the number), the field after hers, where the child
+    was before the hop, and the owl counting down to the start;
   - the Fragenkatalog of a child (`skills.js` `asks`): a skill sicher for a week whose next two answers are right is
     gemeistert and leaves it; no GameRun asks it any more, and no run is filled up with it. Now and then (2 to 6
     weeks, spread out) one question comes back as a Stichprobe, only at the highest gemeistert level (`LEVELS`):

@@ -7,6 +7,8 @@
 //   - while "mehr" or "weniger" is practised, the owl asks to point only at a clear difference (at least 2);
 //   - every place links to exactly two others, both ways (places.js);
 //   - sharing among two or three plates with a rest (the apple tree's until 29.11.) is part of the picnic's run;
+//   - the playground since 30.11. also: the field under the owl (her figure covers the number), the field after hers,
+//     where the child was before the hop, and the owl counting down to the start (only before the first roll);
 //   - the garden (garten-welt.js), a loop: a carrot grows away from the mole, the child steers him there, then one
 //     or two guesses, each after the plan that makes its state, starting where the one before left the mole; a
 //     good child becomes sicher in both skills, and a sicher one comes rarer;
@@ -324,7 +326,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const now = Date.now();
   const { default: T } = await import("../public/offen/lang/de.js");
   check(Spiel.SKILLS.every((k) => Tal.SKILLS_AT.spielplatz.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("spielplatz")) && E.skills[k]), "spielplatz: its skills are not all listed in skills.js and the texts");
-  for (const k of ["wuerfel", "schnell", "dran", "dranSchnell", "euleDran", "punkte", "punkteZu", "fingerAn", "finger", "wohin", "brauchst", "eulesagt", "mehr", "weniger", "gleich", "vorDir", "vorEule", "zuviel", "zuvielEule", "gewonnen", "verloren", "zeigFeld", "anstellen", "erster", "letzter", "wievielte"]) check(T.spielplatz[k], `spielplatz: no text ${k}`);
+  for (const k of ["wuerfel", "schnell", "dran", "dranSchnell", "euleDran", "punkte", "punkteZu", "fingerAn", "finger", "wohin", "brauchst", "eulesagt", "mehr", "weniger", "gleich", "vorDir", "vorEule", "zuviel", "zuvielEule", "gewonnen", "verloren", "zeigFeld", "anstellen", "erster", "letzter", "wievielte", "steht", "nach", "vorher", "runter", "runterSagt", "runterTipp"]) check(T.spielplatz[k], `spielplatz: no text ${k}`);
   for (const d of Spiel.DINGE) check(T.spielplatz.dinge[d], `spielplatz: no word for ${d}`);
   check(T.spielplatz.rang.length >= 5 && T.spielplatz.plaetze.length >= 5, "spielplatz: not five places in the line");
   const w0 = Spiel.create();
@@ -345,7 +347,8 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
     const p = Spiel.plan(rec, world.state, rnd, now);
     const asked = p.steps.filter((s) => !s.plain);
     check(asked.length >= 1 && asked.length <= Spiel.MAX, `spielplatz: ${asked.length} questions in a race`);
-    check(p.steps[0].id === "rollen" && p.steps[0].tap, "spielplatz: the race does not start with the child's roll");
+    const firstRoll = p.steps.findIndex((st) => st.id === "rollen");
+    check(firstRoll >= 0 && p.steps[firstRoll].tap && p.steps.slice(0, firstRoll).every((st) => Spiel.byId[st.id]?.skill === "rueckwaerts"), "spielplatz: the race does not start with the child's roll (or the countdown)");
     for (const st of p.steps) {
       if (st.plain) {
         for (const e of st.events) check(world.send(e), `spielplatz: the world refused ${e.type} (${st.id})`);
@@ -354,7 +357,12 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
       check(S.isOpen(rec, st.skill, now), `spielplatz: ${st.skill} asked before it was open`);
       for (const e of st.events) check(world.send(e), `spielplatz: the world refused ${e.type}`);
       const s = world.state;
-      check(Spiel.byId[st.id].answer(s, st.p) === st.answer, `spielplatz: ${st.id} answer not read from the world`);
+      check(JSON.stringify(Spiel.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `spielplatz: ${st.id} answer not read from the world`);
+      if (st.id === "steht") check(s.eule >= 2 && s.eule < s.ziel && s.eule !== s.kind, "spielplatz: the field under the owl has no numbers around it");
+      if (st.id === "nach") check(st.answer === s.eule + 1 && st.answer <= s.ziel, "spielplatz: the field after the owl");
+      if (st.id === "vorher") check(st.answer >= 1 && st.answer + st.p.n === s.kind, "spielplatz: where the child was before");
+      if (Spiel.byId[st.id].skill === "rueckwaerts") check(!s.kind && !s.eule && !s.wurf, "spielplatz: counting down after the start");
+      if (st.id === "runter") check(st.answer >= 1 && st.p.zahlen.every((z, i) => z === st.p.zahlen[0] - i), "spielplatz: the countdown");
       if (st.id === "wuerfel") check(s.wurf.zu === st.p.zu && st.answer >= 1 && st.answer <= 6, "spielplatz: the die");
       if (st.id === "wuerfelSagt") check(!s.wurf.zu && (st.answer === "ja") === (st.p.sagt === s.wurf.augen) && Math.abs(st.p.sagt - s.wurf.augen) <= 1, "spielplatz: the owl's claim about the die");
       if (st.id === "finger") check(s.finger.zu && st.answer === s.finger.n && s.dran === "eule", "spielplatz: the fingers are hidden when asked");
@@ -395,7 +403,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const again = S.valid(null);
   for (const id of ["reihe10", "fuenfer", "zaehlen5"]) for (let i = 0; i < 8; i++) S.answer(again, id, true, now);
   for (let r = 0; r < 60; r++) race(again, () => true).steps.forEach((s) => kinds.add(s.id));
-  for (const id of ["wuerfel", "finger", "wohin", "eulesagt", "mehr", "abstand", "zeigFeld", "reihe-tipp", "reihe-erster"]) check(kinds.has(id), `spielplatz: ${id} never asked in a race`);
+  for (const id of ["wuerfel", "finger", "wohin", "eulesagt", "mehr", "abstand", "zeigFeld", "reihe-tipp", "reihe-erster", "steht", "nach", "vorher", "runter", "runterSagt", "runterTipp"]) check(kinds.has(id), `spielplatz: ${id} never asked in a race`);
   console.log(`The playground, a good child, sicher after race: ${Spiel.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", ")}; questions per race ${(per.reduce((a, b) => a + b, 0) / per.length).toFixed(1)}; the child won ${won} of ${races} races`);
   for (const k of Spiel.SKILLS) check(rec.skills[k]?.wasSure, `spielplatz: ${k} never became sicher`);
   check(won >= races * 0.7, `spielplatz: the child won only ${won} of ${races} races`);

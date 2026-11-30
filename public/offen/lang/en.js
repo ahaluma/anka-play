@@ -341,6 +341,12 @@ export default {
     wievielte: (d) => `Which place has the child with ${d}?`,
     dinge: { apfel: "the apple", pilz: "the mushroom", blatt: "the leaf", beere: "the berries", zapfen: "the pine cone" },
     plaetze: ["First", "Second", "Third", "Fourth", "Fifth"],
+    steht: "Which field is the owl standing on?",
+    nach: "Tap the field after the owl!",
+    vorher: (n) => (n === "1" ? "You hopped one field. Which field were you on before?" : `You hopped ${n} fields. Which field were you on before?`),
+    runter: (z) => `The owl counts backwards: ${z}. Which number comes next?`,
+    runterSagt: (z) => `I count backwards: ${z}.`,
+    runterTipp: (n) => `Count backwards! Tap from ${n} down to 1!`,
   },
 
   // The picnic (#/picknick): the pond's run with everyday things. See de.js.

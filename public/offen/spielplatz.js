@@ -6,7 +6,7 @@
 // the race the other children line up at the slide: first, second, last.
 
 import { textsIn, num } from "../engine/i18n.js";
-import { el, button, wait } from "../engine/ui/parts.js";
+import { el, button, wait, shake } from "../engine/ui/parts.js";
 import { voice } from "../engine/ui/voice.js";
 import { sound } from "../engine/ui/sound.js";
 import { owl } from "../engine/ui/owl.js";
@@ -246,8 +246,60 @@ export async function render(root) {
     );
   };
 
+  /** "Tipp von 5 runter bis 1!": the fields one after the other (30.11.). One answer for the skill: right when no
+   *  tap went wrong; after a wrong tap the right field lights up and the counting goes on. */
+  async function runterTippen(text, st) {
+    voice.ask(text, true, true);
+    let ok = true;
+    const nodes = fields.slice(1, world.state.ziel + 1);
+    for (const want of st.answer) {
+      const node = await new Promise((resolve) => {
+        const offs = nodes.map((n) => {
+          const f = () => {
+            if (document.body.classList.contains("listening")) return;
+            offs.forEach((off) => off());
+            resolve(n);
+          };
+          n.classList.add("choosable");
+          n.addEventListener("click", f);
+          return () => {
+            n.removeEventListener("click", f);
+            n.classList.remove("choosable");
+          };
+        });
+      });
+      const right = fields[want];
+      if (node !== right) {
+        ok = false;
+        sound.wrong();
+        shake(node);
+        right.classList.add("answer");
+        await Promise.all([voice.tell(X.wrongLook), wait(900)]);
+        right.classList.remove("answer");
+      }
+      right.classList.add("gezaehlt");
+      sound.tap();
+      await wait(200);
+    }
+    await wait(300);
+    nodes.forEach((n) => n.classList.remove("gezaehlt"));
+    S.count(st.skill, ok);
+    if (ok) {
+      sound.right();
+      await voice.tell(S.said(true));
+    }
+    return ok;
+  }
+
   async function ask(st) {
     const s = world.state;
+    const zahlen = () => st.p.zahlen.map((z) => num(z)).join(", ");
+    if (st.id === "steht") return askNumber(Y.steht, st.skill, st.answer);
+    if (st.id === "nach") return askTap(Y.nach, st.skill, fields.slice(1, s.ziel + 1), (n) => Number(n.dataset.item) === st.answer);
+    if (st.id === "vorher") return askTap(Y.vorher(String(st.p.n)), st.skill, fields.slice(1, s.kind), (n) => Number(n.dataset.item) === st.answer);
+    if (st.id === "runter") return askNumber(Y.runter(zahlen()), st.skill, st.answer, 10, 1);
+    if (st.id === "runterSagt") return askStimmt(Y.runterSagt(zahlen()), st.skill, st.answer === "ja");
+    if (st.id === "runterTipp") return runterTippen(Y.runterTipp(String(st.p.von)), st);
     if (st.id === "wuerfelSagt") return askStimmt(Y.sagt(String(st.p.sagt)), st.skill, st.answer === "ja");
     if (st.id === "wuerfel") return askNumber(st.p.zu ? Y.punkteZu : Y.punkte, st.skill, st.answer, 6, 1);
     if (st.id === "finger") return askNumber(Y.finger, st.skill, st.answer, 6, 1);
