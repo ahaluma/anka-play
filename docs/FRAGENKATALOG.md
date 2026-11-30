@@ -96,10 +96,10 @@ Die Zahl ohne Dinge: als Wort, als Ziffer, als Platz in der Reihe.
 | Frage | Beispiel | Stand |
 | --- | --- | --- |
 | Zähl weiter ab …! | Vier, … (fünf, sechs) | neu |
-| Zähl rückwärts! | Countdown von 5 bis zum Start | neu |
-| Welche Zahl kommt nach …? | Ein Blatt versteckt die Zahl nach 6 | früher (Hüpfspiel) |
+| Zähl rückwärts! | Die Eule zählt vor dem Start rückwärts: 6, 5, 4 … | im Spiel (Spielplatz) |
+| Welche Zahl kommt nach …? | Tipp auf das Feld nach der Eule! | im Spiel (Spielplatz) |
 | Welche Zahl kommt vor …? | Ein Blatt versteckt die Zahl vor 4 | früher (Hüpfspiel) |
-| Welche Zahl fehlt dazwischen? | Zwischen 5 und 7 | früher (Hüpfspiel) |
+| Welche Zahl fehlt dazwischen? | Die Eule steht auf einem Feld und verdeckt die Zahl | im Spiel (Spielplatz) |
 | Tipp auf die …! (Ziffer finden) | Tipp auf Feld 7! | im Spiel |
 | Welche Zahl ist das? (Ziffer benennen) | Auf welchem Feld liegt der Ball? | früher (Hüpfspiel) |
 | Welche Ziffer passt zu der Menge? | 4 und vier Punkte | im Spiel (Memory) |
@@ -259,10 +259,10 @@ Zählen, was passiert ist, und sagen, was passieren kann. „Kann“ und „sich
 
 ## Was daraus folgt
 
-Der Katalog hat 109 Fragen: 71 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11.; seit 30.11. fünf Formfragen bei den Bauklötzen, fünf Größenfragen am Bach, drei Lagefragen am Tierhaus, acht Musterfragen an der Perlenkette fünf Zeitfragen im Eulenzimmer und drei Fragen zum genauen Hinsehen am Malbrett drei Fragen zu Körpern an der Rampe und zwei Fragen zu „schwerer“ an der Wippe), 10 gab es in den sechs entfernten Orten, 28 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
+Der Katalog hat 109 Fragen: 74 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11.; seit 30.11. fünf Formfragen bei den Bauklötzen, fünf Größenfragen am Bach, drei Lagefragen am Tierhaus, acht Musterfragen an der Perlenkette, fünf Zeitfragen im Eulenzimmer, drei Fragen zum genauen Hinsehen am Malbrett, drei Fragen zu Körpern an der Rampe, zwei Fragen zu „schwerer“ an der Wippe und drei Fragen zur Zahlenreihe auf dem Spielplatz), 8 gab es in den sechs entfernten Orten, 27 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
 
 - **Fast leer im Spiel:** Schätzen (6), dort gibt es seit 30.11. nur „Was ist schwerer, ohne zu heben?“ an der Wippe. Muster (7) gibt es seit 30.11. ganz an der Perlenkette. Größen (11) gibt es seit 30.11. am Bach; offen ist dort noch „mehr drin“; „schwerer“ gibt es seit 30.11. an der Wippe. Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen ist dort noch „Wie heißt die Form?“. Die Körper (Kugel, Würfel, Rolle, Quader), was rollt und Körper im Alltag gibt es seit 30.11. an der Rampe.
-- **Fast leer:** Lage (9) hat den Weg des Maulwurfs, links oder rechts und seit 30.11. auf, unter, neben (Rand: vor, hinter, zwischen) am Tierhaus; offen sind noch „Was ist anders?“ und „Wer ist weg?“; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.
+- **Fast leer:** Lage (9) hat den Weg des Maulwurfs, links oder rechts und seit 30.11. auf, unter, neben (Rand: vor, hinter, zwischen) am Tierhaus; offen sind noch „Was ist anders?“ und „Wer ist weg?“; die Zahlenreihe (3) hat seit 30.11. auf dem Spielplatz wieder „nach“, „dazwischen“ und das Rückwärtszählen; offen sind „vor“, „zurück“ und „Welche Zahl ist das?“, weil sie ein neues Ding auf dem Weg bräuchten (Blatt, Pfütze, Ball).
 - **Gut abgedeckt:** Zählen, Vergleichen, Zerlegen, Dazu und Weg, Teilen, Zufall.
 
 **✅ Prüfen passt überall:** „Die Eule sagt: … Stimmt das?“ gibt es schon im Spiel und lässt sich aus jeder Frage oben machen. „Woher weißt du das?“ gehört auch in die Vorschule, die App kann die Antwort aber nicht hören.

@@ -58,7 +58,7 @@ import * as GameRun from "./gamerun.js";
 /** The skills of the playground, in the order the parents' page shows them. (The ball pit and the buckets went
  *  with the race, 29.11.: "gruppen", the same number in each bucket, is what the picnic's sharing practises.)
  *  Walking on and back on the number path is the playground's since the hopscotch left the map, 29.11. */
-export const SKILLS = ["wuerfelbild", "fingerbild", "weiter", "stein", "erster"];
+export const SKILLS = ["wuerfelbild", "fingerbild", "weiter", "stein", "erster", "reihe10", "rueckwaerts"];
 /** What the children in the line hold (the hopscotch's, 29.11.). */
 export const DINGE = ["apfel", "pilz", "blatt", "beere", "zapfen"];
 export const OTHER = { kind: "eule", eule: "kind" };
@@ -302,6 +302,77 @@ export const QUESTIONS = [
     after: () => [],
     form: "zahl",
   },
+  // ---- The number path (30.11., the plan "Orte nach Fragenkatalog": only what the race carries as it is).
+  // 👁️ "Auf welchem Feld steht die Eule?" Her figure covers her number; the numbers around it show.
+  {
+    id: "steht",
+    skill: "reihe10",
+    params: (s) => (s.dran === "kind" && !s.sieger && s.eule >= 2 && s.eule < s.ziel && s.eule !== s.kind && s.stehen !== "eule" ? {} : null),
+    events: () => [],
+    answer: (s) => s.eule,
+    after: () => [],
+    form: "zahl",
+  },
+  // ✋ "Tipp auf das Feld nach der Eule!" The field right after hers.
+  {
+    id: "nach",
+    skill: "reihe10",
+    params: (s, rnd, rec) => (answers(rec, "reihe10") >= 2 && s.dran === "kind" && !s.sieger && s.eule >= 1 && s.eule < s.ziel && s.stehen !== "eule" ? {} : null),
+    events: () => [],
+    answer: (s) => s.eule + 1,
+    after: () => [],
+    form: "feld",
+  },
+  // 🔑 Thinking back after the child's hop: "Du bist 3 Felder gehüpft. Auf welchem Feld warst du vorher?"
+  {
+    id: "vorher",
+    skill: "weiter",
+    params: (s, rnd, rec) => (answers(rec, "weiter") >= 4 && s.dran === "eule" && !s.sieger && s.stehen !== "kind" && s.letzte.kind && s.kind - s.letzte.kind >= 1 ? { n: s.letzte.kind } : null),
+    events: () => [],
+    answer: (s) => s.kind - s.letzte.kind,
+    after: () => [],
+    form: "feld",
+  },
+  // ---- Counting down at the start, before the first roll (30.11.): the owl counts "5, 4, 3, …".
+  // 🔍 "Die Eule zählt rückwärts: 6, 5, 4. Welche Zahl kommt jetzt?"
+  {
+    id: "runter",
+    skill: "rueckwaerts",
+    params: (s, rnd) => {
+      if (s.kind || s.eule || s.wurf) return null;
+      const von = between(rnd, 4, 10);
+      return { zahlen: Array.from({ length: between(rnd, 2, 3) }, (_, i) => von - i) };
+    },
+    events: () => [],
+    answer: (s, p) => p.zahlen.at(-1) - 1,
+    after: () => [],
+    form: "zahl",
+  },
+  // ✅ "Die Eule sagt: Ich zähle rückwärts: 7, 6, 4. Stimmt das?" Half the time a number is left out.
+  {
+    id: "runterSagt",
+    skill: "rueckwaerts",
+    params: (s, rnd, rec) => {
+      if (s.kind || s.eule || s.wurf || answers(rec, "rueckwaerts") < 3) return null;
+      const von = between(rnd, 5, 10);
+      const ok = rnd() < 0.5;
+      return { zahlen: [von, von - 1, ok ? von - 2 : von - 3], ok };
+    },
+    events: () => [],
+    answer: (s, p) => (p.ok ? "ja" : "nein"),
+    after: () => [],
+    form: "stimmt",
+  },
+  // ✋ "Zähl rückwärts! Tipp von 5 runter bis 1!" The child taps the fields of the path one after the other.
+  {
+    id: "runterTipp",
+    skill: "rueckwaerts",
+    params: (s, rnd, rec) => (s.kind || s.eule || s.wurf || answers(rec, "rueckwaerts") < 2 ? null : { von: between(rnd, 3, 6) }),
+    events: () => [],
+    answer: (s, p) => Array.from({ length: p.von }, (_, i) => p.von - i),
+    after: () => [],
+    form: "felder",
+  },
   // ---- The line at the slide, after the race: the first stands at the ladder. "Tipp auf das dritte Kind!"
   {
     id: "reihe-tipp",
@@ -352,14 +423,17 @@ export const skillOf = (q, s) => (typeof q.skill === "function" ? q.skill(s) : q
 
 // The positions of one turn: the child's roll, its die, where it lands, then the owl's roll (fingers or die), her
 // claim, the two rolls compared, the distance between and to the slide. `roll` and `move` are the plain events.
+/** Before the first roll: the owl counts down to the start (30.11.). */
+const START = { id: "start", questions: ["runter", "runterSagt", "runterTipp"], most: 2, shuffle: true };
 const TURN = [
   { id: "k-wurf", questions: ["wuerfel", "wuerfelSagt"], most: 1, before: "rollKind" },
   { id: "k-wohin", questions: ["wohin"], most: 1, after: "move" },
+  { id: "k-vorher", questions: ["vorher"], most: 1 },
   { id: "k-brauchst", questions: ["brauchst"], most: 1 },
   { id: "e-hand", questions: ["finger"], most: 1, after: "rollEule" },
   { id: "e-zeig", questions: ["zeigFeld"], most: 1 },
   { id: "e-wurf", questions: ["wuerfel"], most: 1, after: "move" },
-  { id: "e-sagt", questions: ["eulesagt"], most: 1 },
+  { id: "e-sagt", questions: ["eulesagt", "steht", "nach"], most: 1, shuffle: true },
   { id: "vergleich", questions: ["mehr", "weniger", "gleich"], most: 1, shuffle: true },
   { id: "abstand", questions: ["abstand"], most: 1 },
 ];
@@ -378,8 +452,8 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   const n = answers(rec, "wuerfelbild");
   const rolls = wuerfe(rec, state.ziel, rnd);
   const turns = rolls.kind.length;
-  const positions = [];
-  const meta = [];
+  const positions = [{ id: START.id, questions: START.questions, most: START.most, shuffle: START.shuffle }];
+  const meta = [{ ...START }];
   for (let t = 0; t < turns; t++)
     for (const pos of TURN) {
       positions.push({ id: `${pos.id}@${t}`, questions: pos.questions, most: pos.most, shuffle: pos.shuffle });

@@ -387,6 +387,13 @@ export default {
     wievielte: (d) => `Welchen Platz hat das Kind mit ${d}?`,
     dinge: { apfel: "dem Apfel", pilz: "dem Pilz", blatt: "dem Blatt", beere: "den Beeren", zapfen: "dem Zapfen" },
     plaetze: ["Erster", "Zweiter", "Dritter", "Vierter", "Fünfter"],
+    // Die Zahlenreihe im Rennen (30.11.): das Feld unter der Eule, das Feld danach, wo du vorher warst, der Countdown.
+    steht: "Auf welchem Feld steht die Eule?",
+    nach: "Tipp auf das Feld nach der Eule!",
+    vorher: (n) => (n === "1" ? "Du bist ein Feld gehüpft. Auf welchem Feld warst du vorher?" : `Du bist ${n} Felder gehüpft. Auf welchem Feld warst du vorher?`),
+    runter: (z) => `Die Eule zählt rückwärts: ${z}. Welche Zahl kommt jetzt?`,
+    runterSagt: (z) => `Ich zähle rückwärts: ${z}.`,
+    runterTipp: (n) => `Zähl rückwärts! Tipp von ${n} runter bis 1!`,
   },
 
   // Das Picknick (#/picknick, 29.11.): dieselbe Runde wie am Teich, mit Dingen aus dem Alltag. Zwei Teller statt
