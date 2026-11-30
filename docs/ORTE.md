@@ -5,7 +5,7 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 | Pull Request | Stand |
 | --- | --- |
 | 1 Garten | zurückgebaut (30.11.): bleibt wie vorher, dazu nur links/rechts und „Stimmt das?“ |
-| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | Bauklötze, Hölzer am Bach, Tierhaus, alle acht gebaut (Perlenkette, Eulenzimmer, Malbrett, Rampe und Wippe am 30.11.) |
+| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | alle acht gebaut: Bauklötze, Hölzer am Bach, Tierhaus, Perlenkette, Eulenzimmer, Malbrett, Rampe, Wippe |
 | 3 Spielplatz | offen |
 | 4 Picknick | offen |
 | 5 Hütte | offen |
