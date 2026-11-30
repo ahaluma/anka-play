@@ -74,6 +74,13 @@ export const SKILLS = [
   // The animal house (tierhaus-welt.js, 30.11.): where the animals sit. "vor, hinter, zwischen" is Rand.
   { id: "lage1", strand: "raum", after: [], places: ["tierhaus"] },
   { id: "lage2", strand: "raum", after: ["lage1"], places: ["tierhaus"], rand: true },
+  // The bead string (perlen-welt.js, 30.11.): patterns of two colours, then AAB, ABB, ABC; a clapped rhythm. Rand:
+  // the pattern clapped (uebertragen) and the growing chain.
+  { id: "muster2", strand: "muster", after: [], places: ["perlen"] },
+  { id: "muster3", strand: "muster", after: ["muster2"], places: ["perlen"] },
+  { id: "rhythmus", strand: "muster", after: [], places: ["perlen"] },
+  { id: "uebertragen", strand: "muster", after: ["muster2", "rhythmus"], places: ["perlen"], rand: true },
+  { id: "wachsend", strand: "muster", after: ["muster3"], places: ["perlen"], rand: true },
   // The hut (huette-welt.js): chance and data. What can come out of the glass first; what comes for sure, what
   // comes more likely and reading the board's columns once that is sicher.
   { id: "moeglich", strand: "daten", after: [], places: ["huette"] },
@@ -127,6 +134,7 @@ export const LEVELS = [
   ["teilen", "rest"],
   ["fuenfer", "zehner"],
   ["lage1", "lage2"],
+  ["muster2", "muster3"],
 ];
 const chainOf = (id) => LEVELS.find((c) => c.includes(id)) ?? [id];
 const above = (id) => chainOf(id).slice(chainOf(id).indexOf(id) + 1);

@@ -35,6 +35,7 @@ export default {
     bauklotz: "A table with building blocks and a picture card: recognising circle, triangle, square and rectangle, also turned and in other sizes, building from a picture, filling the gap.",
     bach: "Sticks by the stream: longer and shorter, taller, three in order, measuring with stones. A bridge over the stream, a flag, a little fence.",
     tierhaus: "A house on stilts and a tree: putting animals on, under or next to the house and saying who sits where; in front of, behind and between as a look ahead.",
+    perlen: "A string and a bowl of beads, each colour with its own note: recognising and continuing patterns (red, blue, red, blue; later red, red, blue), finding the mistake and the gap, clapping and stamping a rhythm; growing patterns and a pattern clapped as a look ahead.",
     memory: "Finding pairs, without questions and without stars: numbers and dots, shapes, sums and their results. The level adjusts after every game.",
   },
 
@@ -78,6 +79,11 @@ export default {
     messen: "measuring with stones (looking ahead)",
     lage1: "on, under, next to",
     lage2: "in front of, behind, between (looking ahead)",
+    muster2: "continuing a pattern of two colours",
+    muster3: "patterns like red, red, blue or red, blue, yellow",
+    rhythmus: "continuing and copying a clap-stamp rhythm",
+    uebertragen: "showing a pattern by clapping and stamping (looking ahead)",
+    wachsend: "growing patterns (looking ahead)",
   },
 
   newTitle: "Newly learned this week",
@@ -91,6 +97,7 @@ export default {
     bauklotz: "Build with blocks from a picture; look for shapes at home: the plate is round, the window is a rectangle.",
     bach: "Compare sticks: which one is longer? On a walk, lay three sticks in order of length.",
     tierhaus: "When tidying up, say where things are: the ball is under the table, the book is next to the bed.",
+    perlen: "Lay a pattern when setting the table: plate, cup, plate, cup. Clap a rhythm and let your child copy it.",
   },
   doneTitle: (name) => `${name} has learned everything!`,
   doneNote:

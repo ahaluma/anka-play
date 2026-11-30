@@ -40,7 +40,7 @@ export default {
   weg: {
     at: {
       teich: "पिकनिकमा",
-      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग", bach: "खोलामा", tierhaus: "जनावर घरमा",
+      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग", bach: "खोलामा", tierhaus: "जनावर घरमा", perlen: "मोतीको मालामा",
     },
     start: (at) => `आऊ, ${at} सुरु गरौँ!`,
     neu: (at) => `${at} केही नयाँ छ!`,
@@ -84,7 +84,7 @@ export default {
 
   places: {
     home: "घर", teich: "पिकनिक",
-    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू", bach: "खोला", tierhaus: "जनावर घर",
+    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू", bach: "खोला", tierhaus: "जनावर घर", perlen: "मोतीको माला",
   },
   portals: "अरू ठाउँ जाने बाटो",
 
@@ -134,6 +134,27 @@ export default {
     tierName: { hare: "खरायो", frog: "भ्यागुतो", maus: "मुसा", igel: "दुम्सी", vogel: "चरा", katze: "बिरालो" },
     platzName: TH_WO,
     haus: "जनावर घर",
+  },
+  perlen: {
+    title: "मोतीको माला",
+    start: "लाटोकोसेरो मोतीको माला बनाउँदैछ। के तिमी पनि बनाउँछौ?",
+    weiter: "अब कुन मोती आउँछ?",
+    faedeln: "अझै तीनवटा मोती उन!",
+    danach: "एउटा मोती छोपिएको छ। त्यसपछि कुन मोती आउँछ?",
+    fehler: "लाटोकोसेरोले एउटा मोती गलत उन्यो। कुन मोती?",
+    loch: "एउटा मोती खस्यो। कुन मोती छैन?",
+    jetzt: "अब के आउँछ: ताली कि खुट्टा बजाउने?",
+    nach: "त्यस्तै गर!",
+    taktDanach: "एउटा चित्र छोपिएको छ। त्यसपछि के आउँछ?",
+    taktSagt: { klatsch: "अब ताली आउँछ।", stampf: "अब खुट्टा बजाउने आउँछ।" },
+    uebertragen: (a, b) => `${MOTI[a]} भनेको ताली, ${MOTI[b]} भनेको खुट्टा बजाउने। मालालाई ताली र खुट्टाले बजाऊ!`,
+    wachsend: (a) => `अब कतिवटा ${MOTI[a]} मोती आउँछन्?`,
+    ende: "माला हुकमा झुन्डिन्छ।",
+    farbe: MOTI,
+    schlag: { klatsch: "ताली", stampf: "खुट्टा बजाउने" },
+    versteckt: "लुकेको मोती",
+    haken: "हुक",
+    schale: "कचौरा",
   },
 
 

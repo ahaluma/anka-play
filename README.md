@@ -81,6 +81,10 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the animal house (30.11.): `tierhaus.js` the screen, `tierhaus-welt.js` its world: a house on stilts and a tree
     that never change. Animals come one by one ("Setz den Hasen auf das Dach!"), then "Wer sitzt unter dem Haus?",
     "Stimmt das?", two swap places, rain ("Wo bleibt der Frosch trocken?"); Rand: in front of, behind, between;
+  - the bead string (30.11.): `perlen.js` the screen, `perlen-welt.js` its world: a string, a bowl of beads (each colour
+    its own note) and a hook. The owl threads a pattern ("Welche Perle kommt als Nächstes?", the covered one, the
+    mistake, the gap, three more), then claps and stamps ("klatschen oder stampfen?", "Mach es nach!"); Rand: growing
+    chains and the chain clapped;
   - the playground (a race to the slide, 29.11.): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child and the owl take turns on a path of 10 numbered fields (20 once counting to 10 is sicher); each roll
     makes the next questions (the dots of the die, the owl's roll shown with her fingers, the field the child lands

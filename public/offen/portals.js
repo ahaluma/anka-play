@@ -38,6 +38,9 @@ const MINI = {
   tierhaus: `<rect x="9" y="30" width="2.5" height="8" class="m-trunk"/><rect x="28.5" y="30" width="2.5" height="8" class="m-trunk"/>
     <rect x="8" y="17" width="24" height="14" rx="1.5" class="m-wall"/><path d="M5 18 20 5 35 18Z" class="m-roof"/>
     <ellipse cx="49" cy="31" rx="7" ry="6" class="m-stone"/><ellipse cx="46" cy="19" rx="2" ry="6" class="m-stone"/><ellipse cx="52" cy="19" rx="2" ry="6" class="m-stone"/>`,
+  // The bead string: a string with beads of four colours.
+  perlen: `<path d="M3 14q27 14 54 0" class="m-string"/><circle cx="10" cy="17.5" r="5" class="m-apple"/><circle cx="21" cy="20.5" r="5" class="m-blue"/>
+    <circle cx="32" cy="21" r="5" class="m-yellow"/><circle cx="43" cy="20" r="5" class="m-grass"/><circle cx="52" cy="17" r="4" class="m-apple"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

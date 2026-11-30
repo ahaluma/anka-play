@@ -38,6 +38,7 @@ export default {
     bauklotz: "Ein Tisch mit Bauklötzen und einer Bildkarte: Kreis, Dreieck, Quadrat und Rechteck erkennen, auch gedreht und anders groß, nach einem Bild bauen, die Lücke füllen.",
     bach: "Am Bach liegen Stöcke: länger und kürzer, höher, drei der Reihe nach, mit Steinen messen. Eine Brücke über den Bach, eine Fahne, ein kleiner Zaun.",
     tierhaus: "Ein Haus auf Stelzen und ein Baum: Tiere auf, unter oder neben das Haus setzen und sagen, wer wo sitzt; vor, hinter und zwischen als Ausblick.",
+    perlen: "Eine Schnur und eine Schale mit Perlen, jede Farbe klingt anders: Muster erkennen und fortsetzen (rot, blau, rot, blau; dann auch rot, rot, blau), den Fehler und die Lücke finden, klatschen und stampfen im Takt; wachsende Muster und ein Muster mit Klatschen als Ausblick.",
     memory: "Paare finden, ohne Fragen und ohne Sterne: Zahlen und Punkte, Formen, Aufgaben und ihre Ergebnisse. Die Stufe passt sich nach jedem Spiel an.",
   },
 
@@ -82,6 +83,11 @@ export default {
     messen: "mit Steinen messen (Ausblick)",
     lage1: "auf, unter, neben",
     lage2: "vor, hinter, zwischen (Ausblick)",
+    muster2: "Muster aus zwei Farben fortsetzen",
+    muster3: "Muster wie rot, rot, blau oder rot, blau, gelb",
+    rhythmus: "einen Klatsch-Stampf-Rhythmus fortsetzen und nachmachen",
+    uebertragen: "ein Muster mit Klatschen und Stampfen zeigen (Ausblick)",
+    wachsend: "wachsende Muster (Ausblick)",
   },
 
   // Einstellungen pro Kind
@@ -98,6 +104,7 @@ export default {
     bauklotz: "Mit Bauklötzen nach einem Bild bauen; im Alltag Formen suchen: Der Teller ist rund, das Fenster ein Rechteck.",
     bach: "Stöcke vergleichen: Welcher ist länger? Beim Spaziergang drei Stöcke der Länge nach hinlegen.",
     tierhaus: "Beim Aufräumen sagen, wo etwas liegt: Der Ball ist unter dem Tisch, das Buch neben dem Bett.",
+    perlen: "Beim Tischdecken ein Muster legen: Teller, Becher, Teller, Becher. Einen Rhythmus klatschen und das Kind macht ihn nach.",
   },
   doneTitle: (name) => `${name} hat alles gelernt!`,
   doneNote:

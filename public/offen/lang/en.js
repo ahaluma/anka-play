@@ -39,7 +39,7 @@ export default {
   weg: {
     at: {
       teich: "at the picnic",
-      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house",
+      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house", perlen: "at the bead string",
     },
     start: (at) => `Come, let's start ${at}!`,
     neu: (at) => `There is something new ${at}!`,
@@ -83,7 +83,7 @@ export default {
 
   places: {
     home: "Home", teich: "Picnic",
-    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house",
+    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house", perlen: "Bead string",
   },
   portals: "Ways to other places",
 
@@ -133,6 +133,27 @@ export default {
     tierName: { hare: "Hare", frog: "Frog", maus: "Mouse", igel: "Hedgehog", vogel: "Bird", katze: "Cat" },
     platzName: TH_WO,
     haus: "Animal house",
+  },
+  perlen: {
+    title: "Bead string",
+    start: "The owl is making a bead string. Will you join in?",
+    weiter: "Which bead comes next?",
+    faedeln: "Thread three more beads!",
+    danach: "One bead is covered. Which one comes after it?",
+    fehler: "The owl threaded one bead wrong. Which one?",
+    loch: "A bead fell out. Which one is missing?",
+    jetzt: "What comes now: clap or stamp?",
+    nach: "Copy it!",
+    taktDanach: "One picture is covered. What comes after it?",
+    taktSagt: { klatsch: "Now comes a clap.", stampf: "Now comes a stamp." },
+    uebertragen: (a, b) => `${big(BEAD[a])} means clap, ${BEAD[b]} means stamp. Clap and stamp the string!`,
+    wachsend: (a) => `How many ${BEAD[a]} beads come now?`,
+    ende: "The string goes on the hook.",
+    farbe: { rot: "Red", blau: "Blue", gelb: "Yellow", gruen: "Green" },
+    schlag: { klatsch: "Clap", stampf: "Stamp" },
+    versteckt: "Hidden bead",
+    haken: "Hook",
+    schale: "Bowl",
   },
 
 
