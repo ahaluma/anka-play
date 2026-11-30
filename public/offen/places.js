@@ -8,9 +8,11 @@ export const PLACES = [
   // the beads, the hill, the stream, the hare's house and the workshop left the map, their skills move into these
   // four). The ring goes round the memory table in the middle of the map.
   { id: "teich", links: ["bach", "spielplatz"] },
-  { id: "spielplatz", links: ["teich", "huette"] },
+  { id: "spielplatz", links: ["teich", "tierhaus"] },
+  // The animal house since 30.11., between the playground and the hut.
+  { id: "tierhaus", links: ["spielplatz", "huette"] },
   // The building blocks since 30.11. (the plan "Orte nach Fragenkatalog": many small places with an easy setup).
-  { id: "huette", links: ["spielplatz", "bauklotz"] },
+  { id: "huette", links: ["tierhaus", "bauklotz"] },
   { id: "bauklotz", links: ["huette", "garten"] },
   { id: "garten", links: ["bauklotz", "bach"] },
   // The sticks by the stream since 30.11., between the garden and the picnic.

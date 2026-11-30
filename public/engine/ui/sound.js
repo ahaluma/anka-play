@@ -81,6 +81,8 @@ export const MOTIFS = {
   bauklotz: () => [0, 140].forEach((ms) => setTimeout(() => noise(0.04, 0.35, 1600), ms)),
   // The stream: water babbles, a few soft falling drops.
   bach: () => [0, 110, 230].forEach((ms, i) => setTimeout(() => glide(700 - i * 120, 380, 0, 0.12, "sine", 0.14), ms)),
+  // The animal house: a little door creaks open.
+  tierhaus: () => glide(300, 520, 0, 0.25, "triangle", 0.12),
   spielplatz: () => [0, 180, 300, 380].forEach((ms, i) => setTimeout(() => tone(196, 0, 0.08, "sine", 0.3 - i * 0.06), ms)),
 };
 

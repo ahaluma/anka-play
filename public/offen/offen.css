@@ -748,6 +748,8 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .ba-liegt { position: absolute; left: 3cqw; padding: 1.6cqw 1cqw; border: 0; background: none; border-radius: 2cqw; }
 .ba-liegt.choosable { box-shadow: 0 0 0 0.6cqw rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.25); }
 .ba-liegt.fort { visibility: hidden; }
+.ba-liegt.gehoben { transform: translateY(-2cqw); box-shadow: 0 0 0 0.7cqw var(--o-star); }
+.ba-pfahl.luecke { background: none; border: 0.5cqw dashed rgba(125, 85, 49, 0.7); box-sizing: border-box; }
 .ba-liegt.neu { animation: ba-bringen 0.45s ease-out; }
 @keyframes ba-bringen { from { transform: translateX(-8cqw); opacity: 0; } }
 .ba-halt, .ba-quer { position: absolute; }
@@ -773,3 +775,35 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 @keyframes ba-hoch { from { transform: translateY(8cqw); opacity: 0; } }
 .abfluss .ba-quer, .abfluss .ba-zaun, .abfluss .ba-pfaehle, .abfluss .ba-mass, .abfluss .ba-haufen { transition: opacity 0.8s, transform 0.8s; opacity: 0; transform: translateY(6cqw); }
 .offen-slot .ba-zahl { font-size: 30px; }
+
+/* ---- The animal house (tierhaus.js, 30.11.): a house on stilts and a tree on a meadow; the stage is 100cqw square. */
+.th-stage { position: relative; container-type: inline-size; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; overflow: hidden; border-radius: 14px; }
+.th-stage > * { position: absolute; }
+.th-himmel { left: 0; right: 0; top: 0; height: 66cqw; background: linear-gradient(#cfe6f3, #eef6f8); }
+.th-wiese { left: 0; right: 0; top: 66cqw; bottom: 0; background: linear-gradient(#a9cf8f, #93bf78); }
+.th-pfad { left: 0; width: 26cqw; bottom: 0; height: 10cqw; border-radius: 0 6cqw 0 0; background: #dcc38c; }
+.th-baum { left: -4cqw; top: 22cqw; width: 28cqw; height: 53cqw; }
+.th-stamm { position: absolute; left: 10cqw; width: 6cqw; top: 18cqw; bottom: 0; border-radius: 1cqw; background: #8a5f3a; }
+.th-krone { position: absolute; left: 0; top: 0; width: 26cqw; height: 26cqw; border-radius: 50%; background: #5f9e4f; box-shadow: inset -2cqw -2cqw 0 #4f8a41; }
+.th-hinten, .th-vorne { inset: 0; pointer-events: none; }
+.th-hinten > *, .th-vorne > * { pointer-events: auto; }
+.th-haus { left: 38cqw; top: 22cqw; width: 40cqw; height: 52cqw; }
+.th-haus svg { width: 100%; height: 100%; display: block; }
+.th-stelze { fill: #8a5f3a; } .th-wand { fill: #f0d9a8; stroke: #b99d63; stroke-width: 0.6; }
+.th-dach { fill: #d0675f; stroke: #a8504a; stroke-width: 0.6; stroke-linejoin: round; } .th-tuer { fill: #8a5f3a; }
+.th-fenster { fill: #bfe0f2; stroke: #b99d63; stroke-width: 0.5; }
+.th-tier, .th-platz { position: absolute; padding: 0; border: 0; background: none; border-radius: 50%; transition: left 0.6s ease-in-out, top 0.6s ease-in-out, width 0.6s, height 0.6s; }
+.th-tier svg { width: 100%; height: 100%; display: block; }
+.th-tier.kommt { animation: th-kommt 0.6s ease-out; }
+@keyframes th-kommt { from { transform: translateX(-14cqw); opacity: 0; } }
+.th-tier.choosable { box-shadow: 0 0 0 0.6cqw rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.3); }
+.th-tier.gehoben { transform: translateY(-2.5cqw); box-shadow: 0 0 0 0.8cqw var(--o-star); }
+.th-tier.schlaeft { transition: left 0.8s, top 0.8s, opacity 0.8s, transform 0.8s; left: 54cqw !important; top: 50cqw !important; transform: scale(0.4); opacity: 0; }
+.th-platz { border: 0.7cqw dashed rgba(255, 255, 255, 0.95); background: rgba(255, 255, 255, 0.25); }
+.th-platz.choosable { animation: th-glimmen 1.4s ease-in-out infinite; }
+@keyframes th-glimmen { 50% { background: rgba(255, 255, 255, 0.55); } }
+.th-wolke { left: 30cqw; top: 2cqw; width: 56cqw; height: 60cqw; pointer-events: none; opacity: 0; transform: translateY(-10cqw); transition: opacity 0.6s, transform 0.6s; }
+.regnet .th-wolke { opacity: 1; transform: none; }
+.th-wolke-in { position: absolute; left: 0; right: 0; top: 0; height: 14cqw; border-radius: 7cqw; background: #9aa6b2; box-shadow: 8cqw -4cqw 0 -1cqw #9aa6b2, 24cqw -5cqw 0 0 #9aa6b2; }
+.th-tropfen { position: absolute; left: 2cqw; right: 2cqw; top: 14cqw; bottom: 0; background: repeating-linear-gradient(105deg, transparent 0 3cqw, rgba(80, 140, 210, 0.55) 3cqw 3.6cqw); background-size: 100% 12cqw; animation: th-regen 0.5s linear infinite; }
+@keyframes th-regen { to { background-position: -2cqw 12cqw; } }

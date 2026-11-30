@@ -13,6 +13,8 @@ const RANG = { rot: "रातो", blau: "निलो", gelb: "पहेँल
 const GT_STUFE = { samen: "बीउ", keim: "टुसा", karotte: "गाजर" };
 const BK_FORM = { kreis: "गोलो", dreieck: "त्रिभुज", quadrat: "वर्ग", rechteck: "आयत" };
 const BK_BILD = { haus: "घर", baum: "रूख", boot: "डुङ्गा", auto: "गाडी" };
+const TH_TIER = { hare: "खरायो", frog: "भ्यागुतो", maus: "मुसा", igel: "दुम्सी", vogel: "चरा", katze: "बिरालो" };
+const TH_WO = { auf: "छानामाथि", unter: "घरमुनि", neben: "घरको छेउमा", vor: "घरको अगाडि", hinter: "घरको पछाडि", zwischen: "घर र रूखको बीचमा" };
 export default {
   title: "पोखरी",
   open: "पोखरीमा खेल",
@@ -38,7 +40,7 @@ export default {
   weg: {
     at: {
       teich: "पिकनिकमा",
-      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग", bach: "खोलामा",
+      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग", bach: "खोलामा", tierhaus: "जनावर घरमा",
     },
     start: (at) => `आऊ, ${at} सुरु गरौँ!`,
     neu: (at) => `${at} केही नयाँ छ!`,
@@ -82,7 +84,7 @@ export default {
 
   places: {
     home: "घर", teich: "पिकनिक",
-    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू", bach: "खोला",
+    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू", bach: "खोला", tierhaus: "जनावर घर",
   },
   portals: "अरू ठाउँ जाने बाटो",
 
@@ -91,6 +93,7 @@ export default {
     start: "लाटोकोसेरोले ब्लकहरू ल्याएको छ। के तिमी पनि खेल्छौ?",
     form: (f) => `${BK_FORM[f]}मा थिच!`,
     ist: (f) => `यो ${BK_FORM[f]} हो।`,
+    dreh: (f) => `लाटोकोसेरोले ब्लक घुमाउँदैछ। के त्यसपछि यो ${BK_FORM[f]} हुन्छ?`,
     bauen: (b) => `कार्डमा जस्तै ${BK_BILD[b]} बनाऊ!`,
     luecke: "एउटा ब्लक खस्यो। कुन ब्लक खाली ठाउँमा मिल्छ?",
     noch: (f) => `अर्को ${BK_FORM[f]} कहाँ छ?`,
@@ -107,6 +110,10 @@ export default {
     reicht: "के लौरा खोलाको पारिसम्म पुग्छ?",
     zuKurz: "छोटो भयो! लौरा पानीमा खस्यो।",
     hoeher: "कुन लौरा अग्लो छ?",
+    welcher: "कुन लौरा खोलाको पारिसम्म पुग्छ?",
+    zaunStimmt: "बार छोटोदेखि लामोसम्म छ।",
+    dieser: "यो लौरा लामो छ।",
+    luecke: "बारमा एउटा लौरा छैन। कुन लौरा खाली ठाउँमा मिल्छ?",
     ordnen: "लौराहरू छोटोदेखि लामोसम्म मिलाऊ!",
     messen: "लौरा कति ढुङ्गा लामो छ?",
     ende: "खोलाले लौराहरू बगाएर लैजान्छ।",
@@ -114,6 +121,21 @@ export default {
     bach: "खोला",
     steine: "ढुङ्गाहरू",
   },
+  tierhaus: {
+    title: "जनावर घर",
+    start: "जनावरहरू जनावर घरमा बस्ने ठाउँ खोज्दैछन्। के तिमी सघाउँछौ?",
+    setz: (t, p) => `${TH_TIER[t]}लाई ${TH_WO[p]} राख!`,
+    wo: (p) => `${TH_WO[p]} को बसेको छ?`,
+    ist: (t, p) => `${TH_TIER[t]} ${TH_WO[p]} बसेको छ।`,
+    trocken: (t) => `पानी पर्न लाग्यो। ${TH_TIER[t]} कहाँ भिज्दैन?`,
+    versteck: (t) => `${TH_TIER[t]} लुक्न चाहन्छ। ${TH_TIER[t]}लाई कहाँ कसैले देख्दैन?`,
+    tausch: (a, b, p) => `${TH_TIER[a]} र ${TH_TIER[b]} ठाउँ साट्दैछन्। के ${TH_TIER[a]} त्यसपछि ${TH_WO[p]} बस्छ?`,
+    ende: "शुभ रात्रि, जनावरहरू!",
+    tierName: { hare: "खरायो", frog: "भ्यागुतो", maus: "मुसा", igel: "दुम्सी", vogel: "चरा", katze: "बिरालो" },
+    platzName: TH_WO,
+    haus: "जनावर घर",
+  },
+
 
   garten: {
     title: "बगैँचा",

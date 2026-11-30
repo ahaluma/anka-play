@@ -34,6 +34,10 @@ const MINI = {
   // The stream: a stick across blue water, a flag on an upright stick beside it.
   bach: `<rect x="4" y="22" width="34" height="14" rx="3" class="m-blue"/><rect x="1" y="24" width="40" height="4" rx="2" class="m-trunk"/>
     <rect x="47" y="10" width="4" height="27" rx="1.5" class="m-trunk"/><path d="M51 10h10l-3 4 3 4H51Z" class="m-apple"/>`,
+  // The animal house: a little red-roofed house on stilts, a hare beside it.
+  tierhaus: `<rect x="9" y="30" width="2.5" height="8" class="m-trunk"/><rect x="28.5" y="30" width="2.5" height="8" class="m-trunk"/>
+    <rect x="8" y="17" width="24" height="14" rx="1.5" class="m-wall"/><path d="M5 18 20 5 35 18Z" class="m-roof"/>
+    <ellipse cx="49" cy="31" rx="7" ry="6" class="m-stone"/><ellipse cx="46" cy="19" rx="2" ry="6" class="m-stone"/><ellipse cx="52" cy="19" rx="2" ry="6" class="m-stone"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

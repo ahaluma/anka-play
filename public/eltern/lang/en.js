@@ -34,6 +34,7 @@ export default {
     spielplatz: "A race to the slide against the owl: dice and finger patterns at a glance, finding numbers on the path, where you land, who rolled more, how many fields lie between. Then children line up at the slide: first, second, last.",
     bauklotz: "A table with building blocks and a picture card: recognising circle, triangle, square and rectangle, also turned and in other sizes, building from a picture, filling the gap.",
     bach: "Sticks by the stream: longer and shorter, taller, three in order, measuring with stones. A bridge over the stream, a flag, a little fence.",
+    tierhaus: "A house on stilts and a tree: putting animals on, under or next to the house and saying who sits where; in front of, behind and between as a look ahead.",
     memory: "Finding pairs, without questions and without stars: numbers and dots, shapes, sums and their results. The level adjusts after every game.",
   },
 
@@ -75,6 +76,8 @@ export default {
     laenger: "longer, shorter, taller",
     ordnen3: "putting three in order of length",
     messen: "measuring with stones (looking ahead)",
+    lage1: "on, under, next to",
+    lage2: "in front of, behind, between (looking ahead)",
   },
 
   newTitle: "Newly learned this week",
@@ -87,6 +90,7 @@ export default {
     spielplatz: "Play dice games; show fingers and quickly say how many. Read house numbers; who is first in the queue?",
     bauklotz: "Build with blocks from a picture; look for shapes at home: the plate is round, the window is a rectangle.",
     bach: "Compare sticks: which one is longer? On a walk, lay three sticks in order of length.",
+    tierhaus: "When tidying up, say where things are: the ball is under the table, the book is next to the bed.",
   },
   doneTitle: (name) => `${name} has learned everything!`,
   doneNote:

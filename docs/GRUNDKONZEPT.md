@@ -24,6 +24,7 @@ Wenige Spiele statt vieler: **vier Orte plus das Memory**. So steht es seit 29.1
 | Garten | Maulwurf mit Pfeilen zur Karotte lenken; die Karotte wächst (Samen, Keim, Karotte) | Ein Pfeil, ein Weg aus Pfeilen, „Was war vorher, was kommt danach?“, „Erst …, dann … Stimmt das?“; Rand: Ist die Karotte links oder rechts vom Maulwurf? |
 | Bauklötze (seit 30.11.) | Ein Tisch mit einer Kiste Formsteine und einer Bildkarte; die Eule nimmt Steine heraus, stellt eine Karte auf, ein Stein fällt herunter | Form finden, „Das ist ein Kreis. Stimmt das?“, nach Bild bauen, welcher passt in die Lücke, wo ist noch ein …; Rand: Ecken zählen |
 | Hölzer am Bach (seit 30.11.) | Sand, ein Bach und eine Reihe Steine; die Eule bringt Stöcke, legt eine Brücke, stellt Stöcke auf, steckt eine Fahne | Welcher Stock ist länger, reicht der Stock über den Bach, welcher ist höher, vom kurzen zum langen legen; Rand: wie viele Steine lang |
+| Tierhaus (seit 30.11.) | Ein Haus auf Stelzen und ein Baum; Tiere kommen nacheinander, es regnet, zwei tauschen die Plätze | Setz das Tier auf, unter, neben das Haus, wer sitzt wo, „Stimmt das?“, wer sitzt nach dem Tauschen wo, wo bleibt es trocken; Rand: vor, hinter, zwischen |
 | Hütte | Leiter-Wettlauf gegen die Eule am Kugelautomaten | Kann die Farbe kommen? Kommt sie sicher? Was kommt eher? Säulen lesen |
 | Memory | Eigene Tür auf der Startseite, mehrere Tische | Zahl und Punkte, Formen, Rechnungen (plus, minus, später mal und geteilt), das alte Zahlen-Memory |
 
@@ -116,6 +117,7 @@ Kind und Eule sind abwechselnd dran. Der Ausgang muss offen bleiben: Ein Spiel m
 - **Jede Anweisung ist klar und eindeutig** (29.11.): genau eine richtige Antwort, und das Bild lässt keine zweite zu (zum Beispiel ein Muster erst fragen, wenn es zweimal zu sehen ist).
 - **Jeder Text wird gesprochen** (29.11.), in drei Sprachen, so wie Eltern mit einem kleinen Kind sprechen.
 - **Jeder Ort wie das Picknick** (30.11.): ein einfacher, fester Aufbau, der sich kaum ändert. Nur Handlungen ändern die Lage, und daraus entstehen die Fragen. Lieber viele kleine Orte als ein großer: Es dürfen beliebig viele sein. Ein Ort mit zwei bis vier Fähigkeiten fragt jede öfter, das spart Spielzeit.
+- **Fünf Perspektiven an jedem Ort** (30.11.): Was gelernt ist, soll dauerhaft bleiben. Darum fragt jeder Ort dieselbe Sache aus möglichst allen fünf Perspektiven: sehen, mitmachen, analysieren, prüfen, anwenden. Die Übersicht pro Ort steht in [ORTE.md](ORTE.md).
 - **Szenen nicht mischen** (30.11.): Ein Ort bekommt eine neue Frage nur, wenn seine Szene sie von selbst trägt. Braucht eine Frage ein anderes Bild, kommt sie an einen neuen Ort, statt einen vorhandenen zu erweitern. Ein Ausbau, der das bisherige Spiel eng macht oder verändert, ist falsch.
 
 ## Entschieden am 29.11. (früher „Offene Punkte“)

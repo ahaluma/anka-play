@@ -12,6 +12,8 @@ const was = (w) => (w === "one" ? "one was" : `${w} were`);
 const GT_STUFE = { samen: "seed", keim: "sprout", karotte: "carrot" };
 const BK_FORM = { kreis: "circle", dreieck: "triangle", quadrat: "square", rechteck: "rectangle" };
 const BK_BILD = { haus: "house", baum: "tree", boot: "boat", auto: "car" };
+const TH_TIER = { hare: "hare", frog: "frog", maus: "mouse", igel: "hedgehog", vogel: "bird", katze: "cat" };
+const TH_WO = { auf: "on the roof", unter: "under the house", neben: "next to the house", vor: "in front of the house", hinter: "behind the house", zwischen: "between the house and the tree" };
 export default {
   title: "Pond",
   open: "Play at the pond",
@@ -37,7 +39,7 @@ export default {
   weg: {
     at: {
       teich: "at the picnic",
-      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream",
+      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house",
     },
     start: (at) => `Come, let's start ${at}!`,
     neu: (at) => `There is something new ${at}!`,
@@ -81,7 +83,7 @@ export default {
 
   places: {
     home: "Home", teich: "Picnic",
-    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream",
+    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house",
   },
   portals: "Ways to other places",
 
@@ -90,6 +92,7 @@ export default {
     start: "The owl brought building blocks. Do you want to play?",
     form: (f) => `Tap the ${BK_FORM[f]}!`,
     ist: (f) => `This is a ${BK_FORM[f]}.`,
+    dreh: (f) => `The owl is about to turn the block. Will it then be a ${BK_FORM[f]}?`,
     bauen: (b) => `Build the ${BK_BILD[b]} like on the card!`,
     luecke: "A block fell off. Which one fits into the gap?",
     noch: (f) => `Where is another ${BK_FORM[f]}?`,
@@ -106,6 +109,10 @@ export default {
     reicht: "Does the stick reach across the stream?",
     zuKurz: "Too short! The stick falls into the water.",
     hoeher: "Which stick is taller?",
+    welcher: "Which stick reaches across the stream?",
+    zaunStimmt: "The fence goes from short to long.",
+    dieser: "This stick is longer.",
+    luecke: "A stick is missing in the fence. Which one fits into the gap?",
     ordnen: "Put the sticks in order, from short to long!",
     messen: "How many stones long is the stick?",
     ende: "The stream carries the sticks away.",
@@ -113,6 +120,21 @@ export default {
     bach: "Stream",
     steine: "Stones",
   },
+  tierhaus: {
+    title: "Animal house",
+    start: "The animals are looking for a place at the animal house. Will you help them?",
+    setz: (t, p) => `Put the ${TH_TIER[t]} ${TH_WO[p]}!`,
+    wo: (p) => `Who is sitting ${TH_WO[p]}?`,
+    ist: (t, p) => `The ${TH_TIER[t]} is sitting ${TH_WO[p]}.`,
+    trocken: (t) => `It is going to rain. Where does the ${TH_TIER[t]} stay dry?`,
+    versteck: (t) => `The ${TH_TIER[t]} wants to hide. Where can nobody see the ${TH_TIER[t]}?`,
+    tausch: (a, b, p) => `The ${TH_TIER[a]} and the ${TH_TIER[b]} are about to swap. Will the ${TH_TIER[a]} then sit ${TH_WO[p]}?`,
+    ende: "Good night, animals!",
+    tierName: { hare: "Hare", frog: "Frog", maus: "Mouse", igel: "Hedgehog", vogel: "Bird", katze: "Cat" },
+    platzName: TH_WO,
+    haus: "Animal house",
+  },
+
 
   garten: {
     title: "Garden",

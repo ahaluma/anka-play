@@ -71,6 +71,9 @@ export const SKILLS = [
   { id: "laenger", strand: "messen", after: [], places: ["bach"] },
   { id: "ordnen3", strand: "messen", after: ["laenger"], places: ["bach"] },
   { id: "messen", strand: "messen", after: ["laenger", "zaehlen5"], places: ["bach"], rand: true },
+  // The animal house (tierhaus-welt.js, 30.11.): where the animals sit. "vor, hinter, zwischen" is Rand.
+  { id: "lage1", strand: "raum", after: [], places: ["tierhaus"] },
+  { id: "lage2", strand: "raum", after: ["lage1"], places: ["tierhaus"], rand: true },
   // The hut (huette-welt.js): chance and data. What can come out of the glass first; what comes for sure, what
   // comes more likely and reading the board's columns once that is sicher.
   { id: "moeglich", strand: "daten", after: [], places: ["huette"] },
@@ -123,6 +126,7 @@ export const LEVELS = [
   ["verteilen", "umverteilen"],
   ["teilen", "rest"],
   ["fuenfer", "zehner"],
+  ["lage1", "lage2"],
 ];
 const chainOf = (id) => LEVELS.find((c) => c.includes(id)) ?? [id];
 const above = (id) => chainOf(id).slice(chainOf(id).indexOf(id) + 1);

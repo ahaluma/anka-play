@@ -85,6 +85,8 @@ const FILES = [
   "/offen/spielplatz.js",
   "/offen/tal.js",
   "/offen/teich.js",
+  "/offen/tierhaus-welt.js",
+  "/offen/tierhaus.js",
   "/offen/weg.js",
   "/offen/world.js",
   "/offen/zahlen.js",

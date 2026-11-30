@@ -69,6 +69,7 @@ const RULES = {
     return x && at >= 0 ? { ...s, tisch: s.tisch.filter((y) => y.id !== e.id), karte: { ...s.karte, teile: s.karte.teile.map((t, i) => (i === at ? { ...t, farbe: x.farbe } : t)) } } : null;
   },
   fallen: (s, e) => (s.karte?.teile[e.at]?.farbe ? { ...s, karte: { ...s.karte, teile: s.karte.teile.map((t, i) => (i === e.at ? { ...t, farbe: null } : t)) } } : null),
+  drehen: (s, e) => (stein(s, e.id) && [45, 90, 180].includes(e.um) ? { ...s, tisch: s.tisch.map((x) => (x.id === e.id ? { ...x, dreh: (x.dreh + e.um) % 360 } : x)) } : null),
   wegraeumen: (s) => ({ ...s, tisch: [], karte: null }),
 };
 
@@ -122,6 +123,22 @@ export const QUESTIONS = [
     form: "tap",
   },
   // ✅ "Die Eule sagt: Das ist ein Kreis. Stimmt das?" The owl lifts a block; once the shapes are mostly known.
+  // 🔍 "Gleich dreht die Eule den Stein. Ist er dann ein Dreieck?" One block lifts; the owl names its own shape or
+  // another one; then she turns it. Said before it turns: the child thinks ahead that turning keeps the shape.
+  {
+    id: "dreh",
+    skill: "formen2",
+    params: (s, rnd, ctx) => {
+      const x = s.tisch.length ? pick(rnd, s.tisch.filter((y) => y.form !== "kreis")) : null;
+      if (!x) return null;
+      const others = FORMEN.filter((f) => f !== x.form && (ctx.sure("formen") || !trap([f, x.form])));
+      return { id: x.id, sagt: rnd() < 0.5 ? x.form : pick(rnd, others), um: x.form === "dreieck" ? pick(rnd, [90, 180]) : pick(rnd, [45, 90]) };
+    },
+    events: () => [],
+    answer: (s, p) => (stein(s, p.id).form === p.sagt ? "ja" : "nein"),
+    after: (s, p) => [{ type: "drehen", id: p.id, um: p.um }, { type: "zurueck", id: p.id }],
+    form: "janein",
+  },
   {
     id: "name",
     skill: "formen",
@@ -206,7 +223,7 @@ export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 /** The run of one round: the positions in the order of the table. */
 export const RUN = {
   positions: [
-    { id: "tisch", questions: ["form", "name"], most: 1, shuffle: true },
+    { id: "tisch", questions: ["form", "name", "dreh"], most: 1, shuffle: true },
     { id: "bild", questions: ["bauen"], most: 1 },
     { id: "luecke", questions: ["luecke", "noch"], most: 1, shuffle: true },
     { id: "ecken", questions: ["ecken"], most: 1 },

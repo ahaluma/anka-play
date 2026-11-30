@@ -52,9 +52,14 @@ const calls = (W, T) => ({
   wrongIs: [[W[4]]],
   // The garden (offen/garten.js, 29.11.): the order of the carrot's pictures, as the owl says it.
   "garten.erstDann": [["samen", "keim"], ["karotte", "keim"], ["samen", "karotte"]],
+  // The animal house (offen/tierhaus.js, 30.11.).
+  "tierhaus.setz": [["hare", "auf"], ["frog", "unter"], ["maus", "neben"], ["igel", "vor"], ["vogel", "hinter"], ["katze", "zwischen"]], "tierhaus.ist": [["hare", "auf"], ["frog", "unter"], ["maus", "neben"], ["igel", "vor"], ["vogel", "hinter"], ["katze", "zwischen"]],
+  "tierhaus.trocken": [["hare"], ["frog"], ["maus"], ["igel"], ["vogel"], ["katze"]], "tierhaus.versteck": [["hare"], ["maus"], ["katze"]],
+  "tierhaus.tausch": [["hare", "maus", "unter"], ["katze", "igel", "zwischen"], ["frog", "vogel", "auf"]],
+  "tierhaus.wo": [["auf"], ["unter"], ["neben"], ["vor"], ["hinter"], ["zwischen"]],
   // The building blocks (offen/bauklotz.js, 30.11.).
   "bauklotz.form": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.ist": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]],
-  "bauklotz.noch": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.bauen": [["haus"], ["baum"], ["boot"], ["auto"]],
+  "bauklotz.dreh": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.noch": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.bauen": [["haus"], ["baum"], ["boot"], ["auto"]],
   "weg.start": Object.values(T.weg.at).map((a) => [a]), "weg.neu": Object.values(T.weg.at).map((a) => [a]),
   "weg.besuch": Object.values(T.weg.at).map((a) => [a]), "weg.ueben": Object.values(T.weg.at).map((a) => [a]),
   "weg.placeDone": Object.values(T.weg.at).map((a) => [a]),
