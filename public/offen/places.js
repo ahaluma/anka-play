@@ -14,9 +14,11 @@ export const PLACES = [
   // The animal house since 30.11., between the playground and the hut.
   { id: "tierhaus", links: ["spielplatz", "huette"] },
   // The building blocks since 30.11. (the plan "Orte nach Fragenkatalog": many small places with an easy setup).
-  { id: "huette", links: ["tierhaus", "zimmer"] },
-  // The owl's room since 30.11., between the hut and the building blocks.
-  { id: "zimmer", links: ["huette", "bauklotz"] },
+  { id: "huette", links: ["tierhaus", "malbrett"] },
+  // The drawing boards since 30.11., between the hut and the owl's room.
+  { id: "malbrett", links: ["huette", "zimmer"] },
+  // The owl's room since 30.11., between the drawing boards and the building blocks.
+  { id: "zimmer", links: ["malbrett", "bauklotz"] },
   { id: "bauklotz", links: ["zimmer", "garten"] },
   { id: "garten", links: ["bauklotz", "bach"] },
   // The sticks by the stream since 30.11., between the garden and the picnic.

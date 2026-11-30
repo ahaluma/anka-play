@@ -5,7 +5,7 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 | Pull Request | Stand |
 | --- | --- |
 | 1 Garten | zurückgebaut (30.11.): bleibt wie vorher, dazu nur links/rechts und „Stimmt das?“ |
-| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | Bauklötze, Hölzer am Bach, Tierhaus, Perlenkette und Eulenzimmer gebaut, die anderen offen |
+| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | Bauklötze, Hölzer am Bach, Tierhaus, Perlenkette, Eulenzimmer und Malbrett gebaut, die anderen offen |
 | 3 Spielplatz | offen |
 | 4 Picknick | offen |
 | 5 Hütte | offen |
@@ -23,7 +23,7 @@ Der Garten-Ausbau (Gartentag mit Himmel, Blumen am Zaun, Klatschen, Töpfe) war 
 | Tierhaus | Haus auf Stelzen und ein Baum, Tiere kommen | `lage1`; Rand `lage2` | gebaut |
 | Perlenkette | Schnur, Schale mit Perlen, jede Farbe klingt | `muster2`, `muster3`, `rhythmus`; Rand `uebertragen`, `wachsend` | gebaut |
 | Eulenzimmer | Fenster mit Himmel, Zimmer der Eule, Kalender | `tageszeit`, `dauer`, Tagesablauf als `vorher`; Rand `gestern`, `woche` | gebaut |
-| Malbrett | zwei Tafeln | `genau`, `vergleichen`; Rand `symmetrie` | offen |
+| Malbrett | zwei Tafeln | `genau`, `vergleichen`; Rand `symmetrie` | gebaut |
 | Rampe | Brett, Kiste mit Körpern | `koerper`; Rand `vonoben` | offen |
 | Wippe | eine Wippe | `schwerer` | offen |
 
@@ -335,11 +335,15 @@ Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „al
 | Eulenzimmer: Tageszeit | Ist es Morgen, Mittag, Abend oder Nacht? | Mach es Abend im Fenster! | Die Sonne wandert weiter: wie sieht der Himmel gleich aus? | Es ist Abend. Stimmt das? | Was macht die Eule jetzt? |
 | Eulenzimmer: Tagesablauf | Was hat die Eule vorher gemacht? | Leg den Tag der Reihe nach! | Was macht die Eule als Nächstes? | Erst kommt das Baden, dann das Frühstück. Stimmt das? | Im Tagesplan fehlt ein Bild: welches? |
 | Eulenzimmer: Dauer | Was dauert länger? | Leg vom kurzen zum langen! | Die Eule fängt beides zugleich an: was ist zuerst fertig? | Baden dauert länger als schlafen. Stimmt das? | Die Eule hat nur kurz Zeit: was kann sie noch machen? |
+| Malbrett: genau | Welches kleine Bild ist genau gleich wie die Tafel der Eule? | Mal das Bild der Eule genau nach! | Die Eule malt ihr Bild ab: wo fehlt noch ein Punkt? | Ich habe genau gleich gemalt. Stimmt das? | Welches Bild ist gleich, nur in Blau? |
+| Malbrett: vergleichen | Ein Feld ist anders. Tipp darauf! | Zwei Felder sind anders. Mach deine Tafel wieder gleich! | Wie viele Felder sind anders? | Hier ist es anders. Stimmt das? | Schau gut hin! Die Eule deckt ihre Tafel zu und ändert etwas: welches Feld ist jetzt anders? |
 | Bauklötze | Tipp auf das Dreieck! Wo ist noch eins? | Bau das Haus nach! | Gleich dreht die Eule den Stein. Ist er dann ein Dreieck? | Das ist ein Kreis. Stimmt das? | Welcher passt in die Lücke? |
 
 **Hölzer am Bach (30.11.).** Fester Aufbau: Sand, ein Bach (3 bis 5 Steine breit), eine Reihe Steine. Die Eule bringt Stöcke; der längere wird die Brücke, ein zu kurzer fällt ins Wasser, auf den höheren von zwei aufgestellten Stöcken kommt die Fahne, drei der Reihe nach werden ein Zaun, einer liegt an den Steinen zum Messen. Fehlt die Brücke, legt die Eule sie selbst. Stöcke zum Vergleichen sind immer mindestens zwei Steine verschieden lang. Simuliertes Kind, fünf Läufe, bis `laenger` und `ordnen3` sicher sind (mit allen fünf Perspektiven): 95 % richtig etwa 52 Fragen (31–71), 90 % richtig etwa 64 Fragen (39–105), also etwa 9 bis 11 Minuten. Die zusätzlichen Perspektiven kosten keine Zeit: Sie ersetzen eine Frage derselben Fähigkeit. Eine Runde hat 1 bis 3 Fragen.
 
 **Eulenzimmer (30.11.).** Fester Aufbau: ein Fenster mit Vorhang, ein Kalender für die Woche, ein Tagesplan mit fünf Bildern (Frühstück, Spielen, Mittagessen, Baden, Schlafen), ein Tisch. Was die Eule tut, bringt seine Tageszeit ins Fenster. Der Tagesablauf zählt für `vorher`, wie die wachsende Karotte im Garten. Die Dinge zum Vergleichen der Dauer liegen mindestens doppelt so weit auseinander (einmal klatschen, einen Keks essen, baden, schlafen). Simuliertes Kind, fünf Läufe, bis `tageszeit`, `vorher` und `dauer` sicher sind: 95 % richtig etwa 52 Fragen (27–80), 90 % richtig etwa 72 Fragen (27–138), also etwa 9 bis 12 Minuten; wer `vorher` aus dem Garten schon kann, braucht weniger. Rand danach: `gestern` und `woche`.
+
+**Malbrett (30.11.).** Fester Aufbau: zwei Tafeln mit je neun Feldern (drei mal drei), links die der Eule, rechts die des Kindes, rote und blaue Kreide. Jede Frage beginnt mit sauberen Tafeln; ein Bild hat drei oder vier Punkte. Das Kind tippt die Felder selbst an, ein Tipp malt den Punkt (oder wischt ihn weg); was noch fehlt, malt die Eule. „Was ist anders?“ (früher das Spiegelbild in der Pfütze) kommt hier auf die zwei Tafeln; „Mal es nach!“ und die halbe Tafel mit dem Strich in der Mitte kommen aus der Werkstatt. Simuliertes Kind, fünf Läufe, bis `genau` und `vergleichen` sicher sind: 95 % richtig etwa 22 Fragen (16–41), 90 % richtig etwa 49 Fragen (20–88), also etwa 4 bis 9 Minuten. Rand danach: `symmetrie`, sicher nach etwa 36 bis 100 Fragen insgesamt.
 
 **Perlenkette (30.11.).** Fester Aufbau: eine Schnur an der Wand, eine Schale mit Perlen in vier Farben (jede Farbe ein eigener Ton), ein Haken für fertige Ketten. Die Eule fädelt ein Muster zweimal, bevor gefragt wird; am Ende fädelt sie fertig und hängt die Kette auf. Danach klatscht und stampft sie einen Takt zweimal. Simuliertes Kind, fünf Läufe, bis `muster2`, `muster3` und `rhythmus` sicher sind: 95 % richtig etwa 55 Fragen (48–60), 90 % richtig etwa 78 Fragen (48–112), also etwa 9 bis 13 Minuten. Rand danach: `wachsend` und `uebertragen` mit zusammen etwa 30 bis 50 Fragen.
 

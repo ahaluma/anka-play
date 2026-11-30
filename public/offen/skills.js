@@ -87,6 +87,11 @@ export const SKILLS = [
   { id: "dauer", strand: "zeit", after: [], places: ["zimmer"] },
   { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["zimmer"], rand: true },
   { id: "woche", strand: "zeit", after: ["gestern"], places: ["zimmer"], rand: true },
+  // The drawing boards (malbrett-welt.js, 30.11.): copy a picture exactly ("nachmalen" went into "genau") and find
+  // what differs. Rand: draw the other half (symmetry).
+  { id: "genau", strand: "formen", after: [], places: ["malbrett"] },
+  { id: "vergleichen", strand: "formen", after: [], places: ["malbrett"] },
+  { id: "symmetrie", strand: "formen", after: ["genau"], places: ["malbrett"], rand: true },
   // The hut (huette-welt.js): chance and data. What can come out of the glass first; what comes for sure, what
   // comes more likely and reading the board's columns once that is sicher.
   { id: "moeglich", strand: "daten", after: [], places: ["huette"] },

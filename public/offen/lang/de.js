@@ -59,7 +59,7 @@ export default {
   weg: {
     at: {
       teich: "beim Picknick",
-      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus", perlen: "an der Perlenkette", zimmer: "im Eulenzimmer",
+      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus", perlen: "an der Perlenkette", zimmer: "im Eulenzimmer", malbrett: "am Malbrett",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
     neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
@@ -108,7 +108,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Picknick",
-    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus", perlen: "Perlenkette", zimmer: "Eulenzimmer",
+    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus", perlen: "Perlenkette", zimmer: "Eulenzimmer", malbrett: "Malbrett",
   },
   portals: "Wege zu anderen Orten",
 
@@ -218,7 +218,29 @@ export default {
     fenster: "Fenster",
     kalender: "Kalender",
     plan: "Tagesplan",
+  },  // Das Malbrett (malbrett.js, 30.11.): zwei Tafeln mit neun Feldern, links die der Eule, rechts die des Kindes.
+  malbrett: {
+    title: "Malbrett",
+    start: "Hier sind zwei Tafeln. Links malt die Eule, rechts malst du.",
+    waehle: "Welches kleine Bild ist genau gleich wie die Tafel der Eule?",
+    nach: "Mal das Bild der Eule genau nach!",
+    naechstes: "Die Eule malt ihr Bild ab. Wo fehlt noch ein Punkt?",
+    genauSagt: "Ich habe genau gleich gemalt.",
+    blau: { blau: "Welches Bild ist gleich, nur in Blau?", rot: "Welches Bild ist gleich, nur in Rot?" },
+    anders: "Ein Feld ist anders. Tipp darauf!",
+    richten: "Zwei Felder sind anders. Mach deine Tafel wieder gleich!",
+    wieviele: "Wie viele Felder sind anders?",
+    hierAnders: "Hier ist es anders.",
+    schau: "Schau gut hin! Gleich deckt die Eule ihre Tafel zu.",
+    merken: "Die Eule hat etwas geändert. Welches Feld ist jetzt anders?",
+    haelfte: "Mal die andere Hälfte, wie im Spiegel!",
+    ende: "Die Eule wischt die Tafeln sauber.",
+    eule: "Tafel der Eule",
+    kind: "Deine Tafel",
+    feld: (i) => `Feld ${i + 1}`,
+    karte: (i) => `Bild ${i + 1}`,
   },
+
 
 
   garten: {

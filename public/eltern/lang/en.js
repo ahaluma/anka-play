@@ -37,6 +37,7 @@ export default {
     tierhaus: "A house on stilts and a tree: putting animals on, under or next to the house and saying who sits where; in front of, behind and between as a look ahead.",
     perlen: "A string and a bowl of beads, each colour with its own note: recognising and continuing patterns (red, blue, red, blue; later red, red, blue), finding the mistake and the gap, clapping and stamping a rhythm; growing patterns and a pattern clapped as a look ahead.",
     zimmer: "The owl's room with a window, a calendar and a day plan: recognising morning, noon, evening and night in the sky, the day in order, what takes longer; yesterday and the days of the week as a look ahead.",
+    malbrett: "Two boards of nine squares: copying a picture exactly, finding what is different; the other half like in a mirror as a look ahead.",
     memory: "Finding pairs, without questions and without stars: numbers and dots, shapes, sums and their results. The level adjusts after every game.",
   },
 
@@ -89,6 +90,9 @@ export default {
     dauer: "what takes longer",
     gestern: "yesterday, today, tomorrow (looking ahead)",
     woche: "the days of the week in order (looking ahead)",
+    genau: "copying a picture exactly",
+    vergleichen: "finding what is different",
+    symmetrie: "the other half like in a mirror (look ahead)",
   },
 
   newTitle: "Newly learned this week",
@@ -104,6 +108,7 @@ export default {
     tierhaus: "When tidying up, say where things are: the ball is under the table, the book is next to the bed.",
     perlen: "Lay a pattern when setting the table: plate, cup, plate, cup. Clap a rhythm and let your child copy it.",
     zimmer: "At bedtime, talk about the day: what did we do first, what next? What takes longer, brushing teeth or sleeping?",
+    malbrett: "Look at two things together, like two socks or two plates: what is the same, what is different?",
   },
   doneTitle: (name) => `${name} has learned everything!`,
   doneNote:

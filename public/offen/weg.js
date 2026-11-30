@@ -21,6 +21,7 @@ export const KEEPSAKES = {
   tierhaus: "hare",
   perlen: "ring",
   zimmer: "sonne",
+  malbrett: "falter",
 };
 
 const learned = (rec, id) => !!rec.skills[id]?.wasSure;
