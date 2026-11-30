@@ -8,7 +8,7 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 | 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | alle acht gebaut: Bauklötze, Hölzer am Bach, Tierhaus, Perlenkette, Eulenzimmer, Malbrett, Rampe, Wippe |
 | 3 Spielplatz | offen |
 | 4 Picknick | offen |
-| 5 Hütte | offen |
+| 5 Hütte | ergänzt (30.11.): Welche Farbe kann nicht kommen?, drei Prüffragen der Eule (sicher, öfter, die meisten) |
 
 ## Änderung vom 30.11.: Szenen nicht mischen
 
@@ -278,11 +278,13 @@ Mit jeder Karotte wandert die Sonne weiter: Morgen, Mittag, Abend, Nacht. Dann s
 | --- | --- | --- | --- | --- |
 | Kann … kommen? | im Spiel | Hütte · vor dem Ziehen | 🔍 | `moeglich` |
 | Kommt sicher …? | im Spiel | ebenso | 🔍 | `gewiss` |
-| (Variante) Rot kommt sicher. Stimmt das? | neu | ebenso | ✅ | gefaltet `gewiss` |
-| Was kann nie kommen? | neu | Hütte · „Welche Farbe kann nie kommen?“ | 🔑 | gefaltet `moeglich` |
+| (Variante) Rot kommt sicher. Stimmt das? | im Spiel (30.11.) | ebenso | ✅ | gefaltet `gewiss` |
+| Was kann nie kommen? | im Spiel (30.11.) | Hütte · „Welche Farbe kann jetzt nicht kommen?“ (die Kugeln wechseln nach jedem Zug, darum „jetzt nicht“) | 🔑 | gefaltet `moeglich` |
 | Wovon am meisten? (Säulen) | im Spiel | Hütte · nach dem Rennen | 👁️ | `saeulen` |
+| (Variante) Von Rot kamen die meisten Kugeln. Stimmt das? | im Spiel (30.11.) | Hütte · nach dem Rennen | ✅ | gefaltet `saeulen` |
 | Zähl und trag ein! | neu, Rand | Hütte · das Kind tippt nach jedem Zug, wohin die Kugel kommt | ✋ | neu `eintragen` |
 | Was kommt eher? | im Spiel, Rand | Hütte | 🔍 | `eher` |
+| (Variante) Rote Kugeln kommen öfter. Stimmt das? | im Spiel (30.11.), Rand | Hütte · vor dem Ziehen | ✅ | gefaltet `eher` |
 | Wer hat mehr Chancen? | im Spiel, Rand | Hütte · Farbe tauschen | 🔑 | `eher` |
 
 ## Lücken heute und nach dem Plan
@@ -350,6 +352,8 @@ Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „al
 **Rampe (30.11.).** Fester Aufbau: ein Brett von einem Kasten hinunter zu einem Korb, eine Kiste mit denselben vier Körpern (Kugel, Würfel, Rolle, Quader). Jede Frage beginnt mit allem in der Kiste. Was auf die Rampe kommt, rollt in den Korb oder bleibt oben liegen, sobald die Eule loslässt. Simuliertes Kind, fünf Läufe, bis `koerper` sicher ist: 95 % richtig etwa 10 Fragen (8–20), 90 % richtig etwa 17 Fragen (8–28), also etwa 2 bis 4 Minuten. Rand danach: `vonoben` („Die Eule schaut von oben auf den Würfel. Was sieht sie?“), sobald auch `formen` sicher ist; zusammen etwa 50 Fragen.
 
 **Wippe (30.11.).** Fester Aufbau: eine Wippe auf der Wiese und ein Korb mit denselben fünf Dingen (Kürbis, Stein, Apfel, Kiesel, ein großer, leichter Ballon). Jede Frage beginnt mit leeren Sitzen. Die schwerere Seite geht nach unten; vor dem Raten hält die Eule die Wippe mit zwei Stützen gerade. Dinge zum Vergleichen liegen mindestens zwei Stufen auseinander (Kürbis und Stein kommen nie zusammen), der große Ballon trifft den kleinen Stein. Für 🔑 setzen sich Tiere auf die Wippe; zwei gleiche Tiere halten sie gerade. „leichter“ kommt nur in der ✅-Frage. Simuliertes Kind, fünf Läufe, bis `schwerer` sicher ist: 95 % richtig etwa 12 Fragen (10–22), 90 % richtig etwa 15 Fragen (10–22), also etwa 2 bis 4 Minuten.
+
+**Hütte ergänzt (30.11.).** Nur was Automat, Leitern und Korb ohne Umbau tragen. Dazu kommen vier Varianten, die für eine schon vorhandene Fähigkeit zählen: „Welche Farbe kann jetzt nicht aus dem Automaten kommen?“ (🔑 für `moeglich`; genau eine Farbe fehlt, Gelb nur ab und zu, weil es oft fehlt), und drei Prüffragen der Eule: „Jetzt kommt sicher eine rote Kugel. Stimmt das?“ (✅ `gewiss`), „Rote Kugeln kommen öfter. Stimmt das?“ (✅ `eher`, Rand) und nach dem Rennen „Von Rot kamen die meisten Kugeln. Stimmt das?“ (✅ `saeulen`). Die Prüffragen kommen erst, wenn das Kind die Grundfrage einige Male beantwortet hat; jede ersetzt eine andere Frage im selben Moment des Rennens. Weggelassen, weil die Szene dafür ein neues Ding oder eine neue Fähigkeit bräuchte: Schätzen (ein Sack voller Kugeln, zu schnell zum Zählen; neue Fähigkeit `schaetzen`, laut Plan 12 bis 25 Fragen mehr) und die Strichliste (✋ `eintragen`, Rand; das Kind müsste nach jedem Zug zusätzlich tippen). Kosten, simuliertes Kind, zehn Läufe, bis `moeglich`, `gewiss` und `saeulen` sicher sind: 95 % richtig etwa 139 Fragen (68–290) statt 121 (65–188), 90 % richtig etwa 175 (74–352) statt 212 (76–392); der Unterschied liegt im Rauschen, keine Mehrkosten erkennbar.
 
 **Perlenkette (30.11.).** Fester Aufbau: eine Schnur an der Wand, eine Schale mit Perlen in vier Farben (jede Farbe ein eigener Ton), ein Haken für fertige Ketten. Die Eule fädelt ein Muster zweimal, bevor gefragt wird; am Ende fädelt sie fertig und hängt die Kette auf. Danach klatscht und stampft sie einen Takt zweimal. Simuliertes Kind, fünf Läufe, bis `muster2`, `muster3` und `rhythmus` sicher sind: 95 % richtig etwa 55 Fragen (48–60), 90 % richtig etwa 78 Fragen (48–112), also etwa 9 bis 13 Minuten. Rand danach: `wachsend` und `uebertragen` mit zusammen etwa 30 bis 50 Fragen.
 

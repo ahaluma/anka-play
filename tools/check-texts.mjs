@@ -44,7 +44,7 @@ const calls = (W, T) => ({
   "picknick.look": [["rot"]], "picknick.masked": [["gruen"]],
   sum: [[W[3], W[2], W[5], false], [W[5], W[1], W[4], true]],
   "huette.ball": [["rot"], ["blau"], ["gelb"]], "huette.basket": [["rot"], ["blau"], ["gelb"]],
-  "huette.kann": [["rot"], ["blau"], ["gelb"]], "huette.sicher": [["rot"], ["blau"], ["gelb"]],
+  "huette.kann": [["rot"], ["blau"], ["gelb"]], "huette.sagtEher": [["rot"], ["blau"], ["gelb"]], "huette.sagtSicher": [["rot"], ["blau"], ["gelb"]], "huette.sagtMeiste": [["rot"], ["blau"], ["gelb"]], "huette.sicher": [["rot"], ["blau"], ["gelb"]],
   "huette.leiter": [["rot"], ["blau"]], "huette.farben": [["rot", "blau"], ["blau", "rot"]], "huette.regelDu": [["rot"], ["blau"]], "huette.regelEule": [["rot"], ["blau"]],
   "spielplatz.sagt": [["1"], ["5"]],
   "spielplatz.brauchst": [["8"]], "spielplatz.eulesagt": [["6"]],

@@ -124,7 +124,7 @@ export const drin = (s, wer) => s.glas[farbeOf(s, wer)];
 //   id, skill; params (s, rnd, ctx) => p or null; answer (s, p) => read from the world; form: janein (tick or
 //   cross) | farbe (a ball of each colour) | wer (the child or the owl) | saeule (tap a ladder or the basket) |
 //   wahl (cards with numbers). `when`: "mix" (new balls are in, before the draw) or "zug" (right after a draw).
-// ctx: { sure(id) }
+// ctx: { sure(id), answers(id) }
 const vor = (s) => !s.sieger && s.farben && total(s.glas) > 0;
 export const QUESTIONS = [
   // "Kann jetzt eine gelbe Kugel aus dem Automaten kommen?" Half the time a colour that is inside (yes), half the
@@ -140,6 +140,21 @@ export const QUESTIONS = [
     },
     answer: (s, p) => (s.glas[p.farbe] > 0 ? "ja" : "nein"),
     form: "janein",
+  },
+  // "Welche Farbe kann jetzt nicht aus dem Automaten kommen?" (30.11., 🔑) Exactly one colour is missing. Yellow is
+  // missing most often, so it is asked only now and then; a missing red or blue always.
+  {
+    id: "nie",
+    skill: "moeglich",
+    when: "mix",
+    params: (s, rnd) => {
+      if (!vor(s)) return null;
+      const no = FARBEN.filter((f) => !s.glas[f]);
+      return no.length === 1 && (no[0] !== "gelb" || rnd() < 0.25) ? {} : null;
+    },
+    answer: (s) => FARBEN.find((f) => !s.glas[f]),
+    options: () => FARBEN,
+    form: "farbe",
   },
   // "Kann die Eule jetzt gewinnen?" (or you): she needs one rung more; yes when a ball of her colour is inside.
   {
@@ -160,6 +175,16 @@ export const QUESTIONS = [
     skill: "gewiss",
     when: "mix",
     params: (s, rnd) => (vor(s) && (present(s.glas).length === 1 || rnd() < 0.3) ? { farbe: pick(rnd, present(s.glas)) } : null),
+    answer: (s, p) => (s.glas[p.farbe] === total(s.glas) ? "ja" : "nein"),
+    form: "janein",
+  },
+  // "Die Eule sagt: Jetzt kommt sicher eine rote Kugel. Stimmt das?" (30.11., ✅) As "sicher", once the child has
+  // answered that a few times.
+  {
+    id: "sagtSicher",
+    skill: "gewiss",
+    when: "mix",
+    params: (s, rnd, ctx) => (vor(s) && ctx.answers("gewiss") >= 4 && (present(s.glas).length === 1 || rnd() < 0.3) ? { farbe: pick(rnd, present(s.glas)) } : null),
     answer: (s, p) => (s.glas[p.farbe] === total(s.glas) ? "ja" : "nein"),
     form: "janein",
   },
@@ -188,6 +213,20 @@ export const QUESTIONS = [
     answer: (s) => most(s.glas),
     options: (s) => present(s.glas),
     form: "farbe",
+  },
+  // "Die Eule sagt: Rote Kugeln kommen öfter. Stimmt das?" (30.11., ✅) As "eher", once the child has answered it a
+  // few times; half the time the owl names the colour that is the most, half the time another one inside.
+  {
+    id: "sagtEher",
+    skill: "eher",
+    when: "mix",
+    params: (s, rnd, ctx) => {
+      if (!vor(s) || ctx.answers("eher") < 4 || !klar(s.glas, present(s.glas), ctx)) return null;
+      const m = most(s.glas);
+      return { farbe: rnd() < 0.5 ? m : pick(rnd, present(s.glas).filter((f) => f !== m)) };
+    },
+    answer: (s, p) => (most(s.glas) === p.farbe ? "ja" : "nein"),
+    form: "janein",
   },
   // "Wer hat jetzt mehr Chancen hochzuklettern, du oder die Eule?" The child's and the owl's balls inside, one
   // clearly more.
@@ -251,6 +290,20 @@ export const QUESTIONS = [
     answer: (s) => most(s.brett),
     form: "saeule",
   },
+  // "Die Eule sagt: Von den roten Kugeln kamen die meisten. Stimmt das?" (30.11., ✅) At the end, as "meiste", once
+  // the child has answered that a few times.
+  {
+    id: "sagtMeiste",
+    skill: "saeulen",
+    when: "zug",
+    params: (s, rnd, ctx) => {
+      if (!(s.sieger && present(s.brett).length >= 2 && most(s.brett)) || ctx.answers("saeulen") < 3) return null;
+      const m = most(s.brett);
+      return { farbe: rnd() < 0.5 ? m : pick(rnd, present(s.brett).filter((f) => f !== m)) };
+    },
+    answer: (s, p) => (most(s.brett) === p.farbe ? "ja" : "nein"),
+    form: "janein",
+  },
 ];
 export const byId = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 const OTHER_WER = { kind: "eule", eule: "kind" };
@@ -266,7 +319,7 @@ function klar(o, colours, ctx) {
 /** The child's or the owl's colour is clearly more in the machine (both are inside). */
 const klarWer = (s, ctx) => drin(s, "kind") > 0 && drin(s, "eule") > 0 && klar(s.glas, [farbeOf(s, "kind"), farbeOf(s, "eule")], ctx);
 
-export const context = (rec) => ({ sure: (id) => !!rec.skills[id]?.wasSure, easy: rec.wrongRow >= 3 });
+export const context = (rec) => ({ sure: (id) => !!rec.skills[id]?.wasSure, easy: rec.wrongRow >= 3, answers: (id) => answers(rec, id) });
 
 /** How far the child is: "neu" (2 rungs, a few balls, only "can it come"), "lernt" (3 rungs), "kann" (3 to 5
  *  rungs, up to 12 balls, now and then yellow). Three wrong in a row: "neu" again. */
@@ -336,7 +389,7 @@ export function plan(rec, state, rnd = Math.random, now = Date.now()) {
   const positions = [];
   for (let t = 0; t < TURNS; t++) {
     positions.push({ id: `mix@${t}`, questions: QUESTIONS.filter((q) => q.when === "mix").map((q) => q.id), most: 1, shuffle: true });
-    positions.push({ id: `zug@${t}`, questions: ["brauchst", "gleich", "meiste"], most: 1, shuffle: true });
+    positions.push({ id: `zug@${t}`, questions: ["brauchst", "gleich", "meiste", "sagtMeiste"], most: 1, shuffle: true });
   }
   const fill = (t, s) => {
     if (!mixes.has(t)) mixes.set(t, mischung(rec, s, rnd));

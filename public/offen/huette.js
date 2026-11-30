@@ -226,10 +226,11 @@ export async function render(root) {
     voice.newTask();
     const s = world.state;
     const janein = (text) => askTap(text, st.skill, yesNo(), (b) => b.dataset.item === st.answer);
-    if (st.id === "kann" || st.id === "sicher") {
+    if (st.id === "kann" || st.id === "sicher" || st.id === "sagtEher" || st.id === "sagtMeiste" || st.id === "sagtSicher") {
       frage.replaceChildren(ball(st.p.farbe, "q"));
       frage.classList.add("on");
-      await janein(st.id === "kann" ? Y.kann(st.p.farbe) : Y.sicher(st.p.farbe));
+      const text = { kann: Y.kann, sicher: Y.sicher, sagtEher: (f) => X.eule(Y.sagtEher(f)), sagtSicher: (f) => X.eule(Y.sagtSicher(f)), sagtMeiste: (f) => X.eule(Y.sagtMeiste(f)) }[st.id];
+      await janein(text(st.p.farbe));
       frage.classList.remove("on");
       frage.replaceChildren();
     } else if (st.id === "kannGewinnen") await about(st.p.wer, () => janein(st.p.wer === "kind" ? Y.kannDu : Y.kannEule));
@@ -241,6 +242,7 @@ export async function render(root) {
       if (st.answer === "nein") await voice.tell(Y.nichtTauschen);
     }
     else if (st.id === "eher") await askTap(Y.eher, st.skill, picks(st.options), (b) => b.dataset.f === st.answer);
+    else if (st.id === "nie") await askTap(Y.nie, st.skill, picks(st.options), (b) => b.dataset.f === st.answer);
     else if (st.id === "wer") {
       const nodes = cards(["kind", "eule"], (wer) => (wer === "kind" ? figure("kind", "hu-wer-fig") : owl(null, "hu-wer-fig")), (wer) => (wer === "kind" ? Y.du : Y.eule));
       await askTap(Y.wer, st.skill, nodes, (n) => n.dataset.item === st.answer);
