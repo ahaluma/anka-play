@@ -68,7 +68,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     (so the race stays open), the crank brings one by honest chance, a rung on the ladder of its colour (yellow is
     nobody's and goes into a basket); whoever is at the window first wins. Between the draws: can this colour come,
     does it come for sure, can the owl win now, do you win for sure now, who has the better chance to climb, how
-    many balls you still need, whether to swap colours with the owl, of which colour came the most;
+    many balls you still need, whether to swap colours with the owl, of which colour came the most; since 30.11.
+    also which colour cannot come now, and the owl says something (comes for sure, comes more often, most were …)
+    for the child to check;
   - the building blocks (30.11.): `bauklotz.js` the screen, `bauklotz-welt.js` its world: a table with a box of
     shaped blocks and a picture card that never change. The owl takes blocks out ("Tipp auf das Dreieck!", "Das ist
     ein Kreis. Stimmt das?"), puts up a card ("Bau das Haus nach!"), a block falls off ("Welcher passt in die
