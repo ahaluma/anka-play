@@ -18,19 +18,19 @@ import { KEEPSAKES } from "./weg.js";
 const W = 360;
 const H = 540;
 export const SPOTS = {
-  huette: { x: 170, y: 114 },
-  zimmer: { x: 300, y: 92 },
-  malbrett: { x: 236, y: 52 },
-  rampe: { x: 318, y: 256 },
-  wippe: { x: 258, y: 494 },
-  bauklotz: { x: 290, y: 196 },
-  garten: { x: 286, y: 316 },
-  bach: { x: 282, y: 418 },
-  spielplatz: { x: 64, y: 296 },
+  huette: { x: 168, y: 110 },
+  zimmer: { x: 316, y: 126 },
+  malbrett: { x: 268, y: 50 },
+  rampe: { x: 318, y: 282 },
+  wippe: { x: 232, y: 474 },
+  bauklotz: { x: 262, y: 206 },
+  garten: { x: 258, y: 350 },
+  bach: { x: 316, y: 412 },
+  spielplatz: { x: 62, y: 290 },
   tierhaus: { x: 62, y: 190 },
-  perlen: { x: 62, y: 402 },
-  teich: { x: 168, y: 468 },
-  memory: { x: 178, y: 284 },
+  perlen: { x: 56, y: 392 },
+  teich: { x: 122, y: 474 },
+  memory: { x: 170, y: 290 },
 };
 
 /** The landscape: sky, sun, firs, the hill, the meadow, the stream from the hill down past the garden, the
