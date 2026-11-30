@@ -59,7 +59,7 @@ const calls = (W, T) => ({
   "tierhaus.wo": [["auf"], ["unter"], ["neben"], ["vor"], ["hinter"], ["zwischen"]],
   // The building blocks (offen/bauklotz.js, 30.11.).
   "bauklotz.form": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.ist": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]],
-  "bauklotz.noch": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.bauen": [["haus"], ["baum"], ["boot"], ["auto"]],
+  "bauklotz.dreh": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.noch": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.bauen": [["haus"], ["baum"], ["boot"], ["auto"]],
   "weg.start": Object.values(T.weg.at).map((a) => [a]), "weg.neu": Object.values(T.weg.at).map((a) => [a]),
   "weg.besuch": Object.values(T.weg.at).map((a) => [a]), "weg.ueben": Object.values(T.weg.at).map((a) => [a]),
   "weg.placeDone": Object.values(T.weg.at).map((a) => [a]),

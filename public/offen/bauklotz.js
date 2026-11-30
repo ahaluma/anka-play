@@ -30,7 +30,7 @@ export async function render(root) {
   const X = await textsIn(new URL("./lang/", import.meta.url));
   const Y = X.bauklotz;
   const S = setup(root, { place: "bauklotz", X, title: Y.title });
-  const { rec, scene, below, askTap, cards, askStimmt } = S;
+  const { rec, scene, below, askTap, cards, askStimmt, yesNo } = S;
 
   const raum = el("div", "bk-raum");
   const tisch = el("div", "bk-tisch");
@@ -91,6 +91,15 @@ export async function render(root) {
       draw(s.tisch.filter((x) => !before.tisch.some((y) => y.id === x.id)).map((x) => x.id));
       sound.tap();
       await wait(450);
+    } else if (e.type === "drehen") {
+      // The block turns where it lies, so the child sees its shape stay.
+      const f = nodes[e.id]?.querySelector("svg");
+      if (f) {
+        f.style.transition = "transform 0.8s ease-in-out";
+        f.style.transform = `rotate(${world.state.tisch.find((x) => x.id === e.id).dreh}deg)`;
+      }
+      sound.tap();
+      await wait(1000);
     } else if (e.type === "zurueck") {
       const n = nodes[e.id];
       n?.classList.add("heim");
@@ -161,7 +170,11 @@ export async function render(root) {
     const is = (n) => String(n.dataset.item) === String(st.answer);
     const glow = (at) => karte.querySelector(`[data-at="${at}"]`)?.classList.add("gefragt");
     if (st.id === "form") await askTap(Y.form(st.p.form), st.skill, Object.values(nodes), is);
-    else if (st.id === "name") {
+    else if (st.id === "dreh") {
+      nodes[st.p.id].classList.add("gehoben");
+      await askTap(Y.dreh(st.p.sagt), st.skill, yesNo(), is);
+      nodes[st.p.id]?.classList.remove("gehoben");
+    } else if (st.id === "name") {
       nodes[st.p.id].classList.add("gehoben");
       await askStimmt(Y.ist(st.p.sagt), st.skill, st.answer === "ja");
       nodes[st.p.id]?.classList.remove("gehoben");

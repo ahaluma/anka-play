@@ -615,7 +615,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   const E = (await import("../public/eltern/lang/de.js")).default;
   const T = (await import("../public/offen/lang/de.js")).default;
   check(Bauklotz.SKILLS.every((k) => Tal.SKILLS_AT.bauklotz.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bauklotz")) && E.skills[k]), "bauklotz: its skills are not all listed in skills.js and the texts");
-  for (const k of ["title", "start", "form", "ist", "bauen", "luecke", "noch", "ecken", "ende", "formName", "kiste", "karte"]) check(T.bauklotz[k], `bauklotz: no text ${k}`);
+  for (const k of ["title", "start", "form", "ist", "bauen", "luecke", "noch", "ecken", "ende", "formName", "kiste", "karte", "dreh"]) check(T.bauklotz[k], `bauklotz: no text ${k}`);
   const w0 = Bauklotz.create();
   check(!w0.send({ type: "legen", id: 1 }) && !w0.send({ type: "fallen", at: 0 }), "bauklotz: a block laid without a card");
   check(w0.send({ type: "karte", bild: "auto" }) && w0.send({ type: "auspacken", steine: [{ form: "kreis", farbe: "rot" }, { form: "dreieck", farbe: "blau" }] }), "bauklotz: no card, no blocks");
@@ -644,6 +644,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
         check(s.tisch.filter((x) => x.form === form).length === 1, `bauklotz: ${st.id} has not exactly one block that fits`);
       }
       if ((st.id === "form" || st.id === "name") && !S.isSure(rec, "formen", now) && !rec.skills.formen?.wasSure) check(!(s.tisch.some((x) => x.form === "quadrat") && s.tisch.some((x) => x.form === "rechteck")), "bauklotz: square beside rectangle while the shapes are practised");
+      if (st.id === "dreh") check(s.tisch.find((x) => x.id === st.p.id)?.form !== "kreis", "bauklotz: a circle to turn");
       const key = st.form === "janein" || st.id === "ecken" ? `${st.id}:${st.answer}` : st.id;
       seen[key] = (seen[key] ?? 0) + 1;
       S.answer(rec, st.skill, right(st), now);
@@ -666,7 +667,7 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   }
   console.log("The building blocks, a good child, sicher after question: " + Bauklotz.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Bauklotz.SKILLS) check(rec.skills[k]?.wasSure, `bauklotz: ${k} never became sicher`);
-  for (const k of ["form", "name:ja", "name:nein", "bauen", "luecke", "noch", "ecken:3", "ecken:4"]) check((seen[k] ?? 0) > 3, `bauklotz: ${k} came only ${seen[k] ?? 0} times`);
+  for (const k of ["form", "name:ja", "name:nein", "dreh:ja", "dreh:nein", "bauen", "luecke", "noch", "ecken:3", "ecken:4"]) check((seen[k] ?? 0) > 3, `bauklotz: ${k} came only ${seen[k] ?? 0} times`);
 }
 
 // ---- The sticks by the stream (bach-welt.js, 30.11.): sand, a stream and a row of pebbles.

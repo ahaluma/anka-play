@@ -117,6 +117,7 @@ export default {
     start: "Die Eule hat Bauklötze mitgebracht. Spielst du mit?",
     form: (f) => `Tipp auf ${BK_AKK[f]}!`,
     ist: (f) => `Das ist ${BK_NOM[f]}.`,
+    dreh: (f) => `Gleich dreht die Eule den Stein. Ist er dann ${BK_NOM[f]}?`,
     bauen: (b) => `Bau ${BK_BILD[b]} wie auf der Karte!`,
     luecke: "Ein Stein ist heruntergefallen. Welcher passt in die Lücke?",
     noch: (f) => `Wo ist noch ${BK_NOM[f]}?`,

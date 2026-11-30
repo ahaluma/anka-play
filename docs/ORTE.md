@@ -324,14 +324,14 @@ Rand-Fähigkeiten (21: `invarianz`, `zaehlen20`, `fehlen`, `groesser`, `reihe20`
 
 Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „alles sicher“ im Garten gebraucht (etwa +22 Minuten). Diese Fragen kommen an den neuen Orten wieder, dann aber ohne das Gedränge im Garten.
 
-**Bauklötze (30.11.).** Simuliertes Kind, fünf Läufe, bis `formen`, `formen2` und `bauen` sicher sind: 95 % richtig etwa 53 Fragen (30–93), 90 % richtig etwa 67 Fragen (30–100), also etwa 9 bis 11 Minuten, rund 18 bis 22 Fragen pro Fähigkeit. Das liegt im Plan (12–25) und deutlich unter dem Garten-Versuch mit vielen Fähigkeiten an einem Ort (26–54). Eine Runde hat 1 bis 3 Fragen.
+**Bauklötze (30.11.).** Simuliertes Kind, fünf Läufe, bis `formen`, `formen2` und `bauen` sicher sind: 95 % richtig etwa 53 Fragen (30–93), 90 % richtig etwa 67 Fragen (30–100), also etwa 9 bis 11 Minuten, rund 18 bis 22 Fragen pro Fähigkeit. Das liegt im Plan (12–25) und deutlich unter dem Garten-Versuch mit vielen Fähigkeiten an einem Ort (26–54). Eine Runde hat 1 bis 3 Fragen. Mit 🔍 „Gleich dreht die Eule den Stein …“ (30.11.): 95 % richtig etwa 45 Fragen (33–61), 90 % richtig etwa 72 Fragen (44–88); im Rahmen der Streuung gleich, die neue Perspektive ersetzt eine Frage derselben Fähigkeit.
 **Fünf Perspektiven an jedem Ort (30.11., gewünscht):** Was gelernt ist, soll bleiben. Darum übt jeder Ort dieselbe Sache aus möglichst allen fünf Perspektiven: sehen 👁️, mitmachen ✋, analysieren 🔍, prüfen ✅, anwenden 🔑.
 
 | Ort | 👁️ Sehen | ✋ Mitmachen | 🔍 Analysieren | ✅ Prüfen | 🔑 Anwenden |
 | --- | --- | --- | --- | --- | --- |
 | Hölzer am Bach | Welcher Stock ist länger, höher? | Leg die Stöcke vom kurzen zum langen! | Reicht der Stock über den Bach? (vor dem Legen) | Dieser Stock ist länger. / Der Zaun geht vom kurzen zum langen. Stimmt das? | Welcher Stock reicht über den Bach? Welcher passt in die Lücke im Zaun? |
 | Tierhaus | Wer sitzt unter dem Haus? | Setz den Hasen auf das Dach! | Hase und Maus tauschen gleich: Sitzt der Hase dann unter dem Haus? | Der Igel sitzt neben dem Haus. Stimmt das? | Gleich regnet es: Wo bleibt der Frosch trocken? (Rand: Wo sieht man die Katze nicht?) |
-| Bauklötze | Tipp auf das Dreieck! Wo ist noch eins? | Bau das Haus nach! | fehlt noch | Das ist ein Kreis. Stimmt das? | Welcher passt in die Lücke? |
+| Bauklötze | Tipp auf das Dreieck! Wo ist noch eins? | Bau das Haus nach! | Gleich dreht die Eule den Stein. Ist er dann ein Dreieck? | Das ist ein Kreis. Stimmt das? | Welcher passt in die Lücke? |
 
 **Hölzer am Bach (30.11.).** Fester Aufbau: Sand, ein Bach (3 bis 5 Steine breit), eine Reihe Steine. Die Eule bringt Stöcke; der längere wird die Brücke, ein zu kurzer fällt ins Wasser, auf den höheren von zwei aufgestellten Stöcken kommt die Fahne, drei der Reihe nach werden ein Zaun, einer liegt an den Steinen zum Messen. Fehlt die Brücke, legt die Eule sie selbst. Stöcke zum Vergleichen sind immer mindestens zwei Steine verschieden lang. Simuliertes Kind, fünf Läufe, bis `laenger` und `ordnen3` sicher sind (mit allen fünf Perspektiven): 95 % richtig etwa 52 Fragen (31–71), 90 % richtig etwa 64 Fragen (39–105), also etwa 9 bis 11 Minuten. Die zusätzlichen Perspektiven kosten keine Zeit: Sie ersetzen eine Frage derselben Fähigkeit. Eine Runde hat 1 bis 3 Fragen.
 

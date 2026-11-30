@@ -92,6 +92,7 @@ export default {
     start: "The owl brought building blocks. Do you want to play?",
     form: (f) => `Tap the ${BK_FORM[f]}!`,
     ist: (f) => `This is a ${BK_FORM[f]}.`,
+    dreh: (f) => `The owl is about to turn the block. Will it then be a ${BK_FORM[f]}?`,
     bauen: (b) => `Build the ${BK_BILD[b]} like on the card!`,
     luecke: "A block fell off. Which one fits into the gap?",
     noch: (f) => `Where is another ${BK_FORM[f]}?`,
