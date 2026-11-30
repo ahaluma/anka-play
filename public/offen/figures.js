@@ -159,20 +159,6 @@ const SYMBOLS = {
   bluete: `<symbol id="fig-bluete" viewBox="0 0 40 40"><path d="M2 32h36v8H2Z" class="f-soil"/><path d="M20 32V16" class="f-stalk"/>
       <circle cx="20" cy="7" r="4.5" class="f-petal"/><circle cx="26" cy="12" r="4.5" class="f-petal"/><circle cx="14" cy="12" r="4.5" class="f-petal"/>
       <circle cx="23" cy="18" r="4.5" class="f-petal"/><circle cx="17" cy="18" r="4.5" class="f-petal"/><circle cx="20" cy="13" r="3.6" class="f-heart"/></symbol>`,
-  // The flowers at the garden's fence (29.11.): shape and colour both tell them apart (a tulip, a bell, a
-  // sunflower, a star), and a pot for the flowers that grow by one.
-  "blume-rot": `<symbol id="fig-blume-rot" viewBox="0 0 40 40"><path d="M20 26V39" class="f-stalk"/><path d="M20 34q-7-1-9-7q7 0 9 7Z" class="f-leaf"/>
-      <path d="M11 8l4.5 6L20 7l4.5 7L29 8c2 12-2 19-9 19S9 20 11 8Z" class="f-fl-rot"/></symbol>`,
-  "blume-blau": `<symbol id="fig-blume-blau" viewBox="0 0 40 40"><path d="M20 39V8" class="f-stalk"/><path d="M20 34q7-1 9-7q-7 0-9 7Z" class="f-leaf"/>
-      <path d="M12 26C12 15 15 8 20 8s8 7 8 18l3 3H9Z" class="f-fl-blau"/></symbol>`,
-  "blume-gelb": `<symbol id="fig-blume-gelb" viewBox="0 0 40 40"><path d="M20 24V39" class="f-stalk"/><path d="M20 34q-7-1-9-7q7 0 9 7Z" class="f-leaf"/>
-      <g class="f-fl-gelb"><ellipse cx="20" cy="5" rx="3.6" ry="5"/><ellipse cx="20" cy="23" rx="3.6" ry="5"/><ellipse cx="11" cy="14" rx="5" ry="3.6"/><ellipse cx="29" cy="14" rx="5" ry="3.6"/>
-      <ellipse cx="13.6" cy="7.6" rx="3.6" ry="5" transform="rotate(-45 13.6 7.6)"/><ellipse cx="26.4" cy="7.6" rx="3.6" ry="5" transform="rotate(45 26.4 7.6)"/>
-      <ellipse cx="13.6" cy="20.4" rx="3.6" ry="5" transform="rotate(45 13.6 20.4)"/><ellipse cx="26.4" cy="20.4" rx="3.6" ry="5" transform="rotate(-45 26.4 20.4)"/></g>
-      <circle cx="20" cy="14" r="5.5" class="f-fl-mitte"/></symbol>`,
-  "blume-lila": `<symbol id="fig-blume-lila" viewBox="0 0 40 40"><path d="M20 22V39" class="f-stalk"/><path d="M20 34q7-1 9-7q-7 0-9 7Z" class="f-leaf"/>
-      <path d="M20 2l3.5 8.2 8.9.8-6.7 5.9 2 8.7L20 21l-7.7 4.6 2-8.7-6.7-5.9 8.9-.8Z" class="f-fl-lila"/><circle cx="20" cy="14.5" r="3" class="f-fl-herz"/></symbol>`,
-  topf: `<symbol id="fig-topf" viewBox="0 0 40 40"><path d="M8 20h24v4H8Z" class="f-pot"/><path d="M10 24h20l-3 14H13Z" class="f-pot dark"/></symbol>`,
   // A hedgehog walking to the right: spiky back, light face with a nose in front, little legs.
   // Two guests of the picnic (29.11.): a cat and a bear, faces like the hare's and the mouse's.
   katze: `<symbol id="fig-katze" viewBox="0 0 40 40"><path d="M7 20L8 5L17 13ZM33 20L32 5L23 13Z" class="f-cat"/>

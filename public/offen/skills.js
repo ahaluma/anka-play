@@ -37,23 +37,10 @@ export const SKILLS = [
   { id: "rest", strand: "zahlen", after: ["teilen"], rand: true },
   // The other places (tal.js). Inside a place the next skill opens once the one before was sicher; across
   // places nothing locks, so the child can wander freely.
-  // Before and after in a story: the carrot that grows in the garden (from the meadow, 29.11.), and since the plan
-  // "Orte nach Fragenkatalog" (29.11.) the mole's day too: what he does next (the hare's house's "ablauf" went
-  // into it, MERGED below).
+  // Before and after in a story: the carrot that grows in the garden (from the meadow, 29.11.); the hare's house's
+  // "ablauf" went into it (MERGED below). Left or right of the mole is Rand (the plan "Orte nach Fragenkatalog",
+  // 29.11.: a question the garden's picture carries already).
   { id: "vorher", strand: "ordnen", after: [], places: ["garten"] },
-  // The garden's day and the flowers at its fence (the plan, 29.11.): the times of day and how long things take;
-  // patterns of flowers and the owl's clapping (the beads' skills, with their ids, so a child's progress comes
-  // back). Yesterday and tomorrow, the days of the week, a pattern carried to sounds, a growing pattern and left or
-  // right are Rand.
-  { id: "tageszeit", strand: "zeit", after: [], places: ["garten"] },
-  { id: "dauer", strand: "zeit", after: ["vorher"], places: ["garten"] },
-  { id: "muster2", strand: "ordnen", after: [], places: ["garten"] },
-  { id: "muster3", strand: "ordnen", after: ["muster2"], places: ["garten"] },
-  { id: "rhythmus", strand: "ordnen", after: ["muster2"], places: ["garten"] },
-  { id: "gestern", strand: "zeit", after: ["tageszeit"], places: ["garten"], rand: true },
-  { id: "woche", strand: "zeit", after: ["gestern"], places: ["garten"], rand: true },
-  { id: "uebertragen", strand: "ordnen", after: ["muster2", "rhythmus"], places: ["garten"], rand: true },
-  { id: "wachsend", strand: "ordnen", after: ["muster3"], places: ["garten"], rand: true },
   { id: "linksrechts", strand: "wege", after: ["pfeil"], places: ["garten"], rand: true },
   // Six places left the map on 29.11. (the hopscotch, the beads, the hill, the stream, the hare's house, the
   // workshop); their skills that are meant for preschool children move into the four places, each with its own id
@@ -124,7 +111,6 @@ export const LEVELS = [
   ["verteilen", "umverteilen"],
   ["teilen", "rest"],
   ["fuenfer", "zehner"],
-  ["muster2", "muster3"],
 ];
 const chainOf = (id) => LEVELS.find((c) => c.includes(id)) ?? [id];
 const above = (id) => chainOf(id).slice(chainOf(id).indexOf(id) + 1);
