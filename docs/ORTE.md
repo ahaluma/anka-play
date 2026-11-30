@@ -5,7 +5,7 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 | Pull Request | Stand |
 | --- | --- |
 | 1 Garten | zurückgebaut (30.11.): bleibt wie vorher, dazu nur links/rechts und „Stimmt das?“ |
-| 2 Baustelle | angehalten, wird schlanker (Vorschlag unten) |
+| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | Bauklötze gebaut, die anderen offen |
 | 3 Spielplatz | offen |
 | 4 Picknick | offen |
 | 5 Hütte | offen |
@@ -14,13 +14,20 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 
 Der Garten-Ausbau (Gartentag mit Himmel, Blumen am Zaun, Klatschen, Töpfe) war zu eng und hat das bisherige Spiel kaputt gemacht. Neue Regel: **Ein Ort bekommt eine neue Frage nur, wenn seine Szene sie von selbst trägt. Sonst kommt sie an einen neuen Ort.** Der Garten bleibt deshalb, wie er war. Dazu kommen nur „Ist die Karotte links oder rechts vom Maulwurf?“ (Rand) und „Erst kommt der Samen, dann der Keim. Stimmt das?“ (✅ zu `vorher`).
 
-Vorschlag für die Inhalte ohne Ort (wartet auf OK):
+**Jeder Ort wie das Picknick (30.11.):** ein einfacher, fester Aufbau, der sich kaum ändert; nur Handlungen ändern die Lage, daraus kommen die Fragen. Lieber viele kleine Orte. Entschieden am 30.11.: acht kleine Orte statt Baustelle, je ein Pull Request, in dieser Reihenfolge:
 
-| Ort (neu) | Szene | Fähigkeiten |
-| --- | --- | --- |
-| Perlen-Werkstatt | Die Eule fädelt eine Kette, jede Perlenfarbe klingt anders | `muster2`, `muster3`, `rhythmus`; Rand `uebertragen`, `wachsend` |
-| Eulenhaus | Ein Tag bei der Eule: die Sonne wandert am Fenster, ein Kalender an der Wand | `tageszeit`, `dauer`, Tagesablauf als `vorher`; Rand `gestern`, `woche` |
-| Baustelle (schlanker) | Nur das Haus: Formen, Bretter, Plan, Fenster, Kran, Rampe, die Tiere drin und drumherum | wie unten, ohne Pfütze (`vergleichen`) und Staubwolke (`bildmerken`) |
+| Ort (neu) | Fester Aufbau | Fähigkeiten | Stand |
+| --- | --- | --- | --- |
+| Bauklötze | Tisch, Kiste mit Formsteinen, Bildkarte an der Wand | `formen`, `formen2`, `bauen`; Rand `ecken` | gebaut |
+| Hölzer am Bach | Sandplatz mit Stöcken, ein Bach | `laenger` (auch höher), `ordnen3`; Rand `messen` | offen |
+| Tierhaus | Häuschen und Baum, Tiere kommen | `lage1`; Rand `lage2` | offen |
+| Perlenkette | Schnur, Schale mit Perlen, jede Farbe klingt | `muster2`, `muster3`, `rhythmus`; Rand `uebertragen`, `wachsend` | offen |
+| Eulenzimmer | Fenster mit Himmel, Zimmer der Eule, Kalender | `tageszeit`, `dauer`, Tagesablauf als `vorher`; Rand `gestern`, `woche` | offen |
+| Malbrett | zwei Tafeln | `genau`, `vergleichen`; Rand `symmetrie` | offen |
+| Rampe | Brett, Kiste mit Körpern | `koerper`; Rand `vonoben` | offen |
+| Wippe | eine Wippe | `schwerer` | offen |
+
+Die Baustelle fällt weg (ihr Zwischenstand liegt auf dem Branch `claude/orte-baustelle`, Teile werden weiterverwendet).
 
 `bildmerken` gilt als abgedeckt durch das Merken unter der Serviette im Picknick und durch das Memory (entschieden am 30.11.). Es bekommt keine eigene Frage.
 
@@ -316,6 +323,8 @@ Rand-Fähigkeiten (21: `invarianz`, `zaehlen20`, `fehlen`, `groesser`, `reihe20`
 **Garten (Pull Request 1, nach dem Rückbau am 30.11.).** Simuliertes Kind mit 95 % richtig (`tools/check-offen.mjs`): `pfeil` sicher nach 6 Schleifen, `vorher` nach 8, `pfeilweg` nach 13, `linksrechts` (Rand) nach 22. Die Kern-Fähigkeiten des Gartens bleiben dieselben drei wie vorher; links oder rechts kommt nur dazu, wenn `pfeil` sicher ist, und zählt nicht zu „alles gemeistert“. Mehrzeit für das Ziel: keine.
 
 Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „alles sicher“ im Garten gebraucht (etwa +22 Minuten). Diese Fragen kommen an den neuen Orten wieder, dann aber ohne das Gedränge im Garten.
+
+**Bauklötze (30.11.).** Simuliertes Kind, fünf Läufe, bis `formen`, `formen2` und `bauen` sicher sind: 95 % richtig etwa 53 Fragen (30–93), 90 % richtig etwa 67 Fragen (30–100), also etwa 9 bis 11 Minuten, rund 18 bis 22 Fragen pro Fähigkeit. Das liegt im Plan (12–25) und deutlich unter dem Garten-Versuch mit vielen Fähigkeiten an einem Ort (26–54). Eine Runde hat 1 bis 3 Fragen.
 
 ## Reihenfolge der Pull Requests
 

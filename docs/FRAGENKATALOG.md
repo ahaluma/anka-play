@@ -194,7 +194,7 @@ Wo etwas ist, wohin es geht, wie es von woanders aussieht.
 | Wer ist weg? (Bild merken) | Nach der Wolke fehlt ein Tier | früher (Hügel) |
 | Ist es genau gleich? / Mal es nach! | Muster auf dem Raster | früher (Werkstatt) |
 | Mal die andere Hälfte! (Symmetrie) | Ein halber Schmetterling | früher (Werkstatt), Rand |
-| Passt es hinein? | Welches Teil passt in die Lücke? | neu |
+| Passt es hinein? | Welches Teil passt in die Lücke? | im Spiel (Bauklötze) |
 | Wie sieht es von oben aus? | Ein Becher von oben ist ein Kreis | neu, Rand |
 
 ## 10. Formen
@@ -203,13 +203,13 @@ Flächen (Kreis, Dreieck, Quadrat, Rechteck) und Körper (Kugel, Würfel, Rolle)
 
 | Frage | Beispiel | Stand |
 | --- | --- | --- |
-| Tipp auf das …! (Form finden) | Leg das Dreieck in die Mauer! | früher (Bach), Memory |
-| Wo ist noch ein …? (gedreht, anders groß) | Noch ein Quadrat, auf der Spitze | früher (Bach), Memory |
+| Tipp auf das …! (Form finden) | Tipp auf das Dreieck! | im Spiel (Bauklötze), Memory |
+| Wo ist noch ein …? (gedreht, anders groß) | Noch ein Quadrat, auf der Spitze | im Spiel (Bauklötze), Memory |
 | Wie heißt die Form? | Das ist ein … Kreis | neu |
-| Bau es nach! | Ein Haus aus Dreieck und Quadrat | früher (Bach) |
+| Bau es nach! | Ein Haus aus Dreieck und Quadrat | im Spiel (Bauklötze) |
 | Was rollt, was bleibt liegen? | Kugel, Würfel und Rolle auf der Rampe | früher (Werkstatt) |
 | Was sieht aus wie …? (Formen im Alltag) | Ein Ball ist eine Kugel, ein Fenster ein Rechteck | neu |
-| Wie viele Ecken? | Dreieck: drei | neu, Rand |
+| Wie viele Ecken? | Dreieck: drei | im Spiel (Bauklötze), Rand |
 
 ## 11. Größen und Messen
 
@@ -259,9 +259,9 @@ Zählen, was passiert ist, und sagen, was passieren kann. „Kann“ und „sich
 
 ## Was daraus folgt
 
-Der Katalog hat 109 Fragen: 37 gibt es heute im Spiel (links oder rechts seit dem Garten-Pull-Request vom 29.11.), 34 gab es in den sechs entfernten Orten, 38 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
+Der Katalog hat 109 Fragen: 42 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11., fünf Formfragen seit den Bauklötzen vom 30.11.), 31 gab es in den sechs entfernten Orten, 36 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
 
-- **Ganz leer im Spiel:** Muster (7), Schätzen (6), Größen (11). Formen (10) gibt es nur noch im Memory.
+- **Ganz leer im Spiel:** Muster (7), Schätzen (6), Größen (11). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen sind dort noch „Wie heißt die Form?“ und Formen im Alltag.
 - **Fast leer:** Lage (9) hat nur den Weg des Maulwurfs und links oder rechts; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.
 - **Gut abgedeckt:** Zählen, Vergleichen, Zerlegen, Dazu und Weg, Teilen, Zufall.
 

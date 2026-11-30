@@ -9,8 +9,10 @@ export const PLACES = [
   // four). The ring goes round the memory table in the middle of the map.
   { id: "teich", links: ["garten", "spielplatz"] },
   { id: "spielplatz", links: ["teich", "huette"] },
-  { id: "huette", links: ["spielplatz", "garten"] },
-  { id: "garten", links: ["huette", "teich"] },
+  // The building blocks since 30.11. (the plan "Orte nach Fragenkatalog": many small places with an easy setup).
+  { id: "huette", links: ["spielplatz", "bauklotz"] },
+  { id: "bauklotz", links: ["huette", "garten"] },
+  { id: "garten", links: ["bauklotz", "teich"] },
 ];
 
 /** The memory world (memory/): four tables in a ring, the same rule. */

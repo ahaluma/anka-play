@@ -15,6 +15,10 @@ const KUGEL = { rot: "Rote", blau: "Blaue", gelb: "Gelbe" }; // eine rote Kugel
 const sitzen = (k, w) => (k === 1 ? "sitzt einer" : k === 0 ? "sitzt keiner" : `sitzen ${w}`);
 
 const GT_STUFE = { samen: "der Samen", keim: "der Keim", karotte: "die Karotte" };
+// Die Bauklötze: Formen und Bilder im richtigen Fall.
+const BK_AKK = { kreis: "den Kreis", dreieck: "das Dreieck", quadrat: "das Quadrat", rechteck: "das Rechteck" };
+const BK_NOM = { kreis: "ein Kreis", dreieck: "ein Dreieck", quadrat: "ein Quadrat", rechteck: "ein Rechteck" };
+const BK_BILD = { haus: "das Haus", baum: "den Baum", boot: "das Boot", auto: "das Auto" };
 export default {
   title: "Teich",
   open: "Teich frei spielen",
@@ -46,7 +50,7 @@ export default {
   weg: {
     at: {
       teich: "beim Picknick",
-      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz",
+      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
     neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
@@ -95,13 +99,28 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Picknick",
-    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz",
+    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze",
   },
   portals: "Wege zu anderen Orten",
 
   // Der Garten: eine Schleife. Eine Karotte wächst, das Kind lenkt den Maulwurf hin, dann ein- oder zweimal raten,
   // wo er nach den Pfeilen auf dem Zettel rauskommt. Die Pfeile sagen die Richtung; gesagt wird nur, was das Bild
   // nicht trägt: die Anweisung beim Lenken und die Frage. Dass die Karotte wächst, zeigt das Bild.
+  // Die Bauklötze (bauklotz.js, 30.11.): ein Tisch, eine Kiste, eine Bildkarte. Gesagt wird nur, was das Bild nicht trägt.
+  bauklotz: {
+    title: "Bauklötze",
+    start: "Die Eule hat Bauklötze mitgebracht. Spielst du mit?",
+    form: (f) => `Tipp auf ${BK_AKK[f]}!`,
+    ist: (f) => `Das ist ${BK_NOM[f]}.`,
+    bauen: (b) => `Bau ${BK_BILD[b]} wie auf der Karte!`,
+    luecke: "Ein Stein ist heruntergefallen. Welcher passt in die Lücke?",
+    noch: (f) => `Wo ist noch ${BK_NOM[f]}?`,
+    ecken: "Wie viele Ecken hat der Stein?",
+    ende: "Alles kommt zurück in die Kiste.",
+    formName: { kreis: "Kreis", dreieck: "Dreieck", quadrat: "Quadrat", rechteck: "Rechteck" },
+    kiste: "Kiste",
+    karte: "Bildkarte",
+  },
   garten: {
     title: "Garten",
     steer: "Hilf dem Maulwurf zur Karotte!",

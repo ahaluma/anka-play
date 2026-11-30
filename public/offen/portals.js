@@ -28,6 +28,9 @@ const MINI = {
     <circle cx="16" cy="23" r="4" class="m-apple"/><circle cx="25" cy="23" r="4" class="m-blue"/><circle cx="21" cy="16" r="4" class="m-yellow"/>
     <circle cx="21" cy="34" r="2.5" class="m-knob"/>
     <circle cx="46" cy="33" r="4" class="m-apple"/><circle cx="46" cy="25" r="4" class="m-apple"/><circle cx="55" cy="33" r="4" class="m-blue"/>`,
+  // The building blocks: a little house of a triangle on a square, a round block beside it.
+  bauklotz: `<path d="M6 20 20 6 34 20Z" class="m-blue"/><rect x="9" y="20" width="22" height="17" rx="1.5" class="m-yellow"/>
+    <circle cx="46" cy="29" r="8" class="m-apple"/><rect x="38" y="8" width="18" height="9" rx="1.5" class="m-pad"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

@@ -11,6 +11,8 @@ const MOTI = { rot: "रातो", blau: "निलो", gelb: "पहेँल
 const RANG = { rot: "रातो", blau: "निलो", gelb: "पहेँलो" };
 
 const GT_STUFE = { samen: "बीउ", keim: "टुसा", karotte: "गाजर" };
+const BK_FORM = { kreis: "गोलो", dreieck: "त्रिभुज", quadrat: "वर्ग", rechteck: "आयत" };
+const BK_BILD = { haus: "घर", baum: "रूख", boot: "डुङ्गा", auto: "गाडी" };
 export default {
   title: "पोखरी",
   open: "पोखरीमा खेल",
@@ -36,7 +38,7 @@ export default {
   weg: {
     at: {
       teich: "पिकनिकमा",
-      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा",
+      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग",
     },
     start: (at) => `आऊ, ${at} सुरु गरौँ!`,
     neu: (at) => `${at} केही नयाँ छ!`,
@@ -80,10 +82,24 @@ export default {
 
   places: {
     home: "घर", teich: "पिकनिक",
-    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान",
+    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू",
   },
   portals: "अरू ठाउँ जाने बाटो",
 
+  bauklotz: {
+    title: "ब्लकहरू",
+    start: "लाटोकोसेरोले ब्लकहरू ल्याएको छ। के तिमी पनि खेल्छौ?",
+    form: (f) => `${BK_FORM[f]}मा थिच!`,
+    ist: (f) => `यो ${BK_FORM[f]} हो।`,
+    bauen: (b) => `कार्डमा जस्तै ${BK_BILD[b]} बनाऊ!`,
+    luecke: "एउटा ब्लक खस्यो। कुन ब्लक खाली ठाउँमा मिल्छ?",
+    noch: (f) => `अर्को ${BK_FORM[f]} कहाँ छ?`,
+    ecken: "यो ब्लकका कति कुना छन्?",
+    ende: "सबै ब्लक फेरि बाकसमा जान्छन्।",
+    formName: { kreis: "गोलो", dreieck: "त्रिभुज", quadrat: "वर्ग", rechteck: "आयत" },
+    kiste: "बाकस",
+    karte: "चित्र कार्ड",
+  },
   garten: {
     title: "बगैँचा",
     steer: "छुचुन्द्रोलाई गाजरसम्म पुर्‍याऊ!",

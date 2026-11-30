@@ -22,6 +22,7 @@ Wenige Spiele statt vieler: **vier Orte plus das Memory**. So steht es seit 29.1
 | Picknick (früher Teich) | Kekse auf zwei Teller (Zehnerfelder), Schüssel und Keksdose; Verteilen auf zwei oder drei Teller | Zählen bis 5 und 10, mehr/weniger/gleich, Menge legen, merken, dazu, weg, verteilen, Fünfer und Zehner, Zerlegen, Teilen, Rest |
 | Spielplatz | Wettlauf gegen die Eule zur Rutsche, mit Würfel und Fingern | Würfelbild, Fingerbild, weiter und zurück auf dem Zahlenweg, genanntes Feld antippen, Erster/Zweiter/Letzter in der Reihe |
 | Garten | Maulwurf mit Pfeilen zur Karotte lenken; die Karotte wächst (Samen, Keim, Karotte) | Ein Pfeil, ein Weg aus Pfeilen, „Was war vorher, was kommt danach?“, „Erst …, dann … Stimmt das?“; Rand: Ist die Karotte links oder rechts vom Maulwurf? |
+| Bauklötze (seit 30.11.) | Ein Tisch mit einer Kiste Formsteine und einer Bildkarte; die Eule nimmt Steine heraus, stellt eine Karte auf, ein Stein fällt herunter | Form finden, „Das ist ein Kreis. Stimmt das?“, nach Bild bauen, welcher passt in die Lücke, wo ist noch ein …; Rand: Ecken zählen |
 | Hütte | Leiter-Wettlauf gegen die Eule am Kugelautomaten | Kann die Farbe kommen? Kommt sie sicher? Was kommt eher? Säulen lesen |
 | Memory | Eigene Tür auf der Startseite, mehrere Tische | Zahl und Punkte, Formen, Rechnungen (plus, minus, später mal und geteilt), das alte Zahlen-Memory |
 
@@ -113,6 +114,7 @@ Kind und Eule sind abwechselnd dran. Der Ausgang muss offen bleiben: Ein Spiel m
 - **Das Bild erklärt die Lage, die Stimme ergänzt** (29.11.). Gesagt wird nur, was das Bild nicht tragen kann.
 - **Jede Anweisung ist klar und eindeutig** (29.11.): genau eine richtige Antwort, und das Bild lässt keine zweite zu (zum Beispiel ein Muster erst fragen, wenn es zweimal zu sehen ist).
 - **Jeder Text wird gesprochen** (29.11.), in drei Sprachen, so wie Eltern mit einem kleinen Kind sprechen.
+- **Jeder Ort wie das Picknick** (30.11.): ein einfacher, fester Aufbau, der sich kaum ändert. Nur Handlungen ändern die Lage, und daraus entstehen die Fragen. Lieber viele kleine Orte als ein großer: Es dürfen beliebig viele sein. Ein Ort mit zwei bis vier Fähigkeiten fragt jede öfter, das spart Spielzeit.
 - **Szenen nicht mischen** (30.11.): Ein Ort bekommt eine neue Frage nur, wenn seine Szene sie von selbst trägt. Braucht eine Frage ein anderes Bild, kommt sie an einen neuen Ort, statt einen vorhandenen zu erweitern. Ein Ausbau, der das bisherige Spiel eng macht oder verändert, ist falsch.
 
 ## Entschieden am 29.11. (früher „Offene Punkte“)

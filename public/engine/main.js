@@ -16,6 +16,7 @@ const screens = {
   huette: () => import("../offen/huette.js"),
   garten: () => import("../offen/garten.js"),
   spielplatz: () => import("../offen/spielplatz.js"),
+  bauklotz: () => import("../offen/bauklotz.js"),
   memory: () => import("../memory/memory.js"),
   eltern: () => import("../eltern/eltern.js"),
 };

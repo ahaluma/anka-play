@@ -35,6 +35,7 @@ export default {
     huette: "Ein Leiterrennen gegen die Eule aus dem Kugelautomaten: was kommen kann, was sicher kommt, wer eher gewinnt; dazu ein Säulenbild lesen.",
     garten: "Dem Maulwurf mit Pfeilen den Weg zeigen: Richtungen und erste Pläne, ein früher Schritt zum Programmieren. Dazu wächst eine Karotte: vorher und nachher, und als Ausblick: liegt sie links oder rechts vom Maulwurf.",
     spielplatz: "Ein Wettlauf zur Rutsche gegen die Eule: Würfel- und Fingerbilder auf einen Blick, Zahlen auf dem Spielfeld finden, wohin man kommt, wer mehr gewürfelt hat, wie viele Felder dazwischen liegen. Danach stellen sich Kinder an der Rutsche an: Erster, Zweiter, Letzter.",
+    bauklotz: "Ein Tisch mit Bauklötzen und einer Bildkarte: Kreis, Dreieck, Quadrat und Rechteck erkennen, auch gedreht und anders groß, nach einem Bild bauen, die Lücke füllen.",
     memory: "Paare finden, ohne Fragen und ohne Sterne: Zahlen und Punkte, Formen, Aufgaben und ihre Ergebnisse. Die Stufe passt sich nach jedem Spiel an.",
   },
 
@@ -70,6 +71,10 @@ export default {
     gewiss: "sicher oder nur möglich",
     eher: "was eher kommt (wahrscheinlicher)",
     saeulen: "ein Säulenbild lesen: wovon die meisten",
+    formen: "Kreis, Dreieck, Quadrat, Rechteck",
+    formen2: "Formen auch gedreht und anders groß erkennen",
+    bauen: "nach einem Bild aus Formen bauen",
+    ecken: "Ecken zählen (Ausblick)",
   },
 
   // Einstellungen pro Kind
@@ -83,6 +88,7 @@ export default {
     huette: "Socken aus dem Wäschekorb ziehen: Welche Farbe kommt eher?",
     garten: "Einen Weg ansagen: zwei Schritte vor, einmal nach links.",
     spielplatz: "Würfelspiele spielen; Finger zeigen und schnell sagen, wie viele es sind. Hausnummern lesen; wer ist Erster in der Schlange?",
+    bauklotz: "Mit Bauklötzen nach einem Bild bauen; im Alltag Formen suchen: Der Teller ist rund, das Fenster ein Rechteck.",
   },
   doneTitle: (name) => `${name} hat alles gelernt!`,
   doneNote:
