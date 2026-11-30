@@ -12,6 +12,8 @@
 //     good child becomes sicher in both skills, and a sicher one comes rarer;
 //     since 29.11. also "Erst …, dann …. Stimmt das?" at the growing carrot and, Rand, left or right of the mole
 //     (where the carrot is); a good child becomes sicher in every skill of the garden, Rand included;
+//   - the sticks by the stream (bach-welt.js, 30.11.): the stream and the pebbles stay; the bridge always stands,
+//     sticks to compare at least two pebbles apart, a new child gets one question, a good child becomes sicher
 //   - the building blocks (bauklotz-welt.js, 30.11.): the table, the box and the card stay; every question right
 //     after the events that make it, its answer read from the table, exactly one block fits a tap question, no
 //     square beside a rectangle while the shapes are practised, the picture stands at the end of every round and the
@@ -33,6 +35,7 @@ import * as Spiel from "../public/offen/spielplatz-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
 import * as Bauklotz from "../public/offen/bauklotz-welt.js";
+import * as Bach from "../public/offen/bach-welt.js";
 import { numbersFor, secondTry } from "../public/offen/zahlen.js";
 import E from "../public/eltern/lang/de.js";
 
@@ -661,6 +664,70 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   console.log("The building blocks, a good child, sicher after question: " + Bauklotz.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Bauklotz.SKILLS) check(rec.skills[k]?.wasSure, `bauklotz: ${k} never became sicher`);
   for (const k of ["form", "name:ja", "name:nein", "bauen", "luecke", "noch", "ecken:3", "ecken:4"]) check((seen[k] ?? 0) > 3, `bauklotz: ${k} came only ${seen[k] ?? 0} times`);
+}
+
+// ---- The sticks by the stream (bach-welt.js, 30.11.): sand, a stream and a row of pebbles.
+{
+  const E = (await import("../public/eltern/lang/de.js")).default;
+  const T = (await import("../public/offen/lang/de.js")).default;
+  check(Bach.SKILLS.every((k) => Tal.SKILLS_AT.bach.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bach")) && E.skills[k]), "bach: its skills are not all listed in skills.js and the texts");
+  for (const k of ["title", "start", "laenger", "reicht", "zuKurz", "hoeher", "ordnen", "messen", "ende", "stockName", "bach", "steine"]) check(T.bach[k], `bach: no text ${k}`);
+  const w0 = Bach.create();
+  check(w0.send({ type: "start", bach: 4 }) && w0.send({ type: "bringen", len: [3, 6] }), "bach: no sticks");
+  check(!w0.send({ type: "bruecke", id: 1 }) && !w0.send({ type: "versinkt", id: 2 }), "bach: a short stick reached across, or a long one fell in");
+  check(w0.send({ type: "versinkt", id: 1 }) && w0.send({ type: "bruecke", id: 2 }) && w0.state.bruecke === 6 && !w0.state.haufen.length, "bach: the bridge is not laid");
+  check(!w0.send({ type: "bruecke", id: 2 }), "bach: a second bridge");
+  check(w0.send({ type: "bringen", len: [2, 5] }) && w0.send({ type: "aufstellen", links: 3, rechts: 4 }) && w0.send({ type: "fahne", seite: "rechts" }) && !w0.send({ type: "fahne", seite: "links" }), "bach: the flag");
+  check(!w0.send({ type: "bringen", len: [1, 2, 3, 4] }), "bach: four sticks in the sand");
+  check(w0.send({ type: "fertig" }) && w0.state.bruecke === null && !w0.state.pfaehle && w0.state.bach === 4, "bach: the stream did not take the sticks");
+  const rnd = seeded(37);
+  const now = Date.now();
+  const seen = {};
+  const round = (rec, right) => {
+    const world = Bach.create();
+    check(world.send(Bach.start(rnd)), "bach: no stream");
+    const p = Bach.plan(rec, world.state, rnd, now);
+    for (const st of p.steps) {
+      if (st.plain) {
+        for (const e of st.events) check(world.send(e), `bach: the owl's ${e.type} cannot happen`);
+        continue;
+      }
+      for (const e of st.events) check(world.send(e), `bach: the event ${e.type} before ${st.id} cannot happen`);
+      const s = world.state;
+      check(S.asks(rec, st.skill, now), `bach: ${st.skill} asked but not in the catalogue`);
+      check(JSON.stringify(Bach.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `bach: ${st.id} answer not read from the site`);
+      // Comparing by eye: lengths at least two pebbles apart, a stick for "reicht" two longer or shorter than the stream.
+      if (st.id === "laenger" || st.id === "ordnen") {
+        const l = s.haufen.map((x) => x.len).sort((a, b) => a - b);
+        check(l.every((x, i) => i === 0 || x - l[i - 1] >= 2), `bach: ${st.id} sticks too alike: ${l}`);
+      }
+      if (st.id === "laenger") check(Math.max(...s.haufen.map((x) => x.len)) > s.bach, "bach: the longer stick does not reach across");
+      if (st.id === "reicht") check(Math.abs(s.haufen[0].len - s.bach) >= 2, "bach: reicht too close to tell");
+      if (st.id === "hoeher") check(Math.abs(s.pfaehle.links - s.pfaehle.rechts) >= 2, "bach: the upright sticks too alike");
+      const key = st.form === "janein" || st.form === "pfahl" ? `${st.id}:${st.answer}` : st.id;
+      seen[key] = (seen[key] ?? 0) + 1;
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `bach: the event ${e.type} after ${st.id} cannot happen`);
+    }
+    check(world.state.bruecke !== null, "bach: no bridge at the end of the round");
+    for (const e of p.end) check(world.send(e), "bach: the stream cannot take the sticks");
+    return p.steps.filter((st) => !st.plain);
+  };
+  for (let i = 0; i < 200; i++) {
+    const asked = round(S.valid(null), () => true);
+    check(asked.length === 1 && asked[0].id === "laenger", "bach: a new child gets more than one stick question");
+  }
+  const rec = S.valid(null);
+  for (let i = 0; i < 40; i++) S.answer(rec, "zaehlen5", true, now - (40 - i) * 86400000);
+  const sureAt = {};
+  let n = 0;
+  for (let r = 0; r < 600; r++) {
+    n += round(rec, () => rnd() < 0.95).length;
+    for (const k of Bach.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = n;
+  }
+  console.log("The stream, a good child, sicher after question: " + Bach.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Bach.SKILLS) check(rec.skills[k]?.wasSure, `bach: ${k} never became sicher`);
+  for (const k of ["laenger", "reicht:ja", "reicht:nein", "hoeher:links", "hoeher:rechts", "ordnen", "messen"]) check((seen[k] ?? 0) > 3, `bach: ${k} came only ${seen[k] ?? 0} times`);
 }
 
 // The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other

@@ -33,6 +33,7 @@ export default {
     garten: "Showing the mole the way with arrows: directions and first plans, an early step towards programming. And a carrot grows: before and after, and looking ahead: is it left or right of the mole.",
     spielplatz: "A race to the slide against the owl: dice and finger patterns at a glance, finding numbers on the path, where you land, who rolled more, how many fields lie between. Then children line up at the slide: first, second, last.",
     bauklotz: "A table with building blocks and a picture card: recognising circle, triangle, square and rectangle, also turned and in other sizes, building from a picture, filling the gap.",
+    bach: "Sticks by the stream: longer and shorter, taller, three in order, measuring with stones. A bridge over the stream, a flag, a little fence.",
     memory: "Finding pairs, without questions and without stars: numbers and dots, shapes, sums and their results. The level adjusts after every game.",
   },
 
@@ -71,6 +72,9 @@ export default {
     formen2: "recognising shapes turned and in other sizes",
     bauen: "building from a picture of shapes",
     ecken: "counting corners (looking ahead)",
+    laenger: "longer, shorter, taller",
+    ordnen3: "putting three in order of length",
+    messen: "measuring with stones (looking ahead)",
   },
 
   newTitle: "Newly learned this week",
@@ -82,6 +86,7 @@ export default {
     garten: "Give directions for a walk: two steps forward, one turn to the left.",
     spielplatz: "Play dice games; show fingers and quickly say how many. Read house numbers; who is first in the queue?",
     bauklotz: "Build with blocks from a picture; look for shapes at home: the plate is round, the window is a rectangle.",
+    bach: "Compare sticks: which one is longer? On a walk, lay three sticks in order of length.",
   },
   doneTitle: (name) => `${name} has learned everything!`,
   doneNote:

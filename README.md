@@ -74,6 +74,10 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     ein Kreis. Stimmt das?"), puts up a card ("Bau das Haus nach!"), a block falls off ("Welcher passt in die
     Lücke?") or one lights up ("Wo ist noch ein Dreieck?"); Rand: how many corners. What the child did not build, the
     owl builds herself, so the picture always stands;
+  - the sticks by the stream (30.11.): `bach.js` the screen, `bach-welt.js` its world: sand, a stream and a row of
+    pebbles that never change. The owl brings sticks: the longer one becomes a bridge ("Welcher Stock ist länger?",
+    "Reicht der Stock über den Bach?"), the flag goes on the higher of two upright sticks, three in order become a
+    fence; Rand: how many pebbles long. The bridge always stands;
   - the playground (a race to the slide, 29.11.): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child and the owl take turns on a path of 10 numbered fields (20 once counting to 10 is sicher); each roll
     makes the next questions (the dots of the die, the owl's roll shown with her fingers, the field the child lands

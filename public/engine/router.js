@@ -8,14 +8,14 @@
 //   #/apfelbaum   leads to the picnic (the apple tree left the map on 29.11.; its sharing is the picnic's)
 //   #/huette, #/garten, #/spielplatz   the other places (offen/<id>.js); #/bau, the burrow that became part of
 //                 the pond, leads to #/teich. The six places that left the map on 29.11. (wiese, hasenhaus, waldrand,
-//                 huegel, werkstatt, bach, and their old names himmel, nester, pfuetze) lead Home.
+//                 huegel, werkstatt, and their old names himmel, nester, pfuetze) lead Home.
 //   #/memory-zahlen  the memory world: tables zahlen, formen, rechnen (memory/memory.js)
 // Every place links to two others of its world (offen/places.js).
 
 /** The places of the open Tal, each its own screen (offen/places.js links them in a ring). */
 // Every maths skill meant for preschool children is learned at one of the places. Since 30.11. new places come one by
-// one, each with an easy setup that does not change, like the picnic (docs/ORTE.md): the building blocks first.
-export const TAL = ["teich", "huette", "garten", "spielplatz", "bauklotz"];
+// one, each with an easy setup that does not change, like the picnic (docs/ORTE.md): the building blocks first, then the sticks by the stream.
+export const TAL = ["teich", "huette", "garten", "spielplatz", "bauklotz", "bach"];
 
 export function parse(hash = location.hash) {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
@@ -27,8 +27,6 @@ export function parse(hash = location.hash) {
   if (parts[0] === "apfelbaum") return { screen: "teich", q };
   if (parts[0] === "eltern") return { screen: "eltern", q };
   if (parts[0] === "bau") return { screen: "teich", q };
-  // The stream's shapes are at the building blocks since 30.11.
-  if (parts[0] === "bach") return { screen: "bauklotz", q };
   const mem = /^memory-(zahlen|formen|rechnen|original)$/.exec(parts[0] ?? "");
   if (mem) return { screen: "memory", table: mem[1], q };
   return { screen: "home", q };

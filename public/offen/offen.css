@@ -728,3 +728,48 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 @keyframes bk-faellt { to { transform: translateY(60px) rotate(25deg); opacity: 0; } }
 .offen-slot .bk-zahl { font-size: 30px; }
 @media (max-height: 760px) { .bk-raum { min-height: 240px; } }
+
+/* ---- The sticks by the stream (bach.js, 30.11.): sky, sand, a stream on the right, a row of pebbles. One pebble
+   is 5cqw; the stage is 100cqw wide and 120cqw high. */
+.ba-stage { position: relative; container-type: inline-size; width: min(100%, 440px); aspect-ratio: 5 / 6; margin: 0 auto; overflow: hidden; border-radius: 14px; --g: 4; }
+.ba-stage > * { position: absolute; }
+.ba-himmel { left: 0; right: 0; top: 0; height: 28cqw; background: linear-gradient(#cfe6f3, #eef6f8); }
+.ba-sand { left: 0; right: 0; top: 28cqw; bottom: 0; background: linear-gradient(#e9d6a7, #dcc38c); }
+.ba-bach { left: 60cqw; width: calc(var(--g) * 5cqw); top: 28cqw; bottom: 0; transition: width 0.4s;
+  background: repeating-linear-gradient(170deg, #5aa8e0 0 4cqw, #74b8ea 4cqw 6cqw); box-shadow: inset 0.8cqw 0 0 #b99d63, inset -0.8cqw 0 0 #b99d63;
+  background-size: 100% 12cqw; animation: ba-fliesst 3s linear infinite; }
+@keyframes ba-fliesst { to { background-position: 0 12cqw; } }
+.ba-stock { display: block; width: calc(var(--len) * 5cqw); height: 3.4cqw; border-radius: 1.7cqw;
+  background: linear-gradient(#a7774a, #7d5531); box-shadow: inset 0 -0.5cqw 0 rgba(0, 0, 0, 0.15); }
+.ba-pfahl { display: block; height: calc(var(--len) * 5cqw); width: 3.4cqw; border-radius: 1.7cqw 1.7cqw 0.4cqw 0.4cqw;
+  background: linear-gradient(90deg, #a7774a, #7d5531); }
+.ba-haufen, .ba-bruecke, .ba-zaun, .ba-pfaehle, .ba-mass { inset: 0; pointer-events: none; }
+.ba-haufen > *, .ba-pfaehle > * { pointer-events: auto; }
+.ba-liegt { position: absolute; left: 3cqw; padding: 1.6cqw 1cqw; border: 0; background: none; border-radius: 2cqw; }
+.ba-liegt.choosable { box-shadow: 0 0 0 0.6cqw rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.25); }
+.ba-liegt.fort { visibility: hidden; }
+.ba-liegt.neu { animation: ba-bringen 0.45s ease-out; }
+@keyframes ba-bringen { from { transform: translateX(-8cqw); opacity: 0; } }
+.ba-halt, .ba-quer { position: absolute; }
+.ba-halt { top: 37cqw; }
+.ba-quer { top: 46cqw; }
+.ba-quer.neu { animation: ba-legen 0.5s ease-out; }
+@keyframes ba-legen { from { transform: translateY(-9cqw); } }
+.ba-halt.sinkt { animation: ba-sinkt 1.1s ease-in forwards; }
+@keyframes ba-sinkt { 30% { transform: translateY(9cqw); } to { transform: translateY(60cqw) rotate(70deg); opacity: 0; } }
+.ba-steine { left: 4cqw; top: 58cqw; display: flex; }
+.ba-kiesel { width: 4.4cqw; height: 3.4cqw; margin-right: 0.6cqw; border-radius: 50%; background: #a3a8ae; box-shadow: inset 0 -0.6cqw 0 #868b92; }
+.ba-mass > .ba-stock { position: absolute; left: 4cqw; top: 54.6cqw; }
+.ba-mass > .neu { animation: ba-bringen 0.45s ease-out; }
+.ba-zaun > .ba-pfahl { position: absolute; bottom: 8cqw; }
+.ba-zaun > :nth-child(1) { left: 6cqw; } .ba-zaun > :nth-child(2) { left: 13cqw; } .ba-zaun > :nth-child(3) { left: 20cqw; }
+.ba-zaun > .neu, .ba-steht.neu > .ba-pfahl { transform-origin: bottom; animation: ba-auf 0.45s ease-out; }
+@keyframes ba-auf { from { transform: scaleY(0); } }
+.ba-steht { position: absolute; bottom: 6cqw; padding: 2cqw 2.4cqw; border: 0; background: none; border-radius: 2cqw; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.ba-steht.links { left: 30cqw; } .ba-steht.rechts { left: 43cqw; }
+.ba-steht.choosable { box-shadow: 0 0 0 0.6cqw rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.25); }
+.ba-fahne { position: absolute; width: 9cqw; height: 9cqw; top: -6cqw; left: 3.8cqw; }
+.ba-fahne.neu { animation: ba-hoch 0.6s ease-out; }
+@keyframes ba-hoch { from { transform: translateY(8cqw); opacity: 0; } }
+.abfluss .ba-quer, .abfluss .ba-zaun, .abfluss .ba-pfaehle, .abfluss .ba-mass, .abfluss .ba-haufen { transition: opacity 0.8s, transform 0.8s; opacity: 0; transform: translateY(6cqw); }
+.offen-slot .ba-zahl { font-size: 30px; }

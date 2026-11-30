@@ -21,6 +21,7 @@ export const SPOTS = {
   huette: { x: 170, y: 114 },
   bauklotz: { x: 290, y: 176 },
   garten: { x: 286, y: 316 },
+  bach: { x: 282, y: 418 },
   spielplatz: { x: 64, y: 296 },
   teich: { x: 168, y: 468 },
   memory: { x: 178, y: 284 },

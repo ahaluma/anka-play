@@ -66,6 +66,11 @@ export const SKILLS = [
   { id: "formen2", strand: "formen", after: ["formen"], places: ["bauklotz"] },
   { id: "bauen", strand: "formen", after: ["formen"], places: ["bauklotz"] },
   { id: "ecken", strand: "formen", after: ["formen2"], places: ["bauklotz"], rand: true },
+  // The sticks by the stream (bach-welt.js, the plan "Orte nach Fragenkatalog", 30.11.): longer and higher (one
+  // skill, "hoeher" went into "laenger"), three in order, and measuring with pebbles as Rand.
+  { id: "laenger", strand: "messen", after: [], places: ["bach"] },
+  { id: "ordnen3", strand: "messen", after: ["laenger"], places: ["bach"] },
+  { id: "messen", strand: "messen", after: ["laenger", "zaehlen5"], places: ["bach"], rand: true },
   // The hut (huette-welt.js): chance and data. What can come out of the glass first; what comes for sure, what
   // comes more likely and reading the board's columns once that is sicher.
   { id: "moeglich", strand: "daten", after: [], places: ["huette"] },
