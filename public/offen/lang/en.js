@@ -188,7 +188,8 @@ export default {
     fenster: "Window",
     kalender: "Calendar",
     plan: "Day plan",
-  },  malbrett: {
+  },
+  malbrett: {
     title: "Drawing boards",
     start: "Here are two boards. The owl draws on the left, you draw on the right.",
     waehle: "Which little picture is exactly the same as the owl's board?",
