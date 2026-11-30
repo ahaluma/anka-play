@@ -77,6 +77,8 @@ export const MOTIFS = {
   // The garden: a drop of water from the can.
   garten: () => glide(900, 450, 0, 0.18, "sine", 0.2),
   // The playground: a ball bounces.
+  // The building blocks: two blocks knock together.
+  bauklotz: () => [0, 140].forEach((ms) => setTimeout(() => noise(0.04, 0.35, 1600), ms)),
   spielplatz: () => [0, 180, 300, 380].forEach((ms, i) => setTimeout(() => tone(196, 0, 0.08, "sine", 0.3 - i * 0.06), ms)),
 };
 

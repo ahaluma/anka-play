@@ -12,6 +12,10 @@
 //     good child becomes sicher in both skills, and a sicher one comes rarer;
 //     since 29.11. also "Erst …, dann …. Stimmt das?" at the growing carrot and, Rand, left or right of the mole
 //     (where the carrot is); a good child becomes sicher in every skill of the garden, Rand included;
+//   - the building blocks (bauklotz-welt.js, 30.11.): the table, the box and the card stay; every question right
+//     after the events that make it, its answer read from the table, exactly one block fits a tap question, no
+//     square beside a rectangle while the shapes are practised, the picture stands at the end of every round and the
+//     table is empty; a good child becomes sicher in every skill, Rand included;
 //   - the hut (huette-welt.js), a loop: marbles roll into the empty glass, the child draws them until one colour is left, a
 //     question now and then, each answer read from the glass or the board as they are then; "kann" and "sicher"
 //     come with yes and with no; a good child becomes sicher in all four skills, and a sicher one comes rarer.
@@ -28,6 +32,7 @@ import * as Tal from "../public/offen/tal.js";
 import * as Spiel from "../public/offen/spielplatz-welt.js";
 import * as Garten from "../public/offen/garten-welt.js";
 import * as Huette from "../public/offen/huette-welt.js";
+import * as Bauklotz from "../public/offen/bauklotz-welt.js";
 import { numbersFor, secondTry } from "../public/offen/zahlen.js";
 import E from "../public/eltern/lang/de.js";
 
@@ -597,6 +602,65 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   console.log("The hut, a good child, sicher after race: " + Huette.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
   for (const k of Huette.SKILLS) check(rec.skills[k]?.wasSure, `huette: ${k} never became sicher`);
   check(won >= races * 0.7 && won <= races * 0.92, `huette: the child won ${won} of ${races} races`);
+}
+
+// ---- The building blocks (bauklotz-welt.js, 30.11.): a table with a box of shaped blocks and a picture card.
+{
+  const E = (await import("../public/eltern/lang/de.js")).default;
+  const T = (await import("../public/offen/lang/de.js")).default;
+  check(Bauklotz.SKILLS.every((k) => Tal.SKILLS_AT.bauklotz.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("bauklotz")) && E.skills[k]), "bauklotz: its skills are not all listed in skills.js and the texts");
+  for (const k of ["title", "start", "form", "ist", "bauen", "luecke", "noch", "ecken", "ende", "formName", "kiste", "karte"]) check(T.bauklotz[k], `bauklotz: no text ${k}`);
+  const w0 = Bauklotz.create();
+  check(!w0.send({ type: "legen", id: 1 }) && !w0.send({ type: "fallen", at: 0 }), "bauklotz: a block laid without a card");
+  check(w0.send({ type: "karte", bild: "auto" }) && w0.send({ type: "auspacken", steine: [{ form: "kreis", farbe: "rot" }, { form: "dreieck", farbe: "blau" }] }), "bauklotz: no card, no blocks");
+  check(!w0.send({ type: "legen", id: 2 }), "bauklotz: a triangle went onto the car");
+  check(w0.send({ type: "legen", id: 1 }) && w0.state.karte.teile[1].farbe === "rot" && !w0.state.karte.teile[2].farbe, "bauklotz: the wheel is not on the first empty wheel");
+  check(w0.send({ type: "fallen", at: 1 }) && !w0.send({ type: "fallen", at: 1 }), "bauklotz: an empty place fell off");
+  check(w0.send({ type: "wegraeumen" }) && !w0.state.karte && !w0.state.tisch.length, "bauklotz: not cleared");
+  const rnd = seeded(31);
+  const now = Date.now();
+  const seen = {};
+  const round = (rec, right) => {
+    const world = Bauklotz.create();
+    check(world.send(Bauklotz.auspacken(rec, rnd, now)), "bauklotz: the owl cannot take out her blocks");
+    const p = Bauklotz.plan(rec, world.state, rnd, now);
+    for (const st of p.steps) {
+      if (st.plain) {
+        for (const e of st.events) check(world.send(e), `bauklotz: the owl's ${e.type} cannot happen`);
+        continue;
+      }
+      for (const e of st.events) check(world.send(e), `bauklotz: the event ${e.type} before ${st.id} cannot happen`);
+      const s = world.state;
+      check(S.asks(rec, st.skill, now), `bauklotz: ${st.skill} asked but not in the catalogue`);
+      check(JSON.stringify(Bauklotz.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `bauklotz: ${st.id} answer not read from the table`);
+      if (st.form === "tap") {
+        const form = st.id === "form" ? st.p.form : s.karte.teile[st.p.at].form;
+        check(s.tisch.filter((x) => x.form === form).length === 1, `bauklotz: ${st.id} has not exactly one block that fits`);
+      }
+      if ((st.id === "form" || st.id === "name") && !S.isSure(rec, "formen", now) && !rec.skills.formen?.wasSure) check(!(s.tisch.some((x) => x.form === "quadrat") && s.tisch.some((x) => x.form === "rechteck")), "bauklotz: square beside rectangle while the shapes are practised");
+      const key = st.form === "janein" || st.id === "ecken" ? `${st.id}:${st.answer}` : st.id;
+      seen[key] = (seen[key] ?? 0) + 1;
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `bauklotz: the event ${e.type} after ${st.id} cannot happen`);
+    }
+    check(Bauklotz.fertig(world.state) && !world.state.tisch.length, "bauklotz: the picture does not stand, or blocks are left on the table");
+    for (const e of p.end) check(world.send(e), "bauklotz: cannot clear up");
+    return p.steps.filter((st) => !st.plain);
+  };
+  for (let i = 0; i < 200; i++) {
+    const asked = round(S.valid(null), () => true);
+    check(asked.length === 1 && asked[0].id === "form", "bauklotz: a new child gets more than one shape to tap");
+  }
+  const rec = S.valid(null);
+  const sureAt = {};
+  let n = 0;
+  for (let r = 0; r < 600; r++) {
+    n += round(rec, () => rnd() < 0.95).length;
+    for (const k of Bauklotz.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = n;
+  }
+  console.log("The building blocks, a good child, sicher after question: " + Bauklotz.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Bauklotz.SKILLS) check(rec.skills[k]?.wasSure, `bauklotz: ${k} never became sicher`);
+  for (const k of ["form", "name:ja", "name:nein", "bauen", "luecke", "noch", "ecken:3", "ecken:4"]) check((seen[k] ?? 0) > 3, `bauklotz: ${k} came only ${seen[k] ?? 0} times`);
 }
 
 // The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other

@@ -69,6 +69,11 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
     nobody's and goes into a basket); whoever is at the window first wins. Between the draws: can this colour come,
     does it come for sure, can the owl win now, do you win for sure now, who has the better chance to climb, how
     many balls you still need, whether to swap colours with the owl, of which colour came the most;
+  - the building blocks (30.11.): `bauklotz.js` the screen, `bauklotz-welt.js` its world: a table with a box of
+    shaped blocks and a picture card that never change. The owl takes blocks out ("Tipp auf das Dreieck!", "Das ist
+    ein Kreis. Stimmt das?"), puts up a card ("Bau das Haus nach!"), a block falls off ("Welcher passt in die
+    Lücke?") or one lights up ("Wo ist noch ein Dreieck?"); Rand: how many corners. What the child did not build, the
+    owl builds herself, so the picture always stands;
   - the playground (a race to the slide, 29.11.): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child and the owl take turns on a path of 10 numbered fields (20 once counting to 10 is sicher); each roll
     makes the next questions (the dots of the die, the owl's roll shown with her fingers, the field the child lands

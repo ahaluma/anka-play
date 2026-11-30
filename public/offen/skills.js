@@ -59,6 +59,13 @@ export const SKILLS = [
   // The garden (garten-welt.js): directions and ways. One arrow first; a way of several arrows once it is sicher.
   { id: "pfeil", strand: "wege", after: [], places: ["garten"] },
   { id: "pfeilweg", strand: "wege", after: ["pfeil"], places: ["garten"] },
+  // The building blocks (bauklotz-welt.js, the plan "Orte nach Fragenkatalog", 30.11.): a table, a box of shaped
+  // blocks and a picture card. The shapes, each with its old id (the stream's until 29.11.), so a child's progress
+  // comes back. Counting corners is Rand.
+  { id: "formen", strand: "formen", after: [], places: ["bauklotz"] },
+  { id: "formen2", strand: "formen", after: ["formen"], places: ["bauklotz"] },
+  { id: "bauen", strand: "formen", after: ["formen"], places: ["bauklotz"] },
+  { id: "ecken", strand: "formen", after: ["formen2"], places: ["bauklotz"], rand: true },
   // The hut (huette-welt.js): chance and data. What can come out of the glass first; what comes for sure, what
   // comes more likely and reading the board's columns once that is sicher.
   { id: "moeglich", strand: "daten", after: [], places: ["huette"] },

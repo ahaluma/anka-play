@@ -32,6 +32,7 @@ export default {
     huette: "A ladder race against the owl out of a ball machine: what can come, what comes for certain, who is more likely to win; and reading a bar chart.",
     garten: "Showing the mole the way with arrows: directions and first plans, an early step towards programming. And a carrot grows: before and after, and looking ahead: is it left or right of the mole.",
     spielplatz: "A race to the slide against the owl: dice and finger patterns at a glance, finding numbers on the path, where you land, who rolled more, how many fields lie between. Then children line up at the slide: first, second, last.",
+    bauklotz: "A table with building blocks and a picture card: recognising circle, triangle, square and rectangle, also turned and in other sizes, building from a picture, filling the gap.",
     memory: "Finding pairs, without questions and without stars: numbers and dots, shapes, sums and their results. The level adjusts after every game.",
   },
 
@@ -66,6 +67,10 @@ export default {
     gewiss: "certain or only possible",
     eher: "what is more likely to come",
     saeulen: "reading a bar chart: which has the most",
+    formen: "circle, triangle, square, rectangle",
+    formen2: "recognising shapes turned and in other sizes",
+    bauen: "building from a picture of shapes",
+    ecken: "counting corners (looking ahead)",
   },
 
   newTitle: "Newly learned this week",
@@ -76,6 +81,7 @@ export default {
     huette: "Pull socks out of the laundry basket: which colour is more likely?",
     garten: "Give directions for a walk: two steps forward, one turn to the left.",
     spielplatz: "Play dice games; show fingers and quickly say how many. Read house numbers; who is first in the queue?",
+    bauklotz: "Build with blocks from a picture; look for shapes at home: the plate is round, the window is a rectangle.",
   },
   doneTitle: (name) => `${name} has learned everything!`,
   doneNote:

@@ -10,6 +10,8 @@ const big = (s) => s[0].toUpperCase() + s.slice(1);
 const was = (w) => (w === "one" ? "one was" : `${w} were`);
 
 const GT_STUFE = { samen: "seed", keim: "sprout", karotte: "carrot" };
+const BK_FORM = { kreis: "circle", dreieck: "triangle", quadrat: "square", rechteck: "rectangle" };
+const BK_BILD = { haus: "house", baum: "tree", boot: "boat", auto: "car" };
 export default {
   title: "Pond",
   open: "Play at the pond",
@@ -35,7 +37,7 @@ export default {
   weg: {
     at: {
       teich: "at the picnic",
-      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground",
+      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks",
     },
     start: (at) => `Come, let's start ${at}!`,
     neu: (at) => `There is something new ${at}!`,
@@ -79,10 +81,24 @@ export default {
 
   places: {
     home: "Home", teich: "Picnic",
-    garten: "Garden", huette: "Hut", spielplatz: "Playground",
+    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks",
   },
   portals: "Ways to other places",
 
+  bauklotz: {
+    title: "Building blocks",
+    start: "The owl brought building blocks. Do you want to play?",
+    form: (f) => `Tap the ${BK_FORM[f]}!`,
+    ist: (f) => `This is a ${BK_FORM[f]}.`,
+    bauen: (b) => `Build the ${BK_BILD[b]} like on the card!`,
+    luecke: "A block fell off. Which one fits into the gap?",
+    noch: (f) => `Where is another ${BK_FORM[f]}?`,
+    ecken: "How many corners does the block have?",
+    ende: "Everything goes back into the box.",
+    formName: { kreis: "Circle", dreieck: "Triangle", quadrat: "Square", rechteck: "Rectangle" },
+    kiste: "Box",
+    karte: "Picture card",
+  },
   garten: {
     title: "Garden",
     steer: "Help the mole get to the carrot!",

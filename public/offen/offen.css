@@ -174,7 +174,7 @@ span.offen-frog { cursor: default; }
 .f-rb1, .f-rb2, .f-rb3 { fill: none; stroke-width: 4.5; } .f-rb1 { stroke: #e0604f; } .f-rb2 { stroke: #f2c94c; } .f-rb3 { stroke: #4d86d6; }
 .f-egg { fill: var(--egg, #f4ecdc); stroke: rgba(0, 0, 0, 0.18); stroke-width: 1.2; } .f-crack { fill: none; stroke: #8a6a3e; stroke-width: 1.8; stroke-linejoin: round; }
 .f-chick { fill: #f2d04c; } .f-soil { fill: #9a7656; } .f-seed { fill: #e9d9a8; }
-.f-shape { fill: #9fa8b8; stroke: #6c768a; stroke-width: 1.5; }
+.f-shape { fill: var(--shape-fill, #9fa8b8); stroke: var(--shape-stroke, #6c768a); stroke-width: 1.5; }
 .c-blau { --bird: var(--o-bird-blau); } .c-gelb { --bird: var(--o-bird-gelb); } .c-rot { --bird: var(--o-bird-rot); } .c-gruen { --bird: var(--o-bird-gruen); }
 .fig-ei.c-blau { --egg: var(--o-bird-blau); } .fig-ei.c-gelb { --egg: var(--o-bird-gelb); } .fig-ei.c-rot { --egg: var(--o-bird-rot); }
 /* Portal pictures. */
@@ -694,3 +694,37 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
    its place of the ten-frame (it was much smaller than the place). */
 .board.picknick .z-rot, .board.picknick .z-gruen, .board.picknick .z-blau { border-radius: 17% / 28%; }
 .board.picknick .offen-frog .fig-keks, .board.picknick .offen-frog.peek .fig-keks { transform: scale(1.22); }
+
+/* ---- The building blocks (bauklotz.js, 30.11.): a table that does not change. The box on the left, the blocks in
+   the middle, the picture card on the right; the card keeps its room even while it is put away. */
+.scene-bauklotz { background: #f3ead9; }
+.bk-raum { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 4cqw; flex: 1; min-height: 340px; padding: 4cqw 3cqw 0; background: linear-gradient(#f6efe2, #efe3cc); }
+.bk-tisch { display: grid; grid-template-columns: 18cqw 1fr; align-items: end; gap: 2cqw; padding: 0 2cqw 2.5cqw; border-bottom: 18px solid #b98a55; box-shadow: 0 6px 0 #8f6639; }
+.bk-kiste { position: relative; height: 22cqw; border-radius: 6px 6px 3px 3px; background: repeating-linear-gradient(#c8935a 0 14px, #b3804a 14px 16px); box-shadow: inset 0 0 0 3px #8f6639; }
+.bk-kiste-in { position: absolute; left: 8px; right: 8px; top: -8px; height: 16px; border-radius: 50%; background: #6b4a2e; }
+.bk-flaeche { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-evenly; gap: 2cqw; min-height: 26cqw; }
+.bk-stein { width: 20cqw; height: 20cqw; max-width: 100px; max-height: 100px; padding: 0; border: 0; background: none; border-radius: 10px; transition: transform 0.25s; }
+.bk-stein.gross { width: 27cqw; height: 27cqw; max-width: 136px; max-height: 136px; }
+.bk-stein .fig { width: 100%; height: 100%; transition: transform 0.3s; }
+.bk-stein.neu { animation: bk-raus 0.45s ease-out; }
+.bk-stein.heim { animation: bk-heim 0.32s ease-in forwards; }
+.bk-stein.gehoben { transform: translateY(-16px); box-shadow: 0 0 0 4px var(--o-star); }
+@keyframes bk-raus { from { transform: translate(-80px, 10px) scale(0.3); opacity: 0; } }
+@keyframes bk-heim { to { transform: translate(-90px, 10px) scale(0.3); opacity: 0; } }
+.c-rot { --shape-fill: #e8736f; --shape-stroke: #b9504c; } .c-blau { --shape-fill: #5b8fd9; --shape-stroke: #3f72bf; }
+.c-gelb { --shape-fill: #f2c94c; --shape-stroke: #c9a12c; } .c-gruen { --shape-fill: #6fb57a; --shape-stroke: #4c8f58; }
+.bk-teil.voll svg > * { fill: var(--shape-fill); stroke: var(--shape-stroke); }
+.bk-karte { position: relative; width: min(62cqw, 300px); aspect-ratio: 1; align-self: center; border-radius: 8px; background: #fff; box-shadow: 0 0 0 3px #2f6f9f, 0 4px 0 rgba(0, 0, 0, 0.12); visibility: hidden; }
+.bk-karte.on { visibility: visible; animation: bs-pop-k 0.4s ease-out; }
+@keyframes bs-pop-k { from { transform: translateY(-12px); opacity: 0; } }
+.bk-teil { position: absolute; }
+.bk-teil svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bk-teil svg > * { fill: rgba(36, 48, 74, 0.06); stroke: #24304a; stroke-width: 2; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.bk-teil.voll svg > * { stroke-dasharray: none; stroke-width: 1.5; }
+.bk-teil.neu { animation: bk-landet 0.35s ease-out; }
+.bk-teil.gefragt { filter: drop-shadow(0 0 4px var(--o-star)) drop-shadow(0 0 4px var(--o-star)); }
+.bk-teil.faellt { animation: bk-faellt 0.6s ease-in forwards; }
+@keyframes bk-landet { from { transform: translateY(-14px) scale(1.1); opacity: 0.4; } }
+@keyframes bk-faellt { to { transform: translateY(60px) rotate(25deg); opacity: 0; } }
+.offen-slot .bk-zahl { font-size: 30px; }
+@media (max-height: 760px) { .bk-raum { min-height: 240px; } }

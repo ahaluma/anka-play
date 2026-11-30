@@ -16,6 +16,7 @@ export const KEEPSAKES = {
   huette: "kugel",
   garten: "karotte",
   spielplatz: "ball",
+  bauklotz: "wuerfel",
 };
 
 const learned = (rec, id) => !!rec.skills[id]?.wasSure;

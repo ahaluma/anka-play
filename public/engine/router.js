@@ -13,8 +13,9 @@
 // Every place links to two others of its world (offen/places.js).
 
 /** The places of the open Tal, each its own screen (offen/places.js links them in a ring). */
-// Four places since 29.11.: every maths skill meant for preschool children is learned at one of them.
-export const TAL = ["teich", "huette", "garten", "spielplatz"];
+// Every maths skill meant for preschool children is learned at one of the places. Since 30.11. new places come one by
+// one, each with an easy setup that does not change, like the picnic (docs/ORTE.md): the building blocks first.
+export const TAL = ["teich", "huette", "garten", "spielplatz", "bauklotz"];
 
 export function parse(hash = location.hash) {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
@@ -26,6 +27,8 @@ export function parse(hash = location.hash) {
   if (parts[0] === "apfelbaum") return { screen: "teich", q };
   if (parts[0] === "eltern") return { screen: "eltern", q };
   if (parts[0] === "bau") return { screen: "teich", q };
+  // The stream's shapes are at the building blocks since 30.11.
+  if (parts[0] === "bach") return { screen: "bauklotz", q };
   const mem = /^memory-(zahlen|formen|rechnen|original)$/.exec(parts[0] ?? "");
   if (mem) return { screen: "memory", table: mem[1], q };
   return { screen: "home", q };
