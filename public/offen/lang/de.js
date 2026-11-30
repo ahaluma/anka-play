@@ -218,7 +218,9 @@ export default {
     fenster: "Fenster",
     kalender: "Kalender",
     plan: "Tagesplan",
-  },  // Das Malbrett (malbrett.js, 30.11.): zwei Tafeln mit neun Feldern, links die der Eule, rechts die des Kindes.
+  },
+
+  // Das Malbrett (malbrett.js, 30.11.): zwei Tafeln mit neun Feldern, links die der Eule, rechts die des Kindes.
   malbrett: {
     title: "Malbrett",
     start: "Hier sind zwei Tafeln. Links malt die Eule, rechts malst du.",
