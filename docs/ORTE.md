@@ -22,7 +22,7 @@ Vorschlag für die Inhalte ohne Ort (wartet auf OK):
 | Eulenhaus | Ein Tag bei der Eule: die Sonne wandert am Fenster, ein Kalender an der Wand | `tageszeit`, `dauer`, Tagesablauf als `vorher`; Rand `gestern`, `woche` |
 | Baustelle (schlanker) | Nur das Haus: Formen, Bretter, Plan, Fenster, Kran, Rampe, die Tiere drin und drumherum | wie unten, ohne Pfütze (`vergleichen`) und Staubwolke (`bildmerken`) |
 
-`bildmerken` gilt als abgedeckt durch das Merken unter der Serviette im Picknick (Vorschlag, wartet auf OK).
+`bildmerken` gilt als abgedeckt durch das Merken unter der Serviette im Picknick und durch das Memory (entschieden am 30.11.). Es bekommt keine eigene Frage.
 
 ## Ergebnis in Kürze
 
