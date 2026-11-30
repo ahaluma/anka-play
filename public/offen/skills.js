@@ -92,6 +92,9 @@ export const SKILLS = [
   { id: "genau", strand: "formen", after: [], places: ["malbrett"] },
   { id: "vergleichen", strand: "formen", after: [], places: ["malbrett"] },
   { id: "symmetrie", strand: "formen", after: ["genau"], places: ["malbrett"], rand: true },
+  // The ramp (rampe-welt.js, 30.11.): the solids, what rolls and what stays. Rand: what a solid looks like from above.
+  { id: "koerper", strand: "formen", after: [], places: ["rampe"] },
+  { id: "vonoben", strand: "raum", after: ["koerper", "formen"], places: ["rampe"], rand: true },
   // The hut (huette-welt.js): chance and data. What can come out of the glass first; what comes for sure, what
   // comes more likely and reading the board's columns once that is sicher.
   { id: "moeglich", strand: "daten", after: [], places: ["huette"] },

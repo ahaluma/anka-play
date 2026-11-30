@@ -41,6 +41,7 @@ export default {
     perlen: "Eine Schnur und eine Schale mit Perlen, jede Farbe klingt anders: Muster erkennen und fortsetzen (rot, blau, rot, blau; dann auch rot, rot, blau), den Fehler und die Lücke finden, klatschen und stampfen im Takt; wachsende Muster und ein Muster mit Klatschen als Ausblick.",
     zimmer: "Das Zimmer der Eule mit Fenster, Kalender und Tagesplan: Morgen, Mittag, Abend und Nacht am Himmel erkennen, den Tag der Reihe nach, was länger dauert; gestern und die Wochentage als Ausblick.",
     malbrett: "Zwei Tafeln mit neun Feldern: ein Bild genau nachmalen, finden, was anders ist; die andere Hälfte wie im Spiegel als Ausblick.",
+    rampe: "Eine Rampe und eine Kiste mit Kugel, Würfel, Rolle und Quader: die Körper erkennen, was rollt und was liegen bleibt, was zu Hause so aussieht; wie ein Körper von oben aussieht als Ausblick.",
     memory: "Paare finden, ohne Fragen und ohne Sterne: Zahlen und Punkte, Formen, Aufgaben und ihre Ergebnisse. Die Stufe passt sich nach jedem Spiel an.",
   },
 
@@ -97,6 +98,8 @@ export default {
     genau: "ein Bild genau nachmalen",
     vergleichen: "finden, was anders ist",
     symmetrie: "die andere Hälfte wie im Spiegel (Ausblick)",
+    koerper: "Kugel, Würfel, Rolle, Quader: was rollt",
+    vonoben: "wie ein Körper von oben aussieht (Ausblick)",
   },
 
   // Einstellungen pro Kind
@@ -116,6 +119,7 @@ export default {
     perlen: "Beim Tischdecken ein Muster legen: Teller, Becher, Teller, Becher. Einen Rhythmus klatschen und das Kind macht ihn nach.",
     zimmer: "Beim Zubettgehen über den Tag sprechen: Was haben wir zuerst gemacht, was danach? Was dauert länger, Zähne putzen oder schlafen?",
     malbrett: "Zwei Bilder anschauen, zum Beispiel zwei Socken oder zwei Teller: Was ist gleich, was ist anders?",
+    rampe: "Zu Hause ausprobieren: Was rollt vom schrägen Brett, ein Ball, eine Dose, eine Schachtel?",
   },
   doneTitle: (name) => `${name} hat alles gelernt!`,
   doneNote:

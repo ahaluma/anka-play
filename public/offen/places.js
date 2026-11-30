@@ -19,8 +19,10 @@ export const PLACES = [
   { id: "malbrett", links: ["huette", "zimmer"] },
   // The owl's room since 30.11., between the drawing boards and the building blocks.
   { id: "zimmer", links: ["malbrett", "bauklotz"] },
-  { id: "bauklotz", links: ["zimmer", "garten"] },
-  { id: "garten", links: ["bauklotz", "bach"] },
+  { id: "bauklotz", links: ["zimmer", "rampe"] },
+  // The ramp since 30.11., between the building blocks and the garden.
+  { id: "rampe", links: ["bauklotz", "garten"] },
+  { id: "garten", links: ["rampe", "bach"] },
   // The sticks by the stream since 30.11., between the garden and the picnic.
   { id: "bach", links: ["garten", "teich"] },
 ];

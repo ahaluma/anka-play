@@ -22,6 +22,7 @@ export const KEEPSAKES = {
   perlen: "ring",
   zimmer: "sonne",
   malbrett: "falter",
+  rampe: "rolle",
 };
 
 const learned = (rec, id) => !!rec.skills[id]?.wasSure;

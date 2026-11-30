@@ -439,6 +439,9 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .f-solid { fill: #e8736f; stroke: rgba(0, 0, 0, 0.2); stroke-width: 1; } .f-solid.top { fill: #f29a8f; } .f-solid.side { fill: #c8504c; }
 /* Inside a <use> the outer .fig-* class does not reach the symbol, so the colours go by a class of their own. */
 .f-solid.wf { fill: #5b8fd9; } .f-solid.wf.top { fill: #86acea; } .f-solid.wf.side { fill: #3f72bf; }
+.f-solid.qd { fill: #7cbf7a; } .f-solid.qd.top { fill: #a5d6a3; } .f-solid.qd.side { fill: #5a9f58; }
+.f-tin { fill: #b9c3cc; stroke: rgba(0, 0, 0, 0.2); } .f-tin.top { fill: #dde3e8; } .f-tin.label { fill: #e8736f; stroke: none; }
+.f-box { fill: #c99a62; stroke: rgba(0, 0, 0, 0.2); } .f-box.top { fill: #ddb886; } .f-box.side { fill: #ad7f48; } .f-tape { fill: none; stroke: #f3e6cf; stroke-width: 2.4; }
 .f-solid.ro { fill: #f2c94c; } .f-solid.ro.top { fill: #f7dc84; } .f-solid.ro.side { fill: #d9ad2c; }
 .f-shine { fill: rgba(255, 255, 255, 0.55); }
 
@@ -897,3 +900,23 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .mb-kfeld { border-radius: 3px; background: rgba(255, 255, 255, 0.1); display: grid; place-items: center; }
 .mb-kfeld .mb-punkt { width: 72%; }
 .mb-zahl { font-size: 1.6rem; }
+/* ---- The ramp (rampe.js, 30.11.): a board from a box down to a basket, a crate with four solids; 100cqw square. */
+.ra-stage { position: relative; container-type: inline-size; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; overflow: hidden; border-radius: 14px; }
+.ra-stage > * { position: absolute; }
+.ra-himmel { inset: 0; background: linear-gradient(#bfe2f7, #e9f5fb); }
+.ra-boden { left: 0; right: 0; top: 72cqw; bottom: 0; background: #a9d18e; box-shadow: inset 0 1cqw 0 #c3e2ab; }
+.ra-podest { left: 1cqw; top: 33cqw; width: 40cqw; height: 39cqw; background: repeating-linear-gradient(#c79a68 0 9cqw, #b0834f 9cqw 9.6cqw); border-radius: 1cqw 1cqw 0 0; }
+.ra-brett { left: 40cqw; top: 31.5cqw; width: 56cqw; height: 3cqw; background: #9a6b3c; border-radius: 1.5cqw; transform-origin: 0 50%; transform: rotate(44deg); }
+.ra-korb { left: 75cqw; top: 64cqw; width: 23cqw; height: 12cqw; z-index: 2; pointer-events: none; border-radius: 0 0 4cqw 4cqw; background: repeating-linear-gradient(90deg, #d9a35a 0 2cqw, #c28a43 2cqw 4cqw); }
+.ra-kiste { left: 2cqw; top: 84cqw; width: 60cqw; height: 12cqw; z-index: 2; pointer-events: none; border-radius: 1cqw; background: #b0834f; box-shadow: inset 0 1cqw 0 #c79a68; }
+.ra-auge { left: 61cqw; top: 1cqw; width: 10cqw; height: 5cqw; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5cqw #6b5440; opacity: 0; transition: opacity 0.4s; }
+.ra-auge::after { content: ""; position: absolute; left: 3.5cqw; top: 1.2cqw; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #3a2a1c; }
+.ra-auge.an { opacity: 1; }
+.ra-ding { z-index: 1; width: 14cqw; height: 14cqw; padding: 0; border: 0; background: none; border-radius: 2cqw; transition: left 0.6s, top 0.6s, transform 0.6s; }
+.ra-ding svg { width: 100%; height: 100%; }
+.ra-ding.rollt { transition: left 1s ease-in, top 1s ease-in; }
+.ra-ding.rollt svg { animation: ra-dreh 1s linear; }
+@keyframes ra-dreh { to { transform: rotate(540deg); } }
+.ra-ding.gross { transform: scale(1.6); }
+.ra-ding.choosable { outline: 0.6cqw solid #5b8fe0; cursor: pointer; }
+.ra-ding.answer { box-shadow: 0 0 0 0.9cqw #ffd23f; }
