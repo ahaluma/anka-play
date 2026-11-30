@@ -27,6 +27,8 @@ const calls = (W, T) => ({
   make: [["rot", 1, W[1]], ["gruen", 3, W[3]]],
   rest: [["rot"], ["gruen"]],
   now: [["rot"]], count: [["gruen"]], comes: [["rot"], ["gruen"]], goes: [["rot"], ["gruen"]],
+  euleZaehltAn: [["rot"]], mehrSagt: [["gruen"]], dannDazu: [["rot", 0, W[0]], ["gruen", 1, W[1]], ["rot", 3, W[3]]],
+  "picknick.euleZaehltAn": [["rot"]], "picknick.mehrSagt": [["gruen"]], "picknick.dannDazu": [["rot", 0, W[0]], ["gruen", 1, W[1]], ["rot", 3, W[3]]],
   intoBau: [["rot", 3, W[3]], ["gruen", 2, W[2]]],
   intoBauAll: [[5, W[5], "rot"]],
   imBau: [[true, W[5], "rot"], [false, W[3], "gruen"], [false, W[1], "rot"]],

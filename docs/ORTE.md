@@ -1,13 +1,13 @@
 # AnkaPlay – Welche Frage an welchem Ort
 
-Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) abdecken, mit OK vom 29.11. (alle Empfehlungen unten angenommen, die Rand-Regel gilt auch für `eher` und `rest`). Gebaut wird Ort für Ort, je ein Pull Request.
+Stand: 30.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) abdecken, mit OK vom 29.11. (alle Empfehlungen unten angenommen, die Rand-Regel gilt auch für `eher` und `rest`). Gebaut wird Ort für Ort, je ein Pull Request.
 
 | Pull Request | Stand |
 | --- | --- |
 | 1 Garten | zurückgebaut (30.11.): bleibt wie vorher, dazu nur links/rechts und „Stimmt das?“ |
 | 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | alle acht gebaut: Bauklötze, Hölzer am Bach, Tierhaus, Perlenkette, Eulenzimmer, Malbrett, Rampe, Wippe |
 | 3 Spielplatz | offen |
-| 4 Picknick | offen |
+| 4 Picknick | ergänzt (30.11.): Eule zählt (Stimmt das?), Eule sagt „mehr“ (Stimmt das?), vorher sagen „einer dazu“ |
 | 5 Hütte | offen |
 
 ## Änderung vom 30.11.: Szenen nicht mischen
@@ -103,7 +103,7 @@ Ein Check prüft für jede Frage mit Auswahl, dass in der Szene genau eine Mögl
 | Auf einen Blick | im Spiel | Spielplatz · Würfel unter dem Becher, Finger der Eule | 👁️ | `wuerfelbild`, `fingerbild` |
 | Wie viele waren es? (gemerkt) | im Spiel | Picknick · Serviette | 🔑 | `merken` |
 | Null: keiner mehr | neu | Picknick · der letzte Keks eines Tellers wird gegessen, „Wie viele jetzt?“ | 👁️ | gefaltet `zaehlen5` |
-| Hat die Eule richtig gezählt? | neu | Picknick · die Eule zählt laut und tippt einen Keks zweimal | ✅ | gefaltet `zaehlen5/10` |
+| Hat die Eule richtig gezählt? | im Spiel (30.11.) | Picknick · die Eule zählt laut und tippt einen Keks zweimal | ✅ | gefaltet `zaehlen5/10` |
 | Von der anderen Seite gezählt | neu | Picknick · nach „Wie viele?“: „Und wenn du von hier zählst?“ | 🔍 | gefaltet `zaehlen5/10` |
 | Noch gleich viele? (auseinandergeschoben) | neu, Rand | Picknick · ein Gast schiebt die Kekse auseinander | 🔍 | neu `invarianz` |
 | Wie viele? (11 bis 20) | Memory, Rand | Picknick · ein Teller voll (Zehnerfeld) und Kekse in der Schüssel | 👁️ | neu `zaehlen20` (Stufe nach `zaehlen10`) |
@@ -116,7 +116,7 @@ Ein Check prüft für jede Frage mit Auswahl, dass in der Szene genau eine Mögl
 | Wo sind mehr? | im Spiel | Picknick · vergleichen; Spielplatz · wer mehr gewürfelt hat | 👁️ | `mehr` |
 | Wo sind weniger? | im Spiel | dieselben | 👁️ | `weniger` |
 | Mach gleich viele! | im Spiel | Picknick · gerecht | ✋ | `umverteilen` |
-| (Variante) Die Eule sagt: Rot hat mehr. Stimmt das? | neu | Picknick · vergleichen | ✅ | gefaltet `mehr` |
+| (Variante) Die Eule sagt: Rot hat mehr. Stimmt das? | im Spiel (30.11.) | Picknick · vergleichen | ✅ | gefaltet `mehr` |
 | (Variante) Ich lege einen rüber: gleich viele? | neu | Picknick · vor „gerecht“ | 🔍 | gefaltet `gleich` |
 | Reicht es für alle? (jedem eins) | neu | Picknick · Gäste kommen, Becher stehen da: „Bekommt jedes Tier einen Becher?“, dann holt das Kind die fehlenden | 🔑 ✋ | neu `reicht` |
 | Wo sind am meisten? (drei) | neu | Picknick · drei Teller (gibt es schon beim Teilen) | 👁️ | gefaltet `mehr` |
@@ -159,7 +159,7 @@ Ein Check prüft für jede Frage mit Auswahl, dass in der Szene genau eine Mögl
 
 | Frage | Stand | Ort · Stelle | Methode | Fähigkeit |
 | --- | --- | --- | --- | --- |
-| Einer kommt dazu | im Spiel | Picknick · verändern; neu auch vorher: „Gleich legt die Eule einen dazu. Wie viele sind es dann?“ | 👁️ 🔍 | `dazu` |
+| Einer kommt dazu | im Spiel | Picknick · verändern; seit 30.11. auch vorher: „Gleich legt die Eule einen dazu. Wie viele sind es dann?“ | 👁️ 🔍 | `dazu` |
 | Einer geht weg | im Spiel | ebenso | 👁️ 🔍 | `weg` |
 | Mehrere kommen oder gehen | neu | Picknick · zwei Gäste gehen heim und nehmen ihren Keks mit | 🔍 | neu `mehrere` |
 | Verteil gleich! | im Spiel | Picknick · Start | ✋ | `verteilen` |
@@ -350,6 +350,8 @@ Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „al
 **Rampe (30.11.).** Fester Aufbau: ein Brett von einem Kasten hinunter zu einem Korb, eine Kiste mit denselben vier Körpern (Kugel, Würfel, Rolle, Quader). Jede Frage beginnt mit allem in der Kiste. Was auf die Rampe kommt, rollt in den Korb oder bleibt oben liegen, sobald die Eule loslässt. Simuliertes Kind, fünf Läufe, bis `koerper` sicher ist: 95 % richtig etwa 10 Fragen (8–20), 90 % richtig etwa 17 Fragen (8–28), also etwa 2 bis 4 Minuten. Rand danach: `vonoben` („Die Eule schaut von oben auf den Würfel. Was sieht sie?“), sobald auch `formen` sicher ist; zusammen etwa 50 Fragen.
 
 **Wippe (30.11.).** Fester Aufbau: eine Wippe auf der Wiese und ein Korb mit denselben fünf Dingen (Kürbis, Stein, Apfel, Kiesel, ein großer, leichter Ballon). Jede Frage beginnt mit leeren Sitzen. Die schwerere Seite geht nach unten; vor dem Raten hält die Eule die Wippe mit zwei Stützen gerade. Dinge zum Vergleichen liegen mindestens zwei Stufen auseinander (Kürbis und Stein kommen nie zusammen), der große Ballon trifft den kleinen Stein. Für 🔑 setzen sich Tiere auf die Wippe; zwei gleiche Tiere halten sie gerade. „leichter“ kommt nur in der ✅-Frage. Simuliertes Kind, fünf Läufe, bis `schwerer` sicher ist: 95 % richtig etwa 12 Fragen (10–22), 90 % richtig etwa 15 Fragen (10–22), also etwa 2 bis 4 Minuten.
+
+**Picknick ergänzt (30.11.).** Nur was Teller, Kekse und Eule ohne Umbau tragen. Dazu kommen drei Varianten, die für eine schon vorhandene Fähigkeit zählen: „Hat die Eule richtig gezählt?“ (✅ für `zaehlen5`/`zaehlen10`; die Eule zählt laut und tippt manchmal einen Keks zweimal, danach zählt sie richtig nach), „Die Eule sagt: Auf dem grünen Teller sind mehr. Stimmt das?“ (✅ für `mehr`) und „Gleich legt die Eule einen dazu. Wie viele sind es dann?“ (🔍 für `dazu`, erst die Frage, dann kommt der Keks). Sie kommen erst, wenn das Kind die Grundfrage schon einige Male beantwortet hat, und ersetzen eine andere Frage derselben Runde. Weggelassen, weil die Szene dafür ein neues Ding bräuchte: Becher und Gäste („Reicht es für alle?“), Aufräumen und Sortieren, Wasser; „Null“ gibt es schon („Einer geht weg“ bis keiner mehr da ist); vorerst weggelassen auch „Bleibt einer übrig?“ vor dem Verteilen und ✅ zu Zerlegen und Verteilen, damit dieser Pull Request klein bleibt. Kosten: keine. Simuliertes Kind, 95 % richtig: die letzte Kern-Fähigkeit des Picknicks ist nach etwa 292 statt 309 Schritten sicher (Unterschied im Rauschen).
 
 **Perlenkette (30.11.).** Fester Aufbau: eine Schnur an der Wand, eine Schale mit Perlen in vier Farben (jede Farbe ein eigener Ton), ein Haken für fertige Ketten. Die Eule fädelt ein Muster zweimal, bevor gefragt wird; am Ende fädelt sie fertig und hängt die Kette auf. Danach klatscht und stampft sie einen Takt zweimal. Simuliertes Kind, fünf Läufe, bis `muster2`, `muster3` und `rhythmus` sicher sind: 95 % richtig etwa 55 Fragen (48–60), 90 % richtig etwa 78 Fragen (48–112), also etwa 9 bis 13 Minuten. Rand danach: `wachsend` und `uebertragen` mit zusammen etwa 30 bis 50 Fragen.
 

@@ -82,6 +82,11 @@ export default {
   now: (pad) => `Wie viele Frösche sitzen jetzt auf der ${PAD[pad]} Seerose?`,
   each: "Wie viele Frösche sitzen auf jeder Seerose?",
   count: (pad) => `Wie viele Frösche sitzen auf der ${PAD[pad]} Seerose?`,
+  // Neue Blickwinkel (30.11.): die Eule zählt (manchmal falsch), sie behauptet, wo mehr sind, und vorher sagen.
+  euleZaehltAn: (pad) => `Die Eule zählt die Frösche auf der ${PAD[pad]} Seerose.`,
+  euleZaehlt: "Hat die Eule richtig gezählt?",
+  mehrSagt: (pad) => `Auf der ${PAD[pad]} Seerose sitzen mehr Frösche.`,
+  dannDazu: (pad, k, w) => `Auf der ${PAD[pad]} Seerose ${k === 0 ? "sitzt noch keiner" : k === 1 ? "sitzt einer" : `sitzen ${w}`}. Gleich hüpft einer dazu. Wie viele Frösche sind es dann?`,
 
   // Wenn einer dazukommt oder geht, wird es vorher angekündigt: Das Kind schaut dann an die richtige Stelle.
   comes: (pad) => `Jetzt hüpft einer von der ${PAD[OTHER[pad]]} auf die ${TO[pad]} Seerose.`,
@@ -406,6 +411,11 @@ export default {
     now: (pad) => `Wie viele Kekse liegen jetzt auf dem ${DEN[pad]} Teller?`,
     each: "Wie viele Kekse liegen auf jedem Teller?",
     count: (pad) => `Wie viele Kekse liegen auf dem ${DEN[pad]} Teller?`,
+    // Neue Blickwinkel (30.11.): die Eule zählt (manchmal falsch), sie behauptet, wo mehr sind, und vorher sagen.
+    euleZaehltAn: (pad) => `Die Eule zählt die Kekse auf dem ${DEN[pad]} Teller.`,
+    euleZaehlt: "Hat die Eule richtig gezählt?",
+    mehrSagt: (pad) => `Auf dem ${DEN[pad]} Teller liegen mehr Kekse.`,
+    dannDazu: (pad, k, w) => `Auf dem ${DEN[pad]} Teller ${k === 0 ? "liegt noch keiner" : k === 1 ? "liegt einer" : `liegen ${w}`}. Gleich legt die Eule einen dazu. Wie viele Kekse sind es dann?`,
     comes: (pad) => `Jetzt legt die Eule einen Keks auf den ${DEN[pad]} Teller.`,
     goes: (pad) => `Jetzt isst die Eule einen Keks vom ${DEN[pad]} Teller.`,
     intoBau: (pad, k, w) => `Auf dem ${DEN[pad]} Teller ${k === 1 ? "liegt einer" : `liegen ${w}`}. Jetzt kommen ein paar in die Dose.`,

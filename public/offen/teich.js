@@ -517,6 +517,92 @@ export async function render(root, route, skin = "picknick") {
     }
   }
 
+  /** ✅ "Hat die Eule richtig gezählt?" (30.11.) The owl counts one plate aloud; when `falsch`, she counts one
+   *  biscuit twice. After the answer (or a miss) she counts again, right. */
+  async function askEuleZaehlt(q, p) {
+    const { pad, falsch } = p;
+    const skill = skillOf(q, at, p);
+    zone[pad].box.classList.add("asked");
+    await voice.tell(X.euleZaehltAn(pad));
+    const frogs = kids(pad);
+    const twice = falsch ? Math.floor(Math.random() * frogs.length) : -1;
+    let n = 0;
+    for (let i = 0; i < frogs.length; i++) {
+      for (let k = 0; k < (i === twice ? 2 : 1); k++) {
+        n++;
+        frogs[i].classList.add("counted");
+        frogs[i].dataset.n = num(n);
+        await Promise.all([voice.tell(W(n)), wait(500)]);
+      }
+    }
+    await voice.ask(X.euleZaehlt, true, true);
+    const { value, node } = await choose(["ja", "nein"]);
+    idle();
+    const right = (value === "ja") === answerOf(q, at, p);
+    count(skill, right);
+    if (right) {
+      sound.right();
+      await praise();
+    } else {
+      sound.wrong();
+      shake(node);
+      await oops();
+    }
+    clearNumbers();
+    const unmark = () => kids(pad).forEach((f) => (f.classList.remove("counted"), delete f.dataset.n));
+    // She counts again, right, so the child sees the number.
+    if (falsch) {
+      unmark();
+      await countAlong(pad);
+    }
+    showSign(pad);
+    await wait(400);
+    unmark();
+    zone[pad].box.classList.remove("asked");
+  }
+
+  /** ✅ "Die Eule sagt: Auf dem roten Teller liegen mehr Kekse. Stimmt das?" (30.11.) */
+  async function askMehrSagt(q, pad) {
+    await voice.ask(X.eule(X.mehrSagt(pad)), true, true);
+    const { value, node } = await choose(["ja", "nein"]);
+    idle();
+    const right = (value === "ja") === answerOf(q, at, pad);
+    count(skillOf(q, at, pad), right);
+    if (right) {
+      sound.right();
+      await praise();
+    } else {
+      sound.wrong();
+      shake(node);
+      await explain("mehr");
+    }
+  }
+
+  /** 🔍 "Gleich legt die Eule einen dazu. Wie viele Kekse sind es dann?" (30.11.) Asked before; then the biscuit
+   *  comes and the child sees whether it was right. */
+  async function askDannDazu(q, pad) {
+    const k = at[pad];
+    showSign(pad);
+    zone[pad].box.classList.add("asked");
+    const truth = k + 1;
+    const found = await (async () => {
+      await voice.ask(X.dannDazu(pad, k, w(k)), true, true);
+      return numberWithTry(skillOf(q, at, pad), truth, truth <= 5 ? 5 : 10);
+    })();
+    clearNumbers();
+    for (const e of q.events(at, pad)) world.send(e);
+    signs[pad].textContent = "?";
+    signs[pad].classList.remove("known");
+    sound.tap();
+    draw();
+    kids(pad).at(-1)?.classList.add("pop");
+    await wait(600);
+    showSign(pad);
+    await (found ? praise() : oops(w(truth)));
+    if (!found) await countAlong(pad);
+    zone[pad].box.classList.remove("asked");
+  }
+
   /** "Zeig das Blatt, wo mehr (weniger) Frösche sitzen." word: "mehr" | "weniger" */
   async function askPoint(q) {
     const word = q.id === "zeig-mehr" ? "mehr" : "weniger";
@@ -928,6 +1014,9 @@ export async function render(root, route, skin = "picknick") {
       "einer-weg": askOne,
       "mach-gerecht": askShare,
       "im-bau": askBau,
+      "eule-zaehlt": askEuleZaehlt,
+      "mehr-sagt": askMehrSagt,
+      "vorher-dazu": askDannDazu,
     };
     const run = Owl.plan(RUNS.teich, rec, at);
     for (const [i, { q, p: planned }] of run.entries()) {
@@ -936,7 +1025,7 @@ export async function render(root, route, skin = "picknick") {
       const p = q.still && !q.still(at, planned) ? q.params(at, Math.random, Owl.context(rec)) : planned;
       if (q.events && q.form !== "action" && !q.events(at, p).every((e) => World.next(at, e))) continue;
       // The owl brings, eats or puts away a cookie: the guests go first, so no guest gets less by the game.
-      if (["einer-dazu", "einer-weg", "im-bau"].includes(q.id)) await guestsGo();
+      if (["einer-dazu", "einer-weg", "im-bau", "vorher-dazu"].includes(q.id)) await guestsGo();
       await ASK[q.id](q, p);
       // Only after "Wo sind mehr?": the pad with more wins. After "gleich viele?" or "weniger" it makes no sense.
       if (q.id === "zeig-mehr") await cheer();

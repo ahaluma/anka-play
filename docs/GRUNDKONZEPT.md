@@ -19,7 +19,7 @@ Wenige Spiele statt vieler: **vier Orte plus das Memory**. So steht es seit 29.1
 
 | Ort | Was das Kind tut | Was dort gelernt wird (Stand main) |
 | --- | --- | --- |
-| Picknick (früher Teich) | Kekse auf zwei Teller (Zehnerfelder), Schüssel und Keksdose; Verteilen auf zwei oder drei Teller | Zählen bis 5 und 10, mehr/weniger/gleich, Menge legen, merken, dazu, weg, verteilen, Fünfer und Zehner, Zerlegen, Teilen, Rest |
+| Picknick (früher Teich) | Kekse auf zwei Teller (Zehnerfelder), Schüssel und Keksdose; Verteilen auf zwei oder drei Teller | Zählen bis 5 und 10, mehr/weniger/gleich, Menge legen, merken, dazu, weg, verteilen, Fünfer und Zehner, Zerlegen, Teilen, Rest; seit 30.11. auch: Hat die Eule richtig gezählt?, die Eule sagt „mehr“, vorher sagen, wie viele es mit einem mehr sind |
 | Spielplatz | Wettlauf gegen die Eule zur Rutsche, mit Würfel und Fingern | Würfelbild, Fingerbild, weiter und zurück auf dem Zahlenweg, genanntes Feld antippen, Erster/Zweiter/Letzter in der Reihe |
 | Garten | Maulwurf mit Pfeilen zur Karotte lenken; die Karotte wächst (Samen, Keim, Karotte) | Ein Pfeil, ein Weg aus Pfeilen, „Was war vorher, was kommt danach?“, „Erst …, dann … Stimmt das?“; Rand: Ist die Karotte links oder rechts vom Maulwurf? |
 | Bauklötze (seit 30.11.) | Ein Tisch mit einer Kiste Formsteine und einer Bildkarte; die Eule nimmt Steine heraus, stellt eine Karte auf, ein Stein fällt herunter | Form finden, „Das ist ein Kreis. Stimmt das?“, nach Bild bauen, welcher passt in die Lücke, wo ist noch ein …; Rand: Ecken zählen |
