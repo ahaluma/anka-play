@@ -38,7 +38,7 @@ export default {
   weg: {
     at: {
       teich: "पिकनिकमा",
-      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग",
+      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग", bach: "खोलामा",
     },
     start: (at) => `आऊ, ${at} सुरु गरौँ!`,
     neu: (at) => `${at} केही नयाँ छ!`,
@@ -82,7 +82,7 @@ export default {
 
   places: {
     home: "घर", teich: "पिकनिक",
-    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू",
+    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू", bach: "खोला",
   },
   portals: "अरू ठाउँ जाने बाटो",
 
@@ -100,6 +100,21 @@ export default {
     kiste: "बाकस",
     karte: "चित्र कार्ड",
   },
+  bach: {
+    title: "खोला",
+    start: "लाटोकोसेरो खोलाको छेउमा लौरा बटुल्दैछ। के तिमी सघाउँछौ?",
+    laenger: "कुन लौरा लामो छ?",
+    reicht: "के लौरा खोलाको पारिसम्म पुग्छ?",
+    zuKurz: "छोटो भयो! लौरा पानीमा खस्यो।",
+    hoeher: "कुन लौरा अग्लो छ?",
+    ordnen: "लौराहरू छोटोदेखि लामोसम्म मिलाऊ!",
+    messen: "लौरा कति ढुङ्गा लामो छ?",
+    ende: "खोलाले लौराहरू बगाएर लैजान्छ।",
+    stockName: "लौरा",
+    bach: "खोला",
+    steine: "ढुङ्गाहरू",
+  },
+
   garten: {
     title: "बगैँचा",
     steer: "छुचुन्द्रोलाई गाजरसम्म पुर्‍याऊ!",

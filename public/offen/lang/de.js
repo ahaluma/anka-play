@@ -50,7 +50,7 @@ export default {
   weg: {
     at: {
       teich: "beim Picknick",
-      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen",
+      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
     neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
@@ -99,7 +99,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Picknick",
-    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze",
+    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach",
   },
   portals: "Wege zu anderen Orten",
 
@@ -121,6 +121,22 @@ export default {
     kiste: "Kiste",
     karte: "Bildkarte",
   },
+  // Die Stöcke am Bach (bach.js, 30.11.): Sand, ein Bach, eine Reihe Steine. Gesagt wird nur, was das Bild nicht trägt.
+  bach: {
+    title: "Bach",
+    start: "Die Eule sammelt Stöcke am Bach. Hilfst du mit?",
+    laenger: "Welcher Stock ist länger?",
+    reicht: "Reicht der Stock über den Bach?",
+    zuKurz: "Zu kurz! Der Stock fällt ins Wasser.",
+    hoeher: "Welcher Stock ist höher?",
+    ordnen: "Leg die Stöcke vom kurzen zum langen!",
+    messen: "Wie viele Steine lang ist der Stock?",
+    ende: "Der Bach nimmt die Stöcke mit.",
+    stockName: "Stock",
+    bach: "Bach",
+    steine: "Steine",
+  },
+
   garten: {
     title: "Garten",
     steer: "Hilf dem Maulwurf zur Karotte!",

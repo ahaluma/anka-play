@@ -9,6 +9,7 @@ import { SKILLS as GARTEN_SKILLS } from "./garten-welt.js";
 import { SKILLS as HUETTE_SKILLS } from "./huette-welt.js";
 import { SKILLS as SPIELPLATZ_SKILLS } from "./spielplatz-welt.js";
 import { SKILLS as BAUKLOTZ_SKILLS } from "./bauklotz-welt.js";
+import { SKILLS as BACH_SKILLS } from "./bach-welt.js";
 
 export const SKILLS_AT = {
   teich: skillsAt("teich").map((k) => k.id),
@@ -16,4 +17,5 @@ export const SKILLS_AT = {
   garten: GARTEN_SKILLS,
   spielplatz: SPIELPLATZ_SKILLS,
   bauklotz: BAUKLOTZ_SKILLS,
+  bach: BACH_SKILLS,
 };

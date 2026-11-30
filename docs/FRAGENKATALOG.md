@@ -213,18 +213,18 @@ Flächen (Kreis, Dreieck, Quadrat, Rechteck) und Körper (Kugel, Würfel, Rolle)
 
 ## 11. Größen und Messen
 
-Direkt vergleichen ist Vorschule; mit Einheiten messen ist Rand, mit Zentimeter und Euro Schule. Seit dem Bach gibt es keine Größenfrage im Spiel.
+Direkt vergleichen ist Vorschule; mit Einheiten messen ist Rand, mit Zentimeter und Euro Schule. Seit 30.11. gibt es länger, höher, „Reicht es?“, der Reihe nach und messen mit Steinen wieder, bei den Hölzern am Bach.
 
 | Frage | Beispiel | Stand |
 | --- | --- | --- |
-| Was ist länger? / kürzer? | Welcher Stock ist länger? | früher (Bach) |
-| Was ist höher? | Welcher Turm ist höher? | früher (Bach) |
+| Was ist länger? / kürzer? | Welcher Stock ist länger? | im Spiel (Bach) |
+| Was ist höher? | Welcher Stock ist höher? | im Spiel (Bach) |
 | Wo ist mehr drin? | In welchem Glas ist mehr Wasser? | früher (Bach) |
 | Was ist schwerer? | Kürbis oder Kiesel? | früher (Bach) |
-| Reicht es? | Reicht der Stock bis ans andere Ufer? | früher (Bach) |
-| Leg der Reihe nach! | Die Stöcke vom kurzen zum langen | früher (Bach) |
+| Reicht es? | Reicht der Stock über den Bach? | im Spiel (Bach) |
+| Leg der Reihe nach! | Die Stöcke vom kurzen zum langen | im Spiel (Bach) |
 | Wo ist mehr drin? (hohes schmales gegen breites Glas) | Gleich viel Wasser, anders hoch | neu, Rand |
-| Wie viele … lang? (messen mit Dingen) | Der Tisch ist 5 Hände lang | neu, Rand |
+| Wie viele … lang? (messen mit Dingen) | Der Stock ist 5 Steine lang | im Spiel (Bach), Rand |
 | Wie viel kostet es? / Reicht das Geld? | 3 Münzen für einen Apfel | Schule |
 
 ## 12. Zeit
@@ -259,9 +259,9 @@ Zählen, was passiert ist, und sagen, was passieren kann. „Kann“ und „sich
 
 ## Was daraus folgt
 
-Der Katalog hat 109 Fragen: 42 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11., fünf Formfragen seit den Bauklötzen vom 30.11.), 31 gab es in den sechs entfernten Orten, 36 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
+Der Katalog hat 109 Fragen: 47 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11., fünf Formfragen seit den Bauklötzen und fünf Größenfragen seit den Hölzern am Bach vom 30.11.), 27 gab es in den sechs entfernten Orten, 35 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
 
-- **Ganz leer im Spiel:** Muster (7), Schätzen (6), Größen (11). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen sind dort noch „Wie heißt die Form?“ und Formen im Alltag.
+- **Ganz leer im Spiel:** Muster (7), Schätzen (6). Größen (11) gibt es seit 30.11. am Bach; offen sind dort noch „mehr drin“ und „schwerer“ (Wippe). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen sind dort noch „Wie heißt die Form?“ und Formen im Alltag.
 - **Fast leer:** Lage (9) hat nur den Weg des Maulwurfs und links oder rechts; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.
 - **Gut abgedeckt:** Zählen, Vergleichen, Zerlegen, Dazu und Weg, Teilen, Zufall.
 

@@ -31,6 +31,9 @@ const MINI = {
   // The building blocks: a little house of a triangle on a square, a round block beside it.
   bauklotz: `<path d="M6 20 20 6 34 20Z" class="m-blue"/><rect x="9" y="20" width="22" height="17" rx="1.5" class="m-yellow"/>
     <circle cx="46" cy="29" r="8" class="m-apple"/><rect x="38" y="8" width="18" height="9" rx="1.5" class="m-pad"/>`,
+  // The stream: a stick across blue water, a flag on an upright stick beside it.
+  bach: `<rect x="4" y="22" width="34" height="14" rx="3" class="m-blue"/><rect x="1" y="24" width="40" height="4" rx="2" class="m-trunk"/>
+    <rect x="47" y="10" width="4" height="27" rx="1.5" class="m-trunk"/><path d="M51 10h10l-3 4 3 4H51Z" class="m-apple"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

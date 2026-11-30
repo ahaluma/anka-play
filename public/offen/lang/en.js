@@ -37,7 +37,7 @@ export default {
   weg: {
     at: {
       teich: "at the picnic",
-      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks",
+      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream",
     },
     start: (at) => `Come, let's start ${at}!`,
     neu: (at) => `There is something new ${at}!`,
@@ -81,7 +81,7 @@ export default {
 
   places: {
     home: "Home", teich: "Picnic",
-    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks",
+    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream",
   },
   portals: "Ways to other places",
 
@@ -99,6 +99,21 @@ export default {
     kiste: "Box",
     karte: "Picture card",
   },
+  bach: {
+    title: "Stream",
+    start: "The owl is collecting sticks by the stream. Will you help?",
+    laenger: "Which stick is longer?",
+    reicht: "Does the stick reach across the stream?",
+    zuKurz: "Too short! The stick falls into the water.",
+    hoeher: "Which stick is taller?",
+    ordnen: "Put the sticks in order, from short to long!",
+    messen: "How many stones long is the stick?",
+    ende: "The stream carries the sticks away.",
+    stockName: "Stick",
+    bach: "Stream",
+    steine: "Stones",
+  },
+
   garten: {
     title: "Garden",
     steer: "Help the mole get to the carrot!",
