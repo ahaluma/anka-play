@@ -51,6 +51,8 @@ const MINI = {
   // The ramp: a board from a box down to the ground, a ball rolling down.
   rampe: `<rect x="3" y="14" width="18" height="22" rx="1" class="m-trunk"/><path d="M21 14 57 34" class="m-string"/>
     <circle cx="40" cy="19" r="5" class="m-apple"/>`,
+  // The seesaw: a board tipped on a trestle, a pumpkin on the low end.
+  wippe: `<path d="M24 34h12l-6-12Z" class="m-trunk"/><path d="M5 30 55 16" class="m-string"/><circle cx="11" cy="24" r="5" class="m-apple"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

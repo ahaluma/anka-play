@@ -7,7 +7,7 @@ export const PLACES = [
   // Four places since 29.11. (decided: every maths skill meant for preschool children at one of them; the hopscotch,
   // the beads, the hill, the stream, the hare's house and the workshop left the map, their skills move into these
   // four). The ring goes round the memory table in the middle of the map.
-  { id: "teich", links: ["bach", "perlen"] },
+  { id: "teich", links: ["wippe", "perlen"] },
   // The bead string since 30.11., between the picnic and the playground.
   { id: "perlen", links: ["teich", "spielplatz"] },
   { id: "spielplatz", links: ["perlen", "tierhaus"] },
@@ -24,7 +24,9 @@ export const PLACES = [
   { id: "rampe", links: ["bauklotz", "garten"] },
   { id: "garten", links: ["rampe", "bach"] },
   // The sticks by the stream since 30.11., between the garden and the picnic.
-  { id: "bach", links: ["garten", "teich"] },
+  { id: "bach", links: ["garten", "wippe"] },
+  // The seesaw since 30.11., between the stream and the picnic.
+  { id: "wippe", links: ["bach", "teich"] },
 ];
 
 /** The memory world (memory/): four tables in a ring, the same rule. */

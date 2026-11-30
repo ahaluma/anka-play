@@ -15,6 +15,7 @@ import { SKILLS as PERLEN_SKILLS } from "./perlen-welt.js";
 import { SKILLS as ZIMMER_SKILLS } from "./zimmer-welt.js";
 import { SKILLS as MALBRETT_SKILLS } from "./malbrett-welt.js";
 import { SKILLS as RAMPE_SKILLS } from "./rampe-welt.js";
+import { SKILLS as WIPPE_SKILLS } from "./wippe-welt.js";
 
 export const SKILLS_AT = {
   teich: skillsAt("teich").map((k) => k.id),
@@ -28,4 +29,5 @@ export const SKILLS_AT = {
   zimmer: ZIMMER_SKILLS,
   malbrett: MALBRETT_SKILLS,
   rampe: RAMPE_SKILLS,
+  wippe: WIPPE_SKILLS,
 };

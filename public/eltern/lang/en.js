@@ -39,6 +39,7 @@ export default {
     zimmer: "The owl's room with a window, a calendar and a day plan: recognising morning, noon, evening and night in the sky, the day in order, what takes longer; yesterday and the days of the week as a look ahead.",
     malbrett: "Two boards of nine squares: copying a picture exactly, finding what is different; the other half like in a mirror as a look ahead.",
     rampe: "A ramp and a crate with a ball, a cube, a roll and a brick: naming the solids, what rolls and what stays, what looks like them at home; what a solid looks like from above as a look ahead.",
+    wippe: "A seesaw and a basket with a pumpkin, a stone, an apple, a pebble and a big, light balloon: which is heavier, without lifting it? Animals sit on the seesaw too.",
     memory: "Finding pairs, without questions and without stars: numbers and dots, shapes, sums and their results. The level adjusts after every game.",
   },
 
@@ -96,6 +97,7 @@ export default {
     symmetrie: "the other half like in a mirror (look ahead)",
     koerper: "ball, cube, roll, brick: what rolls",
     vonoben: "what a solid looks like from above (look ahead)",
+    schwerer: "which is heavier, without lifting it",
   },
 
   newTitle: "Newly learned this week",
@@ -113,6 +115,7 @@ export default {
     zimmer: "At bedtime, talk about the day: what did we do first, what next? What takes longer, brushing teeth or sleeping?",
     malbrett: "Look at two things together, like two socks or two plates: what is the same, what is different?",
     rampe: "Try it at home: what rolls down a sloping board, a ball, a tin, a box?",
+    wippe: "On the playground seesaw: who goes down? At home, hold two things: which is heavier?",
   },
   doneTitle: (name) => `${name} has learned everything!`,
   doneNote:

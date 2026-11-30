@@ -18,6 +18,8 @@
 //     copy and comparison, the half is mirrored, the boards are clean at the end, a good child becomes sicher
 //   - the ramp (rampe-welt.js, 30.11.): what is round rolls down, exactly one of the kind asked is on the ramp, the
 //     crate is full at the end, a good child becomes sicher
+//   - the seesaw (wippe-welt.js, 30.11.): pairs at least two steps apart, the big balloon meets the small stone, the
+//     guess comes before it tips, it tips after each question, a good child becomes sicher
 //   - the bead string (perlen-welt.js, 30.11.): a rule is shown twice before it is asked, the owl's mistake comes
 //     after the first round of the pattern, the chain is on the hook at the end, a good child becomes sicher
 //   - the animal house (tierhaus-welt.js, 30.11.): the house and the tree stay; every animal has a place at the end,
@@ -51,6 +53,7 @@ import * as Perlen from "../public/offen/perlen-welt.js";
 import * as Zimmer from "../public/offen/zimmer-welt.js";
 import * as Malbrett from "../public/offen/malbrett-welt.js";
 import * as Rampe from "../public/offen/rampe-welt.js";
+import * as Wippe from "../public/offen/wippe-welt.js";
 import { numbersFor, secondTry } from "../public/offen/zahlen.js";
 import E from "../public/eltern/lang/de.js";
 
@@ -1039,6 +1042,63 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
   for (const k of Rampe.SKILLS) check(rec.skills[k]?.wasSure, `rampe: ${k} never became sicher`);
   for (const q of Rampe.QUESTIONS) check((seen[q.id] ?? 0) > 3, `rampe: ${q.id} came only ${seen[q.id] ?? 0} times`);
   check((seen["stimmt:ja"] ?? 0) > 3 && (seen["stimmt:nein"] ?? 0) > 3, "rampe: stimmt not both yes and no");
+}
+
+// ---- The seesaw (wippe-welt.js, 30.11.): a seesaw and a basket with five things.
+{
+  const E = (await import("../public/eltern/lang/de.js")).default;
+  const T = (await import("../public/offen/lang/de.js")).default;
+  check(Wippe.SKILLS.every((k) => Tal.SKILLS_AT.wippe.includes(k) && S.SKILLS.some((d) => d.id === k && d.places?.includes("wippe")) && E.skills[k]), "wippe: its skills are not all listed in skills.js and the texts");
+  const TEXT = { stimmt: "sagt" };
+  for (const q of Wippe.QUESTIONS) check(T.wippe[TEXT[q.id] ?? q.id], `wippe: no text for ${q.id}`);
+  check(Wippe.PAARE.every(([a, b]) => Math.abs(Wippe.gewicht(a) - Wippe.gewicht(b)) >= 2) && !Wippe.PAARE.some((p) => p.includes("kuerbis") && p.includes("stein")), "wippe: a pair too alike to tell");
+  check(Wippe.PAARE.some((p) => p.includes("ballon") && p.includes("stein")), "wippe: the big balloon and the small stone never meet");
+  const w0 = Wippe.create();
+  check(w0.send({ type: "halten" }) && w0.send({ type: "setzen", seite: "links", ding: "ballon" }) && w0.send({ type: "setzen", seite: "rechts", ding: "stein" }) && Wippe.unten(w0.state) === null, "wippe: the owl holds it level");
+  check(w0.send({ type: "loslassen" }) && Wippe.unten(w0.state) === "rechts", "wippe: the stone goes down, the balloon up");
+  check(!w0.send({ type: "setzen", seite: "links", ding: "apple" }) && w0.send({ type: "zurueck" }) && Wippe.imKorb(w0.state).length === 5, "wippe: back into the basket");
+  const w1 = Wippe.create();
+  check(w1.send({ type: "setzen", seite: "links", ding: "maus" }) && w1.send({ type: "setzen", seite: "rechts", ding: "maus" }) && Wippe.unten(w1.state) === null, "wippe: two mice keep it level");
+  const rnd = seeded(61);
+  const now = Date.now();
+  const seen = {};
+  const round = (rec, right) => {
+    const world = Wippe.create();
+    const p = Wippe.plan(rec, world.state, rnd, now);
+    for (const st of p.steps) {
+      for (const e of st.events) check(world.send(e), `wippe: the event ${e.type} before ${st.id} cannot happen`);
+      const s = world.state;
+      check(S.asks(rec, st.skill, now), `wippe: ${st.skill} asked but not in the catalogue`);
+      check(JSON.stringify(Wippe.byId[st.id].answer(s, st.p)) === JSON.stringify(st.answer), `wippe: ${st.id} answer not read from the seesaw`);
+      if (["sehen", "stimmt"].includes(st.id)) check(Wippe.unten(s) !== null && s[Wippe.unten(s)] === (Wippe.gewicht(s.links) > Wippe.gewicht(s.rechts) ? s.links : s.rechts), `wippe: ${st.id} asked before the seesaw tipped`);
+      if (st.id === "vorher") check(s.halt && Wippe.unten(s) === null, "wippe: the seesaw tipped before the guess");
+      if (st.id === "leg") check(Wippe.imKorb(s).some((d) => !st.answer.includes(d)), "wippe: every thing is right");
+      if (st.form === "bild") check(st.p.wahl.includes(st.answer) && new Set(st.p.wahl).size === st.p.wahl.length && st.p.wahl.length >= 3 && st.p.wahl.filter((t) => Wippe.gewicht(t) > Wippe.gewicht(st.p.tier)).length === 1, `wippe: ${st.id} cards do not hold the answer once`);
+      seen[st.id] = (seen[st.id] ?? 0) + 1;
+      if (st.form === "janein") seen[`${st.id}:${st.answer}`] = (seen[`${st.id}:${st.answer}`] ?? 0) + 1;
+      S.answer(rec, st.skill, right(st), now);
+      for (const e of st.after) check(world.send(e), `wippe: the event ${e.type} after ${st.id} cannot happen`);
+      check(!world.state.halt && Wippe.unten(world.state) !== null, `wippe: the seesaw does not tip after ${st.id}`);
+    }
+    for (const e of p.end) check(world.send(e), "wippe: the things cannot go back");
+    check(Wippe.imKorb(world.state).length === 5 && !world.state.links && !world.state.rechts, "wippe: the basket is not full at the end");
+    return p.steps;
+  };
+  for (let i = 0; i < 200; i++) {
+    const asked = round(S.valid(null), () => true);
+    check(asked.length === 1 && asked[0].id === "sehen", "wippe: a new child gets more than one easy question");
+  }
+  const rec = S.valid(null);
+  const sureAt = {};
+  let n = 0;
+  for (let r = 0; r < 600; r++) {
+    n += round(rec, () => rnd() < 0.95).length;
+    for (const k of Wippe.SKILLS) if (S.isSure(rec, k, now) && sureAt[k] === undefined) sureAt[k] = n;
+  }
+  console.log("The seesaw, a good child, sicher after question: " + Wippe.SKILLS.map((k) => `${k} ${sureAt[k] ?? "–"}`).join(", "));
+  for (const k of Wippe.SKILLS) check(rec.skills[k]?.wasSure, `wippe: ${k} never became sicher`);
+  for (const q of Wippe.QUESTIONS) check((seen[q.id] ?? 0) > 3, `wippe: ${q.id} came only ${seen[q.id] ?? 0} times`);
+  check((seen["stimmt:ja"] ?? 0) > 3 && (seen["stimmt:nein"] ?? 0) > 3, "wippe: stimmt not both yes and no");
 }
 
 // The second try after a miss (scene.js, teich.js, 29.11.): two numbers stay, the right one and the nearest other

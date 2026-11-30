@@ -16,6 +16,7 @@ const BK_BILD = { haus: "घर", baum: "रूख", boot: "डुङ्गा",
 const ZI_TUN = { fruehstueck: "बिहानको खाना", spielen: "खेल्ने", mittagessen: "दिउँसोको खाना", baden: "नुहाउने", schlafen: "सुत्ने" };
 const ZI_DING = { klatschen: "एकपटक ताली बजाउने", keks: "बिस्कुट खाने", baden: "नुहाउने", schlafen: "सुत्ने" };
 const ZI_TAG = ["सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार", "आइतबार"];
+const WI_NOM = { kuerbis: "फर्सी", stein: "ढुङ्गा", apple: "स्याउ", kiesel: "गिट्टी", ballon: "बेलुन" };
 const TH_TIER = { hare: "खरायो", frog: "भ्यागुतो", maus: "मुसा", igel: "दुम्सी", vogel: "चरा", katze: "बिरालो" };
 const TH_WO = { auf: "छानामाथि", unter: "घरमुनि", neben: "घरको छेउमा", vor: "घरको अगाडि", hinter: "घरको पछाडि", zwischen: "घर र रूखको बीचमा" };
 export default {
@@ -43,7 +44,7 @@ export default {
   weg: {
     at: {
       teich: "पिकनिकमा",
-      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग", bach: "खोलामा", tierhaus: "जनावर घरमा", perlen: "मोतीको मालामा", zimmer: "लाटोकोसेरोको कोठामा", malbrett: "चित्र पाटीमा", rampe: "ढलानमा",
+      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", bauklotz: "ब्लकहरूसँग", bach: "खोलामा", tierhaus: "जनावर घरमा", perlen: "मोतीको मालामा", zimmer: "लाटोकोसेरोको कोठामा", malbrett: "चित्र पाटीमा", rampe: "ढलानमा", wippe: "सिसअमा",
     },
     start: (at) => `आऊ, ${at} सुरु गरौँ!`,
     neu: (at) => `${at} केही नयाँ छ!`,
@@ -87,7 +88,7 @@ export default {
 
   places: {
     home: "घर", teich: "पिकनिक",
-    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू", bach: "खोला", tierhaus: "जनावर घर", perlen: "मोतीको माला", zimmer: "लाटोकोसेरोको कोठा", malbrett: "चित्र पाटी", rampe: "ढलान",
+    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", bauklotz: "ब्लकहरू", bach: "खोला", tierhaus: "जनावर घर", perlen: "मोतीको माला", zimmer: "लाटोकोसेरोको कोठा", malbrett: "चित्र पाटी", rampe: "ढलान", wippe: "सिसअ",
   },
   portals: "अरू ठाउँ जाने बाटो",
 
@@ -230,6 +231,20 @@ export default {
     ding: { ball: "बल", dose: "टिनको डिब्बा", paket: "पोका" },
     form: { kreis: "गोलो", dreieck: "त्रिभुज", quadrat: "वर्ग", rechteck: "आयत" },
     kiste: "बाकस",
+    korb: "टोकरी",
+  },
+  wippe: {
+    title: "सिसअ",
+    start: "यो सिसअ हो। जुन गह्रौँ छ, त्यो तल जान्छ।",
+    sehen: "कुन चाहिँ गह्रौँ छ?",
+    leg: { apple: "सिसअमा स्याउभन्दा गह्रौँ कुरा राख!", kiesel: "सिसअमा गिट्टीभन्दा गह्रौँ कुरा राख!", ballon: "सिसअमा बेलुनभन्दा गह्रौँ कुरा राख!" },
+    vorher: "लाटोकोसेरोले अब छोड्छ। कुन चाहिँ तल जान्छ?",
+    sagt: { schwerer: (d) => `${WI_NOM[d]} गह्रौँ छ।`, leichter: (d) => `${WI_NOM[d]} हलुका छ।` },
+    tiere: { maus: "मुसा माथि जान चाहन्छ। अर्को पट्टि को बस्छ?", katze: "बिरालो माथि जान चाहन्छ। अर्को पट्टि को बस्छ?" },
+    ende: "लाटोकोसेरोले सबै टोकरीमा फर्काउँछ।",
+    name: { kuerbis: "फर्सी", stein: "ढुङ्गा", apple: "स्याउ", kiesel: "गिट्टी", ballon: "बेलुन" },
+    tier: { baer: "भालु", katze: "बिरालो", maus: "मुसा", vogel: "चरा" },
+    seite: { links: "बायाँ आसन", rechts: "दायाँ आसन" },
     korb: "टोकरी",
   },
 

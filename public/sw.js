@@ -94,6 +94,8 @@ const FILES = [
   "/offen/tierhaus-welt.js",
   "/offen/tierhaus.js",
   "/offen/weg.js",
+  "/offen/wippe-welt.js",
+  "/offen/wippe.js",
   "/offen/world.js",
   "/offen/zahlen.js",
   "/offen/zimmer-welt.js",
