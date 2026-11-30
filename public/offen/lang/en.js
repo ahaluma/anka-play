@@ -11,6 +11,10 @@ const was = (w) => (w === "one" ? "one was" : `${w} were`);
 
 const BLUME = { rot: "red flower", blau: "blue flower", gelb: "yellow flower", lila: "purple flower" };
 const DAUER = { schlafen: "sleeping all night", fruehstueck: "eating a carrot", baden: "having a bath", wachsen: "growing a carrot" };
+const BS_FORM = { kreis: "circle", dreieck: "triangle", quadrat: "square", rechteck: "rectangle" };
+const BS_KOERPER = { kugel: "ball", wuerfel: "cube", rolle: "roll", quader: "brick" };
+const BS_TIER = { hare: "hare", frog: "frog", maus: "mouse", igel: "hedgehog", vogel: "bird", katze: "cat" };
+const BS_HIN = { auf: "on the roof", unter: "under the roof", neben: "next to the house", vor: "in front of the house", hinter: "behind the house", zwischen: "between the house and the tree" };
 export default {
   title: "Pond",
   open: "Play at the pond",
@@ -36,7 +40,7 @@ export default {
   weg: {
     at: {
       teich: "at the picnic",
-      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground",
+      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", baustelle: "at the building site",
     },
     start: (at) => `Come, let's start ${at}!`,
     neu: (at) => `There is something new ${at}!`,
@@ -80,10 +84,51 @@ export default {
 
   places: {
     home: "Home", teich: "Picnic",
-    garten: "Garden", huette: "Hut", spielplatz: "Playground",
+    garten: "Garden", huette: "Hut", spielplatz: "Playground", baustelle: "Building site",
   },
   portals: "Ways to other places",
 
+  baustelle: {
+    title: "Building site",
+    start: "We are building the animals a house. Help me!",
+    fertig: "The house is finished!",
+    tiere: "Here come the animals.",
+    brett: "Which board is longer?",
+    reicht: "Does the board reach across the ditch?",
+    zuKurz: "Too short! The board falls into the ditch.",
+    rollt: "Everything slides down the ramp now. What rolls?",
+    bleibt: "Everything slides down the ramp now. What stays up on top?",
+    kies: "Look quickly! Is it about five or about fifty stones?",
+    ordnen: "Put the boards in order, from short to long!",
+    messen: "How many stones long is the board?",
+    form: (f) => `Tap the ${BS_FORM[f]}!`,
+    ist: (f) => `This is a ${BS_FORM[f]}.`,
+    luecke: "Which stone fits into the gap?",
+    ecken: "How many corners does the stone have?",
+    bauen: "Build the roof like on the plan!",
+    genau: "Which window is exactly like the plan?",
+    haelfte: "The window is only half done. Which half fits?",
+    schwerer: "The crane lifts both up now. Which is heavier?",
+    stapel: "Which stack is taller?",
+    vonoben: (d) => `The crane driver sees the ${BS_KOERPER[d]} from above. What does it look like?`,
+    setz: (t, p) => `Put the ${BS_TIER[t]} ${BS_HIN[p]}!`,
+    wo: (p) => `Who is sitting ${BS_HIN[p]}?`,
+    schau: "Look closely!",
+    weg: "Who is gone?",
+    pfuetze: "The house shows in the puddle like in a mirror.",
+    spiegel: "A different animal sits in the water. Tap it!",
+    tierName: { hare: "Hare", frog: "Frog", maus: "Mouse", igel: "Hedgehog", vogel: "Bird", katze: "Cat" },
+    formName: { kreis: "Circle", dreieck: "Triangle", quadrat: "Square", rechteck: "Rectangle" },
+    dingName: { kuerbis: "Pumpkin", stein: "Rock", apfel: "Apple", kiesel: "Pebble", ballon: "Balloon" },
+    koerperName: { kugel: "Ball", wuerfel: "Cube", rolle: "Roll", quader: "Brick" },
+    platzName: { auf: "on the roof", unter: "under the roof", neben: "next to the house", vor: "in front of the house", hinter: "behind the house", zwischen: "between the house and the tree" },
+    brettName: "Board",
+    stapelName: "Stack",
+    fensterName: "Window",
+    haelfteName: "Half",
+    plan: "Plan",
+    rampe: "Ramp",
+  },
   garten: {
     title: "Garden",
     steer: "Help the mole get to the carrot!",

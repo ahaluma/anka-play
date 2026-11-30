@@ -214,6 +214,10 @@ const SYMBOLS = {
   puppe: `<symbol id="fig-puppe" viewBox="0 0 40 40"><path d="M4 5h32" class="f-twig"/><path d="M20 5v4" class="f-line"/>
       <path d="M20 9C27 12 27 28 20 36C13 28 13 12 20 9Z" class="f-pupa"/>
       <path d="M15.5 17q4.5 2 9 0M15 23q5 2.5 10 0M16 29q4 2 8 0" class="f-vein"/></symbol>`,
+  // The building site (baustelle.js): a big light balloon for the crane, a brick that does not roll.
+  ballon: `<symbol id="fig-ballon" viewBox="0 0 40 40"><path d="M20 30q-2 4 1 9" class="f-line"/><ellipse cx="20" cy="15" rx="12" ry="14" class="f-apple"/>
+      <path d="M18 29h4l-2 2Z" class="f-apple"/><ellipse cx="15" cy="10" rx="3" ry="5" class="f-shine"/></symbol>`,
+  quader: `<symbol id="fig-quader" viewBox="0 0 40 40"><path d="M3 18 12 11H37L28 18Z" class="f-solid qd top"/><path d="M3 18H28V32H3Z" class="f-solid qd"/><path d="M28 18 37 11V25L28 32Z" class="f-solid qd side"/></symbol>`,
   kreis: `<symbol id="fig-kreis" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" class="f-shape"/></symbol>`,
   dreieck: `<symbol id="fig-dreieck" viewBox="0 0 40 40"><path d="M20 4L37 34H3Z" class="f-shape"/></symbol>`,
   quadrat: `<symbol id="fig-quadrat" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="2" class="f-shape"/></symbol>`,

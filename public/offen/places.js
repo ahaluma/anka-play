@@ -4,13 +4,15 @@
 // tools/check-offen.mjs checks both rules.
 
 export const PLACES = [
-  // Four places since 29.11. (decided: every maths skill meant for preschool children at one of them; the hopscotch,
-  // the beads, the hill, the stream, the hare's house and the workshop left the map, their skills move into these
-  // four). The ring goes round the memory table in the middle of the map.
+  // Five places since 29.11. (decided: every maths skill meant for preschool children at one of them; the hopscotch,
+  // the beads, the hill, the stream, the hare's house and the workshop left the map, their skills moved into the
+  // four places and into the building site, the plan "Orte nach Fragenkatalog"). The ring goes round the memory
+  // table in the middle of the map.
   { id: "teich", links: ["garten", "spielplatz"] },
   { id: "spielplatz", links: ["teich", "huette"] },
-  { id: "huette", links: ["spielplatz", "garten"] },
-  { id: "garten", links: ["huette", "teich"] },
+  { id: "huette", links: ["spielplatz", "baustelle"] },
+  { id: "baustelle", links: ["huette", "garten"] },
+  { id: "garten", links: ["baustelle", "teich"] },
 ];
 
 /** The memory world (memory/): four tables in a ring, the same rule. */

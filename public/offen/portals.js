@@ -28,6 +28,10 @@ const MINI = {
     <circle cx="16" cy="23" r="4" class="m-apple"/><circle cx="25" cy="23" r="4" class="m-blue"/><circle cx="21" cy="16" r="4" class="m-yellow"/>
     <circle cx="21" cy="34" r="2.5" class="m-knob"/>
     <circle cx="46" cy="33" r="4" class="m-apple"/><circle cx="46" cy="25" r="4" class="m-apple"/><circle cx="55" cy="33" r="4" class="m-blue"/>`,
+  // The building site: a crane's beam over a little house of shaped stones, a board across a ditch.
+  baustelle: `<path d="M34 4h24M46 4v6" class="m-flight"/><rect x="42" y="10" width="7" height="7" class="m-yellow"/>
+    <path d="M8 22 21 11 34 22Z" class="m-blue"/><rect x="10" y="22" width="22" height="13" class="m-card"/>
+    <rect x="18" y="27" width="6" height="8" class="m-trunk"/><rect x="2" y="36" width="56" height="3" rx="1" class="m-trunk"/>`,
   // Home: a little house.
   home: `<rect x="17" y="17" width="26" height="19" rx="1.5" class="m-wall"/><path d="M13 19 30 5 47 19Z" class="m-roof"/>
     <rect x="26" y="25" width="8" height="11" rx="1" class="m-trunk"/>`,

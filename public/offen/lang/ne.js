@@ -12,6 +12,10 @@ const RANG = { rot: "रातो", blau: "निलो", gelb: "पहेँल
 
 const BLUME = { rot: "रातो फूल", blau: "निलो फूल", gelb: "पहेँलो फूल", lila: "बैजनी फूल" };
 const DAUER = { schlafen: "रातभरि सुत्न", fruehstueck: "एउटा गाजर खान", baden: "नुहाउन", wachsen: "गाजर हुर्कन" };
+const BS_FORM = { kreis: "गोलो", dreieck: "त्रिभुज", quadrat: "वर्ग", rechteck: "आयत" };
+const BS_KOERPER = { kugel: "गोलालाई", wuerfel: "घनलाई", rolle: "बेलनालाई", quader: "इँटालाई" };
+const BS_TIER = { hare: "खरायो", frog: "भ्यागुतो", maus: "मुसा", igel: "दुम्सी", vogel: "चरा", katze: "बिरालो" };
+const BS_HIN = { auf: "छानामाथि", unter: "छानामुनि", neben: "घरको छेउमा", vor: "घरको अगाडि", hinter: "घरको पछाडि", zwischen: "घर र रूखको बीचमा" };
 export default {
   title: "पोखरी",
   open: "पोखरीमा खेल",
@@ -37,7 +41,7 @@ export default {
   weg: {
     at: {
       teich: "पिकनिकमा",
-      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा",
+      huette: "कुटीमा", garten: "बगैँचामा", spielplatz: "खेल मैदानमा", baustelle: "निर्माण स्थलमा",
     },
     start: (at) => `आऊ, ${at} सुरु गरौँ!`,
     neu: (at) => `${at} केही नयाँ छ!`,
@@ -81,10 +85,51 @@ export default {
 
   places: {
     home: "घर", teich: "पिकनिक",
-    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान",
+    garten: "बगैँचा", huette: "कुटी", spielplatz: "खेल मैदान", baustelle: "निर्माण स्थल",
   },
   portals: "अरू ठाउँ जाने बाटो",
 
+  baustelle: {
+    title: "निर्माण स्थल",
+    start: "हामी जनावरहरूका लागि घर बनाउँछौँ। मलाई सघाऊ!",
+    fertig: "घर बनिसक्यो!",
+    tiere: "जनावरहरू आए।",
+    brett: "कुन फल्याक लामो छ?",
+    reicht: "के फल्याक खाल्डोको पारिसम्म पुग्छ?",
+    zuKurz: "छोटो भयो! फल्याक खाल्डोमा खस्यो।",
+    rollt: "अब सबै ओरालोमा झर्छन्। कुन गुड्छ?",
+    bleibt: "अब सबै ओरालोमा झर्छन्। कुन माथि नै रहन्छ?",
+    kies: "छिटो हेर! कति ढुङ्गा छन्, करिब पाँच कि पचास?",
+    ordnen: "फल्याकहरू छोटोदेखि लामोसम्म मिलाऊ!",
+    messen: "फल्याक कति ढुङ्गा लामो छ?",
+    form: (f) => `${BS_FORM[f]}मा थिच!`,
+    ist: (f) => `यो ${BS_FORM[f]} हो।`,
+    luecke: "कुन ढुङ्गा प्वालमा मिल्छ?",
+    ecken: "यो ढुङ्गाका कति कुना छन्?",
+    bauen: "नक्सामा जस्तै छाना बनाऊ!",
+    genau: "कुन झ्याल नक्सामा जस्तै ठ्याक्कै उस्तै छ?",
+    haelfte: "झ्याल आधा मात्र बनेको छ। कुन आधा मिल्छ?",
+    schwerer: "अब क्रेनले दुवै उचाल्छ। कुन गह्रौँ छ?",
+    stapel: "कुन थुप्रो अग्लो छ?",
+    vonoben: (d) => `क्रेन चालकले ${BS_KOERPER[d]} माथिबाट हेर्छ। त्यो कस्तो देखिन्छ?`,
+    setz: (t, p) => `${BS_TIER[t]}लाई ${BS_HIN[p]} राख!`,
+    wo: (p) => `${BS_HIN[p]} को बसेको छ?`,
+    schau: "राम्ररी हेर!",
+    weg: "को हरायो?",
+    pfuetze: "पानीमा घर ऐनामा जस्तै देखिन्छ।",
+    spiegel: "पानीमा अर्कै जनावर छ। त्यसलाई थिच!",
+    tierName: { hare: "खरायो", frog: "भ्यागुतो", maus: "मुसा", igel: "दुम्सी", vogel: "चरा", katze: "बिरालो" },
+    formName: { kreis: "गोलो", dreieck: "त्रिभुज", quadrat: "वर्ग", rechteck: "आयत" },
+    dingName: { kuerbis: "फर्सी", stein: "ढुङ्गा", apfel: "स्याउ", kiesel: "सानो ढुङ्गा", ballon: "बेलुन" },
+    koerperName: { kugel: "गोला", wuerfel: "घन", rolle: "बेलना", quader: "इँटा" },
+    platzName: { auf: "छानामाथि", unter: "छानामुनि", neben: "घरको छेउमा", vor: "घरको अगाडि", hinter: "घरको पछाडि", zwischen: "घर र रूखको बीचमा" },
+    brettName: "फल्याक",
+    stapelName: "थुप्रो",
+    fensterName: "झ्याल",
+    haelfteName: "आधा",
+    plan: "नक्सा",
+    rampe: "ओरालो",
+  },
   garten: {
     title: "बगैँचा",
     steer: "छुचुन्द्रोलाई गाजरसम्म पुर्‍याऊ!",

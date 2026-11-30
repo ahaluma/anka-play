@@ -72,6 +72,28 @@ export const SKILLS = [
   // The garden (garten-welt.js): directions and ways. One arrow first; a way of several arrows once it is sicher.
   { id: "pfeil", strand: "wege", after: [], places: ["garten"] },
   { id: "pfeilweg", strand: "wege", after: ["pfeil"], places: ["garten"] },
+  // The building site (baustelle-welt.js, the plan "Orte nach Fragenkatalog", 29.11.): the child and the owl build
+  // the animals a house. Space and position, shapes and sizes, each with its old id (the hill, the stream, the
+  // workshop until 29.11.), so a child's progress comes back. "hoeher" went into "laenger", "nachmalen" into
+  // "genau" (MERGED below). An estimate, measuring, corners, symmetry, the view from above and "vor, hinter,
+  // zwischen" are Rand.
+  { id: "koerper", strand: "formen", after: [], places: ["baustelle"] },
+  { id: "laenger", strand: "messen", after: [], places: ["baustelle"] },
+  { id: "ordnen3", strand: "messen", after: ["laenger"], places: ["baustelle"] },
+  { id: "formen", strand: "formen", after: [], places: ["baustelle"] },
+  { id: "formen2", strand: "formen", after: ["formen"], places: ["baustelle"] },
+  { id: "bauen", strand: "formen", after: ["formen"], places: ["baustelle"] },
+  { id: "genau", strand: "raum", after: [], places: ["baustelle"] },
+  { id: "schwerer", strand: "messen", after: [], places: ["baustelle"] },
+  { id: "lage1", strand: "raum", after: [], places: ["baustelle"] },
+  { id: "bildmerken", strand: "raum", after: [], places: ["baustelle"] },
+  { id: "vergleichen", strand: "raum", after: [], places: ["baustelle"] },
+  { id: "schaetzzahl", strand: "zahlen", after: ["zaehlen10"], places: ["baustelle"], rand: true },
+  { id: "messen", strand: "messen", after: ["laenger", "zaehlen5"], places: ["baustelle"], rand: true },
+  { id: "ecken", strand: "formen", after: ["formen2"], places: ["baustelle"], rand: true },
+  { id: "symmetrie", strand: "raum", after: ["genau"], places: ["baustelle"], rand: true },
+  { id: "vonoben", strand: "raum", after: ["koerper", "formen"], places: ["baustelle"], rand: true },
+  { id: "lage2", strand: "raum", after: ["lage1"], places: ["baustelle"], rand: true },
   // The hut (huette-welt.js): chance and data. What can come out of the glass first; what comes for sure, what
   // comes more likely and reading the board's columns once that is sicher.
   { id: "moeglich", strand: "daten", after: [], places: ["huette"] },
@@ -125,6 +147,7 @@ export const LEVELS = [
   ["teilen", "rest"],
   ["fuenfer", "zehner"],
   ["muster2", "muster3"],
+  ["lage1", "lage2"],
 ];
 const chainOf = (id) => LEVELS.find((c) => c.includes(id)) ?? [id];
 const above = (id) => chainOf(id).slice(chainOf(id).indexOf(id) + 1);

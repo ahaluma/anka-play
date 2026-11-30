@@ -55,6 +55,11 @@ const calls = (W, T) => ({
   "garten.wochentag": Object.values(T.garten.tage).map((t) => [t]),
   "garten.dauer": [["schlafen", "fruehstueck"], ["baden", "schlafen"], ["wachsen", "baden"], ["fruehstueck", "wachsen"]],
   "garten.uebertragen": [["rot", "gelb"], ["blau", "lila"], ["lila", "rot"]],
+  // The building site (offen/baustelle.js, 29.11.).
+  "baustelle.form": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "baustelle.ist": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]],
+  "baustelle.vonoben": [["kugel"], ["wuerfel"], ["rolle"], ["quader"]],
+  "baustelle.setz": ["hare", "frog", "maus", "igel", "vogel", "katze"].flatMap((t) => ["auf", "unter", "neben", "vor", "hinter", "zwischen"].map((p) => [t, p])),
+  "baustelle.wo": ["auf", "unter", "neben", "vor", "hinter", "zwischen"].map((p) => [p]),
   "weg.start": Object.values(T.weg.at).map((a) => [a]), "weg.neu": Object.values(T.weg.at).map((a) => [a]),
   "weg.besuch": Object.values(T.weg.at).map((a) => [a]), "weg.ueben": Object.values(T.weg.at).map((a) => [a]),
   "weg.placeDone": Object.values(T.weg.at).map((a) => [a]),

@@ -16,6 +16,13 @@ const sitzen = (k, w) => (k === 1 ? "sitzt einer" : k === 0 ? "sitzt keiner" : `
 
 const BLUME = { rot: "rote Blume", blau: "blaue Blume", gelb: "gelbe Blume", lila: "lila Blume" };
 const DAUER = { schlafen: "eine Nacht schlafen", fruehstueck: "eine Karotte essen", baden: "baden", wachsen: "eine Karotte wachsen lassen" };
+// Die Baustelle: Formen, Körper, Tiere und Plätze im richtigen Fall.
+const BS_AKK = { kreis: "den Kreis", dreieck: "das Dreieck", quadrat: "das Quadrat", rechteck: "das Rechteck" };
+const BS_NOM = { kreis: "ein Kreis", dreieck: "ein Dreieck", quadrat: "ein Quadrat", rechteck: "ein Rechteck" };
+const BS_KOERPER = { kugel: ["die Kugel", "sie"], wuerfel: ["den Würfel", "er"], rolle: ["die Rolle", "sie"], quader: ["den Ziegel", "er"] };
+const BS_TIER = { hare: "den Hasen", frog: "den Frosch", maus: "die Maus", igel: "den Igel", vogel: "den Vogel", katze: "die Katze" };
+const BS_HIN = { auf: "auf das Dach", unter: "unter das Dach", neben: "neben das Haus", vor: "vor das Haus", hinter: "hinter das Haus", zwischen: "zwischen Haus und Baum" };
+const BS_WO = { auf: "auf dem Dach", unter: "unter dem Dach", neben: "neben dem Haus", vor: "vor dem Haus", hinter: "hinter dem Haus", zwischen: "zwischen Haus und Baum" };
 export default {
   title: "Teich",
   open: "Teich frei spielen",
@@ -47,7 +54,7 @@ export default {
   weg: {
     at: {
       teich: "beim Picknick",
-      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz",
+      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", baustelle: "auf der Baustelle",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
     neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
@@ -96,13 +103,56 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Picknick",
-    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz",
+    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", baustelle: "Baustelle",
   },
   portals: "Wege zu anderen Orten",
 
   // Der Garten: eine Schleife. Eine Karotte wächst, das Kind lenkt den Maulwurf hin, dann ein- oder zweimal raten,
   // wo er nach den Pfeilen auf dem Zettel rauskommt. Die Pfeile sagen die Richtung; gesagt wird nur, was das Bild
   // nicht trägt: die Anweisung beim Lenken und die Frage. Dass die Karotte wächst, zeigt das Bild.
+  // Die Baustelle (baustelle.js, 29.11.): Kind und Eule bauen den Tieren ein Haus. Gesagt wird nur, was das Bild
+  // nicht trägt: das Wort (länger, schwerer, unter) und die Frage.
+  baustelle: {
+    title: "Baustelle",
+    start: "Wir bauen den Tieren ein Haus. Hilf mit!",
+    fertig: "Das Haus ist fertig!",
+    tiere: "Da kommen die Tiere.",
+    brett: "Welches Brett ist länger?",
+    reicht: "Reicht das Brett über den Graben?",
+    zuKurz: "Zu kurz! Das Brett fällt in den Graben.",
+    rollt: "Gleich rutscht alles die Rampe hinunter. Was rollt?",
+    bleibt: "Gleich rutscht alles die Rampe hinunter. Was bleibt oben liegen?",
+    kies: "Schau schnell! Sind das ungefähr fünf oder fünfzig Steine?",
+    ordnen: "Leg die Bretter vom kurzen zum langen!",
+    messen: "Wie viele Steine lang ist das Brett?",
+    form: (f) => `Tipp auf ${BS_AKK[f]}!`,
+    ist: (f) => `Das ist ${BS_NOM[f]}.`,
+    luecke: "Welcher Stein passt in die Lücke?",
+    ecken: "Wie viele Ecken hat der Stein?",
+    bauen: "Bau das Dach wie auf dem Plan!",
+    genau: "Welches Fenster ist genau wie auf dem Plan?",
+    haelfte: "Das Fenster ist erst halb. Welche Hälfte passt dazu?",
+    schwerer: "Gleich hebt der Kran beide hoch. Was ist schwerer?",
+    stapel: "Welcher Stapel ist höher?",
+    vonoben: (d) => `Der Kranfahrer sieht ${BS_KOERPER[d][0]} von oben. Wie sieht ${BS_KOERPER[d][1]} aus?`,
+    setz: (t, p) => `Setz ${BS_TIER[t]} ${BS_HIN[p]}!`,
+    wo: (p) => `Wer sitzt ${BS_WO[p]}?`,
+    schau: "Schau gut hin!",
+    weg: "Wer ist weg?",
+    pfuetze: "Das Haus spiegelt sich in der Pfütze.",
+    spiegel: "Im Wasser sitzt ein anderes Tier. Tipp darauf!",
+    tierName: { hare: "Hase", frog: "Frosch", maus: "Maus", igel: "Igel", vogel: "Vogel", katze: "Katze" },
+    formName: { kreis: "Kreis", dreieck: "Dreieck", quadrat: "Quadrat", rechteck: "Rechteck" },
+    dingName: { kuerbis: "Kürbis", stein: "Stein", apfel: "Apfel", kiesel: "Kieselstein", ballon: "Luftballon" },
+    koerperName: { kugel: "Kugel", wuerfel: "Würfel", rolle: "Rolle", quader: "Ziegel" },
+    platzName: { auf: "auf dem Dach", unter: "unter dem Dach", neben: "neben dem Haus", vor: "vor dem Haus", hinter: "hinter dem Haus", zwischen: "zwischen Haus und Baum" },
+    brettName: "Brett",
+    stapelName: "Stapel",
+    fensterName: "Fenster",
+    haelfteName: "Hälfte",
+    plan: "Plan",
+    rampe: "Rampe",
+  },
   garten: {
     title: "Garten",
     steer: "Hilf dem Maulwurf zur Karotte!",
