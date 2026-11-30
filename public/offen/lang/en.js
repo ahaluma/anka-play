@@ -15,6 +15,7 @@ const BK_BILD = { haus: "house", baum: "tree", boot: "boat", auto: "car" };
 const ZI_TUN = { fruehstueck: "breakfast", spielen: "playing", mittagessen: "lunch", baden: "the bath", schlafen: "sleep" };
 const ZI_DING = { klatschen: "clapping once", keks: "eating a biscuit", baden: "having a bath", schlafen: "sleeping" };
 const ZI_TAG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const WI_NOM = { kuerbis: "The pumpkin", stein: "The stone", apple: "The apple", kiesel: "The pebble", ballon: "The balloon" };
 const TH_TIER = { hare: "hare", frog: "frog", maus: "mouse", igel: "hedgehog", vogel: "bird", katze: "cat" };
 const TH_WO = { auf: "on the roof", unter: "under the house", neben: "next to the house", vor: "in front of the house", hinter: "behind the house", zwischen: "between the house and the tree" };
 export default {
@@ -42,7 +43,7 @@ export default {
   weg: {
     at: {
       teich: "at the picnic",
-      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house", perlen: "at the bead string", zimmer: "in the owl's room", malbrett: "at the drawing boards", rampe: "at the ramp",
+      huette: "in the hut", garten: "in the garden", spielplatz: "at the playground", bauklotz: "at the building blocks", bach: "by the stream", tierhaus: "at the animal house", perlen: "at the bead string", zimmer: "in the owl's room", malbrett: "at the drawing boards", rampe: "at the ramp", wippe: "at the seesaw",
     },
     start: (at) => `Come, let's start ${at}!`,
     neu: (at) => `There is something new ${at}!`,
@@ -86,7 +87,7 @@ export default {
 
   places: {
     home: "Home", teich: "Picnic",
-    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house", perlen: "Bead string", zimmer: "Owl's room", malbrett: "Drawing boards", rampe: "Ramp",
+    garten: "Garden", huette: "Hut", spielplatz: "Playground", bauklotz: "Building blocks", bach: "Stream", tierhaus: "Animal house", perlen: "Bead string", zimmer: "Owl's room", malbrett: "Drawing boards", rampe: "Ramp", wippe: "Seesaw",
   },
   portals: "Ways to other places",
 
@@ -229,6 +230,20 @@ export default {
     ding: { ball: "Ball", dose: "Tin", paket: "Parcel" },
     form: { kreis: "Circle", dreieck: "Triangle", quadrat: "Square", rechteck: "Rectangle" },
     kiste: "Crate",
+    korb: "Basket",
+  },
+  wippe: {
+    title: "Seesaw",
+    start: "This is the seesaw. The heavier side goes down.",
+    sehen: "Which is heavier?",
+    leg: { apple: "Put something on the seesaw that is heavier than the apple!", kiesel: "Put something on the seesaw that is heavier than the pebble!", ballon: "Put something on the seesaw that is heavier than the balloon!" },
+    vorher: "The owl lets go soon. Which one goes down?",
+    sagt: { schwerer: (d) => `${WI_NOM[d]} is heavier.`, leichter: (d) => `${WI_NOM[d]} is lighter.` },
+    tiere: { maus: "The mouse wants to go up high. Who sits on the other side?", katze: "The cat wants to go up high. Who sits on the other side?" },
+    ende: "The owl puts everything back in the basket.",
+    name: { kuerbis: "Pumpkin", stein: "Stone", apple: "Apple", kiesel: "Pebble", ballon: "Balloon" },
+    tier: { baer: "Bear", katze: "Cat", maus: "Mouse", vogel: "Bird" },
+    seite: { links: "Left seat", rechts: "Right seat" },
     korb: "Basket",
   },
 

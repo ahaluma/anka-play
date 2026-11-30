@@ -5,7 +5,7 @@ Stand: 29.11.2026. Der Plan, wie die Orte den [Fragenkatalog](FRAGENKATALOG.md) 
 | Pull Request | Stand |
 | --- | --- |
 | 1 Garten | zurückgebaut (30.11.): bleibt wie vorher, dazu nur links/rechts und „Stimmt das?“ |
-| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | Bauklötze, Hölzer am Bach, Tierhaus, Perlenkette, Eulenzimmer, Malbrett und Rampe gebaut, die anderen offen |
+| 2 bis 9: acht kleine Orte (statt Baustelle, 30.11.) | alle acht gebaut: Bauklötze, Hölzer am Bach, Tierhaus, Perlenkette, Eulenzimmer, Malbrett, Rampe, Wippe |
 | 3 Spielplatz | offen |
 | 4 Picknick | offen |
 | 5 Hütte | offen |
@@ -25,7 +25,7 @@ Der Garten-Ausbau (Gartentag mit Himmel, Blumen am Zaun, Klatschen, Töpfe) war 
 | Eulenzimmer | Fenster mit Himmel, Zimmer der Eule, Kalender | `tageszeit`, `dauer`, Tagesablauf als `vorher`; Rand `gestern`, `woche` | gebaut |
 | Malbrett | zwei Tafeln | `genau`, `vergleichen`; Rand `symmetrie` | gebaut |
 | Rampe | Brett, Kiste mit Körpern | `koerper`; Rand `vonoben` | gebaut |
-| Wippe | eine Wippe | `schwerer` | offen |
+| Wippe | eine Wippe | `schwerer` | gebaut |
 
 Die Baustelle fällt weg (ihr Zwischenstand liegt auf dem Branch `claude/orte-baustelle`, Teile werden weiterverwendet).
 
@@ -338,6 +338,7 @@ Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „al
 | Malbrett: genau | Welches kleine Bild ist genau gleich wie die Tafel der Eule? | Mal das Bild der Eule genau nach! | Die Eule malt ihr Bild ab: wo fehlt noch ein Punkt? | Ich habe genau gleich gemalt. Stimmt das? | Welches Bild ist gleich, nur in Blau? |
 | Malbrett: vergleichen | Ein Feld ist anders. Tipp darauf! | Zwei Felder sind anders. Mach deine Tafel wieder gleich! | Wie viele Felder sind anders? | Hier ist es anders. Stimmt das? | Schau gut hin! Die Eule deckt ihre Tafel zu und ändert etwas: welches Feld ist jetzt anders? |
 | Rampe | Tipp auf den Würfel! | Leg etwas auf die Rampe, das rollt! | Gleich lässt die Eule los: was rollt herunter? | Der Würfel rollt. Stimmt das? | Was sieht aus wie eine Rolle? (Ball, Dose, Paket) |
+| Wippe | Was ist schwerer? (die Wippe ist gekippt) | Leg etwas auf die Wippe, das schwerer ist als der Apfel! | Gleich lässt die Eule los: was geht nach unten? | Der Kürbis ist leichter. Stimmt das? | Die Maus will hoch hinauf: wer setzt sich auf die andere Seite? (Bär, Vogel, Maus) |
 | Bauklötze | Tipp auf das Dreieck! Wo ist noch eins? | Bau das Haus nach! | Gleich dreht die Eule den Stein. Ist er dann ein Dreieck? | Das ist ein Kreis. Stimmt das? | Welcher passt in die Lücke? |
 
 **Hölzer am Bach (30.11.).** Fester Aufbau: Sand, ein Bach (3 bis 5 Steine breit), eine Reihe Steine. Die Eule bringt Stöcke; der längere wird die Brücke, ein zu kurzer fällt ins Wasser, auf den höheren von zwei aufgestellten Stöcken kommt die Fahne, drei der Reihe nach werden ein Zaun, einer liegt an den Steinen zum Messen. Fehlt die Brücke, legt die Eule sie selbst. Stöcke zum Vergleichen sind immer mindestens zwei Steine verschieden lang. Simuliertes Kind, fünf Läufe, bis `laenger` und `ordnen3` sicher sind (mit allen fünf Perspektiven): 95 % richtig etwa 52 Fragen (31–71), 90 % richtig etwa 64 Fragen (39–105), also etwa 9 bis 11 Minuten. Die zusätzlichen Perspektiven kosten keine Zeit: Sie ersetzen eine Frage derselben Fähigkeit. Eine Runde hat 1 bis 3 Fragen.
@@ -347,6 +348,8 @@ Der zurückgebaute Ausbau hatte für ein 95-%-Kind 171 statt 39 Fragen bis „al
 **Malbrett (30.11.).** Fester Aufbau: zwei Tafeln mit je neun Feldern (drei mal drei), links die der Eule, rechts die des Kindes, rote und blaue Kreide. Jede Frage beginnt mit sauberen Tafeln; ein Bild hat drei oder vier Punkte. Das Kind tippt die Felder selbst an, ein Tipp malt den Punkt (oder wischt ihn weg); was noch fehlt, malt die Eule. „Was ist anders?“ (früher das Spiegelbild in der Pfütze) kommt hier auf die zwei Tafeln; „Mal es nach!“ und die halbe Tafel mit dem Strich in der Mitte kommen aus der Werkstatt. Simuliertes Kind, fünf Läufe, bis `genau` und `vergleichen` sicher sind: 95 % richtig etwa 22 Fragen (16–41), 90 % richtig etwa 49 Fragen (20–88), also etwa 4 bis 9 Minuten. Rand danach: `symmetrie`, sicher nach etwa 36 bis 100 Fragen insgesamt.
 
 **Rampe (30.11.).** Fester Aufbau: ein Brett von einem Kasten hinunter zu einem Korb, eine Kiste mit denselben vier Körpern (Kugel, Würfel, Rolle, Quader). Jede Frage beginnt mit allem in der Kiste. Was auf die Rampe kommt, rollt in den Korb oder bleibt oben liegen, sobald die Eule loslässt. Simuliertes Kind, fünf Läufe, bis `koerper` sicher ist: 95 % richtig etwa 10 Fragen (8–20), 90 % richtig etwa 17 Fragen (8–28), also etwa 2 bis 4 Minuten. Rand danach: `vonoben` („Die Eule schaut von oben auf den Würfel. Was sieht sie?“), sobald auch `formen` sicher ist; zusammen etwa 50 Fragen.
+
+**Wippe (30.11.).** Fester Aufbau: eine Wippe auf der Wiese und ein Korb mit denselben fünf Dingen (Kürbis, Stein, Apfel, Kiesel, ein großer, leichter Ballon). Jede Frage beginnt mit leeren Sitzen. Die schwerere Seite geht nach unten; vor dem Raten hält die Eule die Wippe mit zwei Stützen gerade. Dinge zum Vergleichen liegen mindestens zwei Stufen auseinander (Kürbis und Stein kommen nie zusammen), der große Ballon trifft den kleinen Stein. Für 🔑 setzen sich Tiere auf die Wippe; zwei gleiche Tiere halten sie gerade. „leichter“ kommt nur in der ✅-Frage. Simuliertes Kind, fünf Läufe, bis `schwerer` sicher ist: 95 % richtig etwa 12 Fragen (10–22), 90 % richtig etwa 15 Fragen (10–22), also etwa 2 bis 4 Minuten.
 
 **Perlenkette (30.11.).** Fester Aufbau: eine Schnur an der Wand, eine Schale mit Perlen in vier Farben (jede Farbe ein eigener Ton), ein Haken für fertige Ketten. Die Eule fädelt ein Muster zweimal, bevor gefragt wird; am Ende fädelt sie fertig und hängt die Kette auf. Danach klatscht und stampft sie einen Takt zweimal. Simuliertes Kind, fünf Läufe, bis `muster2`, `muster3` und `rhythmus` sicher sind: 95 % richtig etwa 55 Fragen (48–60), 90 % richtig etwa 78 Fragen (48–112), also etwa 9 bis 13 Minuten. Rand danach: `wachsend` und `uebertragen` mit zusammen etwa 30 bis 50 Fragen.
 

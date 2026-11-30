@@ -42,6 +42,7 @@ export default {
     zimmer: "Das Zimmer der Eule mit Fenster, Kalender und Tagesplan: Morgen, Mittag, Abend und Nacht am Himmel erkennen, den Tag der Reihe nach, was länger dauert; gestern und die Wochentage als Ausblick.",
     malbrett: "Zwei Tafeln mit neun Feldern: ein Bild genau nachmalen, finden, was anders ist; die andere Hälfte wie im Spiegel als Ausblick.",
     rampe: "Eine Rampe und eine Kiste mit Kugel, Würfel, Rolle und Quader: die Körper erkennen, was rollt und was liegen bleibt, was zu Hause so aussieht; wie ein Körper von oben aussieht als Ausblick.",
+    wippe: "Eine Wippe und ein Korb mit Kürbis, Stein, Apfel, Kiesel und einem großen, leichten Ballon: Was ist schwerer, ohne es zu heben? Auch Tiere setzen sich auf die Wippe.",
     memory: "Paare finden, ohne Fragen und ohne Sterne: Zahlen und Punkte, Formen, Aufgaben und ihre Ergebnisse. Die Stufe passt sich nach jedem Spiel an.",
   },
 
@@ -100,6 +101,7 @@ export default {
     symmetrie: "die andere Hälfte wie im Spiegel (Ausblick)",
     koerper: "Kugel, Würfel, Rolle, Quader: was rollt",
     vonoben: "wie ein Körper von oben aussieht (Ausblick)",
+    schwerer: "was schwerer ist, ohne es zu heben",
   },
 
   // Einstellungen pro Kind
@@ -120,6 +122,7 @@ export default {
     zimmer: "Beim Zubettgehen über den Tag sprechen: Was haben wir zuerst gemacht, was danach? Was dauert länger, Zähne putzen oder schlafen?",
     malbrett: "Zwei Bilder anschauen, zum Beispiel zwei Socken oder zwei Teller: Was ist gleich, was ist anders?",
     rampe: "Zu Hause ausprobieren: Was rollt vom schrägen Brett, ein Ball, eine Dose, eine Schachtel?",
+    wippe: "Auf dem Spielplatz wippen: Wer geht nach unten? Zu Hause zwei Dinge in die Hände nehmen: Was ist schwerer?",
   },
   doneTitle: (name) => `${name} hat alles gelernt!`,
   doneNote:

@@ -90,6 +90,8 @@ export const MOTIFS = {
   malbrett: () => [0, 200].forEach((ms) => setTimeout(() => glide(1900, 2300, 0, 0.09, "triangle", 0.05), ms)),
   // The ramp: something rolls down.
   rampe: () => glide(520, 260, 0, 0.5, "sine", 0.12),
+  // The seesaw: it goes down with a soft thump.
+  wippe: () => [0, 380].forEach((ms, i) => setTimeout(() => glide(i ? 220 : 330, i ? 160 : 240, 0, 0.18, "sine", 0.14), ms)),
   zimmer: () => [0, 260].forEach((ms) => setTimeout(() => noise(0.03, 0.3, 3000), ms)),
   spielplatz: () => [0, 180, 300, 380].forEach((ms, i) => setTimeout(() => tone(196, 0, 0.08, "sine", 0.3 - i * 0.06), ms)),
 };

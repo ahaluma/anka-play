@@ -23,6 +23,7 @@ const screens = {
   zimmer: () => import("../offen/zimmer.js"),
   malbrett: () => import("../offen/malbrett.js"),
   rampe: () => import("../offen/rampe.js"),
+  wippe: () => import("../offen/wippe.js"),
   memory: () => import("../memory/memory.js"),
   eltern: () => import("../eltern/eltern.js"),
 };

@@ -440,6 +440,7 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 /* Inside a <use> the outer .fig-* class does not reach the symbol, so the colours go by a class of their own. */
 .f-solid.wf { fill: #5b8fd9; } .f-solid.wf.top { fill: #86acea; } .f-solid.wf.side { fill: #3f72bf; }
 .f-solid.qd { fill: #7cbf7a; } .f-solid.qd.top { fill: #a5d6a3; } .f-solid.qd.side { fill: #5a9f58; }
+.f-ballon { fill: #5b95ef; }
 .f-tin { fill: #b9c3cc; stroke: rgba(0, 0, 0, 0.2); } .f-tin.top { fill: #dde3e8; } .f-tin.label { fill: #e8736f; stroke: none; }
 .f-box { fill: #c99a62; stroke: rgba(0, 0, 0, 0.2); } .f-box.top { fill: #ddb886; } .f-box.side { fill: #ad7f48; } .f-tape { fill: none; stroke: #f3e6cf; stroke-width: 2.4; }
 .f-solid.ro { fill: #f2c94c; } .f-solid.ro.top { fill: #f7dc84; } .f-solid.ro.side { fill: #d9ad2c; }
@@ -920,3 +921,25 @@ body.listening .board .sp-wuerfel.offer { pointer-events: auto; }
 .ra-ding.gross { transform: scale(1.6); }
 .ra-ding.choosable { outline: 0.6cqw solid #5b8fe0; cursor: pointer; }
 .ra-ding.answer { box-shadow: 0 0 0 0.9cqw #ffd23f; }
+/* ---- The seesaw (wippe.js, 30.11.): a board on a trestle, a basket with five things; 100cqw square. */
+.wi-stage { position: relative; container-type: inline-size; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; overflow: hidden; border-radius: 14px; }
+.wi-stage > * { position: absolute; }
+.wi-himmel { inset: 0; background: linear-gradient(#bfe2f7, #e9f5fb); }
+.wi-wiese { left: 0; right: 0; top: 62cqw; bottom: 0; background: #a9d18e; box-shadow: inset 0 1cqw 0 #c3e2ab; }
+.wi-bock { left: 42cqw; top: 47cqw; width: 16cqw; height: 16cqw; background: #8a6d4f; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.wi-brett { left: 6cqw; top: 45cqw; width: 88cqw; height: 3cqw; background: #b0834f; border-radius: 1.5cqw; transform-origin: 50% 50%; transition: transform 0.8s cubic-bezier(0.5, 1.6, 0.6, 1); }
+.wi-sitz { position: absolute; bottom: 3cqw; width: 18cqw; height: 18cqw; padding: 0; border: 0; background: none; border-radius: 2cqw; display: grid; place-items: end center; }
+.wi-sitz.links { left: 1cqw; } .wi-sitz.rechts { right: 1cqw; }
+.wi-sitz svg { width: 100%; height: 100%; }
+.wi-sitz.d-ballon svg { transform: scale(1.5); transform-origin: 50% 100%; }
+.wi-sitz.choosable { outline: 0.6cqw solid #5b8fe0; cursor: pointer; }
+.wi-sitz.answer { box-shadow: 0 0 0 0.9cqw #ffd23f; }
+.wi-stuetze { top: 48cqw; width: 4cqw; height: 14cqw; background: #8a6d4f; border-radius: 0.6cqw; opacity: 0; transition: opacity 0.3s; }
+.wi-stuetze.links { left: 10cqw; } .wi-stuetze.rechts { right: 10cqw; }
+.wi-stuetze.an { opacity: 1; }
+.wi-korb { left: 4cqw; right: 4cqw; top: 74cqw; height: 20cqw; border-radius: 2cqw 2cqw 5cqw 5cqw; background: repeating-linear-gradient(90deg, #d9a35a 0 2cqw, #c28a43 2cqw 4cqw); display: flex; justify-content: space-around; align-items: center; padding: 0 2cqw; box-sizing: border-box; }
+.wi-ding { width: 15cqw; height: 15cqw; padding: 0; border: 0; background: rgba(255, 255, 255, 0.35); border-radius: 2cqw; }
+.wi-ding svg { width: 100%; height: 100%; }
+.wi-ding.weg { visibility: hidden; }
+.wi-ding.choosable { outline: 0.6cqw solid #5b8fe0; cursor: pointer; }
+.wi-ding.answer { box-shadow: 0 0 0 0.9cqw #ffd23f; }

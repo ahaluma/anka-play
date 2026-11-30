@@ -94,6 +94,9 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   - the ramp (30.11.): `rampe.js` the screen, `rampe-welt.js` its world: a board down to a basket and a crate with a
     ball, a cube, a roll and a brick. Which solid, what rolls and what stays, what looks like it at home; Rand: what
     a solid looks like from above;
+  - the seesaw (30.11.): `wippe.js` the screen, `wippe-welt.js` its world: a seesaw and a basket with a pumpkin, a
+    stone, an apple, a pebble and a big light balloon. Which is heavier, put something heavier on, which side goes
+    down before the owl lets go, heavier or lighter, which animal makes the mouse go up;
   - the playground (a race to the slide, 29.11.): `spielplatz.js` the screen, `spielplatz-welt.js` its world: the
     child and the owl take turns on a path of 10 numbered fields (20 once counting to 10 is sicher); each roll
     makes the next questions (the dots of the die, the owl's roll shown with her fingers, the field the child lands

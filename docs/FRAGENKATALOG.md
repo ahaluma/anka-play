@@ -147,7 +147,7 @@ Nur wo das Kind nicht einfach hinschauen und zählen kann: zu viele Dinge, nur k
 | Sind das eher wenige oder viele? | Ein Glas voller Murmeln: eher 5 oder eher 50? | neu |
 | Wo sind ungefähr mehr? | Zwei Schwärme Fische, nur kurz gezeigt | neu |
 | Passt alles hinein? | Passen die Äpfel in den Korb? | neu |
-| Was ist schwerer? (ohne zu heben) | Ein großer Ballon oder ein kleiner Stein | neu |
+| Was ist schwerer? (ohne zu heben) | Ein großer Ballon oder ein kleiner Stein | im Spiel (Wippe) |
 | Wie viele Schritte sind es ungefähr? | Bis zum Baum: eher 3 oder eher 20? | neu, Rand |
 | Wie viele ungefähr? (eine Zahl nennen) | Kekse in der Dose, dann nachzählen | neu, Rand |
 
@@ -220,7 +220,7 @@ Direkt vergleichen ist Vorschule; mit Einheiten messen ist Rand, mit Zentimeter 
 | Was ist länger? / kürzer? | Welcher Stock ist länger? | im Spiel (Bach) |
 | Was ist höher? | Welcher Stock ist höher? | im Spiel (Bach) |
 | Wo ist mehr drin? | In welchem Glas ist mehr Wasser? | früher (Bach) |
-| Was ist schwerer? | Kürbis oder Kiesel? | früher (Bach) |
+| Was ist schwerer? | Kürbis oder Kiesel? | im Spiel (Wippe) |
 | Reicht es? | Reicht der Stock über den Bach? | im Spiel (Bach) |
 | Leg der Reihe nach! | Die Stöcke vom kurzen zum langen | im Spiel (Bach) |
 | Wo ist mehr drin? (hohes schmales gegen breites Glas) | Gleich viel Wasser, anders hoch | neu, Rand |
@@ -259,9 +259,9 @@ Zählen, was passiert ist, und sagen, was passieren kann. „Kann“ und „sich
 
 ## Was daraus folgt
 
-Der Katalog hat 109 Fragen: 69 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11.; seit 30.11. fünf Formfragen bei den Bauklötzen, fünf Größenfragen am Bach, drei Lagefragen am Tierhaus, acht Musterfragen an der Perlenkette fünf Zeitfragen im Eulenzimmer und drei Fragen zum genauen Hinsehen am Malbrett und drei Fragen zu Körpern an der Rampe), 11 gab es in den sechs entfernten Orten, 29 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
+Der Katalog hat 109 Fragen: 71 gibt es heute im Spiel (links oder rechts seit dem Garten vom 29.11.; seit 30.11. fünf Formfragen bei den Bauklötzen, fünf Größenfragen am Bach, drei Lagefragen am Tierhaus, acht Musterfragen an der Perlenkette fünf Zeitfragen im Eulenzimmer und drei Fragen zum genauen Hinsehen am Malbrett drei Fragen zu Körpern an der Rampe und zwei Fragen zu „schwerer“ an der Wippe), 10 gab es in den sechs entfernten Orten, 28 sind neu. Wo heute Lücken sind (der Plan, sie zu schließen, steht in [ORTE.md](ORTE.md)):
 
-- **Ganz leer im Spiel:** Schätzen (6). Muster (7) gibt es seit 30.11. ganz an der Perlenkette. Größen (11) gibt es seit 30.11. am Bach; offen sind dort noch „mehr drin“ und „schwerer“ (Wippe). Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen ist dort noch „Wie heißt die Form?“. Die Körper (Kugel, Würfel, Rolle, Quader), was rollt und Körper im Alltag gibt es seit 30.11. an der Rampe.
+- **Fast leer im Spiel:** Schätzen (6), dort gibt es seit 30.11. nur „Was ist schwerer, ohne zu heben?“ an der Wippe. Muster (7) gibt es seit 30.11. ganz an der Perlenkette. Größen (11) gibt es seit 30.11. am Bach; offen ist dort noch „mehr drin“; „schwerer“ gibt es seit 30.11. an der Wippe. Formen (10) gibt es seit 30.11. bei den Bauklötzen; offen ist dort noch „Wie heißt die Form?“. Die Körper (Kugel, Würfel, Rolle, Quader), was rollt und Körper im Alltag gibt es seit 30.11. an der Rampe.
 - **Fast leer:** Lage (9) hat den Weg des Maulwurfs, links oder rechts und seit 30.11. auf, unter, neben (Rand: vor, hinter, zwischen) am Tierhaus; offen sind noch „Was ist anders?“ und „Wer ist weg?“; die Zahlenreihe (3) hat kein „vor“, „nach“ und „dazwischen“ mehr.
 - **Gut abgedeckt:** Zählen, Vergleichen, Zerlegen, Dazu und Weg, Teilen, Zufall.
 

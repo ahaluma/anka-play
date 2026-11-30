@@ -22,6 +22,7 @@ const BK_BILD = { haus: "das Haus", baum: "den Baum", boot: "das Boot", auto: "d
 const ZI_TUN = { fruehstueck: "das Frühstück", spielen: "das Spielen", mittagessen: "das Mittagessen", baden: "das Baden", schlafen: "das Schlafen" };
 const ZI_DING = { klatschen: "einmal klatschen", keks: "einen Keks essen", baden: "baden", schlafen: "schlafen" };
 const ZI_TAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+const WI_NOM = { kuerbis: "Der Kürbis", stein: "Der Stein", apple: "Der Apfel", kiesel: "Der Kiesel", ballon: "Der Ballon" };
 const PE_NAME = { rot: "Rot", blau: "Blau", gelb: "Gelb", gruen: "Grün" };
 const TH_AKK = { hare: "den Hasen", frog: "den Frosch", maus: "die Maus", igel: "den Igel", vogel: "den Vogel", katze: "die Katze" };
 const TH_NOM = { hare: "Der Hase", frog: "Der Frosch", maus: "Die Maus", igel: "Der Igel", vogel: "Der Vogel", katze: "Die Katze" };
@@ -59,7 +60,7 @@ export default {
   weg: {
     at: {
       teich: "beim Picknick",
-      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus", perlen: "an der Perlenkette", zimmer: "im Eulenzimmer", malbrett: "am Malbrett", rampe: "an der Rampe",
+      huette: "in der Hütte", garten: "im Garten", spielplatz: "auf dem Spielplatz", bauklotz: "bei den Bauklötzen", bach: "am Bach", tierhaus: "am Tierhaus", perlen: "an der Perlenkette", zimmer: "im Eulenzimmer", malbrett: "am Malbrett", rampe: "an der Rampe", wippe: "an der Wippe",
     },
     start: (at) => `Komm, wir fangen ${at} an!`,
     neu: (at) => `${at[0].toUpperCase()}${at.slice(1)} gibt es etwas Neues!`,
@@ -108,7 +109,7 @@ export default {
   // Die Orte und ihre Portale (places.js): jeder Ort führt direkt zu zwei anderen.
   places: {
     home: "Zuhause", teich: "Picknick",
-    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus", perlen: "Perlenkette", zimmer: "Eulenzimmer", malbrett: "Malbrett", rampe: "Rampe",
+    garten: "Garten", huette: "Hütte", spielplatz: "Spielplatz", bauklotz: "Bauklötze", bach: "Bach", tierhaus: "Tierhaus", perlen: "Perlenkette", zimmer: "Eulenzimmer", malbrett: "Malbrett", rampe: "Rampe", wippe: "Wippe",
   },
   portals: "Wege zu anderen Orten",
 
@@ -263,6 +264,22 @@ export default {
     ding: { ball: "Ball", dose: "Dose", paket: "Paket" },
     form: { kreis: "Kreis", dreieck: "Dreieck", quadrat: "Quadrat", rechteck: "Rechteck" },
     kiste: "Kiste",
+    korb: "Korb",
+  },
+
+  // Die Wippe (wippe.js, 30.11.): eine Wippe auf der Wiese und ein Korb mit Kürbis, Stein, Apfel, Kiesel und Ballon.
+  wippe: {
+    title: "Wippe",
+    start: "Das ist die Wippe. Was schwerer ist, geht nach unten.",
+    sehen: "Was ist schwerer?",
+    leg: { apple: "Leg etwas auf die Wippe, das schwerer ist als der Apfel!", kiesel: "Leg etwas auf die Wippe, das schwerer ist als der Kiesel!", ballon: "Leg etwas auf die Wippe, das schwerer ist als der Ballon!" },
+    vorher: "Gleich lässt die Eule los. Was geht nach unten?",
+    sagt: { schwerer: (d) => `${WI_NOM[d]} ist schwerer.`, leichter: (d) => `${WI_NOM[d]} ist leichter.` },
+    tiere: { maus: "Die Maus will hoch hinauf. Wer setzt sich auf die andere Seite?", katze: "Die Katze will hoch hinauf. Wer setzt sich auf die andere Seite?" },
+    ende: "Die Eule legt alles zurück in den Korb.",
+    name: { kuerbis: "Kürbis", stein: "Stein", apple: "Apfel", kiesel: "Kiesel", ballon: "Ballon" },
+    tier: { baer: "Bär", katze: "Katze", maus: "Maus", vogel: "Vogel" },
+    seite: { links: "Linker Sitz", rechts: "Rechter Sitz" },
     korb: "Korb",
   },
 

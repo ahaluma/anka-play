@@ -60,6 +60,7 @@ const calls = (W, T) => ({
   "zimmer.erstDann": [["fruehstueck", "schlafen"], ["baden", "spielen"]], "zimmer.dauer": [["klatschen", "baden"], ["keks", "schlafen"]],
   "zimmer.laenger": [["baden", "schlafen"], ["klatschen", "keks"]], "zimmer.woche": [[1], [3], [5]],
   "malbrett.feld": [[0], [4], [8]], "malbrett.karte": [[0], [2]],
+  "wippe.sagt.schwerer": [["kuerbis"], ["ballon"]], "wippe.sagt.leichter": [["apple"], ["kiesel"]],
   "tierhaus.wo": [["auf"], ["unter"], ["neben"], ["vor"], ["hinter"], ["zwischen"]],
   // The building blocks (offen/bauklotz.js, 30.11.).
   "bauklotz.form": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]], "bauklotz.ist": [["kreis"], ["dreieck"], ["quadrat"], ["rechteck"]],
