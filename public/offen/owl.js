@@ -92,8 +92,15 @@ export function teilen(rec, big, rnd = Math.random, now = Date.now()) {
 export const clear = (a, b) => Math.abs(a - b) >= 2;
 export const partnerSkill = (n) => (n === 5 ? "fuenfer" : n === 10 ? "zehner" : null);
 
-/** What a question's `fits` may ask about the child: is a skill open, is it being practised, is it a hard moment. */
-export const context = (rec, now = Date.now()) => ({ open: (id) => isOpen(rec, id, now), dran: (id) => dran(rec, id, now), easy: rec.wrongRow >= 3 });
+/** What a question's `fits` may ask about the child: is a skill open, is it being practised, is it a hard moment,
+ *  how many answers it gave. */
+export const context = (rec, now = Date.now()) => ({
+  open: (id) => isOpen(rec, id, now),
+  dran: (id) => dran(rec, id, now),
+  easy: rec.wrongRow >= 3,
+  // How many answers the child gave for a skill: a new perspective comes once the easy one is known (30.11.).
+  answers: (id) => (rec.skills[id] ? rec.skills[id].right + rec.skills[id].wrong : 0),
+});
 
 /**
  * Plan a GameRun (runs.js) at the pond, with the one owl of every place (gamerun.js). How a pond question offers

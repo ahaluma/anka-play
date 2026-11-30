@@ -73,6 +73,8 @@ function seeded(seed) {
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 }
 
+/** The pond's questions asked in all plays, and the yes/no answers of the owl's claims (30.11.). */
+const seenTeich = {};
 /** Play `events` events; the child answers right with chance `skill`. Returns what happened per block of 20 events. */
 function play(events, skill, seed = 1) {
   const rnd = seeded(seed);
@@ -135,7 +137,7 @@ function play(events, skill, seed = 1) {
     if (steps.some((s) => s.q.id === "wie-viele")) block.withCount++;
     for (const step of steps) {
       const { q } = step;
-      const ctx = { open: (id) => S.isOpen(rec, id, now), dran: () => false, easy: rec.wrongRow >= 3 };
+      const ctx = { ...Owl.context(rec, now), dran: () => false };
       if (!q.fits(world.state, { ...ctx, dran: (id) => ["neu", "uebt", "wackelt"].includes(S.stand(rec, id, now)) })) continue; // the screen checks again
       const p = q.still && !q.still(world.state, step.p) ? q.params(world.state, rnd, ctx) : step.p;
       const red = world.state.rot;
@@ -145,6 +147,11 @@ function play(events, skill, seed = 1) {
       check(S.isOpen(rec, id, now), `asked ${id} before it was open`);
       if ((id === "mehr" || id === "weniger") && !S.isSure(rec, id, now)) check(Math.abs(red - green) >= 2, `${id} asked at ${red} against ${green} while practised`);
       const truth = answerOf(q, world.state, p);
+      seenTeich[q.id] = (seenTeich[q.id] ?? 0) + 1;
+      if (q.form === "yesno") seenTeich[`${q.id}:${truth}`] = (seenTeich[`${q.id}:${truth}`] ?? 0) + 1;
+      if (q.id === "vorher-dazu") check(truth === (p === "rot" ? red : green) + 1, "vorher-dazu: one more than before");
+      if (q.id === "mehr-sagt") check(Math.abs(red - green) >= 2, "mehr-sagt: no clear difference");
+      if (q.id === "eule-zaehlt") check(world.state[p.pad] >= 2, "eule-zaehlt: fewer than two biscuits to count");
       if (q.id === "zusammen") check(truth === world.total, "Wie viele zusammen? answers the total");
       S.answer(rec, id, rnd() < skill, now);
       block.questions++;
@@ -1124,6 +1131,12 @@ for (const k of S.SKILLS) check(Tal.SKILLS_AT[k.places?.[0]] === undefined || Ta
 {
   const { MOTIFS } = await import("../public/engine/ui/sound.js");
   for (const p of PLACES) check(typeof MOTIFS[p.id] === "function", `${p.id}: no sound of its own`);
+}
+
+// The pond's new perspectives (30.11.): each comes, the owl's claims are both right and wrong.
+{
+  for (const id of ["eule-zaehlt", "mehr-sagt", "vorher-dazu"]) check((seenTeich[id] ?? 0) > 3, `teich: ${id} came only ${seenTeich[id] ?? 0} times`);
+  for (const id of ["eule-zaehlt", "mehr-sagt"]) check((seenTeich[`${id}:true`] ?? 0) > 2 && (seenTeich[`${id}:false`] ?? 0) > 2, `teich: ${id} not both right and wrong`);
 }
 
 if (failed) process.exit(1);

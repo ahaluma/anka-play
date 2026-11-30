@@ -51,7 +51,8 @@ node tools/serve.mjs        # then open http://localhost:8080 (Node 22 or newer,
   `skills.js` what a child can (shared by all places), `figures.js` the drawn figures.
   - the picnic (id `teich`, the pond until 29.11.; everyday things for the same run: plates, biscuits, a bowl, a tin,
     a napkin; the frogs stay in the code as a skin): `teich.js` the screen, `world.js` the simulated world, `questions.js` the question catalogue,
-    `owl.js` which question comes next, `runs.js`;
+    `owl.js` which question comes next, `runs.js`; since 30.11. also: the owl counts aloud (did she count right?), the owl
+    says which plate has more (is that right?), and the child says before how many there will be with one more;
   - `gamerun.js` the one owl of every place: plans a run from a place's GameRun (positions as data) and its
     Fragenkatalog with the same rules everywhere; a place only says how a question offers itself (every place since
     29.11.; the hut plans one moment of a round at a time, the garden each guess, since the child's draws and

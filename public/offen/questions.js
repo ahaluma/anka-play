@@ -109,6 +109,35 @@ export const QUESTIONS = [
     form: "pad",
     say: "point",
   },
+  // ✅ "Hat die Eule richtig gezählt?" (30.11.) The owl counts one plate aloud; half the time she counts one biscuit
+  // twice. Once counting that plate is known a little (6 answers).
+  {
+    id: "eule-zaehlt",
+    position: "zaehlen",
+    skill: (s, p) => countSkill(s[p.pad]),
+    fits: (s, c) => !c.easy && pads.some((p) => s[p] >= 2 && c.answers(countSkill(s[p])) >= 6),
+    params: (s, rnd, c) => {
+      const can = pads.filter((p) => s[p] >= 2 && c.answers(countSkill(s[p])) >= 6);
+      return { pad: can[Math.floor(rnd() * can.length)], falsch: rnd() < 0.5 };
+    },
+    still: (s, p) => s[p.pad] >= 2,
+    answer: (s, p) => !p.falsch,
+    form: "yesno",
+    say: "euleZaehlt",
+  },
+  // ✅ "Die Eule sagt: Auf dem roten Teller sind mehr. Stimmt das?" (30.11.) A clear difference; half the time she
+  // names the wrong plate. Once "mehr" is known a little (6 answers).
+  {
+    id: "mehr-sagt",
+    position: "vergleichen",
+    skill: "mehr",
+    fits: (s, c) => !c.easy && clear(s) && c.answers("mehr") >= 6,
+    params: (s, rnd) => (rnd() < 0.5 ? "rot" : "gruen"),
+    still: (s) => clear(s),
+    answer: (s, p) => (s.rot > s.gruen ? "rot" : "gruen") === p,
+    form: "yesno",
+    say: "mehrSagt",
+  },
   // ---- verändern: one more, one fewer
   {
     id: "einer-dazu",
@@ -127,6 +156,23 @@ export const QUESTIONS = [
     choices: (s, p) => top(s[p]),
     form: "number",
     say: "now",
+  },
+  // 🔍 "Gleich legt die Eule einen dazu. Wie viele sind es dann?" (30.11.) Asked before the biscuit comes; the
+  // number on the plate is shown first. Once "dazu" is known a little (4 answers).
+  {
+    id: "vorher-dazu",
+    position: "veraendern",
+    skill: "dazu",
+    fits: (s, c) => !c.easy && c.answers("dazu") >= 4 && pads.some((p) => s[p] < (c.open("zaehlen10") ? 10 : 5)),
+    params: (s, rnd, c) => {
+      const can = pads.filter((p) => s[p] < (c.open("zaehlen10") ? 10 : 5));
+      return can[Math.floor(rnd() * can.length)];
+    },
+    events: (s, p) => [{ type: "dazu", pad: p }],
+    answer: (s, p) => s[p], // read after the biscuit came: what the child said before
+    choices: (s, p) => top(s[p]),
+    form: "number",
+    say: "dannDazu",
   },
   {
     id: "einer-weg",
