@@ -1,8 +1,74 @@
 # AnkaPlay – Grundkonzept
 
-Stand: 29.11.2026. Die bearbeitbare Fassung liegt als Dokument in Claude: https://claude.ai/artifact/Taa6ggLjPjkFUhpzdsbeFE. Die Fragen selbst stehen in [FRAGENKATALOG.md](FRAGENKATALOG.md), welche Frage an welchem Ort vorkommt in [ORTE.md](ORTE.md).
+Stand: 30.11.2026. Die bearbeitbare Fassung liegt als Dokument in Claude: https://claude.ai/artifact/Taa6ggLjPjkFUhpzdsbeFE. Die Fragen selbst stehen in [FRAGENKATALOG.md](FRAGENKATALOG.md), welche Frage an welchem Ort vorkommt in [ORTE.md](ORTE.md).
 
 Dieses Dokument hält nur fest, was bisher entschieden ist. Was noch offen ist oder zweimal verschieden entschieden wurde, steht am Ende unter „Offene Punkte“. Was ich nur ableite und nicht ausdrücklich gefunden habe, ist mit *(abgeleitet)* markiert.
+
+## Grundlage (30.11., neu gedacht)
+
+Am 30.11. von Grund auf neu gedacht und Schritt für Schritt bestätigt. Diese Grundlage gilt vor allem, was weiter unten steht. Wo das Gebaute oder ältere Regeln davon abweichen, steht es unter „Abgleich mit dem Gebauten“ am Ende dieses Abschnitts; dort ist noch nichts umgebaut. Die Punkte 7 und 19 sind ein Vorschlag und noch nicht ausdrücklich bestätigt.
+
+**Zweck**
+
+1. Kinder von 3 bis 6 lernen die Konzepte des [Fragenkatalogs](FRAGENKATALOG.md) möglichst schnell und vollständig.
+2. Das geht nur freiwillig. Im Zweifel gewinnt die Lust vor dem Tempo.
+3. Besucherzahlen sind kein Ziel. Keine Bindungstricks (Serien, Tagesbelohnungen, Erinnerungen).
+4. Eine Sitzung dauert etwa zehn Minuten und hat ein natürliches Ende. Sie ersetzt Bildschirmzeit, die ohnehin stattfindet (zum Beispiel ein Video), nicht mehr.
+
+**Eltern**
+
+5. Eltern sind Teil des Lernens. Der Alltag ist der beste Lernort, das Spiel ist das Vorbild dafür.
+6. Das Spiel erklärt den Eltern, warum Alltägliches Mathematik ist, mit konkreten Vorschlägen, die keine Extrazeit kosten und bei denen nichts schiefgehen kann.
+7. *(Vorschlag)* Zwei Wege: Eltern übertragen das Konzept in den Alltag, oder das Kind spielt. Das Spiel muss auch allein vollständig lehren.
+
+**Fragen und Situationen**
+
+8. Das Bild erklärt die Situation möglichst ohne Worte. Die Frage wird immer gesprochen, weil die Mathe-Wörter selbst Lernstoff sind.
+9. Jede Frage braucht eine Ausgangslage mit einer vertrauten Vorgeschichte, wie beim Picknick: Wir picknicken, also liegen Teller und Kekse da. Vertraut auch für Kinder in Nepal.
+10. Frage und Situation passen natürlich zusammen. In der Szene fällt nur auf, worum es geht.
+11. Jeder Ort hat einen einfachen, festen Aufbau. Nur Handlungen ändern die Lage. Szenen werden nicht gemischt.
+12. Jede Frage hat mindestens eine passende Situation. Die Kernkonzepte (Zählen, Vergleichen, Dazutun, Wegnehmen) kommen an mindestens zwei Orten vor.
+
+**Was das Kind tut**
+
+13. Nur zwei Interaktionen: selbst etwas machen (Kekse verteilen, eine Kette fädeln, würfeln, eine Lücke füllen) oder eine Frage beantworten.
+14. Die fünf Perspektiven sind verschiedene Denkschritte zum selben Konzept. „Machen“ ist eine Handlung, die anderen sind Frageformen („Wie viele sind es jetzt?“, „Gleich kommen drei dazu: wie viele dann?“, „Die Eule sagt: zusammen fünf. Stimmt das?“). Manche verlangen eine eigene Szene: Beim Vorhersagen ist das Ergebnis noch verdeckt, beim Prüfen liegt die Eule manchmal wirklich falsch.
+15. Die Antwortform zählt: Machen und eine Auswahl aus mehreren sagen mehr über das Können als Ja oder Nein.
+
+**Passung**
+
+16. Die größte Herausforderung, davon hängt die Lust ab. Das Spiel stuft schnell ein, ohne dass es sich wie ein Test anfühlt, und regelt laufend nach, auf etwa vier von fünf richtig.
+17. Was gemeistert ist, macht die Eule selbst, auch an anderen Orten.
+18. Das Alter ist nur der Startpunkt. Das Kind wählt den Ort, das Spiel wählt die Fragen.
+19. *(Vorschlag)* Gemeistertes kommt gelegentlich kurz wieder.
+
+### Abgleich mit dem Gebauten (30.11., noch nichts umgebaut)
+
+**Passt schon**
+
+- Fester Aufbau, Szenen nicht mischen (11): alle Orte, auch die offenen Pull Requests 122 bis 124 (Spielplatz, Picknick, Hütte), die nur Fragen aufnehmen, die die Szene ohne Umbau trägt.
+- Zwei Interaktionen (13): Das Kind tippt, um zu handeln oder zu antworten; anderes gibt es nicht.
+- Frage immer gesprochen (8): Jeder Text wird gesprochen, in de, en und ne.
+- Perspektiven als Frageformen (14): Vorhersagen mit verdecktem Ergebnis gibt es (Rampe, Wippe, Bach, Picknick „Gleich legt die Eule einen dazu“). Beim Prüfen liegt die Eule wirklich manchmal falsch; die Checks verlangen beide Antworten.
+- Wiederholung (19): Stichproben alle 2 bis 6 Wochen sind gebaut.
+- Zählen und Vergleichen (12) gibt es an mehreren Orten (Picknick, Spielplatz, Hütte, Bach, Wippe).
+
+**Widerspricht**
+
+- Hauptziel: oben steht noch „so wenig Spielzeit wie möglich“ und „Spaß ist nur Mittel“. Neu gewinnt im Zweifel die Lust (2).
+- Erfolgsquote: gebaut und beschrieben ist etwa drei von vier richtig. Neu: etwa vier von fünf (16).
+- Spielzeit: gebaut ist ein Tageslimit (20 Minuten unter 6 Jahren, danach schläft die Karte bis morgen). Neu: Sitzungen von etwa zehn Minuten mit natürlichem Ende (4).
+- Belohnungen: Sterne pro Runde, Blumen auf der Karte und Andenken pro Ort. Keine Serien oder Tagesbelohnungen, aber zu prüfen gegen (3).
+- Antwortform (15): In der Hütte sind sieben von elf Frageformen Ja oder Nein, und die Pull Requests 122 bis 124 bringen weitere Ja/Nein-Prüffragen.
+- Vertraut auch in Nepal (9): der Kugelautomat der Hütte ist fraglich.
+
+**Fehlt**
+
+- Eltern (5 bis 7): Die Elternseite hat pro Ort eine Beschreibung und einen Alltags-Satz. Es fehlt eine Erklärung, warum Alltägliches Mathe ist, Vorschläge passend zu dem, was das Kind gerade lernt, und ein Weg, Eltern das Konzept zu zeigen.
+- Einstufung (16, 18): Jedes Kind beginnt bei null; das Alter zählt nur für die Spielzeit. Es gibt kein schnelles Einstufen und kein Nachregeln über alle Orte (nur „leichter nach drei Fehlern“ an einzelnen Orten).
+- Sitzungsende (4): kein Ende nach etwa zehn Minuten, nur das Tageslimit.
+- Dazutun und Wegnehmen an zwei Orten (12): heute nur im Picknick.
+- Gemeistertes macht die Eule (17): als Regel beschlossen, gebaut erst an wenigen Stellen (zum Beispiel Teilen im Picknick).
 
 ## Ziel und Zielgruppe
 
